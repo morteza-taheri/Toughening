@@ -3,7 +3,7 @@
 APPROVED — Phase 2C is authorized as a software-only continuation of
 Phase 2A. Hardware phases (3+) remain NOT AUTHORIZED.
 See docs/PROJECT_SPECIFICATION.md §12, §15 and
-docs/PROTOCOL_CONTRACT.md v1.1.1.
+docs/PROTOCOL_CONTRACT.md v1.2.0.
 
 This module validates the message envelope and payload, persists durable
 records to SQLite (commit-before-ACK), and dispatches by type.
@@ -224,13 +224,13 @@ logging.basicConfig(
 log = logging.getLogger("pc.server")
 
 SERVER_VERSION = "0.1.0"
-PROTOCOL_VERSION = "1.1.1"
+PROTOCOL_VERSION = "1.2.0"
 
 # SQLite persistence (Phase 2C Stage 2). Lazily initialised by
 # init_persistence(); tests set this directly via a fixture.
 _db_conn = None
 
-# PC envelope state (Decision Round E, Contract v1.1.1 §3.1).
+# PC envelope state (Decision Round E, Contract v1.2.0 §3.1).
 _pc_seq = 0
 PC_ID = "pc-01"
 
@@ -382,7 +382,7 @@ def init_persistence(db_path: Optional[str] = None):
 
 
 def build_pc_envelope(msg_type: str, payload: dict) -> dict:
-    """Build a PC-originated envelope per Contract v1.1.1 §3.1.
+    """Build a PC-originated envelope per Contract v1.2.0 §3.1.
 
     Returns a complete message dict with pc_id, pc_seq, ts_sent_ms,
     ts_sent_valid and payload. pc_seq is monotonic per PC process.
@@ -402,7 +402,7 @@ def build_pc_envelope(msg_type: str, payload: dict) -> dict:
 
 
 def validate_pc_envelope(message: dict) -> Tuple[bool, Optional[str]]:
-    """Validate a PC-originated envelope against Contract v1.1.1 §3.1.
+    """Validate a PC-originated envelope against Contract v1.2.0 §3.1.
 
     Returns (True, None) when valid, otherwise (False, reason).
     """
@@ -440,7 +440,7 @@ def validate_pc_envelope(message: dict) -> Tuple[bool, Optional[str]]:
     return True, None
 
 
-# PROTOCOL_CONTRACT.md v1.1.1 §3.1 — envelope fields required on every
+# PROTOCOL_CONTRACT.md v1.2.0 §3.1 — envelope fields required on every
 # ESP32-originated message. Presence and type are validated; VALUES are
 # not interpreted (see the OPEN-item comments in dispatch()).
 REQUIRED_ENVELOPE_FIELDS = (
@@ -481,7 +481,7 @@ KNOWN_TYPES = DURABLE_TYPES + (
 )
 
 # ---------------------------------------------------------------------------
-# Payload schema registry — PROTOCOL_CONTRACT.md v1.1.1 §3.2
+# Payload schema registry — PROTOCOL_CONTRACT.md v1.2.0 §3.2
 # ---------------------------------------------------------------------------
 # Each entry defines required and optional payload fields and their type
 # specs. Type specs: "str", "int", "bool", "number", "null",
@@ -545,7 +545,9 @@ PAYLOAD_SCHEMAS = {
             "valid_samples_pressure_both_nozzles": "int_or_null",
             "valid_samples_temperature_both_nozzles": "int_or_null",
         },
-        "optional": {},
+        "optional": {
+            "shared_temperatures": "obj",
+        },
         "enums": {
             "duration_basis": {"null", "calendar", "uptime_same_boot"},
         },
@@ -1062,32 +1064,56 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
             if payload[field_name] not in allowed:
                 return False, "invalid_value"
 
-    # Accept the legacy 64-channel topology during migration and the revised
-    # topology (32 nozzle-pressure + 2 shared-temperature inputs).
-    if message_type == "hello" and payload["channel_count"] not in (34, 64):
-        return False, "invalid_value"
+    # Protocol 1.2.0 uses the revised 34-channel topology. The previous
+    # 1.1.1 contract remains accepted during migration with its 64 channels.
+    if message_type == "hello":
+        protocol_version = message.get("protocol_version")
+        if protocol_version == PROTOCOL_VERSION and payload["channel_count"] != 34:
+            return False, "invalid_value"
+        if protocol_version == "1.1.1" and payload["channel_count"] != 64:
+            return False, "invalid_value"
 
     # 6. Structural invariants
     invariant = schema.get("invariant")
     if invariant and not _check_invariants(payload, invariant):
         return False, "invariant_violated"
 
-    # Additive PC-side extension for the two line-wide temperature sensors.
-    # Messages from older firmware without this object remain valid.
-    if message_type == "live_state" and "shared_temperatures" in payload:
+    # Protocol 1.2.0 requires two shared line-wide temperature readings.
+    # Protocol 1.1.1 remains readable during migration and carries the old
+    # per-nozzle temperature fields.
+    protocol_version = message.get("protocol_version")
+    if protocol_version == PROTOCOL_VERSION and message_type in {"live_state", "cycle_summary"}:
+        if "shared_temperatures" not in payload:
+            return False, "invalid_payload"
+
+    if message_type in {"live_state", "cycle_summary"} and "shared_temperatures" in payload:
         shared = payload["shared_temperatures"]
+        if not isinstance(shared, dict):
+            return False, "invalid_payload"
         for side in ("upper", "lower"):
             sensor = shared.get(side)
             if not isinstance(sensor, dict):
                 return False, "invalid_payload"
-            for field_name, type_spec in (
-                ("raw_temperature_voltage", "number"),
-                ("converted_temperature", "number_or_null"),
-                ("channel_state", "str"),
-            ):
+            if message_type == "live_state":
+                fields = (
+                    ("raw_temperature_voltage", "number"),
+                    ("converted_temperature", "number_or_null"),
+                    ("channel_state", "str"),
+                )
+            else:
+                fields = (
+                    ("valid_samples_temperature", "int_or_null"),
+                    ("temp_conversion_configured", "bool"),
+                    ("temperature_avg", "number_or_null"),
+                    ("temperature_min", "number_or_null"),
+                    ("temperature_max", "number_or_null"),
+                )
+            for field_name, type_spec in fields:
                 if field_name not in sensor or not _check_type(sensor[field_name], type_spec):
                     return False, "invalid_payload"
-            if sensor["channel_state"] not in {"unconfigured", "valid", "out_of_range"}:
+            if message_type == "live_state" and sensor["channel_state"] not in {
+                "unconfigured", "valid", "out_of_range"
+            }:
                 return False, "invalid_value"
 
     return True, None
@@ -1136,9 +1162,9 @@ def dispatch(message: dict) -> Optional[dict]:
       Not read here.
     * Retry limit, timeout and backoff values (§8 item 4 — OPEN).
       Not implemented here.
-    * PC-originated envelope fields are defined in Contract v1.1.1
+    * PC-originated envelope fields are defined in Contract v1.2.0
       (§3.1, §3.17, §3.18, §3.19).
-    * Any wire-format decision not written in contract v1.1.1.
+    * Any wire-format decision not written in contract v1.2.0.
     """
     message_type = message.get("type")
     record_id = _record_id(message)
