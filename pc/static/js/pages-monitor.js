@@ -129,14 +129,14 @@ export function stationPage(root, params) {
       <div class="card-head"><div class="title-block"><p class="eyebrow">${esc(t("type.cycle_summary"))}</p><h3>${int(rows.length)} ${esc(t("stat.cycles"))}</h3></div>
         <button class="btn btn-ghost btn-sm" id="exp">${icon("download", 15)} ${esc(t("action.exportStation"))}</button></div>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.duration"))}</th><th>${esc(t("pressure"))} N01</th><th>${esc(t("temperature.upper"))}</th>${prefs.secondNozzle ? `<th>${esc(t("pressure"))} N02</th><th>${esc(t("temperature.lower"))}</th>` : ""}<th>${esc(t("table.faults"))}</th></tr></thead>
+        <thead><tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.duration"))}</th><th>${esc(t("pressure"))} N01</th><th>${esc(t("temperature.upper"))}</th>${prefs.secondNozzle ? `<th>${esc(t("pressure"))} N02</th>` : ""}<th>${esc(t("temperature.lower"))}</th><th>${esc(t("table.faults"))}</th></tr></thead>
         <tbody>${slice.length ? slice.map(p => {
           const a = nz(p, 1), b = nz(p, 2), temps = p.shared_temperatures || {};
           const upper = temps.upper || a, lower = temps.lower || b;
           const pressureCell = z => `<td class="num">${num(z.pressure_avg, 2)}<small>${num(z.pressure_min, 2)}–${num(z.pressure_max, 2)}</small></td>`;
           const temperatureCell = z => `<td class="num">${num(z.temperature_avg, 1)}<small>${num(z.temperature_min, 1)}–${num(z.temperature_max, 1)}</small></td>`;
-          return `<tr><td>${esc(fmtDateTime(p.t))}</td><td class="num">${esc(fmtDuration(p.duration_ms))}</td>${pressureCell(a)}${temperatureCell(upper)}${prefs.secondNozzle ? pressureCell(b) + temperatureCell(lower) : ""}<td class="num">${p.faulted_channel_count ? `<span class="pill pill-attention"><i></i>${int(p.faulted_channel_count)}</span>` : int(0)}</td></tr>`;
-        }).join("") : `<tr><td colspan="${prefs.secondNozzle ? 7 : 5}" class="empty">${esc(t("table.empty"))}</td></tr>`}</tbody></table></div>
+          return `<tr><td>${esc(fmtDateTime(p.t))}</td><td class="num">${esc(fmtDuration(p.duration_ms))}</td>${pressureCell(a)}${temperatureCell(upper)}${prefs.secondNozzle ? pressureCell(b) : ""}${temperatureCell(lower)}<td class="num">${p.faulted_channel_count ? `<span class="pill pill-attention"><i></i>${int(p.faulted_channel_count)}</span>` : int(0)}</td></tr>`;
+        }).join("") : `<tr><td colspan="${prefs.secondNozzle ? 7 : 6}" class="empty">${esc(t("table.empty"))}</td></tr>`}</tbody></table></div>
       <div class="pager"><button class="btn btn-ghost btn-sm" id="prev" ${page === 0 ? "disabled" : ""}>${esc(t("action.prev"))}</button><span>${int(page + 1)} / ${int(pages)}</span><button class="btn btn-ghost btn-sm" id="next" ${page >= pages - 1 ? "disabled" : ""}>${esc(t("action.next"))}</button></div>`;
     cycles.querySelector("#prev").onclick = () => { page--; drawCycles(); };
     cycles.querySelector("#next").onclick = () => { page++; drawCycles(); };
