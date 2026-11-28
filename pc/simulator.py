@@ -1,9 +1,13 @@
-"""TOUGHENING MACHINE — PC side protocol simulator (Phase 2A).
+"""TOUGHENING MACHINE — PC-side protocol simulator.
 
-PROPOSED — NOT APPROVED. Plays the ESP32 role for PC-side testing: it connects
-The live and cycle-summary payloads follow Protocol Contract v1.2.0: each nozzle reports pressure only, and shared upper/lower temperature readings are carried in a separate object.
-The simulator exercises the message contract only and does not simulate ADC/MUX sampling.
-not authorize or implement firmware changes.
+This script plays the ESP32 role for PC-side protocol testing. It sends
+Protocol Contract v1.2.0 messages with the revised topology: each nozzle
+reports pressure only, while shared upper/lower temperature readings are
+carried in a separate top-level object.
+
+The simulator exercises message validation only. It does not simulate
+ADC/MUX acquisition, real sensor measurements, calibration or hardware.
+"""
 
 NO INVENTED MEASUREMENT VALUES. Sensor measurements are placeholders only;
 no calibration, sensor or hardware value appears in this file. Device
@@ -113,7 +117,7 @@ PC_ORIGINATED = ("time_sync", "config_set", "ack", "nack")
 
 
 def envelope(msg_type: str, seq: int, payload: dict, record_seq=None) -> dict:
-    """Build the ESP32-originated envelope required by contract §3.1.
+    """Build the ESP32-originated envelope required by contract v1.2.0 §3.1.
 
     Gap 6: message_id uses `seq`; record_id uses `record_seq`. They are
     therefore DIFFERENT strings for every durable record.
