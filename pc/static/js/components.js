@@ -1,7 +1,7 @@
 // Shared UI pieces: range control, history panel, live nozzle detail.
 import { prefs, t, h, num, int, pad2, fmtDateTime, fmtDuration, ago, stationName, rangeHours, RANGES, esc } from "./core.js";
 import { icon } from "./icons.js";
-import { api, stationLive, stationState, isStale, hasSharedTemperatureSensors, sharedTemperatureForSide } from "./store.js";
+import { api, stationLive, stationState, isStale, sharedTemperatureForSide } from "./store.js";
 import { renderChart } from "./chart.js";
 
 let probe = null;
@@ -196,7 +196,6 @@ export function historyPanel(host, { stationId, range, height = 340, onData, com
 
 // ------------------------------------------------ shared temperature display
 export function sharedTemperaturePanel() {
-  if (!hasSharedTemperatureSensors()) return "";
   const sensorCard = side => {
     const sensor = sharedTemperatureForSide(side);
     const state = ["valid", "unconfigured", "out_of_range"].includes(sensor?.channel_state)
@@ -206,6 +205,7 @@ export function sharedTemperaturePanel() {
       <div class="shared-temp-top"><b>${esc(t(side === "upper" ? "temperature.upper" : "temperature.lower"))}</b>${statePill(state)}</div>
       <strong>${num(sensor?.converted_temperature, 1)}<small> ${esc(prefs.tUnit)}</small></strong>
       <em>${esc(t("raw"))} ${num(raw, 3)} V</em>
+      ${sensor?.legacy_fallback ? `<em>${esc(t("temperature.legacyAggregate"))} · ${int(sensor.valid_station_count)} / ${int(sensor.source_station_count)}</em>` : ""}
     </article>`;
   };
   return `<section class="shared-temp-section">
@@ -217,7 +217,8 @@ export function sharedTemperaturePanel() {
 // ---------------------------------------------------- live detail card
 export function liveDetail(stationId, { includeSharedTemps = true } = {}) {
   const s = stationLive(stationId);
-  const sharedMode = hasSharedTemperatureSensors();
+  // The interface follows the 32-pressure + 2-shared-temperature topology,
+  // even when the connected device is temporarily sending legacy v1.1.1 data.
   const nozzles = s?.nozzles?.length ? s.nozzles : [{ nozzle_id: 1 }, { nozzle_id: 2 }];
   const rows = nozzles.filter(n => prefs.secondNozzle || Number(n.nozzle_id) === 1).map(n => {
     const cs = !s || isStale() ? "offline"
@@ -225,12 +226,12 @@ export function liveDetail(stationId, { includeSharedTemps = true } = {}) {
       : n.channel_state === "valid" ? "healthy"
       : n.channel_state === "unconfigured" ? "unconfigured" : "offline";
     const pressure = `<div class="nz-cell"><span>${icon("gauge", 14)} ${esc(t("pressure"))}</span><b>${num(n.converted_pressure, 2)}<small> ${esc(prefs.pUnit)}</small></b><em>${esc(t("raw"))} ${num(n.raw_pressure_voltage, 3)} V</em></div>`;
-    const temperature = `<div class="nz-cell heat"><span>${icon("thermo", 14)} ${esc(t("temperature"))}</span><b>${num(n.converted_temperature, 1)}<small> ${esc(prefs.tUnit)}</small></b><em>${esc(t("raw"))} ${num(n.raw_temperature_voltage, 3)} V</em></div>`;
+
     return `<div class="nz">
       <div class="nz-head"><b>${esc(t("nozzle"))} ${pad2(n.nozzle_id ?? 1)}</b>${statePill(cs)}</div>
-      <div class="nz-grid${sharedMode ? " pressure-only" : ""}">${pressure}${sharedMode ? "" : temperature}</div>
+      <div class="nz-grid pressure-only">${pressure}</div>
     </div>`;
   }).join("");
-  const sharedPanel = sharedMode && includeSharedTemps ? sharedTemperaturePanel() : "";
+  const sharedPanel = includeSharedTemps ? sharedTemperaturePanel() : "";
   return `<div class="card-head"><div class="title-block"><p class="eyebrow">${esc(t("detail.live"))}</p><h3>${esc(stationName(stationId))}</h3></div><span class="big-no">${pad2(stationId)}</span></div>${sharedPanel}${rows}`;
 }
