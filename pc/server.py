@@ -1209,6 +1209,89 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
         if not 1 <= payload["channel_id"] <= 34:
             return False, "invalid_value"
 
+    # Enforce the revised v1.2.0 logical channel model at the PC boundary:
+    # nozzle objects are pressure-only, and line-wide temperatures are separate.
+    if protocol_version == PROTOCOL_VERSION:
+        if message_type == "live_state":
+            seen_stations = set()
+            for station in payload["stations"]:
+                if not isinstance(station, dict):
+                    return False, "invalid_payload"
+                station_id = station.get("station_id")
+                nozzles = station.get("nozzles")
+                if (not isinstance(station_id, int) or isinstance(station_id, bool)
+                        or not 1 <= station_id <= 16 or station_id in seen_stations
+                        or not isinstance(nozzles, list) or len(nozzles) != 2):
+                    return False, "invalid_payload"
+                seen_stations.add(station_id)
+                seen_nozzles = set()
+                for nozzle in nozzles:
+                    if not isinstance(nozzle, dict):
+                        return False, "invalid_payload"
+                    nozzle_id = nozzle.get("nozzle_id")
+                    if (not isinstance(nozzle_id, int) or isinstance(nozzle_id, bool)
+                            or nozzle_id not in (1, 2) or nozzle_id in seen_nozzles):
+                        return False, "invalid_payload"
+                    seen_nozzles.add(nozzle_id)
+                    for field_name, type_spec in (
+                        ("raw_pressure_voltage", "number"),
+                        ("converted_pressure", "number_or_null"),
+                        ("channel_state", "str"),
+                    ):
+                        if field_name not in nozzle or not _check_type(nozzle[field_name], type_spec):
+                            return False, "invalid_payload"
+                    if nozzle["channel_state"] not in {"unconfigured", "valid", "out_of_range"}:
+                        return False, "invalid_value"
+                    if any(name in nozzle for name in (
+                        "raw_temperature_voltage", "converted_temperature",
+                        "temperature_state", "temperature_avg", "temperature_min",
+                        "temperature_max", "valid_samples_temperature",
+                        "temp_conversion_configured",
+                    )):
+                        return False, "invalid_payload"
+            if not 0 <= payload["invalid_channel_count_now"] <= 34:
+                return False, "invalid_value"
+
+        elif message_type == "cycle_summary":
+            station_id = payload["station_id"]
+            nozzles = payload["nozzles"]
+            if not 1 <= station_id <= 16 or not isinstance(nozzles, list) or len(nozzles) != 2:
+                return False, "invalid_payload"
+            seen_nozzles = set()
+            for nozzle in nozzles:
+                if not isinstance(nozzle, dict):
+                    return False, "invalid_payload"
+                nozzle_id = nozzle.get("nozzle_id")
+                if (not isinstance(nozzle_id, int) or isinstance(nozzle_id, bool)
+                        or nozzle_id not in (1, 2) or nozzle_id in seen_nozzles):
+                    return False, "invalid_payload"
+                seen_nozzles.add(nozzle_id)
+                for field_name, type_spec in (
+                    ("valid_samples_pressure", "int"),
+                    ("pressure_avg", "number_or_null"),
+                    ("pressure_min", "number_or_null"),
+                    ("pressure_max", "number_or_null"),
+                ):
+                    if field_name not in nozzle or not _check_type(nozzle[field_name], type_spec):
+                        return False, "invalid_payload"
+                if nozzle["valid_samples_pressure"] < 0:
+                    return False, "invalid_value"
+                if any(name in nozzle for name in (
+                    "raw_temperature_voltage", "converted_temperature",
+                    "temperature_state", "temperature_avg", "temperature_min",
+                    "temperature_max", "valid_samples_temperature",
+                    "temp_conversion_configured",
+                )):
+                    return False, "invalid_payload"
+            if not 0 <= payload["faulted_channel_count"] <= 34:
+                return False, "invalid_value"
+
+        elif message_type in {"alarm_event", "raw_voltage_record"}:
+            channel_id = payload.get("channel_id")
+            if (not isinstance(channel_id, int) or isinstance(channel_id, bool)
+                    or not 1 <= channel_id <= 34):
+                return False, "invalid_value"
+
     return True, None
 
 
