@@ -282,8 +282,8 @@ The D-D12 `NULL` versus numeric-zero distinction applies independently to upper 
 | `duration_basis` | string or null | Yes | Only `'null'`, `'calendar'`, `'uptime_same_boot'` (DR-03); bidirectional invariant DR-03b. |
 | `faulted_channel_count` | integer | Yes | Cumulative count of distinct active logical channels (of 34) with at least one `out_of_range` condition during the cycle (DR-07-C2). |
 | `fault_transition_count` | null | Yes | `null` in this contract until PCC-41 and Q17 are resolved. |
-| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Same-pass count for both nozzle-pressure channels of this station; `null` while the sequential acquisition model cannot support the claim. |
-| `valid_samples_temperature_both_sides` | integer or null | Yes | If computed, means same-pass validity of both shared temperature sides (upper and lower); `null` in this contract. |
+| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Same-pass count for both nozzle-pressure channels of this station; `null` in this contract until the device defines and validates the acquisition-pass boundary and can substantiate the count. Sequential scanning is established by DR-40. |
+| `valid_samples_temperature_both_sides` | integer or null | Yes | If computed, means same-pass validity of both line-wide shared temperature channels (upper and lower); `null` in this contract until the device defines and validates the acquisition-pass boundary and can substantiate the count. |
 
 **`record_id` is the cycle's stable identifier.** It is assigned once when the cycle record is created and is the deduplication key on replay (§12.2).
 
