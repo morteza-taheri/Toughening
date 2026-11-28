@@ -14,7 +14,7 @@
 | Version | 1.2.0 |
 | Date | 2026-11-28 |
 | Companion | `docs/PROJECT_SPECIFICATION.md` v0.9.0 |
-| Supersedes | v1.1.0 (2026-10-06, Decision Round E: PC envelope defined). **Revised 2026-10-05 (v1.1.0):** `reset_command`, `reset_result`, `live_state` alarm/warning states. Earlier: v1.0.0 (2026-10-05, final approval). Earlier: v0.2.4, v0.2.3, v0.2.2, v0.2.1, v0.2.0 (withdrawn — structurally corrupt) and v0.1.0 (2026-10-04). |
+| Supersedes | v1.1.1 (2026-10-06, Decision Round E: PC envelope defined). v1.2.0 amends the v1.1.1 sensor payload topology under DR-51 while retaining the PC envelope and message catalogue. Earlier: v1.1.0 (DR-34 reset messages and alarm/warning states), v1.0.0 (2026-10-05, final approval), and v0.2.4 and earlier (withdrawn drafts). |
 | Implementation status | **PC skeleton and simulator exist (`pc/`); firmware skeleton exists and compiles (`firmware/`). No SQLite, no flashing, no hardware interaction.** |
 
 ---
@@ -564,7 +564,7 @@ Durable journal capacity is "whatever internal flash allows (no time target)"; w
 |---|---|---|---|
 | `event_time` | integer | Yes | UTC epoch ms of the **first** sample of the occurrence. *(spec-derived)* |
 | `event_time_valid` | integer | Yes | `0` or `1`. *(spec-derived)* |
-| `channel_id` | integer | Yes | Channel that entered `out_of_range`. *(spec-derived, §5)* |
+| `channel_id` | integer | Yes | Active logical channel 1–34 that entered `out_of_range`: 1–32 pressure, 33 shared upper temperature, 34 shared lower temperature (DR-51). |
 | `raw_voltage` | number | Yes | **Never modified.** *(spec-derived, §4.2, DR-04A)* |
 | `sample_count` | integer | Yes | Number of samples in the occurrence. **Count finalization is OPEN** — DR-25.9 leaves it unresolved. *(OPEN — DR-25.9)* |
 | `conversion_result` | null | Yes | **`NULL`**, never `0`, for an out-of-range reading. *(spec-derived, §6.3, D-D12)* |
@@ -655,10 +655,10 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 |---|---|---|---|
 | `config_kind` | string | Yes | Which configuration group is being set. *(PROPOSED: `"calibration"`, `"polarity"`, `"debounce"`)* |
 | `request_id` | string | No | Correlates this request with its `config_result`. **Optional on read** so existing contract examples remain valid; when present it is **echoed unchanged** by `config_result`. *(PROPOSED: `"{device_id}:{boot_id}:{seq}"` of the request)* |
-| `channel_id` | integer | No | Target channel for per-channel settings. **Every one of the 64 channels is configured separately** (DR-27). *(spec-derived, DR-27)* |
+| `channel_id` | integer | No | Target active logical channel 1–34. Channels 1–32 are nozzle pressure (station-major, upper then lower per station); channel 33 is shared upper temperature; channel 34 is shared lower temperature (DR-51). Calibration is per active channel. |
 | `conversion_mode` | string | No | **LINEAR** (two points) or **NON-LINEAR** (five points, piecewise-linear). Polynomial, scale/offset and equation-based (NTC) conversions are **DEFERRED**. *(spec-derived, DR-27)* |
-| `points` | array | No | Calibration points in **ADC-input volts (0–3.3 V, after any divider)**. Must be finite with distinct, ascending voltages. **No default or example values are given here.** *(spec-derived, DR-27; values OPEN)* |
-| `valid_window` | object | No | Optional per-channel valid-voltage window; default 0–3.3 V. *(spec-derived, DR-27)* |
+| `points` | array | No | Calibration points in **ADC-input volts (0–5 V, after any divider)** (DR-30). Must be finite with distinct, ascending voltages. No calibration values are supplied by this contract. |
+| `valid_window` | object | No | Optional per-channel valid-voltage window; default 0–5 V (DR-30). |
 | `polarity` | string | No | Active level of station inputs, alarm output and reset input; configurable per input or globally — **which granularity is OPEN**. *(OPEN — DR-28)* |
 | `hysteresis`, `debounce` | number | No | **D-C4 is APPROVED (DR-25.4):** hysteresis and debounce are **configurable** on the ESP32 settings page, and the approved **default is no delay and no hysteresis (immediate evaluation)**. **This contract states no numeric default value and no numeric range** — those remain an implementation choice to be recorded in the firmware, not here. Interaction with the undecided **DR-07-C3** remains **OPEN**. *(spec-derived, DR-25.4; interaction with DR-07-C3 OPEN)* |
 
@@ -961,7 +961,7 @@ These rules restate the specification. They are **not** changed by this draft.
 | Unknown **minor** version | Exact handling is not decided. | **OPEN** |
 | Version value | The concrete `protocol_version` string to adopt is not decided. | **OPEN** |
 | Type and value validation | Reject **empty**, **non-numeric**, `NaN`, **`Infinity`**, wrong type, out-of-range values and invalid ordering. | §15.3 — **established** |
-| Calibration points | Points must be finite with distinct, ascending voltages in **ADC-input volts (0–3.3 V)**. | DR-27 — **established** |
+| Calibration points | Points must be finite with distinct, ascending voltages in **ADC-input volts (0–5 V)**. | DR-27, DR-30 — **established** |
 | Division safety | Invalid settings must never cause a divide-by-zero or an invalid output. | §15.3 — **established** |
 | Invalid settings | Invalid settings must never be saved. | §15.3 — **established** |
 
@@ -1121,7 +1121,7 @@ Rejected alternative: making `request_id` **mandatory**, which would invalidate 
 
 ### 11.3 Gap 5 — `live_state` mandatory field content — **PROPOSED**
 
-The required-in-schema field set is now fixed in §3.4: `event_time`, `event_time_valid`, `stations[].station_id`, `stations[].nozzles[].nozzle_id`, `raw_pressure_voltage`, `raw_temperature_voltage`, `converted_pressure` (or `null`), `converted_temperature` (or `null`), `channel_state` (`unconfigured` | `valid` | `out_of_range`), `invalid_channel_count_now`, `volatile_loss_counter`, `data_loss_pending`, `journal_pressure_indicator`.
+The required-in-schema field set is fixed in §3.4: `event_time`, `event_time_valid`, `stations[].station_id`, `stations[].nozzles[].nozzle_id`, per-nozzle `raw_pressure_voltage` and `converted_pressure`, top-level `shared_temperatures.upper/lower` objects containing `raw_temperature_voltage`, `converted_temperature` and `channel_state`, `invalid_channel_count_now`, `volatile_loss_counter`, `data_loss_pending`, `journal_pressure_indicator`, `alarm_state` and `warning_state`.
 
 **The packing structure remains OPEN** and is not decided here. The `journal_pressure_indicator` threshold remains **OPEN — D-D6**.
 
