@@ -14,31 +14,13 @@ no calibration, sensor or hardware value appears in this file. Device
 metadata such as station_count and channel_count describes the selected
 simulation topology.
 
-OPEN ITEMS THIS SCRIPT DELIBERATELY DOES NOT DECIDE
- ----------------------------------------------------
- * Gap 8 / DR-27 — whether `valid_samples_pressure` becomes `null` when
-   pressure conversion is unconfigured. OPEN. This script never branches
-   on that value; it sends `null` as the placeholder the contract shows
-   and asserts nothing about its meaning.
- * `nack` reason vocabulary (§8 item 3 — OPEN). The script does not send
-   messages designed to trigger any particular reason code.
- * Retry limit, timeout and backoff values (§8 item 4 — OPEN). The only
-   timing here is the local 1-second pacing between messages, which is a
-   simulator convenience, not a protocol value.
- * PC-side envelope (§8 item 24 — OPEN). The 4 PC-originated messages are
-   NOT simulated, precisely because that envelope is unresolved.
- * `live_state` packing structure (§3.4 — OPEN). One station with two
-   nozzle-pressure readings and two shared temperature readings is sent to
-   exercise the revised PC view; no physical channel numbering is implied.
- * PC -> ESP32 configuration authentication (§8 item 5 — OPEN).
- * Journal-pressure threshold behind `journal_pressure_indicator`
-   (D-D6 — OPEN). The flag is sent; no threshold is asserted.
-"""
-
-import argparse
-import asyncio
-import json
-import sys
+CURRENT PLACEHOLDER RULES
+ -----------------------
+ * DR-44: `valid_samples_pressure` is a non-negative integer, never null.
+ * D-D12: each shared temperature counter is null when its own conversion is
+   unconfigured, and may be zero only when configured with no valid samples.
+ * Same-pass both-nozzle counters remain null because this simulator does not
+   implement a physical acquisition schedule.
 
 import websockets
 
