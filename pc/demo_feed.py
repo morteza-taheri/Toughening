@@ -4,7 +4,7 @@
 
 `pc/simulator.py` stays the contract-pure ESP32 simulator (values 0/1/null).
 This script exists only so the operator GUI can be seen with realistic-looking
-motion: 16 stations x 2 nozzles, 12+ hours of cycle history and a few events.
+motion: 16 stations, 32 nozzle-pressure sensors and two shared temperature sensors, 12+ hours of cycle history and a few events.
 All numbers here are synthetic and carry no meaning for the real machine.
 Every record it writes has a record_id starting with "demo:" so it can be
 removed with --purge.
@@ -59,23 +59,30 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
     duration = random.randint(150, 260) * 1000
     nozzles = []
     for nz in (1, 2):
-        p, c = _pressure(sid, nz, end_ms), _temperature(0, nz, end_ms)
-        spread_p, spread_c = random.uniform(0.03, 0.08), random.uniform(1.0, 2.8)
+        p = _pressure(sid, nz, end_ms)
+        spread_p = random.uniform(0.03, 0.08)
         nozzles.append({
             "nozzle_id": nz,
             "valid_samples_pressure": random.randint(140, 180),
-            "valid_samples_temperature": random.randint(140, 180),
-            "temp_conversion_configured": True,
             "pressure_avg": p,
             "pressure_min": round(p - spread_p, 3),
             "pressure_max": round(p + spread_p * (1.6 if faulted else 1.0), 3),
-            "temperature_avg": c,
-            "temperature_min": round(c - spread_c, 2),
-            "temperature_max": round(c + spread_c, 2),
         })
+    shared_temperatures = {}
+    for side, nz in (("upper", 1), ("lower", 2)):
+        temp = _temperature(0, nz, end_ms)
+        spread = random.uniform(1.0, 2.8)
+        shared_temperatures[side] = {
+            "valid_samples_temperature": random.randint(140, 180),
+            "temp_conversion_configured": True,
+            "temperature_avg": temp,
+            "temperature_min": round(temp - spread, 2),
+            "temperature_max": round(temp + spread, 2),
+        }
     return {
         "station_id": sid,
         "nozzles": nozzles,
+        "shared_temperatures": shared_temperatures,
         "cycle_start_ms": end_ms - duration,
         "start_time_valid": 1,
         "cycle_end_ms": end_ms,
