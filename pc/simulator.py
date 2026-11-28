@@ -3,7 +3,7 @@
 PROPOSED — NOT APPROVED. Plays the ESP32 role for PC-side testing: it connects
 as a WebSocket client and sends the ESP32-originated message types. The live
 payload includes the additive shared-temperature extension documented in
-pc/README.md; that extension is not part of Protocol Contract v1.1.1 and does
+pc/README.md; that extension is not part of Protocol Contract v1.2.0 and does
 not authorize or implement firmware changes.
 
 NO INVENTED MEASUREMENT VALUES. Sensor measurements are placeholders only;
@@ -120,7 +120,7 @@ def envelope(msg_type: str, seq: int, payload: dict, record_seq=None) -> dict:
     therefore DIFFERENT strings for every durable record.
     """
     message = {
-        "protocol_version": "1.0.0",
+        "protocol_version": "1.2.0",
         "type": msg_type,
         "message_id": f"{DEVICE_ID}:{BOOT_ID}:{seq}",
         "device_id": DEVICE_ID,
@@ -154,18 +154,38 @@ def build_messages() -> list:
         envelope("live_state", 2, build_live_state_payload()),
         envelope("cycle_summary", 3, {
             "station_id": 1,
-            "nozzles": [{
-                "nozzle_id": 1,
-                "valid_samples_pressure": 0,
-                "valid_samples_temperature": None,
-                "temp_conversion_configured": False,
-                "pressure_avg": None,
-                "pressure_min": None,
-                "pressure_max": None,
-                "temperature_avg": None,
-                "temperature_min": None,
-                "temperature_max": None,
-            }],
+            "nozzles": [
+                {
+                    "nozzle_id": 1,
+                    "valid_samples_pressure": 0,
+                    "pressure_avg": None,
+                    "pressure_min": None,
+                    "pressure_max": None,
+                },
+                {
+                    "nozzle_id": 2,
+                    "valid_samples_pressure": 0,
+                    "pressure_avg": None,
+                    "pressure_min": None,
+                    "pressure_max": None,
+                },
+            ],
+            "shared_temperatures": {
+                "upper": {
+                    "valid_samples_temperature": None,
+                    "temp_conversion_configured": False,
+                    "temperature_avg": None,
+                    "temperature_min": None,
+                    "temperature_max": None,
+                },
+                "lower": {
+                    "valid_samples_temperature": None,
+                    "temp_conversion_configured": False,
+                    "temperature_avg": None,
+                    "temperature_min": None,
+                    "temperature_max": None,
+                },
+            },
             "cycle_start_ms": 0,
             "start_time_valid": 1,
             "cycle_end_ms": 0,
@@ -243,6 +263,10 @@ def build_messages() -> list:
             "records": [envelope("cycle_summary", 13, {
                 "station_id": 1,
                 "nozzles": ["..."],
+                "shared_temperatures": {
+                    "upper": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                    "lower": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                },
                 "cycle_start_ms": 0,
                 "start_time_valid": 1,
                 "cycle_end_ms": 0,
