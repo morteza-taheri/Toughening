@@ -311,13 +311,17 @@ Phase 2A completes.
   allow inbound TCP 8000 for python.exe on that network.
 ## Shared temperature sensor model (DR-51 / protocol v1.2.0)
 
-The revised line topology has **16 stations**, each with an upper and a lower
-nozzle. Each nozzle retains its own pressure measurement. Temperature is no
-longer represented as 32 independent nozzle sensors: the line has two shared
-temperature inputs, one for all upper nozzles and one for all lower nozzles.
-The resulting analogue input count is **34** (32 pressure + 2 temperature).
+The current topology is **34 active logical channels**:
 
-For the PC live-state view, the additive payload extension is:
+- Channels 1–32: pressure for the 32 nozzles, station-major (upper then lower for each station).
+- Channel 33: the shared upper-nozzle temperature sensor.
+- Channel 34: the shared lower-nozzle temperature sensor.
+
+The approved ADC/MUX hardware has 64 physical input paths of capacity. The remaining 30 paths are not assigned to active sensors by DR-51.
+
+### Live-state payload
+
+Each station carries two pressure-only nozzle objects. Temperature appears once at the top level:
 
 ```json
 {
@@ -336,31 +340,12 @@ For the PC live-state view, the additive payload extension is:
 }
 ```
 
-`stations[].nozzles[]` continues to carry `nozzle_id`, `raw_pressure_voltage`,
-`converted_pressure`, and `channel_state` for the nozzle pressure channel.
-The PC presentation maps nozzle 1 to **upper** and nozzle 2 to **lower**;
-this is a software-side display convention, not a physical pin assignment.
-The dashboard displays the two shared temperature values once for the line,
-while each station card displays its two pressure values. The station detail
-view displays both pressure channels and the shared upper/lower temperatures.
+### Cycle history and reports
 
-Cycle-history records retain the existing per-nozzle temperature aggregates
-(`temperature_avg`, `temperature_min`, `temperature_max`, and the related
-sample counters). In this revised topology, nozzle 1's values represent the
-shared upper-temperature sensor during that station's cycle, and nozzle 2's
-values represent the shared lower-temperature sensor during that cycle.
+New cycle summaries store pressure statistics under `nozzles[]` and store the upper/lower temperature statistics in `shared_temperatures.upper/lower`. Station charts, cycle tables, CSV exports and report averages follow this split. Old database records that stored temperature statistics inside nozzle 1/2 remain readable through a legacy-to-upper/lower display fallback; they are not re-emitted in the current v1.2.0 payload.
 
-**Compatibility:** the PC server accepts the legacy `channel_count: 64` and
-revised `channel_count: 34` announcements during migration. It accepts live-state
-messages with or without `shared_temperatures`. When the field is present, both
-`upper` and `lower` objects and their voltage, converted-value, and state fields
-are validated.
-The console falls back to the former per-nozzle temperature fields when the
-shared object is absent, so existing firmware and archived records remain
-readable. The simulator now advertises `channel_count: 34` and emits the new
-live-state shape.
+### Protocol migration
 
-This is a **PC-side implementation only** and does not revise Protocol
-Contract v1.1.1. Firmware acquisition, channel numbering, calibration
-storage, wiring, and PCB changes are outside this branch and must be
-coordinated separately before connecting revised hardware.
+The transition receiver accepts legacy protocol v1.1.1 `hello` messages with `channel_count: 64` and the old per-nozzle temperature payload. Current v1.2.0 messages must declare `channel_count: 34` and include `shared_temperatures` in both `live_state` and `cycle_summary`.
+
+**Hardware limitation:** this PC update does not cause the firmware to sample analog inputs. The current firmware data structures and UI use placeholder readings until the ADC/MUX acquisition and calibration pipeline is implemented and verified.
