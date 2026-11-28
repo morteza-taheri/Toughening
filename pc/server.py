@@ -1329,9 +1329,8 @@ def dispatch(message: dict) -> Optional[dict]:
 
     OPEN ITEMS THIS FUNCTION DELIBERATELY DOES NOT DECIDE
     ---------------------------------------------------------
-    * Gap 8 / DR-27 — `valid_samples_pressure` NULL-vs-0 when pressure
-      conversion is unconfigured. OPEN. The server must not branch on
-      that value.
+    * DR-44 — `valid_samples_pressure` is a non-negative integer and is
+      never NULL, including when pressure conversion is unconfigured.
     * `nack` reason vocabulary (contract §8 item 3 — OPEN). The
       PROPOSED reasons "invalid_payload", "deprecated_alias",
       "invalid_value", "invariant_violated" are emitted by

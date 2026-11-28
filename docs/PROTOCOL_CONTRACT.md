@@ -1024,7 +1024,7 @@ These rules restate the specification. They are **not** changed by this draft.
 | One raw-voltage record per `out_of_range` entry | §4.2 | **DR-25.9** |
 | Polarity configuration | §5.1, §15.5 | **DR-28** |
 | Settings authentication | §15.5 | **DR-22** |
-| Whether NULL-vs-0 extends to pressure counters | §6.3, §6.5 | **OPEN — DR-27** |
+| Pressure sample counter NULL-vs-0 | §6.2, §6.5 | **RESOLVED by DR-44** — `valid_samples_pressure` is always a non-negative integer, never `NULL`; no `pressure_conversion_configured` flag is added. |
 
 ---
 
@@ -1059,7 +1059,7 @@ These rules restate the specification. They are **not** changed by this draft.
 | 22 | Windows network, firewall and adapter configuration. | **OPEN — D-B3** |
 | 23 | `config_result` rejection-reason vocabulary. | **OPEN** |
 | 24 | **Envelope fields applicable to a PC-originated message** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`). The PC has no `boot_id` and no device-local sequence, so those envelope fields do not apply; correlation uses `pc_id` + `pc_seq`. | **RESOLVED in Contract v1.1.1 (Decision Round E) and retained unchanged in v1.2.0. The PC envelope is defined in §3.1 and shown in §3.17, §3.18, §3.19.** |
-| 25 | Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressure conversion is unconfigured. DR-27 leaves this **OPEN**. | **OPEN — DR-27** |
+| 25 | Whether `valid_samples_pressure` may be `NULL` when pressure conversion is unconfigured. | **RESOLVED by DR-44 (2026-10-08):** always a non-negative integer; never `NULL`. |
 
 ---
 
@@ -1149,11 +1149,11 @@ The v1.2.0 nozzle and shared-temperature field placement is defined in §3.4. Th
 
 **The two fields never appear together.** A `batch` carrying N records is answered by **one** `ack` with `acked_record_ids` of length N — not by N separate `ack` messages. Rejected alternative: replacing the singular field, which would break T-P05 and T-P10.
 
-### 11.6 Gap 8 — `pressure_conversion_configured` — **NOT RESOLVED, DELIBERATELY**
+### 11.6 Gap 8 — pressure sample counter NULL-vs-0 — **RESOLVED BY DR-44**
 
-Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressure conversion is unconfigured is **OPEN — DR-27** (spec §6.3, §6.5; PCC-29, §8 item 25).
+DR-44 (2026-10-08) explicitly decides that `valid_samples_pressure` is always a non-negative integer, including when pressure conversion is unconfigured. It is never `NULL`. No `pressure_conversion_configured` flag is added. The D-D12 three-state NULL/zero semantics apply only to the two shared temperature channels.
 
-**This contract does not resolve it and the server skeleton must not decide it.** The read point is marked in `pc/server.py` with a comment pointing here. `valid_samples_pressure` therefore accepts either `integer` or `null` and **no branch on its value is permitted** until DR-27 is decided.
+The v1.2.0 server schema validates pressure sample counters as integers; no pressure NULL-vs-0 inference remains open.
 
 ### 11.7 Remaining open items
 

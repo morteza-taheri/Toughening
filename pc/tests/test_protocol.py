@@ -156,7 +156,7 @@ def minimal_payload(msg_type):
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_nozzles": None,
+            "valid_samples_temperature_both_sides": None,
         }
     if msg_type == "alarm_event":
         return {
@@ -657,7 +657,7 @@ def test_tp11_deprecated_aliases_not_accepted():
          "duration_basis": "calendar",
          "faulted_channel_count": 0, "fault_transition_count": None,
          "valid_samples_pressure_both_nozzles": None,
-         "valid_samples_temperature_both_nozzles": None,
+         "valid_samples_temperature_both_sides": None,
          "time": 0},
         record_seq=900,
     )
@@ -1193,7 +1193,7 @@ def test_pc_envelope_on_server_replies():
         "faulted_channel_count": 0,
         "fault_transition_count": None,
         "valid_samples_pressure_both_nozzles": None,
-        "valid_samples_temperature_both_nozzles": None,
+        "valid_samples_temperature_both_sides": None,
     }, record_seq=2)
     reply = roundtrip(message)
     assert reply is not None and reply["type"] == "nack"
