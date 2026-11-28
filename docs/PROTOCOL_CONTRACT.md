@@ -283,7 +283,7 @@ The D-D12 `NULL` versus numeric-zero distinction applies independently to upper 
 | `faulted_channel_count` | integer | Yes | Cumulative count of distinct active logical channels (of 34) with at least one `out_of_range` condition during the cycle (DR-07-C2). |
 | `fault_transition_count` | null | Yes | `null` in this contract until PCC-41 and Q17 are resolved. |
 | `valid_samples_pressure_both_nozzles` | integer or null | Yes | Same-pass count for both nozzle-pressure channels of this station; `null` while the sequential acquisition model cannot support the claim. |
-| `valid_samples_temperature_both_nozzles` | integer or null | Yes | If computed, means same-pass validity of both shared temperature sides (upper and lower); `null` in this contract. |
+| `valid_samples_temperature_both_sides` | integer or null | Yes | If computed, means same-pass validity of both shared temperature sides (upper and lower); `null` in this contract. |
 
 **`record_id` is the cycle's stable identifier.** It is assigned once when the cycle record is created and is the deduplication key on replay (§12.2).
 
@@ -342,7 +342,7 @@ The D-D12 `NULL` versus numeric-zero distinction applies independently to upper 
     "faulted_channel_count": 0,
     "fault_transition_count": null,
     "valid_samples_pressure_both_nozzles": null,
-    "valid_samples_temperature_both_nozzles": null
+    "valid_samples_temperature_both_sides": null
   }
 }
 ```
@@ -358,11 +358,13 @@ The D-D12 `NULL` versus numeric-zero distinction applies independently to upper 
 | `event_time` | integer | Yes | UTC epoch ms. *(spec-derived)* |
 | `event_time_valid` | integer | Yes | `0` or `1`. *(spec-derived)* |
 | `channel_id` | integer | Yes | Channel that raised the condition. *(spec-derived, §5)* |
-| `station_id` | integer | Yes | Station 1–16. *(spec-derived, §5)* |
-| `nozzle_id` | integer | Yes | Nozzle 1–2. *(PROPOSED: `1` or `2`)* |
+| `station_id` | integer or null | Yes | For channels 1–32, station derived from the station-major pressure mapping. For shared temperature channels 33/34, `null`. |
+| `nozzle_id` | integer or null | Yes | For channels 1–32, `1` = upper and `2` = lower. For shared temperature channels 33/34, `null`. |
 | `alarm_state` | string | Yes | Alarm transition vocabulary resolved by **D-C1** — Alarm-to-Warning transitions return the software state and are logged as events. *(spec-derived, DR-25.1)* |
 | `physical_output_state` | string | Yes | Stays energized until the shared reset input is used; software states follow measured values independently (**D-C2 / DR-25.2**). *(spec-derived)* |
 | `raw_voltage` | number | Yes | Raw voltage of the reading. **Never modified.** *(spec-derived, §4.2)* |
+
+**Logical channel ownership:** channels 1–32 are nozzle-pressure channels ordered station-major (upper then lower for each station). For channel `c` in that range, `station_id = floor((c-1)/2)+1` and `nozzle_id = ((c-1) mod 2)+1`. Channel 33 is the line-wide shared upper-temperature sensor and channel 34 is the line-wide shared lower-temperature sensor; both use `station_id: null` and `nozzle_id: null`. These are logical channel identifiers, not physical PCB pin numbers.
 
 Out-of-range / invalid sensor data is a **data-validity condition plus a system event** — no physical alarm, no escalation (**D-C5 / DR-25.5**).
 
@@ -765,7 +767,7 @@ Each element of `records` is a full message object with its own envelope (`proto
           "faulted_channel_count": 0,
           "fault_transition_count": null,
           "valid_samples_pressure_both_nozzles": null,
-          "valid_samples_temperature_both_nozzles": null
+          "valid_samples_temperature_both_sides": null
         }
       }
     ],
@@ -1063,7 +1065,7 @@ These rules restate the specification. They are **not** changed by this draft.
 
 ## 9. Non-inference
 
-* This contract is APPROVED (final, 2026-10-05). It was exercised from both sides in Phase 2A: the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it (11 pass; 10 skip with a contract-OPEN or missing-subsystem reason).
+* The message contract was originally approved on 2026-10-05 and is amended here to v1.2.0 under DR-51. The PC server, simulator, demo feed, history API and operator UI implement or exercise the revised PC-side topology. The firmware ADC/MUX acquisition path and physical sensor wiring are not changed or verified by this amendment.
 * It remains **revisable by an explicit decision round**; nothing in it is frozen against future amendment.
 * The gate (§21) also required the user's **explicit statement that Phase 2A is authorized**; that statement was given. **D-B4 is MET (0.6.0)**, but a met gate condition is **not** an authorization.
 * It creates **no** SQL schema, **no** migration and **no** hardware dependency.
@@ -1072,7 +1074,7 @@ These rules restate the specification. They are **not** changed by this draft.
 ---
 ## 10. Protocol test cases (names and intent only — no code)
 
-**No test is written, executed or claimed to pass.** No implementation exists. These are names and intent, to be implemented only if and when Phase 2A is authorized.
+The table below defines protocol acceptance cases. PC-side tests exist under `pc/tests/`; listing a case here does not claim that it passed in this revision. Firmware acquisition and hardware verification remain separate.
 
 | # | Test case | Intent | Expected result |
 |---|---|---|---|
@@ -1123,7 +1125,7 @@ Rejected alternative: making `request_id` **mandatory**, which would invalidate 
 
 The required-in-schema field set is fixed in §3.4: `event_time`, `event_time_valid`, `stations[].station_id`, `stations[].nozzles[].nozzle_id`, per-nozzle `raw_pressure_voltage` and `converted_pressure`, top-level `shared_temperatures.upper/lower` objects containing `raw_temperature_voltage`, `converted_temperature` and `channel_state`, `invalid_channel_count_now`, `volatile_loss_counter`, `data_loss_pending`, `journal_pressure_indicator`, `alarm_state` and `warning_state`.
 
-**The packing structure remains OPEN** and is not decided here. The `journal_pressure_indicator` threshold remains **OPEN — D-D6**.
+The v1.2.0 nozzle and shared-temperature field placement is defined in §3.4. The `journal_pressure_indicator` threshold remains **OPEN — D-D6**.
 
 ### 11.4 Gap 6 — `record_seq` separate from `seq` — **PROPOSED**
 
@@ -1151,13 +1153,13 @@ Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressu
 
 **This contract does not resolve it and the server skeleton must not decide it.** The read point is marked in `pc/server.py` with a comment pointing here. `valid_samples_pressure` therefore accepts either `integer` or `null` and **no branch on its value is permitted** until DR-27 is decided.
 
-### 11.7 Open at the end of Phase 2A
+### 11.7 Remaining open items
 
-Gap 8 remains **OPEN**. The `journal_pressure_indicator` threshold (D-D6), `live_state` packing, transport encryption, credential storage, PC→ESP32 config authentication, `nack` reason vocabulary, and retry/timeout/backoff values all remain **OPEN** and are listed in §8.
+The `journal_pressure_indicator` threshold (D-D6), transport encryption, credential storage, PC→ESP32 config authentication, `nack` reason vocabulary, and retry/timeout/backoff values remain **OPEN** and are listed in §8. The v1.2.0 `live_state` data shape is defined in §3.4.
 
 ---
 
-*End of document — TOUGHENING MACHINE Protocol / Message Contract v1.1.0 — APPROVED, final 2026-10-05.*
+*End of document — TOUGHENING MACHINE Protocol / Message Contract v1.2.0 — APPROVED, amended 2026-11-28 under DR-51.*
 
 
 

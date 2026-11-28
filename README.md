@@ -27,9 +27,9 @@ The DR-31 ADC/MUX assembly has 64 physical input paths of capacity. Under DR-51,
 ## Implementation status
 
 - The PC operator console, server, simulator, history API and demo feed are in `pc/`.
-- The firmware contains the web UI, settings/calibration representation, NVS migration logic and ESP32↔PC message scaffolding.
+- The existing firmware source contains the device web UI, settings/calibration representation, NVS logic and ESP32↔PC message scaffolding. This branch does not alter firmware code.
 - The current firmware source does **not** yet implement ADC/MUX sampling or physical sensor acquisition. The new live readings remain placeholders until that work is implemented and verified.
-- The revised firmware preserves legacy pressure calibration during NVS migration. The two shared temperature channels start unconfigured and require separate calibration.
+- Legacy NVS calibration migration to the new 34-channel map has not been changed or verified in this PC-side branch. Do not assume the old 64-channel temperature entries map automatically; channels 33 and 34 need a separately reviewed firmware migration and calibration.
 - No physical PCB layout, wiring change or new electrical value is defined by DR-51.
 
 ## Compatibility
