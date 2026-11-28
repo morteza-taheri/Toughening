@@ -74,17 +74,24 @@ export function rangeLabel(range) {
 export function seriesFrom(points) {
   const accent = cssVar("--accent"), accent2 = cssVar("--accent-2");
   const heat = cssVar("--heat"), heat2 = cssVar("--heat-2");
-  const pick = (nz, key) => points.map(p => {
-    const n = (p.nozzles || []).find(z => Number(z.nozzle_id) === nz) || {};
-    return { t: p.t, v: n[`${key}_avg`], lo: n[`${key}_min`], hi: n[`${key}_max`] };
+  const pickPressure = nozzleId => points.map(p => {
+    const n = (p.nozzles || []).find(z => Number(z.nozzle_id) === nozzleId) || {};
+    return { t: p.t, v: n.pressure_avg, lo: n.pressure_min, hi: n.pressure_max };
+  });
+  const pickTemperature = side => points.map(p => {
+    const shared = p.shared_temperatures?.[side];
+    const legacyNozzleId = side === "upper" ? 1 : 2;
+    const legacy = (p.nozzles || []).find(z => Number(z.nozzle_id) === legacyNozzleId) || {};
+    const source = shared || legacy;
+    return { t: p.t, v: source.temperature_avg, lo: source.temperature_min, hi: source.temperature_max };
   });
   const s = [
-    { id: "p1", label: `${t("pressure")} · ${t("nozzle")} ${pad2(1)}`, color: accent, axis: "left", unit: prefs.pUnit, points: pick(1, "pressure"), band: true, fill: true },
-    { id: "t1", label: t("temperature.upper"), color: heat, axis: "right", unit: prefs.tUnit, points: pick(1, "temperature"), band: true },
+    { id: "p1", label: `${t("pressure")} · ${t("nozzle")} ${pad2(1)}`, color: accent, axis: "left", unit: prefs.pUnit, points: pickPressure(1), band: true, fill: true },
+    { id: "t1", label: t("temperature.upper"), color: heat, axis: "right", unit: prefs.tUnit, points: pickTemperature("upper"), band: true },
   ];
   if (prefs.secondNozzle) {
-    s.splice(1, 0, { id: "p2", label: `${t("pressure")} · ${t("nozzle")} ${pad2(2)}`, color: accent2, axis: "left", unit: prefs.pUnit, points: pick(2, "pressure"), dashed: true });
-    s.push({ id: "t2", label: t("temperature.lower"), color: heat2, axis: "right", unit: prefs.tUnit, points: pick(2, "temperature"), dashed: true });
+    s.splice(1, 0, { id: "p2", label: `${t("pressure")} · ${t("nozzle")} ${pad2(2)}`, color: accent2, axis: "left", unit: prefs.pUnit, points: pickPressure(2), dashed: true });
+    s.push({ id: "t2", label: t("temperature.lower"), color: heat2, axis: "right", unit: prefs.tUnit, points: pickTemperature("lower"), dashed: true });
   }
   return s.map(x => ({ ...x, points: x.points.filter(p => p.v !== null && p.v !== undefined) }));
 }
