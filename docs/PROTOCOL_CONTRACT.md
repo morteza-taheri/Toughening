@@ -2,7 +2,7 @@
 
 > ## STATUS: **APPROVED — amended v1.2.0, 2026-11-28 (DR-51)**
 >
-> This document is approved **as the message contract** (user decision, 2026-10-05). It was exercised from both sides in Phase 2A: the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it.
+> This document was originally approved as the message contract on 2026-10-05 and is amended to v1.2.0 under DR-51. The PC server and current firmware WebSocket/telemetry scaffolding use the revised 34-channel message shape. The firmware's ADC/MUX scan and real sensor-sampling pipeline are not implemented by this amendment.
 > Per `docs/PROJECT_SPECIFICATION.md` §12.1 and §21, **explicit user approval of this document is required before Phase 2A may begin**, and Phase 2A additionally requires the user's **explicit statement that Phase 2A is authorized**.
 > **This contract is revisable by an explicit decision round; nothing in it is frozen against future amendment.**
 > **Phase 2A complete. Phase 2B complete. Phase 3 and later phases remain NOT AUTHORIZED.**
@@ -1065,7 +1065,7 @@ These rules restate the specification. They are **not** changed by this draft.
 
 ## 9. Non-inference
 
-* The message contract was originally approved on 2026-10-05 and is amended here to v1.2.0 under DR-51. The PC server, simulator, demo feed, history API and operator UI implement or exercise the revised PC-side topology. The firmware ADC/MUX acquisition path and physical sensor wiring are not changed or verified by this amendment.
+* The message contract was originally approved on 2026-10-05 and is amended here to v1.2.0 under DR-51. The PC server, simulator, demo feed, history API, operator UI and firmware WebSocket/telemetry scaffolding use the revised topology. Firmware code also contains the 34-channel calibration model and legacy NVS migration path. Real ADC/MUX acquisition, physical sensor wiring and migration against a deployed legacy NVS image remain unverified.
 * It remains **revisable by an explicit decision round**; nothing in it is frozen against future amendment.
 * The gate (§21) also required the user's **explicit statement that Phase 2A is authorized**; that statement was given. **D-B4 is MET (0.6.0)**, but a met gate condition is **not** an authorization.
 * It creates **no** SQL schema, **no** migration and **no** hardware dependency.
