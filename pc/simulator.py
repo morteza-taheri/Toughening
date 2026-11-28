@@ -198,7 +198,7 @@ def build_messages() -> list:
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_nozzles": None,
+            "valid_samples_temperature_both_sides": None,
         }, record_seq=1),
         envelope("alarm_event", 4, {
             "event_time": 0,
@@ -279,7 +279,7 @@ def build_messages() -> list:
                 "faulted_channel_count": 0,
                 "fault_transition_count": None,
                 "valid_samples_pressure_both_nozzles": None,
-                "valid_samples_temperature_both_nozzles": None,
+                "valid_samples_temperature_both_sides": None,
             }, record_seq=8)],
             "record_count": 1,
             "has_more": False,

@@ -1099,7 +1099,7 @@ def test_pc_envelope_on_server_replies():
         "faulted_channel_count": 0,
         "fault_transition_count": None,
         "valid_samples_pressure_both_nozzles": None,
-        "valid_samples_temperature_both_nozzles": None,
+        "valid_samples_temperature_both_sides": None,
     }, record_seq=2)
     reply = roundtrip(message)
     assert reply is not None and reply["type"] == "nack"
