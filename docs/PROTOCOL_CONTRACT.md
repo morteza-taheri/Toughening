@@ -132,7 +132,7 @@ Sent once after the connection opens, before any other message.
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `firmware_version` | string | Yes | Identifies the running firmware build. |
-| `protocol_versions_supported` | array of string | Yes | Versions the firmware can speak; the revised firmware advertises `1.2.0`. |
+| `protocol_versions_supported` | array of string | Yes | Versions the device firmware supports. A device implementing this amended contract advertises `1.2.0`; this PC-side branch does not update firmware acquisition code. |
 | `boot_id` | string | Yes | Duplicated in the payload for convenience; the envelope value is authoritative. |
 | `station_count` | integer | Yes | `16`. |
 | `channel_count` | integer | Yes | **34 active logical measurement channels**: pressure 1–32, shared upper temperature 33, shared lower temperature 34 (DR-51). The previous v1.1.1 topology used 64 logical channels. |
@@ -1092,9 +1092,11 @@ The table below defines protocol acceptance cases. PC-side tests exist under `pc
 | T-P12 | `duration_basis` value set | Send a `duration_basis` outside `'null'`, `'calendar'`, `'uptime_same_boot'`. | Rejected; no fourth value is accepted. |
 | T-P13 | `duration_ms` / `duration_basis` invariant | Send `duration_ms = null` with `duration_basis != 'null'`, and the reverse. | Both rejected — the **DR-03b** bidirectional invariant holds. |
 | T-P14 | Invalid values are `NULL`, never `0` | Produce an out-of-range or unconfigured reading. | The value is `NULL`, **not** `0` and **not** clamped. |
-| T-P15 | `fault_transition_count` remains `NULL` | Exercise a fault transition. | The field stays `NULL`; it is never implemented while **DR-07-C3** is open, and never reported as `0`. |
+| T-P15 | `fault_transition_count` remains `NULL` | Exercise a fault transition. | The field stays `NULL` in contract v1.2.0 until the separately proposed PCC-41 / Q17 changes are resolved; it is never represented as `0` when not computable. |
 | T-P16 | `reset_command` `target` validation *(added v1.1.0, DR-34)* | Send `reset_command` with `target` = `"alarm"`, `"warning"`, `"all"`, then with `"bogus"` and with `target` omitted. | The three legal values are accepted; `"bogus"` and an omitted `target` are rejected. **No `ack` is sent** — `reset_result` is the response. |
 | T-P17 | `reset_result` echoes and reports post-reset state *(added v1.1.0, DR-34)* | Send a `reset_command` carrying `request_id` and `pc_id`; send a second carrying neither. | The reply's `request_id` is echoed unchanged when present and absent when not; `accepted`, `alarm_state` and `warning_state` are always present, and `alarm_state` / `warning_state` are one of their permitted values. |
+| T-P18 | DR-51 shared-temperature topology *(added v1.2.0)* | Send a v1.2.0 `hello` with 34 active channels and a `live_state` / `cycle_summary` containing pressure-only nozzle objects plus the shared upper/lower temperature pair. | The 34-channel shape is accepted; missing shared temperatures or temperature fields inside a current nozzle object are rejected. |
+| T-P19 | Shared temperature event ownership *(added v1.2.0)* | Send alarm and raw-voltage events for logical channels 33 and 34. | Both channels are identified as global upper/lower temperature sensors with `station_id: null` and `nozzle_id: null`; logical IDs outside 1–34 are rejected. |
 
 ---
 

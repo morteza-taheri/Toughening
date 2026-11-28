@@ -1128,6 +1128,13 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
                 "unconfigured", "valid", "out_of_range"
             }:
                 return False, "invalid_value"
+            if message_type == "cycle_summary":
+                configured = sensor["temp_conversion_configured"]
+                samples = sensor["valid_samples_temperature"]
+                if not configured and samples is not None:
+                    return False, "invalid_value"
+                if configured and (samples is None or samples < 0):
+                    return False, "invalid_value"
 
     if protocol_version == PROTOCOL_VERSION and message_type in {"live_state", "cycle_summary"}:
         # Temperature data belongs only to the two shared sensors, never to
