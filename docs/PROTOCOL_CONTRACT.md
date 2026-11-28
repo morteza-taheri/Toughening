@@ -131,11 +131,13 @@ Sent once after the connection opens, before any other message.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `firmware_version` | string | Yes | Identifies the running firmware build. *(PROPOSED: dotted string)* |
-| `protocol_versions_supported` | array of string | Yes | Versions the firmware can speak. *(PROPOSED: list of `"MAJOR.MINOR.PATCH"`)* |
-| `boot_id` | string | Yes | Duplicated in the payload for convenience; the envelope value is authoritative. *(spec-derived)* |
-| `station_count` | integer | Yes | Always 16 in this design. *(PROPOSED: `16`)* |
-| `channel_count` | integer | Yes | Always 64 in this design. *(PROPOSED: `64`)* |
+| `firmware_version` | string | Yes | Identifies the running firmware build. |
+| `protocol_versions_supported` | array of string | Yes | Versions the firmware can speak; the revised firmware advertises `1.2.0`. |
+| `boot_id` | string | Yes | Duplicated in the payload for convenience; the envelope value is authoritative. |
+| `station_count` | integer | Yes | `16`. |
+| `channel_count` | integer | Yes | **34 active logical measurement channels**: pressure 1–32, shared upper temperature 33, shared lower temperature 34 (DR-51). The previous v1.1.1 topology used 64 logical channels. |
+
+The physical ADC/MUX assembly retains 64 input paths of capacity (DR-31); `channel_count` reports the active logical measurement channels in the revised topology, not the MUX capacity.
 
 ```json
 {
@@ -149,17 +151,15 @@ Sent once after the connection opens, before any other message.
   "ts_sent_valid": 1,
   "payload": {
     "firmware_version": "<string>",
-    "protocol_versions_supported": ["..."],
+    "protocol_versions_supported": ["1.2.0"],
     "boot_id": "<boot_id>",
     "station_count": 16,
-    "channel_count": 64
+    "channel_count": 34
   }
 }
 ```
 
----
-
-
+**Migration compatibility:** the PC receiver may accept a legacy v1.1.1 `hello` with `channel_count: 64` while an older device is being replaced. A v1.2.0 `hello` must declare `channel_count: 34`. The legacy 64-channel per-nozzle-temperature payload shape is not the v1.2.0 shape.
 
 ### 3.4 `live_state` — ESP32 → PC, 1 Hz, non-durable
 
@@ -167,29 +167,28 @@ Sent once after the connection opens, before any other message.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `event_time` | integer | Yes | UTC epoch ms; the canonical name (§11.6). *(spec-derived)* |
-| `event_time_valid` | integer | Yes | `0` or `1`; invariant `event_time IS NULL ⇔ event_time_valid = 0` (§11.3). *(spec-derived)* |
-| `stations` | array | Yes | One entry per station; each carries `station_id` and a `nozzles` array. *(PROPOSED: one entry per station, stations 1–16)* |
-| `stations[].station_id` | integer | Yes | Station number 1–16. *(PROPOSED)* |
-| `stations[].nozzles` | array | Yes | One entry per nozzle (2 per station). *(PROPOSED)* |
-| `stations[].nozzles[].nozzle_id` | integer | Yes | Nozzle index within the station. *(PROPOSED: `1` or `2`)* |
-| `stations[].nozzles[].raw_pressure_voltage` | number | Yes | **Raw, never modified.** *(spec-derived, §4.2)* |
-| `stations[].nozzles[].raw_temperature_voltage` | number | Yes | **Raw, never modified.** *(spec-derived, §4.2)* |
-| `stations[].nozzles[].converted_pressure` | number or null | Yes | Converted pressure in bar; `null` when unconfigured, out-of-range or invalid. **Never `0`** as a substitute for null. *(spec-derived, §6.3, D-D12)* |
-| `stations[].nozzles[].converted_temperature` | number or null | Yes | Converted temperature in °C; `null` under the same conditions. **Never `0`** as a substitute for null. *(spec-derived, §6.3, D-D12)* |
-| `stations[].nozzles[].channel_state` | string | Yes | Exactly one of `unconfigured`, `valid`, `out_of_range`. *(spec-derived, §8.1)* |
-| `invalid_channel_count_now` | integer | Yes | Instantaneous, live-only, **non-durable**, channel-counting — not a per-sample record. **DR-07-C1.** *(spec-derived)* |
-| `volatile_loss_counter` | integer | Yes | Temporary overwrite counter per **DR-25.8**; **volatile** under **D-D9 Option C**. *(PROPOSED: non-negative integer, resets on reboot)* |
-| `data_loss_pending` | boolean | Yes | Flag that unsurfaced loss exists and has not yet been reported as `data_loss`. *(PROPOSED: `true` or `false`)* |
-| `journal_pressure_indicator` | boolean | Yes | Whether the record store is nearing capacity. The **threshold is OPEN (D-D6)**; this message must not assert a threshold value. *(PROPOSED: `true` or `false`; threshold OPEN — D-D6)* |
-| `alarm_state` | string | Yes | **Added in v1.1.0 (DR-34).** Exactly `"inactive"` or `"active"`. A summary field so the GUI need not query history. *(PROPOSED: one of those two)* |
-| `warning_state` | string | Yes | **Added in v1.1.0 (DR-34).** Exactly `"inactive"`, `"active"` or `"acknowledged"`. *(PROPOSED: one of those three)* |
+| `event_time` | integer | Yes | UTC epoch ms; the canonical name (§11.6). |
+| `event_time_valid` | integer | Yes | `0` or `1`; invariant `event_time IS NULL ⇔ event_time_valid = 0` (§11.3). |
+| `stations` | array | Yes | One entry per station; each carries `station_id` and a `nozzles` array. |
+| `stations[].station_id` | integer | Yes | Station number 1–16. |
+| `stations[].nozzles` | array | Yes | Two nozzle-pressure entries per station. |
+| `stations[].nozzles[].nozzle_id` | integer | Yes | Nozzle index: `1` = upper, `2` = lower. |
+| `stations[].nozzles[].raw_pressure_voltage` | number | Yes | Raw nozzle-pressure voltage, never modified. |
+| `stations[].nozzles[].converted_pressure` | number or null | Yes | Pressure in bar; `null` when unconfigured, out-of-range or invalid. Never substitute zero for an invalid value. |
+| `stations[].nozzles[].channel_state` | string | Yes | Pressure-channel state: `unconfigured`, `valid`, or `out_of_range`. |
+| `shared_temperatures` | object | Yes | Exactly two line-wide temperature readings: `upper` and `lower`. |
+| `shared_temperatures.upper`, `shared_temperatures.lower` | object | Yes | One object per shared temperature channel (33 and 34 respectively). |
+| `shared_temperatures.*.raw_temperature_voltage` | number | Yes | Raw shared-temperature voltage, never modified. |
+| `shared_temperatures.*.converted_temperature` | number or null | Yes | Converted temperature in °C; `null` when unconfigured, out-of-range or invalid. |
+| `shared_temperatures.*.channel_state` | string | Yes | State of that shared sensor: `unconfigured`, `valid`, or `out_of_range`. |
+| `invalid_channel_count_now` | integer | Yes | Instantaneous, live-only, non-durable count of active logical channels (34 total) currently out of range (DR-07-C1). |
+| `volatile_loss_counter` | integer | Yes | Temporary overwrite counter per DR-25.8; volatile under D-D9 Option C. |
+| `data_loss_pending` | boolean | Yes | Flag that unsurfaced loss exists and has not yet been reported as `data_loss`. |
+| `journal_pressure_indicator` | boolean | Yes | Whether the record store is nearing capacity; threshold remains OPEN (D-D6). |
+| `alarm_state` | string | Yes | Exactly `"inactive"` or `"active"` (DR-34). |
+| `warning_state` | string | Yes | Exactly `"inactive"`, `"active"` or `"acknowledged"` (DR-34). |
 
-**The field set above is required-in-schema. The packing structure — array layout, nesting, flattening, encoding — remains OPEN** and is **not** decided by this contract. *(OPEN — packing)*
-
-**`volatile_loss_counter`** is **temporary** in this draft; whether it becomes durable is **OPEN** (D-D9 Option C). `data_loss_pending` is a flag only and carries no count.
-
-**Station simultaneity is unresolved.** Whether all 16 stations appear in one message or are split is listed in §8. *(OPEN — HW-02, HW-03)*
+The per-nozzle object contains **pressure only**. Temperature is not duplicated across stations or nozzles; the two shared sensor objects appear once at the top level.
 
 ```json
 {
@@ -211,14 +210,30 @@ Sent once after the connection opens, before any other message.
           {
             "nozzle_id": 1,
             "raw_pressure_voltage": 0,
-            "raw_temperature_voltage": 0,
             "converted_pressure": null,
-            "converted_temperature": null,
+            "channel_state": "unconfigured"
+          },
+          {
+            "nozzle_id": 2,
+            "raw_pressure_voltage": 0,
+            "converted_pressure": null,
             "channel_state": "unconfigured"
           }
         ]
       }
     ],
+    "shared_temperatures": {
+      "upper": {
+        "raw_temperature_voltage": 0,
+        "converted_temperature": null,
+        "channel_state": "unconfigured"
+      },
+      "lower": {
+        "raw_temperature_voltage": 0,
+        "converted_temperature": null,
+        "channel_state": "unconfigured"
+      }
+    },
     "invalid_channel_count_now": 0,
     "volatile_loss_counter": 0,
     "data_loss_pending": false,
@@ -229,7 +244,7 @@ Sent once after the connection opens, before any other message.
 }
 ```
 
----
+**Migration compatibility:** v1.1.1 legacy live-state records placed temperature fields inside each nozzle object. The v1.2.0 schema uses the required top-level `shared_temperatures` object and pressure-only nozzle entries.
 
 ### 3.5 `cycle_summary` — ESP32 → PC, durable
 
