@@ -1,6 +1,6 @@
 # TOUGHENING MACHINE — PROTOCOL / MESSAGE CONTRACT
 
-> ## STATUS: **APPROVED — final, 2026-10-06**
+> ## STATUS: **APPROVED — amended v1.2.0, 2026-11-28 (DR-51)**
 >
 > This document is approved **as the message contract** (user decision, 2026-10-05). It was exercised from both sides in Phase 2A: the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it.
 > Per `docs/PROJECT_SPECIFICATION.md` §12.1 and §21, **explicit user approval of this document is required before Phase 2A may begin**, and Phase 2A additionally requires the user's **explicit statement that Phase 2A is authorized**.
@@ -10,10 +10,10 @@
 | Field | Value |
 |---|---|
 | Document | `docs/PROTOCOL_CONTRACT.md` |
-| Status | **APPROVED — final, 2026-10-06** |
-| Version | 1.1.1 |
-| Date | 2026-10-06 |
-| Companion | `docs/PROJECT_SPECIFICATION.md` v0.7.6 |
+| Status | **APPROVED — amended v1.2.0, 2026-11-28 (DR-51)** |
+| Version | 1.2.0 |
+| Date | 2026-11-28 |
+| Companion | `docs/PROJECT_SPECIFICATION.md` v0.9.0 |
 | Supersedes | v1.1.0 (2026-10-06, Decision Round E: PC envelope defined). **Revised 2026-10-05 (v1.1.0):** `reset_command`, `reset_result`, `live_state` alarm/warning states. Earlier: v1.0.0 (2026-10-05, final approval). Earlier: v0.2.4, v0.2.3, v0.2.2, v0.2.1, v0.2.0 (withdrawn — structurally corrupt) and v0.1.0 (2026-10-04). |
 | Implementation status | **PC skeleton and simulator exist (`pc/`); firmware skeleton exists and compiles (`firmware/`). No SQLite, no flashing, no hardware interaction.** |
 
@@ -31,13 +31,13 @@ Every field in every table carries **exactly one** status label, shown at the en
 
 Message rows in §3.2 carry a **Status** column: `[spec §12.1]` (the message type is named in specification §12.1) or `[proposed addition]` (it is **not** in §12.1; this draft proposes it).
 
-**No numeric protocol constant, calibration point, sensor value or hardware value appears anywhere in this document.** All examples use obvious placeholders.
+**No calibration point, measured sensor value or new electrical hardware value is approved by this contract.** Protocol identifiers and counts (including the 34 active channels) are explicit; measurement examples use placeholders.
 
 ---
 
 ## 1. Scope
 
-This draft describes the message contract between the **ESP32** and the **Windows PC** described in specification sections 2, 12 and 15.
+This contract defines the v1.2.0 wire format between the **ESP32** and the **Windows PC** described in specification sections 2, 12 and 15. It includes the DR-51 active channel map: 32 per-nozzle pressure channels and two shared temperature channels.
 
 **This document deliberately does NOT decide:**
 
@@ -74,8 +74,8 @@ Every ESP32-originated message carries the following envelope. Envelope fields a
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `protocol_version` | string | Yes | Semantic version of this contract, string form `"MAJOR.MINOR.PATCH"`. *(PROPOSED: `"1.0.0"`)* |
-| `type` | string | Yes | One of the 16 values in §3.2. *(spec-derived)* |
+| `protocol_version` | string | Yes | Semantic version of this contract, string form `"MAJOR.MINOR.PATCH"`. Current value: `"1.2.0"` (DR-51). |
+| `type` | string | Yes | One of the message types listed in §3.2. *(spec-derived / proposed additions)* |
 | `message_id` | string | Yes | Unique per **message transmission**, for logging and transport-level duplicate detection. *(PROPOSED: `"{device_id}:{boot_id}:{seq}"`)* |
 | `device_id` | string | Yes | Fixed identifier of the single ESP32; not a network address, never changes. *(PROPOSED: `"esp32-01"`)* |
 | `boot_id` | string | Yes | Identifies one boot session; scopes all uptime reasoning. *(spec-derived)* |
@@ -92,7 +92,7 @@ Every ESP32-originated message carries the following envelope. Envelope fields a
 
 **PC-originated messages** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`) carry the PC envelope defined in §3.17, §3.18, and §3.19. The PC has no `boot_id`, `device_id`, `message_id`, `seq`, or `record_id`; correlation uses `pc_id` + `pc_seq`. `ts_sent_valid` is 1 by default per DR-17 (PC clock accuracy is sufficient without NTP). It is 0 only when the PC clock is known to be invalid.
 
-**`protocol_version` mirrors this document's version number.** This document is currently **v1.1.1**, so every example below carries `"protocol_version": "1.1.1"`.
+**`protocol_version` mirrors this document's version number.** This document is currently **v1.2.0**, so every example below carries `"protocol_version": "1.2.0"`.
 
 Every example in this contract carries the current protocol version. When a future firmware or server speaks a different version, version negotiation will be defined in a future contract revision.
 
@@ -139,7 +139,7 @@ Sent once after the connection opens, before any other message.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "hello",
   "message_id": "esp32-01:<boot_id>:1",
   "device_id": "esp32-01",
@@ -193,7 +193,7 @@ Sent once after the connection opens, before any other message.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "live_state",
   "message_id": "esp32-01:<boot_id>:2",
   "device_id": "esp32-01",
@@ -270,7 +270,7 @@ One record per completed cycle. Aggregation principle: **one counter value per c
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "cycle_summary",
   "message_id": "esp32-01:<boot_id>:3",
   "device_id": "esp32-01",
@@ -346,7 +346,7 @@ Out-of-range / invalid sensor data is a **data-validity condition plus a system 
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "alarm_event",
   "message_id": "esp32-01:<boot_id>:4",
   "device_id": "esp32-01",
@@ -386,7 +386,7 @@ Device-level events. The **event vocabulary is OPEN** and is not invented here.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "system_event",
   "message_id": "esp32-01:<boot_id>:5",
   "device_id": "esp32-01",
@@ -424,7 +424,7 @@ Validation happens **on the ESP32 before saving**: rejection of empty, non-numer
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "settings_change",
   "message_id": "esp32-01:<boot_id>:6",
   "device_id": "esp32-01",
@@ -467,7 +467,7 @@ Per §9.5(b), **D-D2 is OPEN — NOT APPROVED**: no detection mechanism may be i
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "interrupted_cycle",
   "message_id": "esp32-01:<boot_id>:7",
   "device_id": "esp32-01",
@@ -511,7 +511,7 @@ Durable journal capacity is "whatever internal flash allows (no time target)"; w
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "data_loss",
   "message_id": "esp32-01:<boot_id>:8",
   "device_id": "esp32-01",
@@ -549,7 +549,7 @@ Durable journal capacity is "whatever internal flash allows (no time target)"; w
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "raw_voltage_record",
   "message_id": "esp32-01:<boot_id>:9",
   "device_id": "esp32-01",
@@ -586,7 +586,7 @@ PC-originated: this message carries no `boot_id`, `seq` or `ts_sent_*`, because 
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "time_sync",
   "payload": {
     "pc_time_ms": 0,
@@ -608,7 +608,7 @@ PC-originated: this message carries no `boot_id`, `seq` or `ts_sent_*`, because 
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "time_sync_reply",
   "message_id": "esp32-01:<boot_id>:10",
   "device_id": "esp32-01",
@@ -644,7 +644,7 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "config_set",
   "payload": {
     "config_kind": "<string>",
@@ -674,7 +674,7 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "config_result",
   "message_id": "esp32-01:<boot_id>:11",
   "device_id": "esp32-01",
@@ -710,7 +710,7 @@ Each element of `records` is a full message object with its own envelope (`proto
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "batch",
   "message_id": "esp32-01:<boot_id>:12",
   "device_id": "esp32-01",
@@ -721,7 +721,7 @@ Each element of `records` is a full message object with its own envelope (`proto
   "payload": {
     "records": [
       {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "cycle_summary",
         "message_id": "esp32-01:<boot_id>:13",
         "device_id": "esp32-01",
@@ -770,7 +770,7 @@ Sent by the PC **only after** the record is committed to SQLite (§12.2). Uses t
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "ack",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -799,7 +799,7 @@ Uses the PC envelope defined in §3.1.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "nack",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -837,7 +837,7 @@ Non-durable: no `record_id`, no `ack`.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "reset_command",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -865,7 +865,7 @@ Non-durable: no `record_id`, no `ack`.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "reset_result",
   "message_id": "esp32-01:<boot_id>:15",
   "device_id": "esp32-01",
