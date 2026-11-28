@@ -1074,14 +1074,20 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
         if protocol_version == "1.1.1" and payload["channel_count"] != 64:
             return False, "invalid_value"
 
-    # The contract field keeps its historical name even though the v1.2.0
-    # meaning is now same-pass validity of the shared upper/lower pair.
+    # The v1.2.0 counter names the two shared temperature sides, not nozzles.
+    # Accept the old field name only for legacy v1.1.1 messages.
     protocol_version = message.get("protocol_version")
     if message_type == "cycle_summary":
-        if "valid_samples_temperature_both_sides" in payload:
-            return False, "invalid_payload"
-        if "valid_samples_temperature_both_nozzles" not in payload:
-            return False, "invalid_payload"
+        if protocol_version == PROTOCOL_VERSION:
+            if "valid_samples_temperature_both_sides" not in payload:
+                return False, "invalid_payload"
+            if "valid_samples_temperature_both_nozzles" in payload:
+                return False, "invalid_payload"
+        elif protocol_version == "1.1.1":
+            if "valid_samples_temperature_both_nozzles" not in payload:
+                return False, "invalid_payload"
+            if "valid_samples_temperature_both_sides" in payload:
+                return False, "invalid_payload"
 
     # 6. Structural invariants
     invariant = schema.get("invariant")
