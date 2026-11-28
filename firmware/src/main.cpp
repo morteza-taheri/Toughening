@@ -1297,7 +1297,7 @@ static void sendPcLiveState() {
     sendPcDocument(document);
 }
 
-// Handle one PC -> ESP32 message (contract §3.17-§3.19 and v1.1.0 reset).
+// Handle one PC -> ESP32 message (protocol v1.2.0; reset messages introduced in v1.1.0).
 static void handlePcMessage(const uint8_t *data, size_t length) {
     if (length == 0 || length > MAX_PC_MESSAGE) {
         logInfo("ws", String("incoming message ignored, length=") + length);
