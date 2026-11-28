@@ -59,7 +59,7 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
     duration = random.randint(150, 260) * 1000
     nozzles = []
     for nz in (1, 2):
-        p, c = _pressure(sid, nz, end_ms), _temperature(sid, nz, end_ms)
+        p, c = _pressure(sid, nz, end_ms), _temperature(0, nz, end_ms)
         spread_p, spread_c = random.uniform(0.03, 0.08), random.uniform(1.0, 2.8)
         nozzles.append({
             "nozzle_id": nz,
@@ -152,25 +152,35 @@ def live_payload(tick: int) -> dict:
         nozzles = []
         for nz in (1, 2):
             if sid in UNCONFIGURED:
-                nozzles.append({"nozzle_id": nz, "raw_pressure_voltage": round(random.uniform(0.4, 0.5), 3),
-                                "raw_temperature_voltage": round(random.uniform(0.6, 0.7), 3),
-                                "converted_pressure": None, "converted_temperature": None,
-                                "channel_state": "unconfigured"})
+                nozzles.append({
+                    "nozzle_id": nz,
+                    "raw_pressure_voltage": round(random.uniform(0.4, 0.5), 3),
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                })
                 continue
-            p, c = _pressure(sid, nz, now), _temperature(sid, nz, now)
+            p = _pressure(sid, nz, now)
             oor = (sid, nz) in OUT_OF_RANGE
             invalid += 1 if oor else 0
             nozzles.append({
                 "nozzle_id": nz,
                 "raw_pressure_voltage": round(4.93 if oor else p / 2.0 * 5 / 2.2, 3),
-                "raw_temperature_voltage": round(c / 100 * 5 * 0.8, 3),
                 "converted_pressure": None if oor else p,
-                "converted_temperature": c,
                 "channel_state": "out_of_range" if oor else "valid",
             })
         stations.append({"station_id": sid, "nozzles": nozzles})
+
+    shared_temperatures = {}
+    for side, nz in (("upper", 1), ("lower", 2)):
+        c = _temperature(0, nz, now)
+        shared_temperatures[side] = {
+            "raw_temperature_voltage": round(c / 100 * 5 * 0.8, 3),
+            "converted_temperature": c,
+            "channel_state": "valid",
+        }
     return {
         "event_time": now, "event_time_valid": 1, "stations": stations,
+        "shared_temperatures": shared_temperatures,
         "invalid_channel_count_now": invalid, "volatile_loss_counter": 0,
         "data_loss_pending": False, "journal_pressure_indicator": False,
         "alarm_state": "inactive", "warning_state": "inactive",

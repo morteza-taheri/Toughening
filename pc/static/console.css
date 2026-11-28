@@ -520,3 +520,19 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
   .view { padding: 0; }
   .report-sheet { border: 0; box-shadow: none; padding: 0; }
 }
+
+/* Shared upper/lower temperature inputs (one pair for the whole line). */
+.shared-temp-section { display: flex; flex-direction: column; gap: 10px; margin: 0 0 var(--gap); }
+.shared-temp-heading { display: flex; align-items: center; gap: 8px; color: var(--heat); font-size: .9rem; }
+.shared-temp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.shared-temp-card { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); }
+.shared-temp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shared-temp-top b { font-size: .88rem; }
+.shared-temp-card strong { color: var(--heat); font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+.shared-temp-card strong small { color: var(--faint); font-size: .75rem; }
+.shared-temp-card em { color: var(--faint); font-size: .74rem; font-style: normal; }
+.nz-grid.pressure-only { grid-template-columns: minmax(0, 1fr); }
+.sc-row.pressure-only { grid-template-columns: auto 1fr; }
+@media (max-width: 640px) {
+  .shared-temp-grid { grid-template-columns: 1fr; }
+}

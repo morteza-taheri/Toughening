@@ -42,13 +42,32 @@ export function stationLive(id) {
   return s || null;
 }
 
+export function hasSharedTemperatureSensors() {
+  const shared = live.last?.shared_temperatures;
+  return !!shared && typeof shared.upper === "object" && shared.upper !== null
+    && typeof shared.lower === "object" && shared.lower !== null;
+}
+
+// Nozzle 1 is the upper nozzle; nozzle 2 is the lower nozzle.
+export function sharedTemperatureForNozzle(nozzleId) {
+  const side = Number(nozzleId) === 1 ? "upper" : Number(nozzleId) === 2 ? "lower" : null;
+  return side ? live.last?.shared_temperatures?.[side] || null : null;
+}
+
 export function stationState(id) {
   const s = stationLive(id);
   if (!s || isStale()) return "offline";
   const ns = Array.isArray(s.nozzles) ? s.nozzles : [];
   if (!ns.length) return "offline";
-  if (ns.some(n => n.channel_state === "out_of_range")) return "attention";
-  if (ns.every(n => n.channel_state === "unconfigured")) return "unconfigured";
+
+  const nozzleStates = ns.map(n => n.channel_state);
+  const states = [...nozzleStates];
+  if (hasSharedTemperatureSensors()) {
+    const shared = live.last.shared_temperatures;
+    states.push(shared.upper.channel_state, shared.lower.channel_state);
+  }
+  if (states.includes("out_of_range")) return "attention";
+  if (nozzleStates.every(state => state === "unconfigured")) return "unconfigured";
   return "healthy";
 }
 

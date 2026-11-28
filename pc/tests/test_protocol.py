@@ -763,14 +763,24 @@ def test_tp14_invalid_values_are_null_never_zero():
                     {
                         "nozzle_id": 1,
                         "raw_pressure_voltage": 0,
-                        "raw_temperature_voltage": 0,
                         "converted_pressure": None,
-                        "converted_temperature": None,
                         "channel_state": "out_of_range",
                     },
                 ],
             }
         ],
+        "shared_temperatures": {
+            "upper": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+            "lower": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+        },
         "invalid_channel_count_now": 0,
         "volatile_loss_counter": 0,
         "data_loss_pending": False,
@@ -782,7 +792,55 @@ def test_tp14_invalid_values_are_null_never_zero():
     assert roundtrip(message, expect_reply=False) is None
     nozzle = message["payload"]["stations"][0]["nozzles"][0]
     assert nozzle["converted_pressure"] is None
-    assert nozzle["converted_temperature"] is None
+    assert "converted_temperature" not in nozzle
+    assert message["payload"]["shared_temperatures"]["upper"]["converted_temperature"] is None
+    assert message["payload"]["shared_temperatures"]["lower"]["converted_temperature"] is None
+
+
+def test_hello_accepts_revised_34_channel_announcement():
+    """The PC-side receiver accepts the revised 32+2 channel count."""
+    payload = minimal_payload("hello")
+    payload["channel_count"] = 34
+    ok, reason = validate_payload(envelope("hello", 1, payload))
+    assert ok, reason
+
+    payload["channel_count"] = 35
+    ok, reason = validate_payload(envelope("hello", 2, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+
+def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
+    """The additive PC payload supports two shared line-wide temperature inputs."""
+    payload = minimal_payload("live_state")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [{
+            "nozzle_id": 1,
+            "raw_pressure_voltage": 0,
+            "converted_pressure": None,
+            "channel_state": "unconfigured",
+        }],
+    }]
+    payload["shared_temperatures"] = {
+        "upper": {
+            "raw_temperature_voltage": 0,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        },
+        "lower": {
+            "raw_temperature_voltage": 0,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        },
+    }
+    ok, reason = validate_payload(envelope("live_state", 1, payload))
+    assert ok, reason
+
+    del payload["shared_temperatures"]["lower"]
+    ok, reason = validate_payload(envelope("live_state", 2, payload))
+    assert not ok
+    assert reason == "invalid_payload"
 
 
 def test_tp15_fault_transition_count_remains_null():

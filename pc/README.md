@@ -309,3 +309,58 @@ Phase 2A completes.
 * ESP32 ↔ PC link: the PC must be connected to the ESP32 access point and
   get `192.168.4.2` (the firmware default target), and Windows Firewall must
   allow inbound TCP 8000 for python.exe on that network.
+## Shared temperature sensor model (PC-side update)
+
+The revised line topology has **16 stations**, each with an upper and a lower
+nozzle. Each nozzle retains its own pressure measurement. Temperature is no
+longer represented as 32 independent nozzle sensors: the line has two shared
+temperature inputs, one for all upper nozzles and one for all lower nozzles.
+The resulting analogue input count is **34** (32 pressure + 2 temperature).
+
+For the PC live-state view, the additive payload extension is:
+
+```json
+{
+  "shared_temperatures": {
+    "upper": {
+      "raw_temperature_voltage": 0,
+      "converted_temperature": null,
+      "channel_state": "unconfigured"
+    },
+    "lower": {
+      "raw_temperature_voltage": 0,
+      "converted_temperature": null,
+      "channel_state": "unconfigured"
+    }
+  }
+}
+```
+
+`stations[].nozzles[]` continues to carry `nozzle_id`, `raw_pressure_voltage`,
+`converted_pressure`, and `channel_state` for the nozzle pressure channel.
+The PC presentation maps nozzle 1 to **upper** and nozzle 2 to **lower**;
+this is a software-side display convention, not a physical pin assignment.
+The dashboard displays the two shared temperature values once for the line,
+while each station card displays its two pressure values. The station detail
+view displays both pressure channels and the shared upper/lower temperatures.
+
+Cycle-history records retain the existing per-nozzle temperature aggregates
+(`temperature_avg`, `temperature_min`, `temperature_max`, and the related
+sample counters). In this revised topology, nozzle 1's values represent the
+shared upper-temperature sensor during that station's cycle, and nozzle 2's
+values represent the shared lower-temperature sensor during that cycle.
+
+**Compatibility:** the PC server accepts the legacy `channel_count: 64` and
+revised `channel_count: 34` announcements during migration. It accepts live-state
+messages with or without `shared_temperatures`. When the field is present, both
+`upper` and `lower` objects and their voltage, converted-value, and state fields
+are validated.
+The console falls back to the former per-nozzle temperature fields when the
+shared object is absent, so existing firmware and archived records remain
+readable. The simulator now advertises `channel_count: 34` and emits the new
+live-state shape.
+
+This is a **PC-side implementation only** and does not revise Protocol
+Contract v1.1.1. Firmware acquisition, channel numbering, calibration
+storage, wiring, and PCB changes are outside this branch and must be
+coordinated separately before connecting revised hardware.

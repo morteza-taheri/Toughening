@@ -1,9 +1,9 @@
 // Dashboard and Station pages.
 import { prefs, t, h, num, int, pad2, fmtTime, fmtDateTime, fmtDuration, ago, stationName, esc, download } from "./core.js";
 import { icon } from "./icons.js";
-import { api, live, onLive, isStale, linkState, stationLive, stationState, STATION_IDS } from "./store.js";
+import { api, live, onLive, isStale, linkState, stationLive, stationState, hasSharedTemperatureSensors, STATION_IDS } from "./store.js";
 import { sparkline } from "./chart.js";
-import { historyPanel, liveDetail, makeRange, resolveRange, statePill, cssVar } from "./components.js";
+import { historyPanel, liveDetail, sharedTemperaturePanel, makeRange, resolveRange, statePill, cssVar } from "./components.js";
 
 let selected = Number(sessionStorage.getItem("toughening.selected")) || 1;
 function select(id) { selected = id; sessionStorage.setItem("toughening.selected", String(id)); }
@@ -35,7 +35,11 @@ function cardHTML(id, ov) {
   const nz = n => (s?.nozzles || []).find(z => Number(z.nozzle_id) === n);
   const row = n => {
     const z = nz(n);
-    return `<div class="sc-row${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span><span class="sc-p">${num(z?.converted_pressure, 2)}<small>${esc(prefs.pUnit)}</small></span><span class="sc-t">${num(z?.converted_temperature, 0)}<small>${esc(prefs.tUnit)}</small></span></div>`;
+    const pressure = `<span class="sc-p">${num(z?.converted_pressure, 2)}<small>${esc(prefs.pUnit)}</small></span>`;
+    if (hasSharedTemperatureSensors()) {
+      return `<div class="sc-row pressure-only${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}</div>`;
+    }
+    return `<div class="sc-row${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}<span class="sc-t">${num(z?.converted_temperature, 0)}<small>${esc(prefs.tUnit)}</small></span></div>`;
   };
   const spark = prefs.spark ? `<div class="sc-spark">${sparkline((ov?.spark || []).map(x => x.p), { color: cssVar("--accent") })}</div>` : "";
   return `<button class="station-card st-${st}${id === selected ? " selected" : ""}" data-id="${id}" aria-pressed="${id === selected}">
@@ -53,6 +57,7 @@ export function dashboardPage(root) {
   let overview = null;
   root.innerHTML = `
     <section class="rail" id="rail"></section>
+    <div id="shared-temperatures"></div>
     <section class="block">
       <div class="block-head"><div><p class="eyebrow">${esc(t("line.hint"))}</p><h2>${esc(t("grid.title"))}</h2></div>
         <div class="legend-states">${["healthy", "attention", "unconfigured", "offline"].map(statePill).join("")}</div></div>
@@ -63,11 +68,13 @@ export function dashboardPage(root) {
       <aside class="card live-card" id="live-detail"></aside>
     </section>`;
   const rail = root.querySelector("#rail"), grid = root.querySelector("#grid"), detail = root.querySelector("#live-detail");
+  const sharedTemps = root.querySelector("#shared-temperatures");
   const ovFor = id => overview?.stations?.find(s => s.station_id === id);
 
   function drawGrid() { grid.innerHTML = STATION_IDS.map(id => cardHTML(id, ovFor(id))).join(""); }
+  function drawSharedTemperatures() { sharedTemps.innerHTML = sharedTemperaturePanel(); }
   function drawDetail() {
-    detail.innerHTML = liveDetail(selected) +
+    detail.innerHTML = liveDetail(selected, { includeSharedTemps: false }) +
       `<a class="btn btn-ghost btn-block" href="#/stations/${selected}">${icon("external", 16)} ${esc(t("detail.open"))}</a>`;
   }
   grid.addEventListener("click", e => {
@@ -82,8 +89,8 @@ export function dashboardPage(root) {
   }
 
   const panel = historyPanel(root.querySelector("#history"), { stationId: selected, range, height: 330 });
-  rail.innerHTML = railHTML(); drawGrid(); drawDetail(); loadOverview();
-  const off = onLive(() => { rail.innerHTML = railHTML(); drawGrid(); drawDetail(); panel.syncState(); });
+  rail.innerHTML = railHTML(); drawSharedTemperatures(); drawGrid(); drawDetail(); loadOverview();
+  const off = onLive(() => { rail.innerHTML = railHTML(); drawSharedTemperatures(); drawGrid(); drawDetail(); panel.syncState(); });
   const timer = setInterval(() => { loadOverview(); panel.refresh(); }, prefs.refreshSec * 1000);
   return () => { off(); clearInterval(timer); panel.destroy(); };
 }
@@ -122,19 +129,19 @@ export function stationPage(root, params) {
       <div class="card-head"><div class="title-block"><p class="eyebrow">${esc(t("type.cycle_summary"))}</p><h3>${int(rows.length)} ${esc(t("stat.cycles"))}</h3></div>
         <button class="btn btn-ghost btn-sm" id="exp">${icon("download", 15)} ${esc(t("action.exportStation"))}</button></div>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.duration"))}</th><th>${esc(t("pressure"))} N01</th><th>${esc(t("temperature"))} N01</th>${prefs.secondNozzle ? `<th>${esc(t("pressure"))} N02</th><th>${esc(t("temperature"))} N02</th>` : ""}<th>${esc(t("table.faults"))}</th></tr></thead>
+        <thead><tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.duration"))}</th><th>${esc(t("pressure"))} N01</th><th>${esc(t("temperature.upper"))}</th>${prefs.secondNozzle ? `<th>${esc(t("pressure"))} N02</th><th>${esc(t("temperature.lower"))}</th>` : ""}<th>${esc(t("table.faults"))}</th></tr></thead>
         <tbody>${slice.length ? slice.map(p => {
           const a = nz(p, 1), b = nz(p, 2);
           const cell = (z, k, d) => `<td class="num">${num(z[`${k}_avg`], d)}<small>${num(z[`${k}_min`], d)}–${num(z[`${k}_max`], d)}</small></td>`;
           return `<tr><td>${esc(fmtDateTime(p.t))}</td><td class="num">${esc(fmtDuration(p.duration_ms))}</td>${cell(a, "pressure", 2)}${cell(a, "temperature", 1)}${prefs.secondNozzle ? cell(b, "pressure", 2) + cell(b, "temperature", 1) : ""}<td class="num">${p.faulted_channel_count ? `<span class="pill pill-attention"><i></i>${int(p.faulted_channel_count)}</span>` : int(0)}</td></tr>`;
-        }).join("") : `<tr><td colspan="7" class="empty">${esc(t("table.empty"))}</td></tr>`}</tbody></table></div>
+        }).join("") : `<tr><td colspan="${prefs.secondNozzle ? 7 : 5}" class="empty">${esc(t("table.empty"))}</td></tr>`}</tbody></table></div>
       <div class="pager"><button class="btn btn-ghost btn-sm" id="prev" ${page === 0 ? "disabled" : ""}>${esc(t("action.prev"))}</button><span>${int(page + 1)} / ${int(pages)}</span><button class="btn btn-ghost btn-sm" id="next" ${page >= pages - 1 ? "disabled" : ""}>${esc(t("action.next"))}</button></div>`;
     cycles.querySelector("#prev").onclick = () => { page--; drawCycles(); };
     cycles.querySelector("#next").onclick = () => { page++; drawCycles(); };
     cycles.querySelector("#exp").onclick = () => {
-      const head = ["time_ms", "time_source", "duration_ms", "faulted_channel_count", "nozzle_id", "pressure_avg", "pressure_min", "pressure_max", "temperature_avg", "temperature_min", "temperature_max"];
+      const head = ["time_ms", "time_source", "duration_ms", "faulted_channel_count", "nozzle_id", "pressure_avg", "pressure_min", "pressure_max", "shared_temperature_side", "temperature_avg", "temperature_min", "temperature_max"];
       const lines = [head.join(",")];
-      points.forEach(p => (p.nozzles || []).forEach(z => lines.push([p.t, p.time_source, p.duration_ms ?? "", p.faulted_channel_count ?? "", z.nozzle_id, z.pressure_avg ?? "", z.pressure_min ?? "", z.pressure_max ?? "", z.temperature_avg ?? "", z.temperature_min ?? "", z.temperature_max ?? ""].join(","))));
+      points.forEach(p => (p.nozzles || []).forEach(z => lines.push([p.t, p.time_source, p.duration_ms ?? "", p.faulted_channel_count ?? "", z.nozzle_id, z.pressure_avg ?? "", z.pressure_min ?? "", z.pressure_max ?? "", Number(z.nozzle_id) === 1 ? "upper" : "lower", z.temperature_avg ?? "", z.temperature_min ?? "", z.temperature_max ?? ""].join(","))));
       download(`station-${pad2(selected).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))}-history.csv`, "\uFEFF" + lines.join("\n"), "text/csv");
     };
   }

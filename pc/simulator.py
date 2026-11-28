@@ -1,12 +1,15 @@
 """TOUGHENING MACHINE — PC side protocol simulator (Phase 2A).
 
-PROPOSED — NOT APPROVED. Plays the ESP32 role only: it connects as a
-WebSocket client and sends the 12 ESP32-originated message types from
-PROTOCOL_CONTRACT.md v0.2.4 §3.2.
+PROPOSED — NOT APPROVED. Plays the ESP32 role for PC-side testing: it connects
+as a WebSocket client and sends the ESP32-originated message types. The live
+payload includes the additive shared-temperature extension documented in
+pc/README.md; that extension is not part of Protocol Contract v1.1.1 and does
+not authorize or implement firmware changes.
 
-NO INVENTED VALUES. Every numeric field is 0, 1 or null; every string is
-a contract placeholder. No calibration, sensor or hardware value appears
-in this file.
+NO INVENTED MEASUREMENT VALUES. Sensor measurements are placeholders only;
+no calibration, sensor or hardware value appears in this file. Device
+metadata such as station_count and channel_count describes the selected
+simulation topology.
 
 OPEN ITEMS THIS SCRIPT DELIBERATELY DOES NOT DECIDE
  ----------------------------------------------------
@@ -21,8 +24,9 @@ OPEN ITEMS THIS SCRIPT DELIBERATELY DOES NOT DECIDE
    simulator convenience, not a protocol value.
  * PC-side envelope (§8 item 24 — OPEN). The 4 PC-originated messages are
    NOT simulated, precisely because that envelope is unresolved.
- * `live_state` packing structure (§3.4 — OPEN). One station and one
-   nozzle are sent to exercise the path; no packing scheme is implied.
+ * `live_state` packing structure (§3.4 — OPEN). One station with two
+   nozzle-pressure readings and two shared temperature readings is sent to
+   exercise the revised PC view; no physical channel numbering is implied.
  * PC -> ESP32 configuration authentication (§8 item 5 — OPEN).
  * Journal-pressure threshold behind `journal_pressure_indicator`
    (D-D6 — OPEN). The flag is sent; no threshold is asserted.
@@ -44,6 +48,53 @@ LOOP_DELAY_S = 1.0
 
 DEVICE_ID = "esp32-01"
 BOOT_ID = "<boot_id>"
+
+
+def build_live_state_payload() -> dict:
+    """Build a placeholder live-state frame for the revised 34-channel model.
+
+    Nozzle 1 is upper and nozzle 2 is lower. Pressure remains per nozzle;
+    temperature is reported once per line-wide upper/lower sensor.
+    """
+    return {
+        "event_time": 0,
+        "event_time_valid": 1,
+        "stations": [{
+            "station_id": 1,
+            "nozzles": [
+                {
+                    "nozzle_id": 1,
+                    "raw_pressure_voltage": 0,
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                },
+                {
+                    "nozzle_id": 2,
+                    "raw_pressure_voltage": 0,
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                },
+            ],
+        }],
+        "shared_temperatures": {
+            "upper": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+            "lower": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+        },
+        "invalid_channel_count_now": 0,
+        "volatile_loss_counter": 0,
+        "data_loss_pending": False,
+        "journal_pressure_indicator": False,
+        "alarm_state": "inactive",
+        "warning_state": "inactive",
+    }
 
 # The console on Windows may use cp1252, which cannot encode the arrow
 # characters used below. Reconfigure stdout so the script never crashes
@@ -98,27 +149,9 @@ def build_messages() -> list:
             "protocol_versions_supported": ["..."],
             "boot_id": BOOT_ID,
             "station_count": 16,
-            "channel_count": 64,
+            "channel_count": 34,
         }),
-        envelope("live_state", 2, {
-            "event_time": 0,
-            "event_time_valid": 1,
-            "stations": [{
-                "station_id": 1,
-                "nozzles": [{
-                    "nozzle_id": 1,
-                    "raw_pressure_voltage": 0,
-                    "raw_temperature_voltage": 0,
-                    "converted_pressure": None,
-                    "converted_temperature": None,
-                    "channel_state": "unconfigured",
-                }],
-            }],
-            "invalid_channel_count_now": 0,
-            "volatile_loss_counter": 0,
-            "data_loss_pending": False,
-            "journal_pressure_indicator": False,
-        }),
+        envelope("live_state", 2, build_live_state_payload()),
         envelope("cycle_summary", 3, {
             "station_id": 1,
             "nozzles": [{
@@ -267,25 +300,7 @@ async def send_messages(socket, messages, loop=False):
             print("Entering live_state loop mode (Ctrl+C to stop)...")
             while True:
                 seq += 1
-                message = envelope("live_state", seq, {
-                    "event_time": 0,
-                    "event_time_valid": 1,
-                    "stations": [{
-                        "station_id": 1,
-                        "nozzles": [{
-                            "nozzle_id": 1,
-                            "raw_pressure_voltage": 0,
-                            "raw_temperature_voltage": 0,
-                            "converted_pressure": None,
-                            "converted_temperature": None,
-                            "channel_state": "unconfigured",
-                        }],
-                    }],
-                    "invalid_channel_count_now": 0,
-                    "volatile_loss_counter": 0,
-                    "data_loss_pending": False,
-                    "journal_pressure_indicator": False,
-                })
+                message = envelope("live_state", seq, build_live_state_payload())
                 print(f"→ live_state (loop {seq})")
                 await socket.send(json.dumps(message))
                 await asyncio.sleep(LOOP_DELAY_S)

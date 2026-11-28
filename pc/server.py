@@ -521,7 +521,9 @@ PAYLOAD_SCHEMAS = {
             "alarm_state": "str",
             "warning_state": "str",
         },
-        "optional": {},
+        "optional": {
+            "shared_temperatures": "obj",
+        },
         "enums": {
             "alarm_state": {"inactive", "active"},
             "warning_state": {"inactive", "active", "acknowledged"},
@@ -1060,10 +1062,33 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
             if payload[field_name] not in allowed:
                 return False, "invalid_value"
 
+    # Accept the legacy 64-channel topology during migration and the revised
+    # topology (32 nozzle-pressure + 2 shared-temperature inputs).
+    if message_type == "hello" and payload["channel_count"] not in (34, 64):
+        return False, "invalid_value"
+
     # 6. Structural invariants
     invariant = schema.get("invariant")
     if invariant and not _check_invariants(payload, invariant):
         return False, "invariant_violated"
+
+    # Additive PC-side extension for the two line-wide temperature sensors.
+    # Messages from older firmware without this object remain valid.
+    if message_type == "live_state" and "shared_temperatures" in payload:
+        shared = payload["shared_temperatures"]
+        for side in ("upper", "lower"):
+            sensor = shared.get(side)
+            if not isinstance(sensor, dict):
+                return False, "invalid_payload"
+            for field_name, type_spec in (
+                ("raw_temperature_voltage", "number"),
+                ("converted_temperature", "number_or_null"),
+                ("channel_state", "str"),
+            ):
+                if field_name not in sensor or not _check_type(sensor[field_name], type_spec):
+                    return False, "invalid_payload"
+            if sensor["channel_state"] not in {"unconfigured", "valid", "out_of_range"}:
+                return False, "invalid_value"
 
     return True, None
 
