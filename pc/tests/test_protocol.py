@@ -153,7 +153,7 @@ def minimal_payload(msg_type):
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_nozzles": None,
+            "valid_samples_temperature_both_sides": None,
         }
     if msg_type == "alarm_event":
         return {
@@ -654,7 +654,7 @@ def test_tp11_deprecated_aliases_not_accepted():
          "duration_basis": "calendar",
          "faulted_channel_count": 0, "fault_transition_count": None,
          "valid_samples_pressure_both_nozzles": None,
-         "valid_samples_temperature_both_nozzles": None,
+         "valid_samples_temperature_both_sides": None,
          "time": 0},
         record_seq=900,
     )
@@ -859,6 +859,50 @@ def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
     ok, reason = validate_payload(envelope("live_state", 2, payload))
     assert not ok
     assert reason == "invalid_payload"
+
+
+def test_legacy_v111_live_state_with_per_nozzle_temperatures_remains_readable():
+    """Legacy live data remains readable only under the legacy protocol."""
+    payload = minimal_payload("live_state")
+    payload.pop("shared_temperatures")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [{
+            "nozzle_id": 1,
+            "raw_pressure_voltage": 0,
+            "raw_temperature_voltage": 0,
+            "converted_pressure": None,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        }],
+    }]
+    message = envelope("live_state", 20, payload)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
+
+    # The old field shape is not the current v1.2.0 shape.
+    current = envelope("live_state", 21, payload)
+    ok, reason = validate_payload(current)
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_shared_temperature_alarm_has_no_station_or_nozzle_owner():
+    """Channels 33/34 represent line-wide temperature inputs."""
+    payload = minimal_payload("alarm_event")
+    payload.update({"channel_id": 33, "station_id": None, "nozzle_id": None})
+    ok, reason = validate_payload(envelope("alarm_event", 22, payload))
+    assert ok, reason
+
+    payload["channel_id"] = 34
+    ok, reason = validate_payload(envelope("alarm_event", 23, payload))
+    assert ok, reason
+
+    payload["channel_id"] = 35
+    ok, reason = validate_payload(envelope("alarm_event", 24, payload))
+    assert not ok
+    assert reason == "invalid_value"
 
 
 def test_tp15_fault_transition_count_remains_null():

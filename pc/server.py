@@ -543,10 +543,11 @@ PAYLOAD_SCHEMAS = {
             "faulted_channel_count": "int",
             "fault_transition_count": "null",
             "valid_samples_pressure_both_nozzles": "int_or_null",
-            "valid_samples_temperature_both_nozzles": "int_or_null",
         },
         "optional": {
             "shared_temperatures": "obj",
+            "valid_samples_temperature_both_sides": "int_or_null",
+            "valid_samples_temperature_both_nozzles": "int_or_null",
         },
         "enums": {
             "duration_basis": {"null", "calendar", "uptime_same_boot"},
@@ -558,8 +559,8 @@ PAYLOAD_SCHEMAS = {
             "event_time": "int_or_null",
             "event_time_valid": "int",
             "channel_id": "int",
-            "station_id": "int",
-            "nozzle_id": "int",
+            "station_id": "int_or_null",
+            "nozzle_id": "int_or_null",
             "alarm_state": "str",
             "physical_output_state": "str",
             "raw_voltage": "number",
@@ -1073,6 +1074,18 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
         if protocol_version == "1.1.1" and payload["channel_count"] != 64:
             return False, "invalid_value"
 
+    # Version-specific cycle-summary counter name.
+    protocol_version = message.get("protocol_version")
+    if message_type == "cycle_summary":
+        if protocol_version == PROTOCOL_VERSION:
+            if "valid_samples_temperature_both_sides" not in payload:
+                return False, "invalid_payload"
+            if "valid_samples_temperature_both_nozzles" in payload:
+                return False, "invalid_payload"
+        elif protocol_version == "1.1.1":
+            if "valid_samples_temperature_both_nozzles" not in payload:
+                return False, "invalid_payload"
+
     # 6. Structural invariants
     invariant = schema.get("invariant")
     if invariant and not _check_invariants(payload, invariant):
@@ -1115,6 +1128,79 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
                 "unconfigured", "valid", "out_of_range"
             }:
                 return False, "invalid_value"
+
+    if protocol_version == PROTOCOL_VERSION and message_type in {"live_state", "cycle_summary"}:
+        # Temperature data belongs only to the two shared sensors, never to
+        # the pressure-only per-nozzle objects.
+        legacy_temperature_fields = {
+            "raw_temperature_voltage", "converted_temperature",
+            "temperature_avg", "temperature_min", "temperature_max",
+            "valid_samples_temperature", "temp_conversion_configured",
+        }
+        if message_type == "live_state":
+            nozzle_groups = [
+                station.get("nozzles", [])
+                for station in payload.get("stations", [])
+                if isinstance(station, dict)
+            ]
+        else:
+            nozzle_groups = [payload.get("nozzles", [])]
+
+        for group in nozzle_groups:
+            if not isinstance(group, list):
+                return False, "invalid_payload"
+            for nozzle in group:
+                if not isinstance(nozzle, dict):
+                    return False, "invalid_payload"
+                if legacy_temperature_fields.intersection(nozzle):
+                    return False, "invalid_payload"
+                if nozzle.get("nozzle_id") not in (1, 2):
+                    return False, "invalid_value"
+                if message_type == "live_state":
+                    fields = (
+                        ("raw_pressure_voltage", "number"),
+                        ("converted_pressure", "number_or_null"),
+                        ("channel_state", "str"),
+                    )
+                    for field_name, type_spec in fields:
+                        if field_name not in nozzle or not _check_type(nozzle[field_name], type_spec):
+                            return False, "invalid_payload"
+                    if nozzle["channel_state"] not in {"unconfigured", "valid", "out_of_range"}:
+                        return False, "invalid_value"
+                else:
+                    fields = (
+                        ("valid_samples_pressure", "int"),
+                        ("pressure_avg", "number_or_null"),
+                        ("pressure_min", "number_or_null"),
+                        ("pressure_max", "number_or_null"),
+                    )
+                    for field_name, type_spec in fields:
+                        if field_name not in nozzle or not _check_type(nozzle[field_name], type_spec):
+                            return False, "invalid_payload"
+                    if nozzle["valid_samples_pressure"] < 0:
+                        return False, "invalid_value"
+
+    # DR-51 logical source mapping: 1–32 are station-major nozzle pressure;
+    # 33/34 are shared upper/lower temperatures with no station/nozzle owner.
+    if protocol_version == PROTOCOL_VERSION and message_type == "alarm_event":
+        channel_id = payload["channel_id"]
+        if not 1 <= channel_id <= 34:
+            return False, "invalid_value"
+        if channel_id <= 32:
+            expected_station = ((channel_id - 1) // 2) + 1
+            expected_nozzle = ((channel_id - 1) % 2) + 1
+            if payload["station_id"] != expected_station or payload["nozzle_id"] != expected_nozzle:
+                return False, "invalid_value"
+        elif payload["station_id"] is not None or payload["nozzle_id"] is not None:
+            return False, "invalid_value"
+
+    if protocol_version == PROTOCOL_VERSION and message_type == "raw_voltage_record":
+        if not 1 <= payload["channel_id"] <= 34:
+            return False, "invalid_value"
+
+    if protocol_version == PROTOCOL_VERSION and message_type == "config_set" and "channel_id" in payload:
+        if not 1 <= payload["channel_id"] <= 34:
+            return False, "invalid_value"
 
     return True, None
 
