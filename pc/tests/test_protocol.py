@@ -872,6 +872,26 @@ def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
     assert reason == "invalid_payload"
 
 
+def test_legacy_v111_cycle_summary_with_nozzle_temperatures_remains_readable():
+    """The migration path still accepts the v1.1.1 per-nozzle temperature shape."""
+    payload = minimal_payload("cycle_summary")
+    payload.pop("shared_temperatures")
+    payload.pop("valid_samples_temperature_both_sides")
+    payload["valid_samples_temperature_both_nozzles"] = None
+    for nozzle in payload["nozzles"]:
+        nozzle.update({
+            "valid_samples_temperature": None,
+            "temp_conversion_configured": False,
+            "temperature_avg": None,
+            "temperature_min": None,
+            "temperature_max": None,
+        })
+    message = envelope("cycle_summary", 35, payload, record_seq=35)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
+
+
 def test_v120_cycle_summary_requires_shared_temperature_data():
     """Current cycle summaries separate nozzle pressure from shared temperature."""
     payload = minimal_payload("cycle_summary")
