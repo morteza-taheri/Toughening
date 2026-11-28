@@ -1,9 +1,8 @@
 """TOUGHENING MACHINE — PC side protocol simulator (Phase 2A).
 
 PROPOSED — NOT APPROVED. Plays the ESP32 role for PC-side testing: it connects
-as a WebSocket client and sends the ESP32-originated message types. The live
-payload includes the additive shared-temperature extension documented in
-pc/README.md; that extension is not part of Protocol Contract v1.2.0 and does
+The live and cycle-summary payloads follow Protocol Contract v1.2.0: each nozzle reports pressure only, and shared upper/lower temperature readings are carried in a separate object.
+The simulator exercises the message contract only and does not simulate ADC/MUX sampling.
 not authorize or implement firmware changes.
 
 NO INVENTED MEASUREMENT VALUES. Sensor measurements are placeholders only;
