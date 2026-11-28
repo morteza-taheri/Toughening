@@ -195,7 +195,7 @@ def live_payload(tick: int) -> dict:
 
 
 def envelope(msg_type: str, seq: int, payload: dict, record_id=None, record_seq=None) -> dict:
-    msg = {"protocol_version": "1.1.1", "type": msg_type, "message_id": f"esp32-01:demo:{seq}",
+    msg = {"protocol_version": "1.2.0", "type": msg_type, "message_id": f"esp32-01:demo:{seq}",
            "device_id": "esp32-01", "boot_id": "demo", "seq": seq, "ts_sent_ms": _now_ms(),
            "ts_sent_valid": 1, "payload": payload}
     if record_id:
