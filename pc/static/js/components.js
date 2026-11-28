@@ -1,7 +1,7 @@
 // Shared UI pieces: range control, history panel, live nozzle detail.
 import { prefs, t, h, num, int, pad2, fmtDateTime, fmtDuration, ago, stationName, rangeHours, RANGES, esc } from "./core.js";
 import { icon } from "./icons.js";
-import { api, stationLive, stationState, isStale, hasSharedTemperatureSensors, sharedTemperatureForNozzle } from "./store.js";
+import { api, stationLive, stationState, isStale, hasSharedTemperatureSensors, sharedTemperatureForSide } from "./store.js";
 import { renderChart } from "./chart.js";
 
 let probe = null;
@@ -93,7 +93,6 @@ export function seriesFrom(points) {
     s.splice(1, 0, { id: "p2", label: `${t("pressure")} · ${t("nozzle")} ${pad2(2)}`, color: accent2, axis: "left", unit: prefs.pUnit, points: pickPressure(2), dashed: true });
   }
   s.push({ id: "t2", label: t("temperature.lower"), color: heat2, axis: "right", unit: prefs.tUnit, points: pickTemperature("lower"), dashed: true });
-  }
   return s.map(x => ({ ...x, points: x.points.filter(p => p.v !== null && p.v !== undefined) }));
 }
 
@@ -146,6 +145,7 @@ export function historyPanel(host, { stationId, range, height = 340, onData, com
     }
     const p1 = stats(series.find(s => s.id === "p1") || { points: [] });
     const t1 = stats(series.find(s => s.id === "t1") || { points: [] });
+    const t2 = stats(series.find(s => s.id === "t2") || { points: [] });
     const faults = pts.filter(p => (p.faulted_channel_count || 0) > 0).length;
     const last = pts.at(-1);
     const cell = (label, value, unit, cls = "") => h("div", { class: `stat ${cls}` }, h("span", {}, label), h("b", {}, value, unit ? h("small", {}, ` ${unit}`) : null));
@@ -155,6 +155,8 @@ export function historyPanel(host, { stationId, range, height = 340, onData, com
         cell(t("stat.min"), num(p1.min, 2), prefs.pUnit), cell(t("stat.avg"), num(p1.avg, 2), prefs.pUnit, "em"), cell(t("stat.max"), num(p1.max, 2), prefs.pUnit)),
       h("div", { class: "stat-group heat" }, h("span", { class: "stat-title", html: `${icon("thermo", 15)} ${esc(t("temperature.upper"))}` }),
         cell(t("stat.min"), num(t1.min, 1), prefs.tUnit), cell(t("stat.avg"), num(t1.avg, 1), prefs.tUnit, "em"), cell(t("stat.max"), num(t1.max, 1), prefs.tUnit)),
+      h("div", { class: "stat-group heat" }, h("span", { class: "stat-title", html: `${icon("thermo", 15)} ${esc(t("temperature.lower"))}` }),
+        cell(t("stat.min"), num(t2.min, 1), prefs.tUnit), cell(t("stat.avg"), num(t2.avg, 1), prefs.tUnit, "em"), cell(t("stat.max"), num(t2.max, 1), prefs.tUnit)),
       h("div", { class: "stat-group plain" },
         cell(t("stat.cycles"), int(state.data?.total_points ?? pts.length)),
         cell(t("stat.faults"), int(faults), null, faults ? "warn" : ""),
@@ -195,8 +197,8 @@ export function historyPanel(host, { stationId, range, height = 340, onData, com
 // ------------------------------------------------ shared temperature display
 export function sharedTemperaturePanel() {
   if (!hasSharedTemperatureSensors()) return "";
-  const sensorCard = (side, nozzleId) => {
-    const sensor = sharedTemperatureForNozzle(nozzleId);
+  const sensorCard = side => {
+    const sensor = sharedTemperatureForSide(side);
     const state = ["valid", "unconfigured", "out_of_range"].includes(sensor?.channel_state)
       ? sensor.channel_state : "offline";
     const raw = sensor?.raw_temperature_voltage ?? sensor?.raw_voltage;
@@ -208,7 +210,7 @@ export function sharedTemperaturePanel() {
   };
   return `<section class="shared-temp-section">
     <div class="shared-temp-heading">${icon("thermo", 17)}<b>${esc(t("temperature.shared"))}</b></div>
-    <div class="shared-temp-grid">${sensorCard("upper", 1)}${sensorCard("lower", 2)}</div>
+    <div class="shared-temp-grid">${sensorCard("upper")}${sensorCard("lower")}</div>
   </section>`;
 }
 

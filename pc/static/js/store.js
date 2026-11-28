@@ -48,10 +48,9 @@ export function hasSharedTemperatureSensors() {
     && typeof shared.lower === "object" && shared.lower !== null;
 }
 
-// Nozzle 1 is the upper nozzle; nozzle 2 is the lower nozzle.
-export function sharedTemperatureForNozzle(nozzleId) {
-  const side = Number(nozzleId) === 1 ? "upper" : Number(nozzleId) === 2 ? "lower" : null;
-  return side ? live.last?.shared_temperatures?.[side] || null : null;
+export function sharedTemperatureForSide(side) {
+  if (side !== "upper" && side !== "lower") return null;
+  return live.last?.shared_temperatures?.[side] || null;
 }
 
 export function stationState(id) {
