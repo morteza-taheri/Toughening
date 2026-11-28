@@ -76,7 +76,7 @@ const PANES = {
           h("div", { class: "tp-values" },
             h("div", {}, h("span", {}, t("pressure")), h("b", {}, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US", { minimumFractionDigits: 2 }).format(1.24), h("small", {}, ` ${prefs.pUnit}`))),
             h("div", {}, h("span", {}, t("temperature.upper")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(63), h("small", {}, ` ${prefs.tUnit}`))),
-            h("div", {}, h("span", {}, t("temperature.lower")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(61), h("small", {}, ` ${prefs.tUnit}`))
+            h("div", {}, h("span", {}, t("temperature.lower")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(61), h("small", {}, ` ${prefs.tUnit}`)))
           )
         )
       ),
