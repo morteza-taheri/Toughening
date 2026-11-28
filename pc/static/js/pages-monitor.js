@@ -131,17 +131,27 @@ export function stationPage(root, params) {
       <div class="table-wrap"><table class="table">
         <thead><tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.duration"))}</th><th>${esc(t("pressure"))} N01</th><th>${esc(t("temperature.upper"))}</th>${prefs.secondNozzle ? `<th>${esc(t("pressure"))} N02</th><th>${esc(t("temperature.lower"))}</th>` : ""}<th>${esc(t("table.faults"))}</th></tr></thead>
         <tbody>${slice.length ? slice.map(p => {
-          const a = nz(p, 1), b = nz(p, 2);
-          const cell = (z, k, d) => `<td class="num">${num(z[`${k}_avg`], d)}<small>${num(z[`${k}_min`], d)}–${num(z[`${k}_max`], d)}</small></td>`;
-          return `<tr><td>${esc(fmtDateTime(p.t))}</td><td class="num">${esc(fmtDuration(p.duration_ms))}</td>${cell(a, "pressure", 2)}${cell(a, "temperature", 1)}${prefs.secondNozzle ? cell(b, "pressure", 2) + cell(b, "temperature", 1) : ""}<td class="num">${p.faulted_channel_count ? `<span class="pill pill-attention"><i></i>${int(p.faulted_channel_count)}</span>` : int(0)}</td></tr>`;
+          const a = nz(p, 1), b = nz(p, 2), temps = p.shared_temperatures || {};
+          const upper = temps.upper || a, lower = temps.lower || b;
+          const pressureCell = z => `<td class="num">${num(z.pressure_avg, 2)}<small>${num(z.pressure_min, 2)}–${num(z.pressure_max, 2)}</small></td>`;
+          const temperatureCell = z => `<td class="num">${num(z.temperature_avg, 1)}<small>${num(z.temperature_min, 1)}–${num(z.temperature_max, 1)}</small></td>`;
+          return `<tr><td>${esc(fmtDateTime(p.t))}</td><td class="num">${esc(fmtDuration(p.duration_ms))}</td>${pressureCell(a)}${temperatureCell(upper)}${prefs.secondNozzle ? pressureCell(b) + temperatureCell(lower) : ""}<td class="num">${p.faulted_channel_count ? `<span class="pill pill-attention"><i></i>${int(p.faulted_channel_count)}</span>` : int(0)}</td></tr>`;
         }).join("") : `<tr><td colspan="${prefs.secondNozzle ? 7 : 5}" class="empty">${esc(t("table.empty"))}</td></tr>`}</tbody></table></div>
       <div class="pager"><button class="btn btn-ghost btn-sm" id="prev" ${page === 0 ? "disabled" : ""}>${esc(t("action.prev"))}</button><span>${int(page + 1)} / ${int(pages)}</span><button class="btn btn-ghost btn-sm" id="next" ${page >= pages - 1 ? "disabled" : ""}>${esc(t("action.next"))}</button></div>`;
     cycles.querySelector("#prev").onclick = () => { page--; drawCycles(); };
     cycles.querySelector("#next").onclick = () => { page++; drawCycles(); };
     cycles.querySelector("#exp").onclick = () => {
-      const head = ["time_ms", "time_source", "duration_ms", "faulted_channel_count", "nozzle_id", "pressure_avg", "pressure_min", "pressure_max", "shared_temperature_side", "temperature_avg", "temperature_min", "temperature_max"];
+      const head = ["time_ms", "time_source", "duration_ms", "faulted_channel_count", "pressure_upper_avg", "pressure_upper_min", "pressure_upper_max", "pressure_lower_avg", "pressure_lower_min", "pressure_lower_max", "temperature_upper_avg", "temperature_upper_min", "temperature_upper_max", "temperature_lower_avg", "temperature_lower_min", "temperature_lower_max"];
       const lines = [head.join(",")];
-      points.forEach(p => (p.nozzles || []).forEach(z => lines.push([p.t, p.time_source, p.duration_ms ?? "", p.faulted_channel_count ?? "", z.nozzle_id, z.pressure_avg ?? "", z.pressure_min ?? "", z.pressure_max ?? "", Number(z.nozzle_id) === 1 ? "upper" : "lower", z.temperature_avg ?? "", z.temperature_min ?? "", z.temperature_max ?? ""].join(","))));
+      points.forEach(p => {
+        const a = nz(p, 1), b = nz(p, 2), temps = p.shared_temperatures || {};
+        const upper = temps.upper || a, lower = temps.lower || b;
+        lines.push([p.t, p.time_source, p.duration_ms ?? "", p.faulted_channel_count ?? "",
+          a.pressure_avg ?? "", a.pressure_min ?? "", a.pressure_max ?? "",
+          b.pressure_avg ?? "", b.pressure_min ?? "", b.pressure_max ?? "",
+          upper.temperature_avg ?? "", upper.temperature_min ?? "", upper.temperature_max ?? "",
+          lower.temperature_avg ?? "", lower.temperature_min ?? "", lower.temperature_max ?? ""].join(","));
+      });
       download(`station-${pad2(selected).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))}-history.csv`, "\uFEFF" + lines.join("\n"), "text/csv");
     };
   }
