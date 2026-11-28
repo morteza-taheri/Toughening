@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document title | TOUGHENING MACHINE — Project Specification Baseline |
-| Document version | 0.8.1 (Phase 2D-1 COMPLETE — merged at 37b0610, hardware verified) |
+| Document version | 0.9.0 (DR-51 — shared-temperature topology, PC/firmware/protocol alignment) |
 | Revision status | **BASELINE — FOR REVIEW** |
 | Created | 2026-10-04 |
 | Workspace | `D:\PMC\Documents\PlatformIO\Projects\Toughening` |
@@ -11,7 +11,7 @@
 | Source basis | Requirements, decisions and review findings recorded in the project conversation prior to this document |
 | Implementation status | **Phase 2A-0 (documentation only) is COMPLETE. Phase 2A (PC skeleton + simulator + tests) and Phase 2B (firmware skeleton) are also COMPLETE — see §21.** Software continuation work after Phase 2B is recorded in the §21 note on Phase 2C. **Phase 3 and later are NOT AUTHORIZED.** |
 | Supersedes | **0.7.9 (Admin panel DR-50 + chip identity verification)** — archived byte-identical at `docs/archive/PROJECT_SPECIFICATION_v0.7.9.md`. Earlier archive: **0.7.6 (Decision Round E — PC envelope)** — archived byte-identical at `docs/archive/PROJECT_SPECIFICATION_v0.7.6.md` (SHA256 `39CAD29B8EDDE90FB06BEC86D497812FE850C6EF9C38743D2CE2017AB0257E3E`, 199 469 bytes). Earlier archive: **0.5.0 (decision round B approvals)** at `docs/archive/PROJECT_SPECIFICATION_v0.5.0.md` (SHA256 `06D71C124E647D5807E7381F617AAAB2A7FAC9A926BF8F27632E13C747DDB426`, 119 532 bytes). |
-| Companion document | `docs/PROTOCOL_CONTRACT.md` — **APPROVED, final 2026-10-05; revised v1.1.1 on 2026-10-06 (Decision Round E)** |
+| Companion document | `docs/PROTOCOL_CONTRACT.md` — **APPROVED, amended v1.2.0 on 2026-11-28 (DR-51 shared-temperature topology)** |
 
 ---
 
@@ -41,6 +41,7 @@
 | 0.7.9 | 2026-10-09 | **Admin panel DR-50 + chip identity verification (no new decisions beyond DR-50).** DR-13 is updated with the read-only verification result from 2026-10-09: the physical chip identifies as **ESP32-D0WD-V3 (revision v3.1)**, not the D0WDQ6 stated on the retailer page; MAC is `28:05:a5:2f:e0:24`. Flash size confirmed 4 MB; PlatformIO target `esp32dev` works. ADC characteristic verification still pending. **DR-50** added — PC-side admin panel with HTTP Basic Auth, password stored in a git-ignored config file with PBKDF2-HMAC-SHA256, localhost-only endpoints, an audit log, and a minimal MVP (status, backup list, manual backup). Purge-demo, arbitrary record deletion, restore, retention changes, and password change from the UI are recorded as DEFERRED for a future stage. No password value appears in this specification. |
 | 0.8.0 | 2026-10-10 | **Phase 2D-1 implementation changes (approved, not yet merged).** Records the approved fixes from the docs/archive/CHANGES_REPORT_2026-10-10.md specialist review: Firmware PBKDF2 20k on ESP32 (DR-65, does NOT amend DR-50.2); TM_DEV_SHOW_PASSWORD compile-time flag and esp32dev_devpw PlatformIO environment (DR-66); firmware PC WebSocket client moved to a separate FreeRTOS task, backoff corrected, and PC→ESP32 message handlers added (DR-67); admin panel redesign — capability areas: status overview, backup management, settings, audit log, about/identity (DR-68); admin panel "Backup" configuration UI (DR-69, IMPLEMENTATION PENDING); PC single-database path resolution (DR-70); backup scheduler interval corrected to 24 h (DR-71); GUI text change "ESP32" → "ریزکنترل‌گر" (DR-72); new PC-side endpoint /api/device/status (DR-73). All changes approved by the user. The code changes are NOT YET applied. See §0.3 note. |
 | 0.8.1 | 2026-10-10 | **Phase 2D-1 COMPLETE (documentation-only).** The 22 approved files were merged into main via commit `37b0610`, then verified on hardware by the user. §0.3 item 7 removed. §15.6a and §15.6b reworded to COMPLETE with the correct 6-tab list. DR-69 → COMPLETE. §21 Phase 2D-1 row → COMPLETE. §23 traceability updated. §25 adds V181–V182. Footer → v0.8.1. Phase 3 remains NOT AUTHORIZED. No code change. |
+| 0.9.0 | 2026-11-28 | **DR-51 — shared temperature topology.** Replaces the active 64-channel logical model (32 pressure + 32 nozzle temperatures) with 34 active logical channels (32 nozzle-pressure + 2 line-wide shared temperatures: upper and lower). Distinguishes the 64-path MUX/ADC hardware capacity from 34 active measurements; 30 paths remain unused/unassigned. Updates §§1, 4, 5, 6, 7, 8, 9, 14, 22 and 23; amends DR-27's active calibration scope; updates `PROTOCOL_CONTRACT.md` to v1.2.0 and aligns PC/firmware placeholder payloads, dashboards and calibration interfaces. Legacy 1.1.1/64-channel messages and old history remain migration-readable. Firmware ADC/MUX acquisition and physical PCB/electrical design remain outside this change; temperature channels 33/34 require new calibration. |
 
 ### 0.2 Status label definitions (used throughout this document)
 
@@ -76,7 +77,7 @@
 
 ### 1.1 Purpose
 
-The Toughening Machine system monitors **16 stations**, each fitted with an **upper nozzle** and a **lower nozzle**. Each nozzle carries a TMAP34 sensor providing a pressure signal and a temperature signal. The system measures these quantities, tracks station and cycle state, computes per-nozzle cycle statistics, raises and records alarms, and presents live and historical data to an operator through a Windows application.
+The Toughening Machine system monitors **16 stations**, each fitted with an **upper nozzle** and a **lower nozzle**. Each nozzle has its own pressure measurement. Temperature is measured by **two shared line-wide sensors**: one sensor represents all upper nozzles and one represents all lower nozzles. The system tracks station and cycle state, computes per-nozzle pressure statistics and shared upper/lower temperature statistics, records events, and presents live and historical data through a Windows application.
 
 ### 1.2 System scale (established requirement)
 
@@ -85,13 +86,15 @@ The Toughening Machine system monitors **16 stations**, each fitted with an **up
 | Stations | **16** |
 | Nozzles per station | **2** (one upper, one lower) |
 | Total nozzles | **32** |
-| Total sensors | **32** |
-| Analog measurement channels | **64** (32 pressure + 32 temperature) |
+| Nozzle pressure sensors | **32** (one per nozzle) |
+| Shared line-wide temperature sensors | **2** (one upper, one lower) |
+| Total active analog sensors / logical channels | **34** (32 pressure + 2 shared temperatures) |
+| ADC/MUX path capacity | **64** (DR-31; 30 paths are not assigned to active sensors in this topology) |
 | PLC activation inputs | **16** (one per station) |
 | Shared physical alarm output | **1** |
 | Shared reset input | **1** |
 
-**Constraint (established, non-negotiable):** it must **not** be assumed that the preliminary ESP32 selection can directly acquire all 64 analog channels. The acquisition architecture is **APPROVED (DR-31)** — see §19.
+**Channel identity (DR-51):** channels **1–32** are pressure, ordered station-major (upper nozzle then lower nozzle for each station); channel **33** is the shared upper temperature; channel **34** is the shared lower temperature. The 64-path hardware capacity approved by DR-31 is not a requirement to populate 64 sensors or active logical channels.
 
 ### 1.3 Expected operating envelope
 
@@ -328,18 +331,16 @@ converted = y1 + (voltage - x1) * (y2 - y1) / (x2 - x1)
 
 ### 4.4 Temperature conversion (method DECIDED; parameters unset)
 
-Temperature uses the same **configurable two-point linear form**, but with **independent** parameters:
+Temperature uses the same **configurable per-channel two-point / five-point conversion model** as pressure (DR-27). The revised topology has exactly **two temperature calibration channels**: channel **33** (shared upper temperature) and channel **34** (shared lower temperature). Their calibration parameters are independent of each other and of all 32 pressure channels.
 
 | Parameter | Status |
 |---|---|
-| `temp_voltage_min` | **OPEN — no value assigned** |
-| `temp_voltage_max` | **OPEN — no value assigned** |
-| `temp_value_min_c` | **OPEN — no value assigned** |
-| `temp_value_max_c` | **OPEN — no value assigned** |
+| Upper shared-temperature calibration points | **OPEN — must be entered for channel 33** |
+| Lower shared-temperature calibration points | **OPEN — must be entered for channel 34** |
 
-**No temperature value may be fabricated.** No typical value, no manufacturer-attributed value and no default guess is permitted. The 0.5–4.5 V pressure range does **not**, by itself, establish the sensor temperature range.
+**No temperature value may be fabricated.** No typical value, manufacturer-attributed value or default guess is permitted. The pressure sensor reference points do **not**, by themselves, establish either shared temperature sensor's conversion curve.
 
-**Behaviour while temperature parameters are unset or invalid:** `temp_c` remains `null`; `temp_conversion_configured = false`; the raw temperature voltage is still recorded and displayed (section 6.3).
+**Behaviour while either shared temperature calibration is unset or invalid:** that side's converted value remains `null`, `temp_conversion_configured = false`, and its raw voltage remains available in live telemetry. An unconfigured upper sensor does not make the lower sensor invalid, and vice versa.
 
 ### 4.5 Out-of-range handling (established requirement)
 
@@ -384,13 +385,13 @@ The proposed activation interface uses **16 PLC 24 V inputs** through suitable *
 
 ### 5.3 Acquisition feasibility warning (established)
 
-There are **64 analog channels** and — **according to unverified retailer-page information only** (`UNVERIFIED — NOT AN APPROVED HARDWARE FACT`, section 3.1) — a "4-channel ADC" figure is *claimed* on the candidate board. That figure is a **retailer-page claim (marked UNVERIFIED)**, not an approved hardware fact.
+The approved DR-31 ADC/MUX assembly has **64 analog input paths of hardware capacity**. Under DR-51, the revised machine topology uses **34 active logical measurement channels** (32 nozzle-pressure + 2 shared temperature). The other 30 available paths are not assigned to sensors by this change. The retailer's "4-channel ADC" wording remains a **retailer-page claim (marked UNVERIFIED)**, not an approved fact about ESP32 internal ADC capability.
 
 **What the pinout image actually shows (section 3.1a, observation only):** the board's pinout image shows **6 exposed ADC1-capable GPIOs — GPIO32, GPIO33, GPIO34, GPIO35, GPIO36, GPIO39** (labelled ADC1 CH4, CH5, CH6, CH7, CH0, CH3 respectively) and 9 ADC2-capable GPIOs. The ADC1 and ADC2 **GPIO** counts do **not** correspond to the retailer's "4-channel ADC" wording: the two describe different things (board GPIO capability vs. ADC conversion channels), and the image states **no** conversion-channel count.
 
 **Acquisition architecture is APPROVED (DR-31).**
 
-It must **not** be assumed that the preliminary ESP32 selection can acquire all channels directly. The acquisition and multiplexing architecture is **APPROVED (DR-31)** — 4× CD74HC4067 MUX + 1× ADS1115 + 3× PCF8574T — and building it is a prerequisite for Phase 3. The **64-channel requirement is an approved requirement** (section 1.2); the claimed 4-channel ADC resource is **not** an approved fact, and the mismatch between them is a working hypothesis, not a settled constraint.
+It must **not** be assumed that the ESP32's internal ADC can acquire the active channels directly. The acquisition and multiplexing architecture is **APPROVED (DR-31)** — 4× CD74HC4067 MUX + 1× ADS1115 + 3× PCF8574T — and its 64-path capacity remains the approved hardware architecture. DR-51 changes the active logical measurement requirement to 34 channels; it does not redesign or approve additional electrical connections, pin assignments, or PCB routing. Actual ADC/MUX sampling implementation remains a later firmware/hardware task.
 
 ---
 
@@ -398,75 +399,50 @@ It must **not** be assumed that the preliminary ESP32 selection can acquire all 
 
 ### 6.1 Validity independence (established invariant)
 
-Pressure validity and temperature validity are evaluated and stored **independently**. A sample is **never** marked invalid merely because the *other* quantity is invalid. Pressure valid with temperature invalid (the expected interim state until section 4.4 closes) is a fully supported condition and must not be collapsed into a single verdict.
+Pressure and temperature validity are evaluated independently. A fault or unconfigured state on a pressure channel must not invalidate either shared temperature channel; an upper shared-temperature fault must not invalidate lower temperature or any pressure channel.
 
-### 6.2 Mandatory per-nozzle counters — D-D11 APPROVED
+### 6.2 Pressure statistics — per nozzle (D-D11, DR-44)
 
-The following counters are **mandatory** and belong to the **per-cycle, per-nozzle** statistics grain:
+The 32 nozzle-pressure channels retain per-cycle, per-nozzle statistics:
 
 | Field | Grain | Definition |
 |---|---|---|
-| `valid_samples_pressure` | nozzle | Count of acquisition passes in which that nozzle's **pressure** was valid |
-| `valid_samples_temperature` | nozzle | Count of acquisition passes in which that nozzle's **temperature** was valid |
-| `temp_conversion_configured` | **derived status**, evaluated per nozzle; derived from that nozzle's **per-channel** calibration (**DR-27 APPROVED — supersedes DR-08**) | Whether that channel's calibration parameters are set and valid at the time the value was evaluated |
+| `valid_samples_pressure` | nozzle / pressure channel | Non-negative count of valid pressure samples; never `NULL` (DR-44) |
+| `pressure_avg`, `pressure_min`, `pressure_max` | nozzle / pressure channel | Statistics over valid pressure samples only; `NULL` when no valid sample exists |
 
-**Rationale for grain:** the validity conditions are **per nozzle**; storing them at nozzle grain removes the grain mismatch that made an earlier single station-level `valid_sample_count` ambiguous. The legacy name `valid_sample_count` is **deprecated** and must not be retained with an ambiguous meaning.
+No temperature counter, temperature calibration flag, or temperature aggregate belongs in the per-nozzle object in the revised schema.
 
-### 6.3 Three-state temperature counters (APPROVED — D-D12)
+### 6.3 Temperature statistics — shared upper/lower sensors (DR-51, D-D12)
 
-| State | `valid_samples_temperature` | `temp_conversion_configured` | Meaning |
-|---|---|---|---|
-| Unconfigured conversion | **`NULL`** | **`false`** | Parameters unset/invalid; conversion deliberately not attempted. No quality claim is made. |
-| Configured, zero valid | **`0`** | `true` | Conversion active and configured; **zero** samples were valid. A real negative measurement result. |
-| Configured, one or more valid | **`n ≥ 1`** | `true` | Normal case. |
+Temperature statistics belong to the **shared sensor side**, not to a nozzle. Each cycle summary carries exactly two temperature-statistics objects:
 
-Collapsing `NULL` and `0` is prohibited: "not measured" and "measured as zero" are different facts, and conflating them fabricates a quality metric.
+| Field | Grain | Definition |
+|---|---|---|
+| `shared_temperatures.upper` | shared upper sensor / channel 33 | Statistics for the sensor representing all upper nozzles |
+| `shared_temperatures.lower` | shared lower sensor / channel 34 | Statistics for the sensor representing all lower nozzles |
+| `valid_samples_temperature` | shared temperature channel | Three-state counter: `NULL` when conversion is unconfigured; `0` when configured but no sample was valid; `n ≥ 1` when one or more samples were valid |
+| `temp_conversion_configured` | shared temperature channel | `false` when that side's calibration is unset/invalid; `true` when configured and valid |
+| `temperature_avg`, `temperature_min`, `temperature_max` | shared temperature channel | Statistics over valid samples only; `NULL` when none exist |
 
-**Grain note (P1 / AUD-10; resolved by DR-08, superseded by DR-27):** the table above shows `temp_conversion_configured` beside the per-nozzle counters because the flag is **evaluated at the per-nozzle grain** — but it is **derived from the per-channel calibration** (**DR-27 APPROVED**, section 6.6). **DR-08's device-global ownership is SUPERSEDED by DR-27.** **D-D12** continues to fix the **value representation only** (`NULL` + `false`); DR-27 fixes **ownership and grain** and does **not** change D-D12.
+The D-D12 distinction between `NULL` and numeric zero is preserved independently for channel 33 and channel 34. Changing one side's calibration does not change the other side's configuration state.
 
-### 6.4 Optional station-level simultaneous counters (BLOCKED)
+### 6.4 Nozzle-pair and shared-side counters
 
-Two optional counters may exist at station grain:
-
-| Field | Grain | Definition | Blocker |
-|---|---|---|---|
-| `valid_samples_pressure_both_nozzles` | station | Count of acquisition passes in which **both** nozzles' pressure was valid **in the same pass** | HW-02, HW-03 |
-| `valid_samples_temperature_both_nozzles` | station | Same, for temperature | HW-02, HW-03 |
-
-**Rule:** if supported, these are counted **directly from same-pass validity**, never derived as `min()` of the independent per-nozzle totals. A `min()` is a proxy, not a measurement, and destroys simultaneity information. These counters are **BLOCKED** because the sampling model (simultaneous vs sequential, HW-14) depends on the open ADC/multiplexer architecture.
+`valid_samples_pressure_both_nozzles` retains its station-cycle meaning: same-pass validity of the two pressure channels belonging to that station. `valid_samples_temperature_both_nozzles`, if retained by the device, refers to same-pass validity of the two line-wide shared temperature channels (upper and lower), not to two temperature sensors mounted on the station's nozzles. It remains `NULL` until the acquisition implementation can support and justify the same-pass count.
 
 ### 6.5 No-substitution rules (established invariants)
 
-* No invalid converted value contributes to any statistic.
-* No missing or invalid value is **ever** replaced with zero; an absent or invalid value is stored as `NULL`.
-* Raw voltage remains available for every sample regardless of validity.
-* `valid_samples_* = 0` is reachable **only** when the conversion is configured and no sample was valid.
+* No invalid converted value contributes to a statistic.
+* No missing or invalid value is ever replaced with zero; absent or invalid converted values are `NULL`.
+* Raw voltage remains available for each active channel regardless of validity.
+* `valid_samples_pressure = 0` is a measured count and never `NULL` (DR-44).
+* `valid_samples_temperature = 0` is reachable only when the relevant shared temperature conversion is configured; otherwise the counter is `NULL` and `temp_conversion_configured = false` (D-D12).
 
-### 6.6 `TEMP-CONVERSION-CONFIG-GRAIN` — Q1–Q3 SUPERSEDED (DR-27); Q4–Q8 `OPEN — DECISION REQUIRED` (P1 / AUD-10)
+### 6.6 Calibration ownership and grain — DR-27 as amended by DR-51
 
-**Partially resolved.** The entity that **owns** the `temp_conversion_configured` flag is established for **Q1–Q3** by **DR-27**. **DR-08 Q1–Q3 is SUPERSEDED by DR-27**, which re-decides ownership as **per-channel** (each of the 64 channels is configured and calibrated separately) instead of device-global. Q1–Q3 are therefore **re-decided**, not re-opened. Questions **Q4–Q8 remain OPEN** — and are **more important now** that ownership is per-channel — and are listed below unchanged.
+Calibration remains per logical channel. In the revised topology there are **34 active calibration channels**, not 64: channels 1–32 are the 32 nozzle-pressure channels; channel 33 is shared upper temperature; channel 34 is shared lower temperature. DR-27's conversion modes, validation rules and 0–5 V ADC-input voltage domain (as amended by DR-30) remain unchanged.
 
-**D-D12 is preserved exactly as approved:** *unconfigured temperature conversion = `NULL` + `temp_conversion_configured = false`.* D-D12 decides the **value representation** only. It does **not** decide ownership, grain, or mid-cycle behaviour, and must not be read as doing so.
-
-**RESOLVED by DR-08 (Q1–Q3):**
-
-1. **Owner (Q1)** — the **configuration setting**, and that setting is **device-global**.
-2. **Nozzle specificity (Q2)** — **not** nozzle-specific. One temperature configuration state covers all 32 nozzles; the flag is not maintained independently per upper/lower nozzle.
-3. **Quantity specificity (Q3)** — **quantity-specific**: the temperature configuration is **independent** from the pressure configuration (section 4.4). `temp_conversion_configured` is **evaluated per nozzle** (because `valid_samples_temperature` is per nozzle, section 6.2) and is **derived** from the **per-channel** temperature configuration state (**DR-27, 0.6.0**).
-
-**STILL OPEN — none is answered here (Q4–Q8):**
-
-4. **Effective time** — does a configuration change apply **immediately** to in-flight processing?
-5. **Forward effect** — does a configuration change affect **only future samples**?
-6. **Active cycle** — does a configuration change affect an **already-active cycle**?
-7. **Configuration versioning (Q7)** — which configuration is associated with a cycle summary written **after** a change?
-8. **Historical configuration identity (Q8)** — how is a settings change represented in **historical data** for the affected records?
-
-**Status: PARTIALLY RESOLVED.** **Q1–Q3 are APPROVED (DR-27, 0.6.0 — superseding DR-08)** and the grain is now fixed; section 6.2 reflects it. **Q4–Q8 remain `OPEN — DECISION REQUIRED`**, and any requirement depending on them is **BLOCKED — DECISION REQUIRED**.
-
-**What DR-08 / DR-27 do NOT decide.** When a configuration change takes effect, active-cycle behaviour, configuration versioning, historical configuration identity, mid-cycle behaviour (**DR-10**) and **D-D2** all remain OPEN.
-
----
+The former per-nozzle temperature calibration ownership described by DR-27 is superseded by DR-51. The former 64-channel map remains relevant only to migration of legacy NVS calibration data and the physical capacity of the approved MUX/ADC assembly. Questions about when calibration changes take effect in an active cycle and historical configuration identity remain open as previously recorded; this topology amendment does not decide them.
 
 ## 7. Fault Counters
 
@@ -476,8 +452,8 @@ Three distinct meanings are kept separate and must not be merged.
 
 | Counter | Grain | Definition | Status |
 |---|---|---|---|
-| `faulted_channel_count` | cycle | Number of **distinct channels** (of 64) in the `out_of_range` state **at least once** during the cycle | **APPROVED (DR-07-C2)** — cumulative distinct-channel counter; fault vocabulary **APPROVED (DR-06)**; interrupted/reboot persistence still **OPEN (D-D2)** |
-| `fault_transition_count` | cycle | Number of **entries** into the `out_of_range` state during the cycle | **APPROVED (DR-45, 2026-10-08)** — number of entries of a channel into `out_of_range` during one station cycle; zero at cycle start; stabilisation samples excluded (DR-12); `NULL` when not computable. The aggregation grain (per channel / per station / both) is not stated by DR-45 — **OPEN (Q17)**. The approved contract v1.1.1 still carries `NULL`; computing it requires **PCC-41 (PROPOSED — NOT APPLIED)** |
+| `faulted_channel_count` | cycle | Number of **distinct active logical channels** (of 34) in the `out_of_range` state **at least once** during the cycle | **APPROVED (DR-07-C2)** — cumulative distinct-channel counter; fault vocabulary **APPROVED (DR-06)**; interrupted/reboot persistence still **OPEN (D-D2)** |
+| `fault_transition_count` | cycle | Number of **entries** into the `out_of_range` state during the cycle | **APPROVED (DR-45, 2026-10-08)** — number of entries of a channel into `out_of_range` during one station cycle; zero at cycle start; stabilisation samples excluded (DR-12); `NULL` when not computable. The aggregation grain (per channel / per station / both) is not stated by DR-45 — **OPEN (Q17)**. The current protocol v1.2.0 still carries `NULL`; computing it requires **PCC-41 (PROPOSED — NOT APPLIED)** |
 | `invalid_channel_count_now` | live state (transient) | **Current** number of channels in the `out_of_range` state at this instant | **APPROVED (DR-07-C1)** — instantaneous, live-only, non-durable, counts **channels** not samples; **not** a cycle-history counter |
 
 ### 7.1a Fault-counter semantics — `D-D13 — OPEN — DECISION REQUIRED` (P1 / AUD-09)
@@ -494,7 +470,7 @@ For the purposes of D-D13 counting, a channel is **faulted only** when its state
 | `unconfigured` | **No — not faulted** |
 | `valid` | **No — not faulted** |
 
-**`unconfigured` is a configuration / data-readiness state and must not be turned into a fault.** While temperature conversion parameters remain unset (section 4.4), temperature channels are `unconfigured` and are therefore **not** counted as faulted.
+**`unconfigured` is a configuration / data-readiness state and must not be turned into a fault.** While either shared temperature conversion remains unset (section 4.4), that shared channel is `unconfigured` and is therefore **not** counted as faulted.
 
 **Scope limits of DR-06 — vocabulary and counting semantics only.** DR-06 does **NOT** create an alarm, define alarm severity, define Warning behaviour, define reset behaviour, define hysteresis or debounce, define transition detection, or define cycle impact. At the time DR-06 was written, D-C1…D-C5 were **OPEN**. They were subsequently **APPROVED (DR-25.1…DR-25.5, 0.6.0)** — D-C4 as defaults only.
 
@@ -515,7 +491,7 @@ Counted per channel; a channel is counted **at most once** within a cycle; the c
 * **DR-12 dependency:** whether activation-stabilisation samples participate is **OPEN (DR-12)**. The section 9.2 rule (stabilisation samples excluded from cycle statistics; threshold evaluation suppressed) is **preserved but not extended** into fault-counter semantics.
 * **No transition semantics** are introduced into `faulted_channel_count`.
 
-**`fault_transition_count` — APPROVED (DR-45, 2026-10-08).** Definition as approved by the user: the number of entries of a channel into `out_of_range` during one station cycle; zero at cycle start; stabilisation samples excluded (DR-12); `NULL` when not computable. The earlier status `OPEN — DECISION REQUIRED (DR-07-C3)` is **superseded**. Entering / leaving semantics follow the **D-C4 defaults (DR-25.4)**: no delay and no hysteresis, i.e. immediate evaluation, unless configured. **Still OPEN:** the aggregation grain (per channel / per station / both, Q17), transition persistence and behaviour across restart (**D-D2**). The approved contract v1.1.1 still carries `NULL`; computing the value requires the contract and schema change **PCC-41 (PROPOSED — NOT APPLIED)**.
+**`fault_transition_count` — APPROVED (DR-45, 2026-10-08).** Definition as approved by the user: the number of entries of a channel into `out_of_range` during one station cycle; zero at cycle start; stabilisation samples excluded (DR-12); `NULL` when not computable. The earlier status `OPEN — DECISION REQUIRED (DR-07-C3)` is **superseded**. Entering / leaving semantics follow the **D-C4 defaults (DR-25.4)**: no delay and no hysteresis, i.e. immediate evaluation, unless configured. **Still OPEN:** the aggregation grain (per channel / per station / both, Q17), transition persistence and behaviour across restart (**D-D2**). The approved protocol v1.2.0 still carries `NULL`; computing the value requires the contract and schema change **PCC-41 (PROPOSED — NOT APPLIED)**.
 
 **Already established, and preserved as such:**
 * the three meanings must be kept distinct and must not be merged (section 7 preamble);
@@ -535,7 +511,7 @@ Counted per channel; a channel is counted **at most once** within a cycle; the c
 8. Relationship to **D-C4** (hysteresis / debounce, and what constitutes one transition) — **RESOLVED for the defaults (DR-45 with DR-25.4)**: immediate evaluation, no hysteresis or debounce unless configured on the ESP32 settings page.
 9. **DR-12 — whether samples during activation stabilisation participate in fault counting** (all three counters) — **RESOLVED (DR-25.6)**: not counted.
 
-**Status: RESOLVED except grain and persistence.** `invalid_channel_count_now` and `faulted_channel_count` models are **APPROVED** (DR-07-C1, DR-07-C2). `fault_transition_count` is **APPROVED (DR-45, 2026-10-08)**; the aggregation grain (Q17) and interrupted-cycle / reboot persistence (**D-D2**) remain **OPEN**; the value stays `NULL` in the approved contract v1.1.1 until **PCC-41** is applied. Stabilisation participation — **RESOLVED (DR-25.6)**: samples during activation stabilisation are **NOT** counted in fault counters.
+**Status: RESOLVED except grain and persistence.** `invalid_channel_count_now` and `faulted_channel_count` models are **APPROVED** (DR-07-C1, DR-07-C2). `fault_transition_count` is **APPROVED (DR-45, 2026-10-08)**; the aggregation grain (Q17) and interrupted-cycle / reboot persistence (**D-D2**) remain **OPEN**; the value stays `NULL` in the approved protocol v1.2.0 until **PCC-41** is applied. Stabilisation participation — **RESOLVED (DR-25.6)**: samples during activation stabilisation are **NOT** counted in fault counters.
 
 ### 7.2 Legacy names (must not be silently reused)
 
@@ -555,7 +531,7 @@ Bounded **state-transition** records may be used to retain diagnostic detail: on
 
 Until the contract and schema change **PCC-41** is applied:
 
-* the approved contract v1.1.1 carries `fault_transition_count` as `NULL`, so the value must **not** be computed or sent by any implementation;
+* the approved protocol v1.2.0 carries `fault_transition_count` as `NULL`, so the value must **not** be computed or sent by any implementation;
 * it is stored as `NULL` (not `0`), because `0` would assert a measurement claim that was never made.
 
 ### 7.5 Non-escalation (established — do not pre-empt policy)
@@ -568,15 +544,15 @@ An out-of-range or invalid measurement is **not** an alarm and is **not** assign
 
 States are described as the intended logical model. Exact enumerations for alarm-related states depend on policies that remain **OPEN** (section 10).
 
-### 8.1 Nozzle states (per nozzle, per quantity)
+### 8.1 Measurement-channel states
 
 | State | Meaning |
 |---|---|
-| `unconfigured` | Conversion parameters not set; no converted value produced (applies to pressure and temperature; DR-27 per-channel calibration, both start unconfigured). |
-| `valid` | Value in range, conversion valid, contributes to statistics. |
-| `out_of_range` | Voltage outside the configured range; converted value invalid; raw voltage preserved; excluded from statistics. |
+| `unconfigured` | Calibration parameters are not set for this active logical channel; no converted value is produced. |
+| `valid` | Value is in the configured voltage domain and conversion is valid; it contributes to the relevant statistics. |
+| `out_of_range` | Voltage is outside the configured voltage domain; converted value is invalid; raw voltage is preserved; sample is excluded from statistics. |
 
-Pressure and temperature are evaluated **independently** (section 6.1).
+These states apply to all 32 per-nozzle pressure channels and both shared temperature channels (33 and 34). Pressure is keyed by station/nozzle; temperature is keyed by shared side (upper/lower).
 
 ### 8.2 Station states (per station)
 
@@ -588,7 +564,7 @@ Pressure and temperature are evaluated **independently** (section 6.1).
 | `post_cycle` | Cycle ended; summary finalised. |
 | `fault` | Station-level fault condition. Severity and trigger conditions are governed by **D-C5, APPROVED (DR-25.5)**. |
 
-The **station overall status reflects the worst nozzle status** (established requirement).
+The **station overall status reflects the worst of its two nozzle-pressure statuses and the availability of the shared upper/lower temperature channels** (DR-51).
 
 ### 8.3 Cycle states (per station cycle)
 
@@ -707,7 +683,7 @@ Recovery behaviour after a restart (re-runnable, idempotent, with a `record_id` 
 
 ### 9.7 Cycle summary contents (established)
 
-Each cycle summary contains: station number; cycle start/end timestamps (or `NULL` with validity flags); duration and valid-sample counts (per section 6); average, minimum and maximum **pressure** for each nozzle; average, minimum and maximum **temperature** for each nozzle; completion status.
+Each cycle summary contains: station number; cycle start/end timestamps (or `NULL` with validity flags); duration; valid-sample counts; average, minimum and maximum **pressure** for each of the station's two nozzles; average, minimum and maximum **temperature** for the shared upper and lower sensors; completion status.
 
 **Per-second measurements are not stored as historical records** (section 13, PER-03).
 
@@ -1016,9 +992,11 @@ Consequences recorded as fact — none is decided here:
 
 **Proposed added columns:** `faulted_channel_count` (default 0) and `fault_transition_count` (**`NULL` until the contract / schema change PCC-41 is applied**; the counter itself is **APPROVED by DR-45**) — the fault **vocabulary** is APPROVED (DR-06, section 7.1a) and `faulted_channel_count` is APPROVED (DR-07-C2); and the two optional `valid_samples_*_both_nozzles` (**`NULL` until HW-02/HW-03**).
 
-### 14.4 `nozzle_stats` — proposed columns
+### 14.4 `nozzle_stats` and shared temperature statistics — proposed columns
 
-`valid_samples_pressure`, `valid_samples_temperature`, `temp_conversion_configured`, plus pressure avg / min / max and temperature avg / min / max per nozzle.
+`nozzle_stats` stores `valid_samples_pressure` and pressure average / minimum / maximum for each nozzle in a station cycle. It does **not** store temperature fields.
+
+A separate shared-temperature object (or equivalent two-row child representation) stores the upper and lower sensor's `valid_samples_temperature`, `temp_conversion_configured`, and temperature average / minimum / maximum for each station cycle. The exact relational table layout remains part of the proposed schema and is not implemented by this topology change.
 
 **Validity rule:** invalid converted values are stored as **`NULL`** and are excluded from the aggregates.
 
@@ -1236,8 +1214,8 @@ No test has been executed. No build has been performed. No performance figure ha
 | AMB-01 | TMAP34 datasheet not obtained; sensor identity rests on user statement | Blocks wiring, supply range, pin assignment and temperature points | HW-11, HW-12 |
 | AMB-02 | Temperature conversion points unspecified | Temperature counters remain `NULL`; no temperature values produced | D-A5 remainder |
 | AMB-03 | Sampling model (simultaneous vs sequential) undetermined | Station simultaneous counters undefined | HW-02, HW-03, HW-14 |
-| AMB-04 | ADC / multiplexer architecture undetermined | The 64-channel acquisition path is undefined | HW-02, HW-03 |
-| AMB-05 | Internal ADC channel count (4, per retailer page) versus the 64-channel need | Feasibility of internal-ADC-only acquisition is in doubt | HW-02 |
+| AMB-04 | Active channel topology differs from the approved MUX capacity | DR-31 provides 64 physical paths; DR-51 uses 34 active logical channels and leaves 30 paths unassigned | DR-51; HW-02, HW-03 |
+| AMB-05 | Internal ADC capability versus the active 34-channel requirement | Internal-ADC-only feasibility remains unverified; the approved external ADC/MUX architecture remains the source of 64-path capacity | HW-01, DR-31, DR-51 |
 | AMB-06 | Board specifications unconfirmed | Pin map and electrical design blocked | HW-01 |
 | AMB-07 | Journal capacity, reserved area, filesystem, wear budget unspecified | Buffering and overflow policy cannot be fixed | D-D6, D-D8, HW-13 |
 | AMB-08 | Alarm and fault policy | **CLOSED by DR-25.1…DR-25.5 (0.6.0)** — alarm logic may be implemented | — |
@@ -1293,9 +1271,9 @@ Each entry records a consequential change that this revision deliberately **does
 | PCC-36 | §7.1a | Residual stale D-C5 references in §7.1a: the DR-06 scope-limits sentence, open-question item 7, and DR-12 stabilisation participation. **DR-25.1…DR-25.5 and DR-25.6 approved.** | **APPLIED (0.7.1)** |
 | PCC-37 | §12.4 / §12.5 | Residual stale D-D10 references: the §12.5 heading and the L2 progression sentence said D-D10 "OPEN"; it is **direction approved (DR-25.8)**. §12.4 listed D-C5 as a dependency of the exhaustion policy; D-C5 is **APPROVED (DR-25.5)** and is orthogonal to exhaustion. | **APPLIED (0.7.1)** |
 | PCC-38 | §17.1 / §18 AMB rows | Residual stale references: §17.1 PER-02 listed D-C5 as a dependency (now APPROVED); §18 AMB-08 "Alarm and fault policy unresolved" is **closed by DR-25.1…DR-25.5**; §18 AMB-14 now records direction APPROVED with sizes/thresholds still undefined. | **APPLIED (0.7.1)** |
-| PCC-39 | contract §3 (system events) / §10.2 | **DR-41 mitigation:** `i2c_fault` must be added as a system-event type in `docs/PROTOCOL_CONTRACT.md`, and channels affected by an I2C fault must be reported as invalid, never valid. Contract v1.1.1 does not define `i2c_fault`. | **PROPOSED — NOT APPLIED** |
+| PCC-39 | contract §3 (system events) / §10.2 | **DR-41 mitigation:** `i2c_fault` must be added as a system-event type in `docs/PROTOCOL_CONTRACT.md`, and channels affected by an I2C fault must be reported as invalid, never valid. Contract v1.2.0 does not define `i2c_fault`. | **PROPOSED — NOT APPLIED** |
 | PCC-40 | §6.2 / §14.3 / contract `cycle_summary` | **DR-44:** `valid_samples_pressure` is always a non-negative integer, never `NULL`. No `pressure_conversion_configured` flag is added. Contract v1.1.1 §3.5 wording that left NULL-when-unconfigured OPEN for pressure must be updated to state this explicitly. | **PROPOSED — NOT APPLIED** |
-| PCC-41 | §7.4 / §14.3 / contract `cycle_summary` | **DR-45:** `fault_transition_count` becomes a computed value (`NULL` only when not computable); contract v1.1.1 carries `NULL`. The aggregation grain (Q17) must be decided first. | **PROPOSED — NOT APPLIED** |
+| PCC-41 | §7.4 / §14.3 / contract `cycle_summary` | **DR-45:** `fault_transition_count` becomes a computed value (`NULL` only when not computable); protocol v1.2.0 carries `NULL`. The aggregation grain (Q17) must be decided first. | **PROPOSED — NOT APPLIED** |
 | PCC-42 | §15 / contract `config_set` | **DR-42 / DR-43:** polarity settings (one global setting for the 16 station inputs, plus the alarm output and the reset input) and the "copy calibration to selected channels" operation (validated after copying) in `config_set` and the settings page. | **PROPOSED — NOT APPLIED** |
 | PCC-43 | §16 / §15 / contract system events | **DR-46:** a low-free-disk-space warning (system event and dashboard indicator); threshold value OPEN (Q18). | **PROPOSED — NOT APPLIED** |
 
@@ -1414,7 +1392,7 @@ Each entry records a consequential change that this revision deliberately **does
 | DR-25.9 | DR-04A2: for each entry of a channel into `out_of_range`, **ONE** durable raw-voltage record (the first sample) plus the sample count is kept, never one record per sample. | **APPROVED (granularity)** (2026-10-05) |
 | DR-25.9-b | The **count finalization** and its relation to **D-D2 persistence** for the DR-25.9 occurrence record are **not** decided. | **OPEN — DECISION REQUIRED** (2026-10-05) |
 | DR-26 | Sensor-agnostic measurement: any sensor with an analog voltage output must be connectable; measurement is voltage-based; no sensor datasheet or sensor type required. NOT assumed: sensor supply voltage, ratiometric behavior, gauge vs absolute pressure. | **APPROVED** (2026-10-05) |
-| **DR-27** | Per-channel calibration. **AMENDS and SUPERSEDES DR-08 Q1–Q3** (device-global temperature configuration ownership). Every one of the 64 channels is configured and calibrated separately in software (32 pressure, 32 temperature). `temp_conversion_configured` is derived from each channel's own calibration. DR-08 Q4–Q8 stay OPEN and are more important now. First version has exactly two conversion modes: **LINEAR** (two points, Arduino `map()` semantics) and **NON-LINEAR** (five points, piecewise-linear interpolation). Polynomial, scale/offset and equation-based (NTC) conversions are **DEFERRED**. Output units fixed to bar and degrees Celsius; user chooses output range of points. Validation: calibration points must be finite and have distinct, ascending voltages. Voltage domain: calibration points and valid-voltage window are **ADC-input volts (0–3.3 V, after any divider; divider ratio absorbed in calibration)**. Inside 0–3.3 V but outside calibrated span: linear extrapolation along the end segment, stays valid. Outside 0–3.3 V: `out_of_range`. Each channel has an **OPTIONAL** valid-voltage window whose default is 0–3.3 V. Nominal pressure points of section 4.3 (0.5–4.5 V = 0–4 bar) are **NOT applicable as defaults**; keep only as "sensor-level reference, applicability under review". Pressure starts unconfigured, like temperature. NOT decided here (**OPEN**): whether the D-D12 NULL-vs-0 rule extends to pressure counters; a "copy calibration to other channels" convenience. [Domain amended to 0–5 V by DR-30 (0.7.4).] | **APPROVED** (2026-10-05) — supersedes DR-08 Q1–Q3 |
+| **DR-27** | Per-channel calibration rules. **AMENDS and SUPERSEDES DR-08 Q1–Q3** for calibration ownership and conversion behaviour. Conversion modes remain **LINEAR** (two points) and **NON-LINEAR** (five points, piecewise-linear); polynomial, scale/offset and equation-based (NTC) conversions remain **DEFERRED**. Output units remain bar and degrees Celsius; calibration points must be finite, distinct and ascending. The ADC-input voltage domain is 0–5 V as amended by DR-30. **Original topology scope (64 channels: 32 pressure + 32 temperature) is superseded by DR-51**: the current calibration scope is 34 active channels (32 nozzle-pressure + 2 shared-temperature). | **APPROVED** (2026-10-05), topology amended by DR-51 |
 | DR-28 | Polarity: the active level of the station inputs (one global setting for the 16 station inputs **per DR-42**, per-input polarity deferred), the alarm output and the reset input must be configurable on the ESP32 settings web page and persisted in NVS. Default stays LOW = active per section 5.1 until changed. | **APPROVED** (2026-10-05) |
 | DR-29 | Hardware design is left open to the designer. User-procurable CANDIDATE parts (candidates only, NOT approved; **D-A2, D-A3, D-A4 were CLOSED in Decision Round D (DR-31/32/33)**): CD74HC4067 16-channel analog multiplexer module, ADS1115 16-bit 4-channel I2C ADC module, PCF8574 8-bit I2C I/O expander module. **Observation (not a decision):** these candidates imply sequential scanning; HW-14 is CLOSED by DR-40. The PC-to-ESP32 distance is reported as suitable. | **APPROVED (observation only)** (2026-10-05) |
 | **DR-30** | **Voltage domain — AMENDS and SUPERSEDES the 0–3.3 V window of DR-27.** With DR-31's 5 V analog input domain, the calibration-voltage domain, the valid-voltage window and the `out_of_range` boundary are **ADC-input volts, 0–5 V**. Inside 0–5 V but outside the calibrated span: linear extrapolation along the end segment, stays valid. Outside 0–5 V: `out_of_range`. The default valid-voltage window becomes **0–5 V**. Raw voltage is still never modified and values are still `NULL`, never `0` and never clamped. All other DR-27 rules (per-channel configuration, LINEAR / NON-LINEAR modes, bar and °C output, ascending distinct validation) are unchanged. | **APPROVED** (2026-10-05) — amends DR-27 |
@@ -1451,12 +1429,15 @@ Each entry records a consequential change that this revision deliberately **does
 | **DR-71** | **Backup scheduler interval.** Correct the backup scheduler interval from 6 h to 24 h, aligning with the approved DR-18 semantics (daily backups). | **APPROVED** (2026-10-10) — Phase 2D-1 |
 | **DR-72** | **GUI text: "ESP32" → "ریزکنترل‌گر".** Replace the user-facing label "ESP32" with "ریزکنترل‌گر" (Persian for microcontroller) in all operator-facing contexts. Localisation change only; no protocol field or firmware identifier altered. See §15.4. | **APPROVED** (2026-10-10) — Phase 2D-1 |
 | **DR-73** | **PC endpoint /api/device/status.** New endpoint returning firmware connection state, protocol version, last message timestamps, and device identity (chip revision, MAC, firmware version) for the admin panel Status tab (DR-68). | **APPROVED** (2026-10-10) — Phase 2D-1 |
+| **DR-51** | **Shared temperature topology (user decision, 2026-11-28).** Each of the 16 stations has upper and lower nozzles, and each nozzle retains one independent pressure channel (32 pressure channels total). The 32 per-nozzle temperature channels are removed and replaced by exactly two line-wide temperature channels: shared upper (channel 33) and shared lower (channel 34). Total active logical analog channels: **34**. The 64 paths of the DR-31 MUX/ADC architecture are physical capacity, not 64 required sensors; 30 paths remain unused/unassigned by this decision. Calibration is per active channel: pressure channels 1–32, shared temperatures 33–34. Old 64-channel NVS calibration migration preserves only the 32 pressure calibrations; shared temperature calibrations start unconfigured and must be entered for the new sensors. Protocol contract is amended to v1.2.0. **This decision does not authorize or specify any physical PCB, wiring, component, voltage, or ADC/MUX acquisition change.** | **APPROVED** (2026-11-28) |
 
 **DR-50 binding rule.** Revising any one of DR-50.1 … DR-50.4 has no effect on the others. The bundle is an indexing convenience, not a single atomic decision.
 
 **DR-25 binding rule (relocated from the removed section 27.1):** revising or superseding any one **DR-25.x** sub-decision has **no effect** on any other. The bundle is an indexing convenience, **not** a single atomic decision.
 
 **DR-27 supersession note (relocated from the removed section 27.2):** **DR-08 Q1–Q3 are SUPERSEDED** by DR-27 and are recorded as **re-decided**, not re-opened. **DR-08 Q4–Q8 remain `OPEN — DECISION REQUIRED`** — superseding Q1–Q3 did not answer them. **D-D12 is unchanged** (`NULL` + `false` for unconfigured conversion).
+
+**DR-51 topology binding note:** DR-51 supersedes only the former sensor/channel topology and the temperature calibration grain that depended on per-nozzle temperature sensors. It does not supersede DR-27's conversion modes, voltage domain (as amended by DR-30), validation rules, or output units. It does not change DR-31's 64-path hardware capacity or approve physical wiring/PCB changes.
 
 ### 19.1 Non-inference notes (binding)
 
@@ -1570,8 +1551,9 @@ Each entry records a consequential change that this revision deliberately **does
 | Term | Meaning |
 |---|---|
 | **Station** | One of 16 machine positions, each with an upper and a lower nozzle. |
-| **Nozzle** | One of two sensing points per station, carrying one TMAP34 sensor with pressure and temperature signals. |
-| **Channel** | A single analog measurement path. 64 total: 32 pressure + 32 temperature. |
+| **Nozzle** | One of two sensing points per station, each with its own pressure measurement. |
+| **Shared temperature sensor** | One of two line-wide temperature measurements: upper (channel 33) or lower (channel 34). |
+| **Channel** | One active logical analog measurement path. 34 total: 32 nozzle-pressure + 2 shared-temperature. The approved hardware has 64 physical MUX/ADC paths. |
 | **Acquisition pass** | One sampling instant in which the station's channels are read. |
 | **Cycle** | One station activation from stabilised start to end. |
 | **Stabilisation** | The configurable initial interval (default 5 s) after activation during which samples are displayed but excluded from statistics and thresholds are suppressed. |
@@ -1594,8 +1576,8 @@ Each entry records a consequential change that this revision deliberately **does
 
 | Requirement | Decision / invariant | Acceptance |
 |---|---|---|
-| 16 stations / 32 nozzles / 64 channels | Established scale (§1.2) | Structural verification at Phase 4 |
-| No assumed direct 64-channel acquisition | §1.2, §5.3; HW-02/HW-03 OPEN | Blocked until HW-02/HW-03 |
+| 16 stations / 32 nozzles / 34 active channels | DR-51: 32 pressure + 2 shared temperatures; DR-31 physical capacity remains 64 paths | PC/firmware/protocol topology checks |
+| No assumed direct ADC acquisition | §1.2, §5.3; DR-31 MUX/ADC architecture | Hardware acquisition remains a later implementation and verification task |
 | Pressure linear conversion | §4.3; D-A5 method DECIDED | §17.1 conversion tests |
 | Pressure points nominal / unverified | §4.3; `approved = 0` | Labels present in reports / exports |
 | Temperature uncalibrated | §4.4; D-A5 remainder OPEN | §17.1 unconfigured-temperature test |
@@ -1918,4 +1900,4 @@ Each entry records a consequential change that this revision deliberately **does
 | 25 | Verification Record |
 | 26 | Section Index |
 
-*End of document — TOUGHENING MACHINE Project Specification Baseline v0.8.1.*
+*End of document — TOUGHENING MACHINE Project Specification Baseline v0.9.0.*
