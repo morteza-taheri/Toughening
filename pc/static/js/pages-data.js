@@ -158,7 +158,7 @@ export function reportsPage(root) {
       <h4>${esc(t("reports.byType"))}</h4>
       <table class="table compact"><tbody>${ALL_TYPES.filter(x => types.has(x)).map(x => `<tr><td>${esc(t(`type.${x}`))}</td><td class="num">${int(counts[x])}</td><td class="bar-cell"><span style="width:${f.length ? (counts[x] / f.length) * 100 : 0}%"></span></td></tr>`).join("")}</tbody></table>
       ${f.length ? "" : `<div class="empty-state small">${icon("reports", 26)}<b>${esc(t("reports.empty"))}</b></div>`}
-      <footer class="sheet-foot">${esc(t("reports.generated"))}: ${esc(fmtDateTime(Date.now()))} · PC-01 · Contract v1.1.1</footer>`;
+      <footer class="sheet-foot">${esc(t("reports.generated"))}: ${esc(fmtDateTime(Date.now()))} · PC-01 · Contract v1.2.0</footer>`;
   }
 
   function exportCSV() {
