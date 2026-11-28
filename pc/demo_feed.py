@@ -91,8 +91,8 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
         "duration_basis": "calendar",
         "faulted_channel_count": 1 if faulted else 0,
         "fault_transition_count": None,
-        "valid_samples_pressure_both_nozzles": random.randint(130, 170),
-        "valid_samples_temperature_both_nozzles": random.randint(130, 170),
+        "valid_samples_pressure_both_nozzles": None,
+        "valid_samples_temperature_both_nozzles": None,
     }
 
 
