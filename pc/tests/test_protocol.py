@@ -861,6 +861,51 @@ def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
     assert reason == "invalid_payload"
 
 
+def test_v120_cycle_summary_requires_shared_temperature_data():
+    """Current cycle summaries separate nozzle pressure from shared temperature."""
+    payload = minimal_payload("cycle_summary")
+    ok, reason = validate_payload(envelope("cycle_summary", 25, payload))
+    assert ok, reason
+
+    missing_shared = dict(payload)
+    missing_shared.pop("shared_temperatures")
+    ok, reason = validate_payload(envelope("cycle_summary", 26, missing_shared))
+    assert not ok
+    assert reason == "invalid_payload"
+
+    nozzle_temperature = dict(payload)
+    nozzle_temperature["nozzles"] = [{
+        "nozzle_id": 1,
+        "valid_samples_pressure": 0,
+        "pressure_avg": None,
+        "pressure_min": None,
+        "pressure_max": None,
+        "temperature_avg": 52.0,
+    }]
+    ok, reason = validate_payload(envelope("cycle_summary", 27, nozzle_temperature))
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_shared_temperature_counter_null_zero_semantics():
+    """D-D12 is independently applied to the shared upper and lower channels."""
+    payload = minimal_payload("cycle_summary")
+
+    # Unconfigured conversion must use NULL, not numeric zero.
+    upper = payload["shared_temperatures"]["upper"]
+    upper["temp_conversion_configured"] = False
+    upper["valid_samples_temperature"] = 0
+    ok, reason = validate_payload(envelope("cycle_summary", 28, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+    # Configured conversion may report zero valid samples.
+    upper["temp_conversion_configured"] = True
+    upper["valid_samples_temperature"] = 0
+    ok, reason = validate_payload(envelope("cycle_summary", 29, payload))
+    assert ok, reason
+
+
 def test_legacy_v111_live_state_with_per_nozzle_temperatures_remains_readable():
     """Legacy live data remains readable only under the legacy protocol."""
     payload = minimal_payload("live_state")
@@ -906,12 +951,11 @@ def test_v120_shared_temperature_alarm_has_no_station_or_nozzle_owner():
 
 
 def test_tp15_fault_transition_count_remains_null():
-    """T-P15: "Exercise a fault transition." Expected: "The field stays
-    NULL; it is never implemented while DR-07-C3 is open, and never
-    reported as 0."
+    """T-P15: the contract keeps this value NULL pending PCC-41 / Q17.
 
-    DR-07-C3 is OPEN so the server neither computes nor replaces the
-    field; a null value passes through untouched.
+    DR-45 approved the counter's meaning, but its aggregation grain is
+    unresolved and the contract/schema amendment has not been applied.
+    The server therefore passes NULL through without replacing it by zero.
     """
     payload = minimal_payload("cycle_summary")
     message = envelope("cycle_summary", 1, payload, record_seq=1)
