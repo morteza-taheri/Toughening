@@ -13,8 +13,8 @@ The per-type database schema (§14) is still PROPOSED — NOT APPROVED.
 Only the minimal `records` table exists for the commit-before-ACK and
 idempotent-replay invariants.
 
-Contract: [`docs/PROTOCOL_CONTRACT.md`](../docs/PROTOCOL_CONTRACT.md) v1.1.1
-Specification: [`docs/PROJECT_SPECIFICATION.md`](../docs/PROJECT_SPECIFICATION.md) v0.7.6
+Contract: [`docs/PROTOCOL_CONTRACT.md`](../docs/PROTOCOL_CONTRACT.md) v1.2.0
+Specification: [`docs/PROJECT_SPECIFICATION.md`](../docs/PROJECT_SPECIFICATION.md) v0.9.0
 
 ## Run the server
 
@@ -37,7 +37,7 @@ It plays the ESP32 role and skips the 4 PC-originated types.
 
     pc\venv\Scripts\python.exe -m pytest pc/tests/ -v
 
-**Current: 56 passed, 14 skipped (70 tests).**
+The test suite is run with the command above; check the current run output rather than relying on a hard-coded historical count.
 
 ## Files
 
@@ -121,8 +121,8 @@ It plays the ESP32 role and skips the 4 PC-originated types.
 
 * **PC envelope** — every server-emitted `ack`, `nack`, and `reset_result`
   now carries the PC envelope defined in `docs/PROTOCOL_CONTRACT.md`
-  v1.1.1 §3.1:
-  - `protocol_version`: `"1.1.1"`
+  v1.2.0 §3.1:
+  - `protocol_version`: `"1.2.0"`
   - `type`: message type
   - `pc_id`: `"pc-01"` (PROPOSED)
   - `pc_seq`: monotonic per PC process
@@ -309,7 +309,7 @@ Phase 2A completes.
 * ESP32 ↔ PC link: the PC must be connected to the ESP32 access point and
   get `192.168.4.2` (the firmware default target), and Windows Firewall must
   allow inbound TCP 8000 for python.exe on that network.
-## Shared temperature sensor model (PC-side update)
+## Shared temperature sensor model (DR-51 / protocol v1.2.0)
 
 The revised line topology has **16 stations**, each with an upper and a lower
 nozzle. Each nozzle retains its own pressure measurement. Temperature is no
