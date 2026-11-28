@@ -52,8 +52,12 @@ function drawLink() {
 
 function deviceLine() {
   const d = live.device;
-  const fw = d?.firmware_version ? ` · fw ${d.firmware_version}` : "";
-  return `${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01 · v1.1.1${fw}`;
+  const firmware = d?.firmware_version ? `fw ${d.firmware_version}` : "";
+  const protocols = Array.isArray(d?.protocol_versions_supported)
+    ? d.protocol_versions_supported.join("/")
+    : "";
+  const version = firmware || (protocols ? `protocol ${protocols}` : "");
+  return `${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01${version ? ` · ${version}` : ""}`;
 }
 
 function drawTopbar() {
