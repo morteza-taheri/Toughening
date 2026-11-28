@@ -1,6 +1,6 @@
 """Protocol tests for the TOUGHENING MACHINE PC-side server (Phase 2C Stage 2C-3f).
 
-Contract under test: docs/PROTOCOL_CONTRACT.md v1.1.1
+Contract under test: docs/PROTOCOL_CONTRACT.md v1.2.0
 Specification:        docs/PROJECT_SPECIFICATION.md v0.7.6
 
 Test IDs T-P01 … T-P17 are the contract §10 test list, used verbatim.
@@ -90,7 +90,7 @@ def _test_db():
 def envelope(msg_type, seq, payload=None, record_seq=None):
     """Build a valid ESP32-originated envelope per contract §3.1."""
     message = {
-        "protocol_version": "1.1.0",
+        "protocol_version": "1.2.0",
         "type": msg_type,
         "message_id": f"{DEVICE_ID}:{BOOT_ID}:{seq}",
         "device_id": DEVICE_ID,
@@ -115,16 +115,20 @@ def minimal_payload(msg_type):
     if msg_type == "hello":
         return {
             "firmware_version": "?",
-            "protocol_versions_supported": ["1.1.0"],
+            "protocol_versions_supported": ["1.2.0"],
             "boot_id": BOOT_ID,
             "station_count": 16,
-            "channel_count": 64,
+            "channel_count": 34,
         }
     if msg_type == "live_state":
         return {
             "event_time": 0,
             "event_time_valid": 1,
             "stations": [],
+            "shared_temperatures": {
+                "upper": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
+                "lower": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
+            },
             "invalid_channel_count_now": 0,
             "volatile_loss_counter": 0,
             "data_loss_pending": False,
@@ -136,6 +140,10 @@ def minimal_payload(msg_type):
         return {
             "station_id": 1,
             "nozzles": [],
+            "shared_temperatures": {
+                "upper": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                "lower": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+            },
             "cycle_start_ms": 0,
             "start_time_valid": 1,
             "cycle_end_ms": 0,
@@ -426,7 +434,7 @@ def test_tp04_nan_infinity_empty_and_wrong_types_rejected():
     """
     for literal in ("NaN", "Infinity", "-Infinity"):
         raw = (
-            '{"protocol_version":"1.1.0","type":"hello","message_id":"m",'
+            '{"protocol_version":"1.2.0","type":"hello","message_id":"m",'
             '"device_id":"d","boot_id":"b","seq":%s,"ts_sent_ms":0,'
             '"ts_sent_valid":1,"payload":{}}' % literal
         )
@@ -662,10 +670,10 @@ def test_tp11_deprecated_aliases_not_accepted():
     # Direct unit check: valid payload passes, alias payload fails
     ok, reason = validate_payload(envelope("hello", 1, {
         "firmware_version": "?",
-        "protocol_versions_supported": ["1.1.0"],
+        "protocol_versions_supported": ["1.2.0"],
         "boot_id": BOOT_ID,
         "station_count": 16,
-        "channel_count": 64,
+        "channel_count": 34,
     }))
     assert ok, f"valid hello payload should pass: {reason}"
 
@@ -808,6 +816,16 @@ def test_hello_accepts_revised_34_channel_announcement():
     ok, reason = validate_payload(envelope("hello", 2, payload))
     assert not ok
     assert reason == "invalid_value"
+
+
+def test_legacy_111_channel_announcement_remains_accepted():
+    """The transition server still accepts the last 64-channel contract."""
+    payload = minimal_payload("hello")
+    payload["channel_count"] = 64
+    message = envelope("hello", 1, payload)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
 
 
 def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
@@ -1062,7 +1080,7 @@ def test_pc_envelope_on_server_replies():
 def test_validate_pc_envelope_accepts_valid():
     """A well-formed PC envelope passes validation."""
     msg = {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "ack",
         "pc_id": "pc-01",
         "pc_seq": 0,
@@ -1077,7 +1095,7 @@ def test_validate_pc_envelope_accepts_valid():
 def test_validate_pc_envelope_rejects_invalid():
     """Missing fields, wrong types and invalid values are rejected."""
     base = {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "ack",
         "pc_id": "pc-01",
         "pc_seq": 0,
