@@ -92,7 +92,7 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
         "faulted_channel_count": 1 if faulted else 0,
         "fault_transition_count": None,
         "valid_samples_pressure_both_nozzles": None,
-        "valid_samples_temperature_both_sides": None,
+        "valid_samples_temperature_both_nozzles": None,
     }
 
 
