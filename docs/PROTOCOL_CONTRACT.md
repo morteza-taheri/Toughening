@@ -250,38 +250,42 @@ The per-nozzle object contains **pressure only**. Temperature is not duplicated 
 
 One record per completed cycle. Aggregation principle: **one counter value per cycle, never one record per sample** (§7.3).
 
-**Per-nozzle fields** (each nozzle reports independently; 2 nozzles per station):
-
-`valid_samples_temperature` and `temp_conversion_configured` are **different kinds of value and must not be conflated.** `valid_samples_temperature` is a **three-state counter** — `NULL` (conversion unconfigured, not measured), `0` (measured, none valid), or `n ≥ 1`. `temp_conversion_configured` is a **two-state boolean** — `false` (unconfigured) or `true` (configured). Per §6.3, collapsing `NULL` and `0` is prohibited: *"not measured"* and *"measured as zero"* are different facts.
+**Per-nozzle pressure fields** (two pressure channels per station):
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `nozzle_id` | integer | Yes | Nozzle index within the station. *(PROPOSED: `1` or `2`)* |
-| `valid_samples_pressure` | integer or null | Yes | Count of acquisition passes in which that nozzle's pressure was valid. The general "NULL, not 0" rule is stated at spec §6.5. Whether NULL applies specifically when pressure conversion is unconfigured is **OPEN** — DR-27 explicitly leaves this undecided. *(spec-derived, §6.1, §6.5; NULL-when-unconfigured is OPEN — DR-27)* |
-| `valid_samples_temperature` | integer or null | Yes | **Three-state:** `null` = conversion unconfigured; `0` = measured, none valid; `n≥1` = one or more valid. Collapsing `null` and `0` is **prohibited**. *(spec-derived, §6.3, D-D12)* For pressure, the equivalent NULL-when-unconfigured question is **OPEN** — see the `valid_samples_pressure` row. |
-| `temp_conversion_configured` | boolean | Yes | True when this channel's calibration is configured and valid. Per D-D12: `false` when unconfigured; `true` when configured (whether or not any sample was valid). *(spec-derived, D-D12)* |
-| `pressure_avg`, `pressure_min`, `pressure_max` | number or null | Yes | Over **valid** samples only; `null` when none exist; never `0`. *(spec-derived, §6.3)* |
-| `temperature_avg`, `temperature_min`, `temperature_max` | number or null | Yes | Over **valid** samples only; `null` when none exist; never `0`. *(spec-derived, §6.3)* |
+| `nozzle_id` | integer | Yes | `1` = upper nozzle; `2` = lower nozzle. |
+| `valid_samples_pressure` | integer | Yes | Non-negative count of valid pressure samples; never `NULL` (DR-44). |
+| `pressure_avg`, `pressure_min`, `pressure_max` | number or null | Yes | Statistics over valid pressure samples only; `null` when none exist. |
+
+**Shared temperature fields** (one pair of sensor statistics per station cycle, representing the line-wide sensors):
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `shared_temperatures` | object | Yes | Contains exactly `upper` (channel 33) and `lower` (channel 34). |
+| `shared_temperatures.*.valid_samples_temperature` | integer or null | Yes | Three-state counter: `null` = conversion unconfigured; `0` = configured, no valid samples; `n ≥ 1` = valid samples. D-D12. |
+| `shared_temperatures.*.temp_conversion_configured` | boolean | Yes | `false` if that shared sensor calibration is unconfigured/invalid; `true` when configured and valid. |
+| `shared_temperatures.*.temperature_avg`, `temperature_min`, `temperature_max` | number or null | Yes | Statistics over valid samples only; `null` when none exist. |
+
+The D-D12 `NULL` versus numeric-zero distinction applies independently to upper and lower shared temperature channels. Temperature calibration flags and aggregates do **not** belong to the per-nozzle pressure entries.
 
 **Cycle-level fields:**
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `station_id` | integer | Yes | Station 1–16 that owns this cycle. *(spec-derived, §9.7)* |
-| `cycle_start_ms` | integer or null | Yes | Canonical cycle-start name (**DR-02**). *(spec-derived)* |
-| `start_time_valid` | integer | Yes | Validity flag for `cycle_start_ms`. **No start-side NULL invariant exists** — that question is **OPEN** (§11.6). *(spec-derived)* |
-| `cycle_end_ms` | integer or null | Yes | `null` when the cycle did not end normally. *(spec-derived, §9.5)* |
-| `end_time_valid` | integer | Yes | Symmetric end-side invariant: **`end_time_valid = 0` ⇔ `cycle_end_ms IS NULL`**. *(spec-derived, §11.6)* |
-| `duration_ms` | integer or null | Yes | `null` when not derivable. *(spec-derived, §9.4)* |
-| `duration_basis` | string or null | Yes | Only `'null'`, `'calendar'`, `'uptime_same_boot'` (**DR-03**). Bidirectional invariant **DR-03b**: `duration_ms IS NULL ⇔ duration_basis = 'null'`. No other value may appear. *(spec-derived)* |
-| `faulted_channel_count` | integer | Yes | Cumulative count of distinct channels with ≥1 `out_of_range` condition in the cycle; reset at cycle start. **DR-07-C2.** *(spec-derived)* |
-| `fault_transition_count` | null | Yes | **`null` in this draft, always.** **DR-07-C3 is OPEN**; §7.4 forbids implementing it and requires `null`, because `0` would assert a measurement claim never made. *(spec-derived, DR-07-C3)* |
-| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Count of acquisition passes in which **both** nozzles' pressure was valid **in the same pass**. Counted **directly from same-pass validity**, never derived as `min()` of the per-nozzle totals — a `min()` is a proxy, not a measurement. `null` in this draft. *(spec-derived, §6.4; OPEN — HW-02, HW-03)* |
-| `valid_samples_temperature_both_nozzles` | integer or null | Yes | Same, for temperature. `null` in this draft. *(spec-derived, §6.4; OPEN — HW-02, HW-03)* |
+| `station_id` | integer | Yes | Station 1–16 that owns this cycle. |
+| `cycle_start_ms` | integer or null | Yes | Canonical cycle-start name (DR-02). |
+| `start_time_valid` | integer | Yes | Validity flag for `cycle_start_ms`. |
+| `cycle_end_ms` | integer or null | Yes | `null` when the cycle did not end normally. |
+| `end_time_valid` | integer | Yes | `0` or `1`; `end_time_valid = 0` ⇔ `cycle_end_ms IS NULL`. |
+| `duration_ms` | integer or null | Yes | `null` when not derivable. |
+| `duration_basis` | string or null | Yes | Only `'null'`, `'calendar'`, `'uptime_same_boot'` (DR-03); bidirectional invariant DR-03b. |
+| `faulted_channel_count` | integer | Yes | Cumulative count of distinct active logical channels (of 34) with at least one `out_of_range` condition during the cycle (DR-07-C2). |
+| `fault_transition_count` | null | Yes | `null` in this contract until PCC-41 and Q17 are resolved. |
+| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Same-pass count for both nozzle-pressure channels of this station; `null` while the sequential acquisition model cannot support the claim. |
+| `valid_samples_temperature_both_nozzles` | integer or null | Yes | If computed, means same-pass validity of both shared temperature sides (upper and lower); `null` in this contract. |
 
 **`record_id` is the cycle's stable identifier.** It is assigned once when the cycle record is created and is the deduplication key on replay (§12.2).
-
-**Station simultaneity is unresolved.** HW-02 and HW-03 remain **OPEN**, so the two `*_both_nozzles` counters stay `null` and no simultaneity claim may be made.
 
 ```json
 {
@@ -301,28 +305,34 @@ One record per completed cycle. Aggregation principle: **one counter value per c
       {
         "nozzle_id": 1,
         "valid_samples_pressure": 0,
-        "valid_samples_temperature": null,
-        "temp_conversion_configured": false,
         "pressure_avg": null,
         "pressure_min": null,
-        "pressure_max": null,
-        "temperature_avg": null,
-        "temperature_min": null,
-        "temperature_max": null
+        "pressure_max": null
       },
       {
         "nozzle_id": 2,
         "valid_samples_pressure": 0,
-        "valid_samples_temperature": null,
-        "temp_conversion_configured": false,
         "pressure_avg": null,
         "pressure_min": null,
-        "pressure_max": null,
+        "pressure_max": null
+      }
+    ],
+    "shared_temperatures": {
+      "upper": {
+        "valid_samples_temperature": null,
+        "temp_conversion_configured": false,
+        "temperature_avg": null,
+        "temperature_min": null,
+        "temperature_max": null
+      },
+      "lower": {
+        "valid_samples_temperature": null,
+        "temp_conversion_configured": false,
         "temperature_avg": null,
         "temperature_min": null,
         "temperature_max": null
       }
-    ],
+    },
     "cycle_start_ms": 0,
     "start_time_valid": 1,
     "cycle_end_ms": 0,
@@ -337,10 +347,7 @@ One record per completed cycle. Aggregation principle: **one counter value per c
 }
 ```
 
-**Note:** the example above shows `valid_samples_pressure: 0` alongside `temp_conversion_configured: false` for illustration only. Whether `valid_samples_pressure` becomes `null` when pressure conversion is unconfigured is **OPEN — DR-27**. The `0` shown is **not** an assertion of that answer.
-
----
-
+**Pressure counter invariant:** `valid_samples_pressure` is a non-negative integer and never `NULL` (DR-44). **Temperature counter invariant:** for each shared side, `NULL` means unconfigured and `0` means configured but no valid sample (D-D12).
 
 ### 3.6 `alarm_event` — ESP32 → PC, durable
 
