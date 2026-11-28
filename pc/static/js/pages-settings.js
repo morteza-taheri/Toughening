@@ -69,12 +69,17 @@ const PANES = {
       group(null,
         row(t("set.fontSize"), null, h("div", { class: "slider-wrap" }, h("span", { class: "a-small" }, "A"), size, h("span", { class: "a-big" }, "A"), sizeVal)),
         row(t("set.digits"), null, seg("digits", [["fa", t("set.digits.fa")], ["latin", t("set.digits.latin")]]))),
-      group(t("set.preview"), h("div", { class: "type-preview" },
-        h("p", { class: "eyebrow" }, t("detail.live")),
-        h("h2", {}, `${stationName(7)}`),
-        h("div", { class: "tp-values" },
-          h("div", {}, h("span", {}, t("pressure")), h("b", {}, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US", { minimumFractionDigits: 2 }).format(1.24), h("small", {}, ` ${prefs.pUnit}`))),
-          h("div", {}, h("span", {}, t("temperature.upper")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(63), h("small", {}, ` ${prefs.tUnit}`)))))),
+      group(t("set.preview"),
+        h("div", { class: "type-preview" },
+          h("p", { class: "eyebrow" }, t("detail.live")),
+          h("h2", {}, `${stationName(7)}`),
+          h("div", { class: "tp-values" },
+            h("div", {}, h("span", {}, t("pressure")), h("b", {}, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US", { minimumFractionDigits: 2 }).format(1.24), h("small", {}, ` ${prefs.pUnit}`))),
+            h("div", {}, h("span", {}, t("temperature.upper")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(63), h("small", {}, ` ${prefs.tUnit}`))),
+            h("div", {}, h("span", {}, t("temperature.lower")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(61), h("small", {}, ` ${prefs.tUnit}`))
+          )
+        )
+      ),
     ];
   },
   locale() {
