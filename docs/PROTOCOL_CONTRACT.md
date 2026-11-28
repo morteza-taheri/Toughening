@@ -15,7 +15,7 @@
 | Date | 2026-11-28 |
 | Companion | `docs/PROJECT_SPECIFICATION.md` v0.9.0 |
 | Supersedes | v1.1.1 (2026-10-06, Decision Round E: PC envelope defined). v1.2.0 amends the v1.1.1 sensor payload topology under DR-51 while retaining the PC envelope and message catalogue. Earlier: v1.1.0 (DR-34 reset messages and alarm/warning states), v1.0.0 (2026-10-05, final approval), and v0.2.4 and earlier (withdrawn drafts). |
-| Implementation status | **PC skeleton and simulator exist (`pc/`); firmware skeleton exists and compiles (`firmware/`). No SQLite, no flashing, no hardware interaction.** |
+| Implementation status | **The PC server persists records in SQLite and the PC/firmware code contains the v1.2.0 payload structure. Real ADC/MUX acquisition and physical sensor wiring are not implemented or verified by this contract.** |
 
 ---
 
@@ -959,7 +959,7 @@ These rules restate the specification. They are **not** changed by this draft.
 |---|---|---|
 | Unknown **major** version | A message with an unknown major `protocol_version` is rejected with a logged `nack` and **causes no state change**. | §12.1 — **established** |
 | Unknown **minor** version | Exact handling is not decided. | **OPEN** |
-| Version value | The concrete `protocol_version` string to adopt is not decided. | **OPEN** |
+| Version value | Current contract version is `1.2.0` (DR-51). | **RESOLVED** |
 | Type and value validation | Reject **empty**, **non-numeric**, `NaN`, **`Infinity`**, wrong type, out-of-range values and invalid ordering. | §15.3 — **established** |
 | Calibration points | Points must be finite with distinct, ascending voltages in **ADC-input volts (0–5 V)**. | DR-27, DR-30 — **established** |
 | Division safety | Invalid settings must never cause a divide-by-zero or an invalid output. | §15.3 — **established** |
@@ -1056,7 +1056,7 @@ These rules restate the specification. They are **not** changed by this draft.
 | 21 | Transport address plan and DHCP behaviour. | **OPEN — D-B2** |
 | 22 | Windows network, firewall and adapter configuration. | **OPEN — D-B3** |
 | 23 | `config_result` rejection-reason vocabulary. | **OPEN** |
-| 24 | **Envelope fields applicable to a PC-originated message** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`). The PC has no `boot_id` and no device-local sequence, so those envelope fields do not apply; correlation uses `pc_id` + `pc_seq`. | **RESOLVED in Contract v1.1.1 (Decision Round E). The PC envelope is defined in §3.1 and shown in §3.17, §3.18, §3.19. Applies to time_sync, config_set, ack, nack, reset_command.** |
+| 24 | **Envelope fields applicable to a PC-originated message** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`). The PC has no `boot_id` and no device-local sequence, so those envelope fields do not apply; correlation uses `pc_id` + `pc_seq`. | **RESOLVED in Contract v1.1.1 (Decision Round E) and retained unchanged in v1.2.0. The PC envelope is defined in §3.1 and shown in §3.17, §3.18, §3.19.** |
 | 25 | Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressure conversion is unconfigured. DR-27 leaves this **OPEN**. | **OPEN — DR-27** |
 
 ---
