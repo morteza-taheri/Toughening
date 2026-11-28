@@ -803,9 +803,9 @@ The document previously used several names for the same concepts. The canonical 
 | `reset_command` | PC → ESP32 | **No** — non-durable, no `ack`; `reset_command` targets `"alarm"`, `"warning"` or `"all"` |
 | `reset_result` | ESP32 → PC | **No** — non-durable; carries `accepted` and the post-reset state |
 
-Messages carry a protocol version, a message type and (for durable records) a unique `record_id`. PC-originated messages carry the PC envelope defined in `docs/PROTOCOL_CONTRACT.md` v1.1.1 §3.1 (`pc_id`, `pc_seq`, `ts_sent_ms`, `ts_sent_valid`); they carry no `boot_id`, `device_id`, `seq`, `message_id` or `record_id`.
+Messages carry a protocol version, a message type and (for durable records) a unique `record_id`. PC-originated messages carry the PC envelope defined in `docs/PROTOCOL_CONTRACT.md` v1.2.0 §3.1 (`pc_id`, `pc_seq`, `ts_sent_ms`, `ts_sent_valid`); they carry no `boot_id`, `device_id`, `seq`, `message_id` or `record_id`.
 
-**Approval status (P1 / AUD-13).** The message contract is **APPROVED (final, 2026-10-05)** as `docs/PROTOCOL_CONTRACT.md` **v1.1.1** (revised from v1.1.0 in Decision Round E, **PC envelope defined**). The two reset messages and the `live_state` `alarm_state` / `warning_state` fields are defined in the contract, not in this table; this specification lists them here for traceability only. It remains revisable by an explicit decision round. It was exercised from both sides in Phase 2A (commit `b30e74f`): the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it.
+**Approval status (P1 / AUD-13).** The message contract was **APPROVED (final, 2026-10-05)** and is **currently amended as v1.2.0 under DR-51** as `docs/PROTOCOL_CONTRACT.md` **v1.2.0** (amended under DR-51; preserves the PC envelope defined in v1.1.1). The two reset messages and the `live_state` `alarm_state` / `warning_state` fields are defined in the contract, not in this table; this specification lists them here for traceability only. It remains revisable by an explicit decision round. It was exercised from both sides in Phase 2A (commit `b30e74f`): the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it.
 
 ### 12.2 Acknowledgement and deduplication (established requirement)
 
@@ -1272,7 +1272,7 @@ Each entry records a consequential change that this revision deliberately **does
 | PCC-37 | §12.4 / §12.5 | Residual stale D-D10 references: the §12.5 heading and the L2 progression sentence said D-D10 "OPEN"; it is **direction approved (DR-25.8)**. §12.4 listed D-C5 as a dependency of the exhaustion policy; D-C5 is **APPROVED (DR-25.5)** and is orthogonal to exhaustion. | **APPLIED (0.7.1)** |
 | PCC-38 | §17.1 / §18 AMB rows | Residual stale references: §17.1 PER-02 listed D-C5 as a dependency (now APPROVED); §18 AMB-08 "Alarm and fault policy unresolved" is **closed by DR-25.1…DR-25.5**; §18 AMB-14 now records direction APPROVED with sizes/thresholds still undefined. | **APPLIED (0.7.1)** |
 | PCC-39 | contract §3 (system events) / §10.2 | **DR-41 mitigation:** `i2c_fault` must be added as a system-event type in `docs/PROTOCOL_CONTRACT.md`, and channels affected by an I2C fault must be reported as invalid, never valid. Contract v1.2.0 does not define `i2c_fault`. | **PROPOSED — NOT APPLIED** |
-| PCC-40 | §6.2 / §14.3 / contract `cycle_summary` | **DR-44:** `valid_samples_pressure` is always a non-negative integer, never `NULL`. No `pressure_conversion_configured` flag is added. Contract v1.1.1 §3.5 wording that left NULL-when-unconfigured OPEN for pressure must be updated to state this explicitly. | **PROPOSED — NOT APPLIED** |
+| PCC-40 | §6.2 / §14.3 / contract `cycle_summary` | **DR-44:** `valid_samples_pressure` is always a non-negative integer, never `NULL`. No `pressure_conversion_configured` flag is added. Contract v1.2.0 §3.5 must retain the DR-44 non-negative integer rule for pressure counters must be updated to state this explicitly. | **PROPOSED — NOT APPLIED** |
 | PCC-41 | §7.4 / §14.3 / contract `cycle_summary` | **DR-45:** `fault_transition_count` becomes a computed value (`NULL` only when not computable); protocol v1.2.0 carries `NULL`. The aggregation grain (Q17) must be decided first. | **PROPOSED — NOT APPLIED** |
 | PCC-42 | §15 / contract `config_set` | **DR-42 / DR-43:** polarity settings (one global setting for the 16 station inputs, plus the alarm output and the reset input) and the "copy calibration to selected channels" operation (validated after copying) in `config_set` and the settings page. | **PROPOSED — NOT APPLIED** |
 | PCC-43 | §16 / §15 / contract system events | **DR-46:** a low-free-disk-space warning (system event and dashboard indicator); threshold value OPEN (Q18). | **PROPOSED — NOT APPLIED** |
@@ -1299,7 +1299,7 @@ Each entry records a consequential change that this revision deliberately **does
 | Q12 | Backup destination, schedule, retention | **D-D4 — RESOLVED (DR-18); run-time default still OPEN** |
 | Q13 | GUI language (English / English + Persian) | **D-D5 — RESOLVED (DR-19)** |
 | Q14 | Board / module confirmation | **D-A8 — RESOLVED (DR-13)**; flash/chip/ADC still to verify in Phase 2B |
-| Q15 | **Explicit approval of `docs/PROTOCOL_CONTRACT.md`** — required before Phase 2A | **RESOLVED** — contract approved (final, 2026-10-05; revised v1.1.1 on 2026-10-06) (§12.1, §21) |
+| Q15 | **Explicit approval of `docs/PROTOCOL_CONTRACT.md`** — required before Phase 2A | **RESOLVED** — contract approved (final, 2026-10-05; revised v1.1.1 on 2026-10-06 and amended to v1.2.0 on 2026-11-28) (§12.1, §21) |
 | Q16 | **Explicit statement that Phase 2A is authorized** | **RESOLVED by execution** — Phase 2A was implemented (commit `b30e74f`); the explicit authorization statement is **not recorded in this document** — **to be confirmed by the user** (§21) |
 | Q17 | `fault_transition_count` aggregation grain — per channel, per station, or both? (DR-45 states the count of entries of a channel but not the grain) | **DR-45 — grain OPEN** |
 | Q18 | Free-disk-space threshold for the retention warning | **DR-46 — value OPEN** |
@@ -1362,7 +1362,7 @@ Each entry records a consequential change that this revision deliberately **does
 | DR-07 | D-D13 fault-counter model | **PARTIALLY RESOLVED** — DR-07-C1 and DR-07-C2 APPROVED |
 | DR-07-C1 | `invalid_channel_count_now` semantics | **APPROVED** (section 7.1a) — instantaneous, live-only, non-durable, counts channels |
 | DR-07-C2 | `faulted_channel_count` counting model | **APPROVED** (section 7.1a) — cumulative distinct-channel; interrupted/reboot persistence **OPEN (D-D2)** |
-| DR-07-C3 | `fault_transition_count` | **RESOLVED (DR-45, 2026-10-08)** — number of entries of a channel into `out_of_range` during one station cycle; the value stays `NULL` in contract v1.1.1 until **PCC-41** is applied; grain **OPEN (Q17)** |
+| DR-07-C3 | `fault_transition_count` | **RESOLVED (DR-45, 2026-10-08)** — number of entries of a channel into `out_of_range` during one station cycle; the value stays `NULL` in protocol v1.2.0 until **PCC-41** is applied; grain **OPEN (Q17)** |
 | DR-08 | Temperature-conversion configuration ownership / grain (Q1–Q3) | **SUPERSEDED (0.6.0) by DR-27** — Q1–Q3 re-decided as per-channel (section 6.6) |
 | DR-12 | Fault counting during activation stabilisation | **RESOLVED (DR-25.6, 2026-10-05)** — samples during activation stabilisation are **not** counted in fault counters; §9.2 rule preserved and not extended |
 | CS-01 | Clock-step duration policy | **APPROVED (Policy B)** (section 9.4) — same-boot uptime fallback; **D-D7 remains OPEN** |
@@ -1492,7 +1492,7 @@ Each entry records a consequential change that this revision deliberately **does
 | `fault_transition_count` (DR-07-C3) | **APPROVED (DR-45)**; value `NULL` until **PCC-41**; grain **OPEN (Q17)** (section 7.1a) |
 | Fault counting during activation stabilisation (DR-12) | **RESOLVED (DR-25.6)** — samples during activation stabilisation are **not** counted in fault counters |
 | `faulted_channel_count` interrupted-cycle / reboot persistence | **D-D2** |
-| Protocol / message contract approval | **APPROVED (final, 2026-10-05)** — `docs/PROTOCOL_CONTRACT.md` v1.1.1 (revised from v1.1.0 in Decision Round E; v1.1.0 revised from v1.0.0 in Decision Round D, **DR-34**). Implemented from both sides in Phase 2A (commit `b30e74f`, as recorded in this document before 0.7.7); the final approval is recorded in spec v0.7.3 (section 12.1, section 21) |
+| Protocol / message contract approval | **APPROVED (final, 2026-10-05)** — `docs/PROTOCOL_CONTRACT.md` v1.2.0 (v1.1.1 PC envelope retained; topology amended by DR-51). Implemented from both sides in Phase 2A (commit `b30e74f`, as recorded in this document before 0.7.7); the final approval is recorded in spec v0.7.3 (section 12.1, section 21) |
 | Any network or Windows change | **D-B1, D-B2, D-B3** |
 
 ## 21. Implementation Phases and Approval Gates
@@ -1500,11 +1500,11 @@ Each entry records a consequential change that this revision deliberately **does
 | Phase | Content | Gate to enter |
 |---|---|---|
 | **1 (this document)** | Specification baseline | **Approval of this document** |
-| **2A** | Protocol simulator, message contract, PC skeleton, hardware-independent tests | Approval of this document **+ D-B4 (MET, 0.6.0)** **+ `PROTOCOL_CONTRACT.md` v1.1.1 APPROVED (final, 2026-10-05)** **+ explicit user statement that Phase 2A is authorized** |
+| **2A** | Protocol simulator, message contract, PC skeleton, hardware-independent tests | Approval of this document **+ D-B4 (MET, 0.6.0)** **+ `PROTOCOL_CONTRACT.md` v1.2.0 APPROVED (amended 2026-11-28 under DR-51)** **+ explicit user statement that Phase 2A is authorized** |
 | **2B** | Firmware skeleton and compile test | **D-A8 — MET (DR-13)** **+ explicit user statement that Phase 2B is authorized** |
 | **2D-1** | Phase 2D-1 implementation changes (13 changes from docs/archive/CHANGES_REPORT_2026-10-10.md): Firmware PBKDF2 20k on ESP32 (DR-65, does NOT amend DR-50.2); dev flag/env (DR-66); WS client rework (DR-67); admin redesign capability areas (DR-68); backup config UI pending (DR-69); single DB path (DR-70); backup interval 24h (DR-71); ESP32→ریزکنترل‌گر (DR-72); /api/device/status (DR-73) | **COMPLETE (2026-10-10, commit `37b0610`)** — 24 files changed, +2880/−761. Hardware verified by the user. Phase 2D-2 (hardware ADC/MUX integration) pending. |
 | 3 | Single-channel bench bring-up; voltage and calibration validation | **D-A2, D-A3 — APPROVED (DR-31 / DR-32)** **+ hardware built** **+ explicit user statement that Phase 3 is authorized** |
-| 4 | Full 64-channel acquisition and timing budget | Phase 3 complete |
+| 4 | 34-active-channel acquisition and timing budget (within 64-path MUX/ADC capacity) | Phase 3 complete |
 | 5 | Cycle statistics, alarm engine, journal / ACK / overflow end-to-end | **D-C1…D-C5, D-D10** |
 | 6 | Calibration — adopt an approved curve / constants | **D-A5** closed |
 | 7 | Reports, exports, backup / retention, localisation, GUI refinement | **D-D4, D-D5** |
