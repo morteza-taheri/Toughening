@@ -1,38 +1,33 @@
-# Static assets — TOUGHENING MACHINE operator GUI
+# PC operator console — static assets
 
-Local-only assets served by the PC-side FastAPI server. No CDN,
-no external resources, no Internet required.
+These local assets are served by the PC-side FastAPI application. The console is self-contained and does not use a CDN.
 
-## Files
+## Main files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Skeleton layout: header, three panels, footer. |
-| `style.css` | Styles, RTL support via CSS logical properties. |
-| `app.js` | Language/calendar toggles, i18n rendering. |
-| `i18n/en.json` | English strings. |
-| `i18n/fa.json` | Persian strings. |
-| `README.md` | This file. |
+| `index.html` | RTL/LTR document shell, theme pre-paint and module entry point. |
+| `console.css` | Operator-console layout, dashboard, station cards, charts and responsive styling. |
+| `js/app.js` | Application bootstrap and page routing. |
+| `js/core.js` | Preferences, formatting, localisation and shared DOM helpers. |
+| `js/store.js` | Live WebSocket state, station state and API access. |
+| `js/components.js` | Shared temperature cards, nozzle-pressure cards, charts and history panels. |
+| `js/pages-monitor.js` | Dashboard, station detail, cycle history and station CSV. |
+| `js/pages-data.js` | Events, reports, aggregate statistics and report export. |
+| `js/pages-settings.js` | Operator preferences and system information. |
+| `js/i18n.js` | Persian and English user-facing strings. |
 
-## Adding a string
+## Active measurement model
 
-1. Choose a unique key (e.g. `panel.live.newField`).
-2. Add it to **both** `i18n/en.json` and `i18n/fa.json` with the same key.
-3. In `index.html`, add `data-i18n="panel.live.newField"` to the element.
-4. Do NOT hardcode user-visible English strings in HTML.
+- Each of 16 stations has two nozzles; each nozzle reports its own pressure.
+- The dashboard shows two line-wide temperature values once: shared upper and shared lower.
+- The station cards show pressure only; shared temperatures are not represented as 32 per-nozzle sensors.
+- Station history receives per-nozzle pressure statistics plus a separate `shared_temperatures.upper/lower` pair.
+- Legacy history with per-nozzle temperature aggregates remains displayable as a migration fallback.
 
-## Adding a new language
+## Editing rules
 
-1. Create `i18n/<lang>.json` (e.g. `i18n/ar.json`).
-2. Copy all keys from `en.json`.
-3. Translate values.
-4. Update `app.js` language detection if the new language code
-   needs special handling.
-
-## Rules
-
-- No inline `<script>` or `<style>`.
-- No web fonts.
-- No JS frameworks.
-- No CDN references.
-- All user-visible text comes from i18n JSON.
+- Keep all user-facing labels in `js/i18n.js` and add both Persian and English strings.
+- Keep the layout responsive and compatible with RTL and LTR.
+- Do not add external fonts, CDNs, remote scripts or frameworks.
+- Do not reintroduce per-nozzle temperature fields into the current v1.2.0 live data model.
