@@ -30,7 +30,7 @@ In another terminal, with the server running:
 
     pc\venv\Scripts\python.exe pc\simulator.py
 
-Sends the 12 ESP32-originated message types with ~1 s between each.
+Sends the ESP32-originated protocol sample messages with ~1 s between each.
 It plays the ESP32 role and skips the 4 PC-originated types.
 
 ## Run the tests
@@ -57,14 +57,14 @@ The test suite is run with the command above; check the current run output rathe
 | `tests/__init__.py` | Empty; makes test discovery predictable on Windows. |
 | `venv/` | Virtual environment. Git-ignored, never committed. |
 
-## Phase 2A gaps resolved in contract v1.1.0
+## Historical Phase 2A gap notes
 
 * **Gap 3** — `request_id` on `config_set`, echoed by `config_result` (optional).
 * **Gap 4** — D-C4 wording: hysteresis/debounce configurable; no numeric values.
 * **Gap 5** — `live_state` required field set fixed; packing still OPEN.
 * **Gap 6** — `record_seq` separate from `seq`; `record_id` ≠ `message_id`.
 * **Gap 7** — batch answered by one `ack` with `acked_record_ids`.
-* **Gap 8** — **NOT resolved.** NULL-vs-0 for `valid_samples_pressure` stays OPEN (DR-27).
+* **Gap 8** — Resolved by DR-44 and carried into contract v1.2.0: `valid_samples_pressure` is a non-negative integer and never `NULL`; no `pressure_conversion_configured` flag is added.
 
 ## Phase 2C Stage 1 additions
 
