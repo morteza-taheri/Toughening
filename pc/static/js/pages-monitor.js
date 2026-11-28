@@ -1,7 +1,7 @@
 // Dashboard and Station pages.
 import { prefs, t, h, num, int, pad2, fmtTime, fmtDateTime, fmtDuration, ago, stationName, esc, download } from "./core.js";
 import { icon } from "./icons.js";
-import { api, live, onLive, isStale, linkState, stationLive, stationState, hasSharedTemperatureSensors, STATION_IDS } from "./store.js";
+import { api, live, onLive, isStale, linkState, stationLive, stationState, STATION_IDS } from "./store.js";
 import { sparkline } from "./chart.js";
 import { historyPanel, liveDetail, sharedTemperaturePanel, makeRange, resolveRange, statePill, cssVar } from "./components.js";
 
@@ -36,10 +36,7 @@ function cardHTML(id, ov) {
   const row = n => {
     const z = nz(n);
     const pressure = `<span class="sc-p">${num(z?.converted_pressure, 2)}<small>${esc(prefs.pUnit)}</small></span>`;
-    if (hasSharedTemperatureSensors()) {
-      return `<div class="sc-row pressure-only${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}</div>`;
-    }
-    return `<div class="sc-row${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}<span class="sc-t">${num(z?.converted_temperature, 0)}<small>${esc(prefs.tUnit)}</small></span></div>`;
+    return `<div class="sc-row pressure-only${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}</div>`;
   };
   const spark = prefs.spark ? `<div class="sc-spark">${sparkline((ov?.spark || []).map(x => x.p), { color: cssVar("--accent") })}</div>` : "";
   return `<button class="station-card st-${st}${id === selected ? " selected" : ""}" data-id="${id}" aria-pressed="${id === selected}">
