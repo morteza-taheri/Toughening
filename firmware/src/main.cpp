@@ -85,10 +85,10 @@ static const uint32_t DEV_PASSWORD_PRINT_MS = 60000UL;
 #define TM_PBKDF2_ITERATIONS 20000UL
 #endif
 
-// Firmware and protocol identifiers from PROTOCOL_CONTRACT.md v1.1.1.
-static const char *FIRMWARE_VERSION = "0.2.1";
-static const char *WEB_UI_VERSION = "0.2.1";
-static const char *PROTOCOL_VERSION = "1.1.1";
+// Firmware and protocol identifiers for the shared-temperature channel model.
+static const char *FIRMWARE_VERSION = "0.3.0";
+static const char *WEB_UI_VERSION = "0.3.0";
+static const char *PROTOCOL_VERSION = "1.2.0";
 static const char *DEVICE_ID = "esp32-01";
 static const char *BUILD_DATE = __DATE__ " " __TIME__;
 
@@ -121,7 +121,11 @@ static const char *NVS_PBKDF2_ITER = "web_iter";
 static const char *NVS_CAL_VERSION = "cal_ver";
 static const char *NVS_DEV_PASSWORD = "dev_pw";
 static const uint8_t STATION_COUNT = 16;
-static const uint8_t CHANNEL_COUNT = 64;
+static const uint8_t NOZZLES_PER_STATION = 2;
+static const uint8_t PRESSURE_CHANNEL_COUNT = STATION_COUNT * NOZZLES_PER_STATION;
+static const uint8_t SHARED_TEMPERATURE_CHANNEL_COUNT = 2;
+static const uint8_t CHANNEL_COUNT = PRESSURE_CHANNEL_COUNT + SHARED_TEMPERATURE_CHANNEL_COUNT;
+static const uint8_t LEGACY_CHANNEL_COUNT = 64;
 static const uint8_t MAX_SESSIONS = 4;
 static const uint8_t MAX_BROWSER_CLIENTS = 4;
 
@@ -298,10 +302,26 @@ static bool constantTimeEquals(const String &left, const String &right) {
     return difference == 0;
 }
 
-// Return the DR-58 channel identifier for a station, nozzle, and quantity.
-[[maybe_unused]] static uint8_t channelId(uint8_t stationId, uint8_t nozzleId, bool pressure) {
-    return static_cast<uint8_t>((stationId - 1) * 4 + (nozzleId - 1) * 2
-                                + (pressure ? 1 : 2));
+// Logical channel map for the revised 34-input topology:
+//   1..32  = pressure, station-major, upper nozzle then lower nozzle
+//   33     = one shared upper-nozzle temperature sensor
+//   34     = one shared lower-nozzle temperature sensor
+static uint8_t pressureChannelId(uint8_t stationId, uint8_t nozzleId) {
+    if (stationId < 1 || stationId > STATION_COUNT
+        || nozzleId < 1 || nozzleId > NOZZLES_PER_STATION) {
+        return 0;
+    }
+    return static_cast<uint8_t>((stationId - 1) * NOZZLES_PER_STATION + nozzleId);
+}
+
+static uint8_t sharedTemperatureChannelId(bool upper) {
+    return static_cast<uint8_t>(PRESSURE_CHANNEL_COUNT + (upper ? 1 : 2));
+}
+
+// Previous 64-channel calibration layout: P1,T1,P2,T2 for every station.
+// Used only to migrate the 32 pressure calibrations out of legacy NVS.
+static uint8_t legacyPressureChannelId(uint8_t stationId, uint8_t nozzleId) {
+    return static_cast<uint8_t>((stationId - 1) * 4 + (nozzleId - 1) * 2 + 1);
 }
 
 // Create an unconfigured calibration record with the default 0..5 V window.
@@ -670,7 +690,10 @@ static bool settingsLoad() {
                 String key = String("stname_") + String(station + 1);
                 settings.stationNames[station] = preferences.getString(key.c_str(), "");
             }
-            // Only accept the calibration blob when its layout matches.
+            // Load the current 34-channel calibration layout, or migrate the
+            // previous 64-channel layout without losing per-nozzle pressure
+            // calibration. Old per-nozzle temperature calibrations are not
+            // copied: the two shared sensors require their own calibration.
             size_t blobLength = preferences.getBytesLength("cal_blob");
             uint16_t blobVersion = preferences.getUShort(
                 NVS_CAL_VERSION, static_cast<uint16_t>(sizeof(CalibrationChannel)));
@@ -678,6 +701,31 @@ static bool settingsLoad() {
                 && blobVersion == sizeof(CalibrationChannel)) {
                 preferences.getBytes("cal_blob", settings.calibration,
                                      sizeof(settings.calibration));
+            } else if (blobLength == sizeof(CalibrationChannel) * LEGACY_CHANNEL_COUNT
+                       && blobVersion == sizeof(CalibrationChannel)) {
+                CalibrationChannel legacyCalibration[LEGACY_CHANNEL_COUNT] = {};
+                size_t loaded = preferences.getBytes(
+                    "cal_blob", legacyCalibration, sizeof(legacyCalibration));
+                if (loaded == sizeof(legacyCalibration)) {
+                    for (uint8_t station = 1; station <= STATION_COUNT; ++station) {
+                        for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
+                            uint8_t oldId = legacyPressureChannelId(station, nozzle);
+                            uint8_t newId = pressureChannelId(station, nozzle);
+                            settings.calibration[newId - 1] = legacyCalibration[oldId - 1];
+                        }
+                    }
+                    size_t written = preferences.putBytes(
+                        "cal_blob", settings.calibration, sizeof(settings.calibration));
+                    preferences.putUShort(
+                        NVS_CAL_VERSION, static_cast<uint16_t>(sizeof(CalibrationChannel)));
+                    if (written == sizeof(settings.calibration)) {
+                        logInfo("nvs", "migrated 32 pressure calibrations; shared temperatures need calibration");
+                    } else {
+                        logInfo("nvs", "calibration migration save failed; defaults retained");
+                    }
+                } else {
+                    logInfo("nvs", "legacy calibration blob read failed; defaults retained");
+                }
             } else if (blobLength > 0) {
                 logInfo("nvs", "calibration blob layout mismatch, reset to unconfigured");
             }
@@ -1061,18 +1109,28 @@ static void addPublicSettings(JsonObject document) {
     polarity["stations_global"] = settings.stationPolarity;
     polarity["alarm_output"] = settings.alarmPolarity;
     polarity["reset_input"] = settings.resetPolarity;
-    JsonArray channels = document["calibration"]["channels"].to<JsonArray>();
+    JsonObject calibrationRoot = document["calibration"].to<JsonObject>();
+    calibrationRoot["channel_count"] = CHANNEL_COUNT;
+    calibrationRoot["topology"] = "32_pressure_2_shared_temperature";
+    JsonArray channels = calibrationRoot["channels"].to<JsonArray>();
     for (uint8_t number = 1; number <= CHANNEL_COUNT; ++number) {
         uint8_t zero = number - 1;
-        uint8_t station = zero / 4 + 1;
-        uint8_t nozzle = (zero % 4) / 2 + 1;
-        bool pressure = zero % 2 == 0;
+        bool pressure = number <= PRESSURE_CHANNEL_COUNT;
         CalibrationChannel &calibration = settings.calibration[zero];
         JsonObject output = channels.add<JsonObject>();
         output["channel_id"] = number;
         output["quantity"] = pressure ? "pressure" : "temperature";
-        output["station_id"] = station;
-        output["nozzle_id"] = nozzle;
+        if (pressure) {
+            uint8_t station = static_cast<uint8_t>((number - 1) / NOZZLES_PER_STATION + 1);
+            uint8_t nozzle = static_cast<uint8_t>((number - 1) % NOZZLES_PER_STATION + 1);
+            output["scope"] = "station_nozzle";
+            output["station_id"] = station;
+            output["nozzle_id"] = nozzle;
+        } else {
+            output["scope"] = "shared";
+            output["shared_side"] = number == sharedTemperatureChannelId(true)
+                ? "upper" : "lower";
+        }
         if (calibration.mode == 0) {
             output["mode"] = nullptr;
         } else if (calibration.mode == 1) {
@@ -1119,16 +1177,20 @@ static void addPlaceholderState(JsonDocument &document) {
         output["state"] = "idle";
         output["cycle_number"] = nullptr;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
-        for (uint8_t nozzle = 1; nozzle <= 2; ++nozzle) {
+        for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
             JsonObject item = nozzles.add<JsonObject>();
             item["nozzle_id"] = nozzle;
             item["raw_pressure_voltage"] = 0.0f;
-            item["raw_temperature_voltage"] = 0.0f;
             item["converted_pressure"] = nullptr;
-            item["converted_temperature"] = nullptr;
             item["pressure_state"] = "unconfigured";
-            item["temperature_state"] = "unconfigured";
         }
+    }
+    JsonObject shared = document["shared_temperatures"].to<JsonObject>();
+    for (const char *side : {"upper", "lower"}) {
+        JsonObject sensor = shared[side].to<JsonObject>();
+        sensor["raw_temperature_voltage"] = 0.0f;
+        sensor["converted_temperature"] = nullptr;
+        sensor["channel_state"] = "unconfigured";
     }
 }
 
@@ -1166,7 +1228,7 @@ static uint32_t nextBackoff(uint32_t current) {
     return static_cast<uint32_t>(value);
 }
 
-// Fill the frozen v1.1.1 ESP32 envelope. Must run in the PC task only.
+// Fill the v1.2.0 ESP32 envelope. Must run in the PC task only.
 static JsonObject beginPcEnvelope(JsonDocument &document, const char *type) {
     document["protocol_version"] = PROTOCOL_VERSION;
     document["type"] = type;
@@ -1187,7 +1249,7 @@ static void sendPcDocument(JsonDocument &document) {
     pcWs.sendTXT(message);
 }
 
-// Send the frozen v1.1.1 hello message to the PC.
+// Send the v1.2.0 hello message to the PC.
 static void sendPcHello() {
     JsonDocument document;
     JsonObject payload = beginPcEnvelope(document, "hello");
@@ -1200,7 +1262,7 @@ static void sendPcHello() {
     logInfo("ws", "hello sent");
 }
 
-// Send the frozen v1.1.1 placeholder live_state message to the PC.
+// Send the v1.2.0 placeholder live_state message to the PC.
 static void sendPcLiveState() {
     JsonDocument document;
     JsonObject payload = beginPcEnvelope(document, "live_state");
@@ -1211,15 +1273,20 @@ static void sendPcLiveState() {
         JsonObject output = stations.add<JsonObject>();
         output["station_id"] = station;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
-        for (uint8_t nozzle = 1; nozzle <= 2; ++nozzle) {
+        for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
             JsonObject item = nozzles.add<JsonObject>();
             item["nozzle_id"] = nozzle;
             item["raw_pressure_voltage"] = 0.0f;
-            item["raw_temperature_voltage"] = 0.0f;
             item["converted_pressure"] = nullptr;
-            item["converted_temperature"] = nullptr;
             item["channel_state"] = "unconfigured";
         }
+    }
+    JsonObject shared = payload["shared_temperatures"].to<JsonObject>();
+    for (const char *side : {"upper", "lower"}) {
+        JsonObject sensor = shared[side].to<JsonObject>();
+        sensor["raw_temperature_voltage"] = 0.0f;
+        sensor["converted_temperature"] = nullptr;
+        sensor["channel_state"] = "unconfigured";
     }
     payload["invalid_channel_count_now"] = 0;
     payload["volatile_loss_counter"] = 0;
