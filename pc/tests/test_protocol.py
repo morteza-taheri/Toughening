@@ -139,7 +139,10 @@ def minimal_payload(msg_type):
     if msg_type == "cycle_summary":
         return {
             "station_id": 1,
-            "nozzles": [],
+            "nozzles": [
+                {"nozzle_id": 1, "valid_samples_pressure": 0, "pressure_avg": None, "pressure_min": None, "pressure_max": None},
+                {"nozzle_id": 2, "valid_samples_pressure": 0, "pressure_avg": None, "pressure_min": None, "pressure_max": None},
+            ],
             "shared_temperatures": {
                 "upper": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
                 "lower": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
@@ -153,7 +156,7 @@ def minimal_payload(msg_type):
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_sides": None,
+            "valid_samples_temperature_both_nozzles": None,
         }
     if msg_type == "alarm_event":
         return {
@@ -654,7 +657,7 @@ def test_tp11_deprecated_aliases_not_accepted():
          "duration_basis": "calendar",
          "faulted_channel_count": 0, "fault_transition_count": None,
          "valid_samples_pressure_both_nozzles": None,
-         "valid_samples_temperature_both_sides": None,
+         "valid_samples_temperature_both_nozzles": None,
          "time": 0},
         record_seq=900,
     )
@@ -833,12 +836,20 @@ def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
     payload = minimal_payload("live_state")
     payload["stations"] = [{
         "station_id": 1,
-        "nozzles": [{
-            "nozzle_id": 1,
-            "raw_pressure_voltage": 0,
-            "converted_pressure": None,
-            "channel_state": "unconfigured",
-        }],
+        "nozzles": [
+            {
+                "nozzle_id": 1,
+                "raw_pressure_voltage": 0,
+                "converted_pressure": None,
+                "channel_state": "unconfigured",
+            },
+            {
+                "nozzle_id": 2,
+                "raw_pressure_voltage": 0,
+                "converted_pressure": None,
+                "channel_state": "unconfigured",
+            },
+        ],
     }]
     payload["shared_temperatures"] = {
         "upper": {
@@ -874,17 +885,56 @@ def test_v120_cycle_summary_requires_shared_temperature_data():
     assert reason == "invalid_payload"
 
     nozzle_temperature = dict(payload)
-    nozzle_temperature["nozzles"] = [{
-        "nozzle_id": 1,
-        "valid_samples_pressure": 0,
-        "pressure_avg": None,
-        "pressure_min": None,
-        "pressure_max": None,
-        "temperature_avg": 52.0,
-    }]
+    nozzle_temperature["nozzles"] = [
+        {
+            "nozzle_id": 1,
+            "valid_samples_pressure": 0,
+            "pressure_avg": None,
+            "pressure_min": None,
+            "pressure_max": None,
+            "temperature_avg": 52.0,
+        },
+        {
+            "nozzle_id": 2,
+            "valid_samples_pressure": 0,
+            "pressure_avg": None,
+            "pressure_min": None,
+            "pressure_max": None,
+        },
+    ]
     ok, reason = validate_payload(envelope("cycle_summary", 27, nozzle_temperature))
     assert not ok
     assert reason == "invalid_payload"
+
+
+def test_v120_live_state_rejects_single_nozzle_station():
+    """Every station has both pressure channels in the current topology."""
+    payload = minimal_payload("live_state")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [{
+            "nozzle_id": 1,
+            "raw_pressure_voltage": 0,
+            "converted_pressure": None,
+            "channel_state": "unconfigured",
+        }],
+    }]
+    ok, reason = validate_payload(envelope("live_state", 30, payload))
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_channel_ids_stop_at_34():
+    """The current protocol rejects IDs outside the active logical channel map."""
+    payload = minimal_payload("alarm_event")
+    payload["channel_id"] = 35
+    ok, reason = validate_payload(envelope("alarm_event", 31, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+    payload["channel_id"] = 34
+    ok, reason = validate_payload(envelope("alarm_event", 32, payload))
+    assert ok, reason
 
 
 def test_v120_shared_temperature_counter_null_zero_semantics():
@@ -1143,7 +1193,7 @@ def test_pc_envelope_on_server_replies():
         "faulted_channel_count": 0,
         "fault_transition_count": None,
         "valid_samples_pressure_both_nozzles": None,
-        "valid_samples_temperature_both_sides": None,
+        "valid_samples_temperature_both_nozzles": None,
     }, record_seq=2)
     reply = roundtrip(message)
     assert reply is not None and reply["type"] == "nack"
