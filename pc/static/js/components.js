@@ -91,7 +91,8 @@ export function seriesFrom(points) {
   ];
   if (prefs.secondNozzle) {
     s.splice(1, 0, { id: "p2", label: `${t("pressure")} · ${t("nozzle")} ${pad2(2)}`, color: accent2, axis: "left", unit: prefs.pUnit, points: pickPressure(2), dashed: true });
-    s.push({ id: "t2", label: t("temperature.lower"), color: heat2, axis: "right", unit: prefs.tUnit, points: pickTemperature("lower"), dashed: true });
+  }
+  s.push({ id: "t2", label: t("temperature.lower"), color: heat2, axis: "right", unit: prefs.tUnit, points: pickTemperature("lower"), dashed: true });
   }
   return s.map(x => ({ ...x, points: x.points.filter(p => p.v !== null && p.v !== undefined) }));
 }
@@ -107,7 +108,7 @@ export function stats(series) {
  * Mounts a chart card for one station. Returns { update(stationId) , refresh() }.
  */
 export function historyPanel(host, { stationId, range, height = 340, onData, compact = false }) {
-  const state = { stationId, data: null, hidden: new Set(["p2", "t2"]), seq: 0 };
+  const state = { stationId, data: null, hidden: new Set(["p2"]), seq: 0 };
   host.innerHTML = "";
   const head = h("div", { class: "card-head" });
   const legend = h("div", { class: "legend" });
