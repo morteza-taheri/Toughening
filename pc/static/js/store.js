@@ -50,7 +50,43 @@ export function hasSharedTemperatureSensors() {
 
 export function sharedTemperatureForSide(side) {
   if (side !== "upper" && side !== "lower") return null;
-  return live.last?.shared_temperatures?.[side] || null;
+  const current = live.last?.shared_temperatures?.[side];
+  if (current && typeof current === "object") return current;
+
+  // Legacy v1.1.1 exposed one temperature reading per station/nozzle.
+  // Keep the new two-sensor UI while presenting a transparent side average
+  // until the device starts sending the v1.2.0 shared_temperatures object.
+  const nozzleId = side === "upper" ? 1 : 2;
+  const records = (Array.isArray(live.last?.stations) ? live.last.stations : [])
+    .map(station => (station.nozzles || []).find(n => Number(n.nozzle_id) === nozzleId))
+    .filter(Boolean);
+  const readings = records
+    .map(record => Number(record.converted_temperature))
+    .filter(Number.isFinite);
+  const voltages = records
+    .map(record => Number(record.raw_temperature_voltage))
+    .filter(Number.isFinite);
+  const average = values => values.length
+    ? values.reduce((sum, value) => sum + value, 0) / values.length
+    : null;
+  const channelState = records.some(record => record.channel_state === "out_of_range")
+    ? "out_of_range"
+    : readings.length
+      ? "valid"
+      : records.length && records.every(record => record.channel_state === "unconfigured")
+        ? "unconfigured" : "offline";
+
+  return {
+    channel_state: channelState,
+    converted_temperature: average(readings),
+    raw_temperature_voltage: average(voltages),
+    temperature_avg: average(readings),
+    temperature_min: readings.length ? Math.min(...readings) : null,
+    temperature_max: readings.length ? Math.max(...readings) : null,
+    legacy_fallback: true,
+    source_station_count: records.length,
+    valid_station_count: readings.length,
+  };
 }
 
 export function stationState(id) {
