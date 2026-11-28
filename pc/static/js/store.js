@@ -61,11 +61,11 @@ export function sharedTemperatureForSide(side) {
     .map(station => (station.nozzles || []).find(n => Number(n.nozzle_id) === nozzleId))
     .filter(Boolean);
   const readings = records
-    .map(record => Number(record.converted_temperature))
-    .filter(Number.isFinite);
+    .filter(record => record.converted_temperature != null && Number.isFinite(Number(record.converted_temperature)))
+    .map(record => Number(record.converted_temperature));
   const voltages = records
-    .map(record => Number(record.raw_temperature_voltage))
-    .filter(Number.isFinite);
+    .filter(record => record.raw_temperature_voltage != null && Number.isFinite(Number(record.raw_temperature_voltage)))
+    .map(record => Number(record.raw_temperature_voltage));
   const average = values => values.length
     ? values.reduce((sum, value) => sum + value, 0) / values.length
     : null;
