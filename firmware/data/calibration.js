@@ -1,4 +1,4 @@
-/* تافنینگ — ویرایشگر کالیبراسیون ۶۴ کانال (DR-27, DR-30, DR-43)
+/* تافنینگ — ویرایشگر کالیبراسیون ۳۴ کانال (DR-27, DR-30, DR-43, DR-51)
    Bulk table (filter/search) + single-channel editor + copy-to-channels.
    The UI never invents calibration values: new points start empty, and
    unconfigured channels are always shown as «پیکربندی نشده».
@@ -21,7 +21,10 @@
     valid_window: (c.valid_window || DEF_WIN).map(Number),
   });
   const stationLabel = (id) => 'ایستگاه ' + num(id) + (names[id] ? ' · ' + names[id] : '');
-  const chTitle = (c) => T.QTY[c.quantity] + ' · ' + stationLabel(c.station_id) + ' · نازل ' + T.NOZZLE[c.nozzle_id];
+  const sharedSideLabel = (side) => side === 'upper' ? 'نازل‌های بالا' : 'نازل‌های پایین';
+  const chTitle = (c) => c.quantity === 'temperature'
+    ? T.QTY.temperature + ' · سنسور مشترک ' + sharedSideLabel(c.shared_side)
+    : T.QTY.pressure + ' · ' + stationLabel(c.station_id) + ' · نازل ' + T.NOZZLE[c.nozzle_id];
   const winText = (w) => num(w[0], w[0] % 1 ? 2 : 0) + ' تا ' + num(w[1], w[1] % 1 ? 2 : 0) + ' ولت';
   const isDefWin = (w) => !w || (+w[0] === 0 && +w[1] === 5);
   const latin = (s) => String(s).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632)
@@ -29,10 +32,13 @@
 
   function liveVoltage(c) {
     if (!live || !c) return null;
+    if (c.quantity === 'temperature') {
+      const sensor = live.shared_temperatures && live.shared_temperatures[c.shared_side];
+      return sensor ? sensor.raw_temperature_voltage : null;
+    }
     const st = (live.stations || []).find((s) => s.station_id === c.station_id);
     const nz = st && (st.nozzles || []).find((n) => n.nozzle_id === c.nozzle_id);
-    if (!nz) return null;
-    return nz[c.quantity === 'pressure' ? 'raw_pressure_voltage' : 'raw_temperature_voltage'];
+    return nz ? nz.raw_pressure_voltage : null;
   }
 
   /* ---------- summary + toolbar ---------- */
@@ -45,7 +51,7 @@
       onclick: () => { filter.kind = kind; syncFilterUI(); renderTable(); },
     }, h('b', { text: num(n) }), h('span', { text: label }));
     box.append(
-      card(conf, 'پیکربندی‌شده از ' + num(chans.length), '', 'all'),
+      card(conf, 'پیکربندی‌شده از ۳۴ کانال', '', 'all'),
       card(lin, 'خطی (۲ نقطه)', '', 'all'),
       card(conf - lin, 'غیرخطی (۵ نقطه)', '', 'all'),
       card(chans.length - conf, 'پیکربندی نشده', 'un', 'unconfigured'));
@@ -75,7 +81,7 @@
     const q = latin(filter.q);
     if (!q) return true;
     if (/^\d+$/.test(q)) return c.channel_id === +q || c.station_id === +q;
-    const hay = [T.QTY[c.quantity], 'نازل ' + T.NOZZLE[c.nozzle_id], names[c.station_id] || '', c.mode ? T.MODE[c.mode] : 'پیکربندی نشده'].join(' ');
+    const hay = [T.QTY[c.quantity], c.quantity === 'temperature' ? sharedSideLabel(c.shared_side) : ('نازل ' + T.NOZZLE[c.nozzle_id]), names[c.station_id] || '', c.mode ? T.MODE[c.mode] : 'پیکربندی نشده'].join(' ');
     return q.split(/\s+/).every((t) => hay.indexOf(t) >= 0);
   }
 
@@ -89,14 +95,14 @@
     rows.forEach((c) => {
       const tr = h('tr', {
         tabindex: '0', 'aria-selected': c.channel_id === selId ? 'true' : 'false',
-        dataset: { id: String(c.channel_id), alt: String(c.station_id % 2), un: c.mode ? '0' : '1' },
+        dataset: { id: String(c.channel_id), alt: String((c.station_id || 0) % 2), un: c.mode ? '0' : '1' },
         class: flashIds && flashIds.includes(c.channel_id) ? 'flash' : null,
         onclick: () => select(c.channel_id),
         onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(c.channel_id); } },
       },
         h('td', null, h('b', { text: num(c.channel_id) })),
-        h('td', { text: stationLabel(c.station_id) }),
-        h('td', { text: T.NOZZLE[c.nozzle_id] }),
+        h('td', { text: c.quantity === 'temperature' ? 'کل خط' : stationLabel(c.station_id) }),
+        h('td', { text: c.quantity === 'temperature' ? sharedSideLabel(c.shared_side) : T.NOZZLE[c.nozzle_id] }),
         h('td', null, h('span', { class: 'q' + (c.quantity === 'temperature' ? ' t' : '') }, h('i'), T.QTY[c.quantity])),
         h('td', { class: 'mode' }, c.mode ? h('span', { class: 'badge ok', text: T.MODE[c.mode] }) : h('span', { class: 'badge un', text: 'پیکربندی نشده' })),
         h('td', { class: 'hide-s', text: c.mode ? num((c.points || []).length) : '—' }),
@@ -104,7 +110,7 @@
       tb.append(tr);
     });
     wrap.append(h('table', { class: 'tbl' },
-      h('thead', null, h('tr', null, ['کانال', 'ایستگاه', 'نازل', 'کمیت', 'حالت'].map((t) => h('th', { scope: 'col', text: t })),
+      h('thead', null, h('tr', null, ['کانال', 'دامنه', 'موقعیت', 'کمیت', 'حالت'].map((t) => h('th', { scope: 'col', text: t })),
         h('th', { scope: 'col', class: 'hide-s', text: 'نقاط' }), h('th', { scope: 'col', class: 'hide-s', text: 'پنجرهٔ معتبر' }))),
       tb));
     if (flashIds) setTimeout(() => T.$$('tr.flash').forEach((r) => r.classList.remove('flash')), 1600);
@@ -303,33 +309,29 @@
   function openCopy() {
     const src = byId(selId), cal = norm(src);
     if (CM.validate(cal).length) { T.toast('کالیبراسیون مبدأ معتبر نیست.', 'bad'); return; }
+    const candidates = chans.filter((c) => c.quantity === src.quantity && c.channel_id !== src.channel_id);
+    if (!candidates.length) { T.toast('کانال مقصد دیگری برای این کمیت وجود ندارد.', 'bad'); return; }
     const boxes = [];
-    const COLS = [[1, 'pressure'], [1, 'temperature'], [2, 'pressure'], [2, 'temperature']];
-    const tb = h('tbody');
-    for (let s = 1; s <= 16; s++) {
-      tb.append(h('tr', null, h('th', { scope: 'row', text: stationLabel(s) }),
-        COLS.map(([nz, q]) => {
-          const c = chans.find((x) => x.station_id === s && x.nozzle_id === nz && x.quantity === q);
-          if (!c) return h('td');
-          const isSrc = c.channel_id === src.channel_id, other = q !== src.quantity;
-          const cb = h('input', {
-            type: 'checkbox', value: String(c.channel_id), disabled: isSrc || other, class: isSrc ? 'src' : null,
-            'aria-label': 'کانال ' + num(c.channel_id) + ' · ' + chTitle(c), onchange: count,
-          });
-          if (!isSrc && !other) boxes.push({ cb, c });
-          return h('td', null, h('label', { title: isSrc ? 'کانال مبدأ' : other ? 'کمیت متفاوت؛ قابل کپی نیست' : chTitle(c) },
-            cb, h('span', { text: isSrc ? 'مبدأ' : num(c.channel_id) })));
-        })));
-    }
+    const list = h('div', { class: 'copy-channel-list' });
+    candidates.forEach((c) => {
+      const label = c.quantity === 'temperature'
+        ? 'دمای مشترک ' + sharedSideLabel(c.shared_side)
+        : stationLabel(c.station_id) + ' · نازل ' + T.NOZZLE[c.nozzle_id];
+      const cb = h('input', { type: 'checkbox', value: String(c.channel_id), onchange: count });
+      boxes.push({ cb, c });
+      list.append(h('label', { class: 'copy-channel-item' }, cb,
+        h('span', { text: 'CH ' + num(c.channel_id) + ' · ' + label }),
+        h('small', { text: c.mode ? T.MODE[c.mode] : 'پیکربندی نشده' })));
+    });
     const info = h('p', { class: 'small muted' });
     const go = h('button', { class: 'btn primary', type: 'submit', disabled: true });
     function count() {
-      const sel = boxes.filter((b) => b.cb.checked), over = sel.filter((b) => b.c.mode).length;
-      go.disabled = !sel.length;
-      go.textContent = sel.length ? 'کپی به ' + num(sel.length) + ' کانال' : 'کانالی انتخاب نشده';
-      info.textContent = sel.length
-        ? num(sel.length) + ' کانال انتخاب شد' + (over ? '؛ کالیبراسیون فعلی ' + num(over) + ' کانال بازنویسی می‌شود.' : '.')
-        : 'کانال‌های مقصد را از جدول زیر انتخاب کنید. فقط کانال‌های ' + T.QTY[src.quantity] + ' قابل انتخاب‌اند.';
+      const selected = boxes.filter((b) => b.cb.checked), overwrite = selected.filter((b) => b.c.mode).length;
+      go.disabled = !selected.length;
+      go.textContent = selected.length ? 'کپی به ' + num(selected.length) + ' کانال' : 'کانالی انتخاب نشده';
+      info.textContent = selected.length
+        ? num(selected.length) + ' کانال انتخاب شد' + (overwrite ? '؛ کالیبراسیون فعلی ' + num(overwrite) + ' کانال بازنویسی می‌شود.' : '.')
+        : 'فقط کانال‌های هم‌نوع قابل انتخاب‌اند. مقصد دمای مشترک بالا/پایین را با دقت انتخاب کنید.';
     }
     const pick = (fn) => { boxes.forEach((b) => { b.cb.checked = fn(b.c); }); count(); };
     const form = h('form', { method: 'dialog', class: 'dlg-b' },
@@ -338,10 +340,8 @@
       h('div', { class: 'actions', style: 'margin-block-start:12px' },
         h('button', { class: 'btn sm', type: 'button', text: 'همهٔ کانال‌های ' + T.QTY[src.quantity], onclick: () => pick(() => true) }),
         h('button', { class: 'btn sm', type: 'button', text: 'فقط پیکربندی‌نشده‌ها', onclick: () => pick((c) => !c.mode) }),
-        h('button', { class: 'btn sm', type: 'button', text: 'همین نازل در همهٔ ایستگاه‌ها', onclick: () => pick((c) => c.nozzle_id === src.nozzle_id) }),
-        h('button', { class: 'btn sm ghost', type: 'button', text: 'هیچ', onclick: () => pick(() => false) })),
-      h('div', { class: 'mx-wrap' }, h('table', { class: 'mx' },
-        h('thead', null, h('tr', null, h('th'), ['فشار بالا', 'دما بالا', 'فشار پایین', 'دما پایین'].map((t) => h('th', { scope: 'col', text: t })))), tb)),
+        h('button', { class: 'btn sm', type: 'button', text: 'هیچ', onclick: () => pick(() => false) })),
+      h('div', { class: 'copy-channel-grid' }, list),
       info,
       h('div', { class: 'actions' }, go, h('button', { class: 'btn ghost', type: 'button', text: 'انصراف', onclick: () => close() })));
     const dlg = h('dialog', { class: 'wide' }, form);
