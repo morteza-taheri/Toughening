@@ -134,7 +134,15 @@ export function reportsPage(root) {
     const maxC = Math.max(1, ...Object.values(perStation));
     const w = resolveRange(range);
     const cyc = f.filter(r => r.record_type === "cycle_summary");
-    const avgOf = key => { const v = cyc.flatMap(r => (r.payload?.nozzles || []).map(z => z[key])).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const avgOfPressure = key => { const v = cyc.flatMap(r => (r.payload?.nozzles || []).map(z => z[key])).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const avgOfSharedTemperature = key => {
+      const v = cyc.flatMap(r => {
+        const shared = r.payload?.shared_temperatures;
+        if (shared && (shared.upper || shared.lower)) return ["upper", "lower"].map(side => shared[side]?.[key]).filter(Number.isFinite);
+        return (r.payload?.nozzles || []).map(z => z[key]).filter(Number.isFinite);
+      });
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    };
     sheet.innerHTML = `
       <header class="sheet-head"><div><p class="eyebrow">${esc(t("reports.preview"))}</p><h2>${esc(t("app.name"))} · ${esc(t("page.reports"))}</h2>
         <p class="sheet-range">${esc(fmtDateTime(w.since))}  →  ${esc(fmtDateTime(w.until))}</p></div>
@@ -142,8 +150,8 @@ export function reportsPage(root) {
       <div class="sheet-kpis">
         <div><span>${esc(t("stat.cycles"))}</span><b>${int(counts.cycle_summary)}</b></div>
         <div><span>${esc(t("type.alarm_event"))}</span><b class="${counts.alarm_event ? "danger" : ""}">${int(counts.alarm_event)}</b></div>
-        <div><span>${esc(t("pressure"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOf("pressure_avg"), 2)}<small> ${esc(prefs.pUnit)}</small></b></div>
-        <div><span>${esc(t("temperature.shared"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOf("temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
+        <div><span>${esc(t("pressure"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfPressure("pressure_avg"), 2)}<small> ${esc(prefs.pUnit)}</small></b></div>
+        <div><span>${esc(t("temperature.shared"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
       </div>
       <h4>${esc(t("reports.cyclesPerStation"))}</h4>
       <div class="bars">${STATION_IDS.map(id => `<div class="bar${stations.has(id) ? "" : " off"}" title="${esc(stationName(id))}"><span class="bar-v">${int(perStation[id])}</span><span class="bar-fill" style="height:${(perStation[id] / maxC) * 100}%"></span><span class="bar-l">${pad2(id)}</span></div>`).join("")}</div>
