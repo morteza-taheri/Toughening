@@ -13,7 +13,9 @@ function eventDetail(e) {
   const bits = [];
   if (p.station_id) bits.push(`${stationName(p.station_id)}`);
   if (p.nozzle_id) bits.push(`${t("nozzle")} ${pad2(p.nozzle_id)}`);
-  if (p.channel_id !== undefined) bits.push(`CH ${pad2(p.channel_id)}`);
+  if (p.channel_id === 33) bits.push(t("temperature.upper"));
+  else if (p.channel_id === 34) bits.push(t("temperature.lower"));
+  else if (p.channel_id !== undefined) bits.push(`CH ${pad2(p.channel_id)}`);
   if (p.alarm_state) bits.push(`${t("kpi.alarm")}: ${t(`state.${p.alarm_state}`)}`);
   if (p.event_code) bits.push(p.event_code);
   if (p.settings_affected?.length) bits.push(p.settings_affected.join("، "));
@@ -135,12 +137,13 @@ export function reportsPage(root) {
     const w = resolveRange(range);
     const cyc = f.filter(r => r.record_type === "cycle_summary");
     const avgOfPressure = key => { const v = cyc.flatMap(r => (r.payload?.nozzles || []).map(z => z[key])).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-    const avgOfSharedTemperature = key => {
-      const v = cyc.flatMap(r => {
+    const avgOfSharedTemperature = (side, key) => {
+      const v = cyc.map(r => {
         const shared = r.payload?.shared_temperatures;
-        if (shared && (shared.upper || shared.lower)) return ["upper", "lower"].map(side => shared[side]?.[key]).filter(Number.isFinite);
-        return (r.payload?.nozzles || []).map(z => z[key]).filter(Number.isFinite);
-      });
+        if (shared && shared[side]) return shared[side][key];
+        const legacyNozzleId = side === "upper" ? 1 : 2;
+        return (r.payload?.nozzles || []).find(z => Number(z.nozzle_id) === legacyNozzleId)?.[key];
+      }).filter(Number.isFinite);
       return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
     };
     sheet.innerHTML = `
@@ -151,7 +154,8 @@ export function reportsPage(root) {
         <div><span>${esc(t("stat.cycles"))}</span><b>${int(counts.cycle_summary)}</b></div>
         <div><span>${esc(t("type.alarm_event"))}</span><b class="${counts.alarm_event ? "danger" : ""}">${int(counts.alarm_event)}</b></div>
         <div><span>${esc(t("pressure"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfPressure("pressure_avg"), 2)}<small> ${esc(prefs.pUnit)}</small></b></div>
-        <div><span>${esc(t("temperature.shared"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
+        <div><span>${esc(t("temperature.upper"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("upper", "temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
+        <div><span>${esc(t("temperature.lower"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("lower", "temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
       </div>
       <h4>${esc(t("reports.cyclesPerStation"))}</h4>
       <div class="bars">${STATION_IDS.map(id => `<div class="bar${stations.has(id) ? "" : " off"}" title="${esc(stationName(id))}"><span class="bar-v">${int(perStation[id])}</span><span class="bar-fill" style="height:${(perStation[id] / maxC) * 100}%"></span><span class="bar-l">${pad2(id)}</span></div>`).join("")}</div>

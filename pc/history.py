@@ -34,6 +34,9 @@ EVENT_TYPES = (
     "raw_voltage_record",
 )
 
+# Temperature fields are intentionally absent from current nozzle rows.
+# _shared_temperatures() reads old v1.1.1 nozzle temperature values only
+# as a compatibility fallback for existing database history.
 NOZZLE_FIELDS = (
     "nozzle_id",
     "pressure_avg", "pressure_min", "pressure_max",

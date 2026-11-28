@@ -1,33 +1,44 @@
-# PC operator console — static assets
+# Static assets — TOUGHENING MACHINE operator console
 
-These local assets are served by the PC-side FastAPI application. The console is self-contained and does not use a CDN.
+These local assets are served by the PC FastAPI application from `/static/`.
+The console is offline-capable: it uses local JavaScript modules, local fonts,
+and no CDN or external runtime resources.
 
-## Main files
+## Actual file layout
 
-| File | Purpose |
+| Path | Responsibility |
 |---|---|
-| `index.html` | RTL/LTR document shell, theme pre-paint and module entry point. |
-| `console.css` | Operator-console layout, dashboard, station cards, charts and responsive styling. |
-| `js/app.js` | Application bootstrap and page routing. |
-| `js/core.js` | Preferences, formatting, localisation and shared DOM helpers. |
-| `js/store.js` | Live WebSocket state, station state and API access. |
-| `js/components.js` | Shared temperature cards, nozzle-pressure cards, charts and history panels. |
-| `js/pages-monitor.js` | Dashboard, station detail, cycle history and station CSV. |
-| `js/pages-data.js` | Events, reports, aggregate statistics and report export. |
-| `js/pages-settings.js` | Operator preferences and system information. |
-| `js/i18n.js` | Persian and English user-facing strings. |
+| `index.html` | Document shell, theme prepaint, mount points and cache-versioned entry point |
+| `console.css` | Responsive UI, RTL/LTR layouts, themes, charts and shared-temperature cards |
+| `js/app.js` | Application bootstrap, routing, navigation and page lifecycle |
+| `js/core.js` | Formatting, preferences, localisation access and DOM helpers |
+| `js/i18n.js` | Persian and English operator-facing strings |
+| `js/components.js` | Live detail, history charts, shared temperature panel and statistics |
+| `js/pages-monitor.js` | Dashboard, station list, cycle history table and station CSV |
+| `js/pages-data.js` | Events, report preview and database-derived exports |
+| `js/pages-settings.js` | Appearance, language, dashboard, station and system preferences |
+| `js/store.js` | Live device state, WebSocket updates and shared-temperature accessors |
+| `js/chart.js` | History chart rendering |
+| `js/icons.js` | Inline icon catalogue |
+| `fonts/` | Local Vazirmatn font files |
+| `README.md` | This file |
 
-## Active measurement model
+## Current sensor model
 
-- Each of 16 stations has two nozzles; each nozzle reports its own pressure.
-- The dashboard shows two line-wide temperature values once: shared upper and shared lower.
-- The station cards show pressure only; shared temperatures are not represented as 32 per-nozzle sensors.
-- Station history receives per-nozzle pressure statistics plus a separate `shared_temperatures.upper/lower` pair.
-- Legacy history with per-nozzle temperature aggregates remains displayable as a migration fallback.
+The console follows DR-51 and Protocol Contract v1.2.0:
 
-## Editing rules
+- 16 stations, each with an upper and a lower nozzle.
+- 32 individual pressure channels: one per nozzle.
+- One line-wide upper temperature sensor (logical channel 33).
+- One line-wide lower temperature sensor (logical channel 34).
+- Temperature is shown once as a shared pair; it is not duplicated as a per-nozzle measurement.
+- The legacy v1.1.1 per-nozzle-temperature shape remains readable during migration, but is not the current display or emission model.
 
-- Keep all user-facing labels in `js/i18n.js` and add both Persian and English strings.
-- Keep the layout responsive and compatible with RTL and LTR.
-- Do not add external fonts, CDNs, remote scripts or frameworks.
-- Do not reintroduce per-nozzle temperature fields into the current v1.2.0 live data model.
+## Localisation and layout rules
+
+- Add every new operator-facing string to both `fa` and `en` in `js/i18n.js`.
+- Use translation keys through `t(key)`; do not hardcode visible text in page templates.
+- Keep layouts responsive and use CSS logical properties for RTL/LTR compatibility.
+- Reuse components from `components.js` in the page modules.
+- Do not add a CDN, remote font, external framework, or Internet dependency.
+- When changing a JavaScript module referenced by `index.html`, increment the cache query version if the browser could otherwise retain stale assets.
