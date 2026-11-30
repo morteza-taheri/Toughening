@@ -1,8 +1,8 @@
 // Shared UI pieces: range control, history panel, live nozzle detail.
-import { prefs, t, h, num, int, pad2, fmtDateTime, fmtDuration, ago, stationName, rangeHours, RANGES, esc } from "./core.js";
-import { icon } from "./icons.js";
-import { api, stationLive, stationState, isStale, sharedTemperatureForSide } from "./store.js";
-import { renderChart } from "./chart.js";
+import { prefs, t, h, num, int, pad2, fmtDateTime, fmtDuration, ago, stationName, rangeHours, RANGES, esc } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, stationLive, stationState, isStale, sharedTemperatureForSide } from "./store.js?v=1.2.1";
+import { renderChart } from "./chart.js?v=1.2.1";
 
 let probe = null;
 export function cssVar(name) {
