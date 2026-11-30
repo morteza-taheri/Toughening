@@ -6,6 +6,10 @@ import { dashboardPage, stationPage } from "./pages-monitor.js";
 import { eventsPage, reportsPage } from "./pages-data.js";
 import { settingsPage } from "./pages-settings.js";
 
+// Bump this version for every PC console UI update. Keep index.html asset
+// query versions in sync so browsers do not retain stale CSS/module assets.
+const CONSOLE_VERSION = "1.2.1";
+
 const ROUTES = {
   dashboard: { page: dashboardPage, icon: "dashboard", section: "monitor" },
   stations: { page: stationPage, icon: "stations", section: "monitor" },
@@ -45,19 +49,23 @@ function drawLink() {
   const el = document.getElementById("sb-link"); if (!el) return;
   const st = linkState();
   el.className = `sb-foot link-${st}`;
-  el.innerHTML = `<span class="pulse"></span><div><b>${esc(t(`conn.${st}`))}</b><small>${esc(deviceLine())}</small></div>`;
+  el.innerHTML = `<span class="pulse"></span><div class="sb-foot-info">
+    <b>${esc(t(`conn.${st}`))}</b>
+    <small class="sb-ui-version">${esc(t("version.console"))} v${CONSOLE_VERSION}</small>
+    <small class="sb-device-meta">${esc(deviceLine())}</small>
+  </div>`;
   const tl = document.getElementById("top-link");
   if (tl) { tl.className = `top-link link-${st}`; tl.innerHTML = `<span class="pulse"></span>${esc(t(`conn.${st}`))}`; }
 }
 
 function deviceLine() {
   const d = live.device;
-  const details = [];
-  if (d?.firmware_version) details.push(`fw ${d.firmware_version}`);
+  const details = [`${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01`];
+  if (d?.firmware_version) details.push(`FW ${d.firmware_version}`);
   if (Array.isArray(d?.protocol_versions_supported) && d.protocol_versions_supported.length) {
-    details.push(`protocol ${d.protocol_versions_supported.join("/")}`);
+    details.push(`Protocol ${d.protocol_versions_supported.join("/")}`);
   }
-  return `${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01${details.length ? ` · ${details.join(" · ")}` : ""}`;
+  return details.join(" · ");
 }
 
 function drawTopbar() {
