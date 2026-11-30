@@ -104,8 +104,10 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 .nav-item.on::before { content: ""; position: absolute; inset-inline-start: -14px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .nav-item.on .ic { color: var(--accent); }
 .sb-foot { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.sb-foot-info { flex: 1 1 auto; min-width: 0; }
 .sb-foot b { display: block; font-size: .9rem; }
-.sb-foot small { display: block; font-size: .75rem; color: var(--faint); direction: ltr; text-align: start; }
+.sb-foot small { display: block; max-width: 100%; font-size: .75rem; color: var(--faint); direction: ltr; text-align: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.sb-foot .sb-ui-version { color: var(--accent); font-weight: 700; }
 .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--off); flex: none; position: relative; }
 .link-connected .pulse { background: var(--ok); }
 .link-connected .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ok); animation: ping 1.8s infinite; }
