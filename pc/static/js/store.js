@@ -1,5 +1,5 @@
 // Live state (from /ws/gui) and read-API helpers.
-import { prefs } from "./core.js";
+import { prefs } from "./core.js?v=1.2.1";
 
 export const STATION_IDS = Array.from({ length: 16 }, (_, i) => i + 1);
 
