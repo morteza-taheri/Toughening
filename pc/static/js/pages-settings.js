@@ -1,7 +1,7 @@
 // Settings page: separate tabs, every change applies live and persists locally.
-import { prefs, setPref, replacePrefs, DEFAULTS, THEMES, ACCENTS, FONTS, FONT_LABELS, RANGES, t, h, int, pad2, esc, toast, download, stationName } from "./core.js";
-import { icon } from "./icons.js";
-import { api, live, STATION_IDS } from "./store.js";
+import { prefs, setPref, replacePrefs, DEFAULTS, THEMES, ACCENTS, FONTS, FONT_LABELS, RANGES, t, h, int, pad2, esc, toast, download, stationName } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, live, STATION_IDS } from "./store.js?v=1.2.1";
 
 const TABS = [
   { id: "appearance", icon: "palette" },
