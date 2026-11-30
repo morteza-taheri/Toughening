@@ -1,9 +1,9 @@
 // Dashboard and Station pages.
-import { prefs, t, h, num, int, pad2, fmtTime, fmtDateTime, fmtDuration, ago, stationName, esc, download } from "./core.js";
-import { icon } from "./icons.js";
-import { api, live, onLive, isStale, linkState, stationLive, stationState, STATION_IDS } from "./store.js";
-import { sparkline } from "./chart.js";
-import { historyPanel, liveDetail, sharedTemperaturePanel, makeRange, resolveRange, statePill, cssVar } from "./components.js";
+import { prefs, t, h, num, int, pad2, fmtTime, fmtDateTime, fmtDuration, ago, stationName, esc, download } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, live, onLive, isStale, linkState, stationLive, stationState, STATION_IDS } from "./store.js?v=1.2.1";
+import { sparkline } from "./chart.js?v=1.2.1";
+import { historyPanel, liveDetail, sharedTemperaturePanel, makeRange, resolveRange, statePill, cssVar } from "./components.js?v=1.2.1";
 
 let selected = Number(sessionStorage.getItem("toughening.selected")) || 1;
 function select(id) { selected = id; sessionStorage.setItem("toughening.selected", String(id)); }
