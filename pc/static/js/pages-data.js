@@ -1,8 +1,8 @@
 // Events and Reports pages.
-import { prefs, t, h, num, int, pad2, fmtTime, fmtDate, fmtDateTime, stationName, esc, download } from "./core.js";
-import { icon } from "./icons.js";
-import { api, STATION_IDS } from "./store.js";
-import { makeRange, resolveRange, rangeControl, rangeLabel } from "./components.js";
+import { prefs, t, h, num, int, pad2, fmtTime, fmtDate, fmtDateTime, stationName, esc, download } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, STATION_IDS } from "./store.js?v=1.2.1";
+import { makeRange, resolveRange, rangeControl, rangeLabel } from "./components.js?v=1.2.1";
 
 const EVENT_TYPES = ["alarm_event", "system_event", "settings_change", "interrupted_cycle", "data_loss", "raw_voltage_record"];
 const EVENT_ICON = { alarm_event: "alert", system_event: "server", settings_change: "settings", interrupted_cycle: "activity", data_loss: "database", raw_voltage_record: "gauge" };
