@@ -1,5 +1,5 @@
 // Toughening console — preferences, i18n, formatting, small DOM helpers.
-import { STRINGS } from "./i18n.js";
+import { STRINGS } from "./i18n.js?v=1.2.1";
 
 const PREF_KEY = "toughening.console.prefs.v2";
 
