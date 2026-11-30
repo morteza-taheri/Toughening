@@ -538,6 +538,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 .sc-row.pressure-only { grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-width: 0; gap: 6px; }
 .sc-row.pressure-only .sc-n { direction: rtl; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .75rem; color: var(--muted); }
 .sc-row.pressure-only .sc-p { white-space: nowrap; font-size: 1.05rem; }
+.station-grid.cols-auto .sc-row.pressure-only .sc-n { display: block; max-width: 78px; }
 @media (max-width: 640px) {
   .shared-temp-grid { grid-template-columns: 1fr; }
 }
