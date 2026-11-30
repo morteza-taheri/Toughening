@@ -1,10 +1,10 @@
 // Toughening console — shell + hash router.
-import { prefs, setPref, onPrefs, applyPrefs, t, esc, fmtTime, fmtDate, pad2 } from "./core.js";
-import { icon } from "./icons.js";
-import { connectLive, onLive, live, linkState as combinedLinkState } from "./store.js";
-import { dashboardPage, stationPage } from "./pages-monitor.js";
-import { eventsPage, reportsPage } from "./pages-data.js";
-import { settingsPage } from "./pages-settings.js";
+import { prefs, setPref, onPrefs, applyPrefs, t, esc, fmtTime, fmtDate, pad2 } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { connectLive, onLive, live, linkState as combinedLinkState } from "./store.js?v=1.2.1";
+import { dashboardPage, stationPage } from "./pages-monitor.js?v=1.2.1";
+import { eventsPage, reportsPage } from "./pages-data.js?v=1.2.1";
+import { settingsPage } from "./pages-settings.js?v=1.2.1";
 
 // Bump this version for every PC console UI update. Keep index.html asset
 // query versions in sync so browsers do not retain stale CSS/module assets.
