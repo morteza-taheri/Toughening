@@ -313,10 +313,12 @@ Phase 2A completes.
 
 The independently versioned browser console currently reports **UI v1.2.1**.
 For every UI release, bump `CONSOLE_VERSION` in
-`pc/static/js/app.js` and update the asset query versions for
-`console.css` and `app.js` in `pc/static/index.html` to the same value.
-The displayed console version is intentionally separate from the connected
-firmware version and supported wire-protocol versions.
+`pc/static/js/app.js`, update the asset query versions for `console.css` and
+`app.js` in `pc/static/index.html`, and update the local JavaScript module
+import query versions (`?v=...`) to the same value. This invalidates the full
+module graph, not only the entry script. The displayed console version is
+intentionally separate from the connected firmware version and supported
+wire-protocol versions.
 
 ## Shared temperature sensor model (DR-51 / protocol v1.2.0)
 
