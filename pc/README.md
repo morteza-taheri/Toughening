@@ -309,6 +309,15 @@ Phase 2A completes.
 * ESP32 ↔ PC link: the PC must be connected to the ESP32 access point and
   get `192.168.4.2` (the firmware default target), and Windows Firewall must
   allow inbound TCP 8000 for python.exe on that network.
+## PC console UI versioning
+
+The independently versioned browser console currently reports **UI v1.2.1**.
+For every UI release, bump `CONSOLE_VERSION` in
+`pc/static/js/app.js` and update the asset query versions for
+`console.css` and `app.js` in `pc/static/index.html` to the same value.
+The displayed console version is intentionally separate from the connected
+firmware version and supported wire-protocol versions.
+
 ## Shared temperature sensor model (DR-51 / protocol v1.2.0)
 
 The current topology is **34 active logical channels**:
