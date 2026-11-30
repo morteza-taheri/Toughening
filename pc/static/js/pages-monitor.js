@@ -35,17 +35,26 @@ function cardHTML(id, ov) {
   const nz = n => (s?.nozzles || []).find(z => Number(z.nozzle_id) === n);
   const row = n => {
     const z = nz(n);
+    const label = t(n === 1 ? "nozzle.upper" : "nozzle.lower");
     const pressure = `<span class="sc-p">${num(z?.converted_pressure, 2)}<small>${esc(prefs.pUnit)}</small></span>`;
-    return `<div class="sc-row pressure-only${n === 2 ? " minor" : ""}"><span class="sc-n">N${pad2(n)}</span>${pressure}</div>`;
+    return `<div class="sc-row pressure-only${n === 2 ? " minor" : ""}"><span class="sc-n">${esc(label)}</span>${pressure}</div>`;
   };
-  const spark = prefs.spark ? `<div class="sc-spark">${sparkline((ov?.spark || []).map(x => x.p), { color: cssVar("--accent") })}</div>` : "";
+  const sparkPoints = Array.isArray(ov?.spark) ? ov.spark : [];
+  const spark = prefs.spark && sparkPoints.length > 1
+    ? `<div class="sc-spark">${sparkline(sparkPoints.map(x => x.p), { color: cssVar("--accent") })}</div>`
+    : "";
+  const hasCycleData = Number(ov?.cycle_count) > 0
+    || (ov?.last_cycle_ms != null && Number.isFinite(Number(ov.last_cycle_ms)));
+  const foot = hasCycleData
+    ? `<div class="sc-foot"><span>${icon("layers", 13)} ${int(ov?.cycle_count ?? 0)} ${esc(t("stat.cycles"))}</span><span>${ov?.last_cycle_ms ? esc(ago(ov.last_cycle_ms)) : "—"}</span></div>`
+    : "";
   return `<button class="station-card st-${st}${id === selected ? " selected" : ""}" data-id="${id}" aria-pressed="${id === selected}">
     <span class="sc-edge"></span>
     <div class="sc-top"><span class="sc-no">${pad2(id)}</span>${statePill(st)}</div>
     <div class="sc-name">${esc(stationName(id))}</div>
     <div class="sc-vals">${row(1)}${prefs.secondNozzle ? row(2) : ""}</div>
     ${spark}
-    <div class="sc-foot"><span>${icon("layers", 13)} ${int(ov?.cycle_count ?? 0)} ${esc(t("stat.cycles"))}</span><span>${ov?.last_cycle_ms ? esc(ago(ov.last_cycle_ms)) : "—"}</span></div>
+    ${foot}
   </button>`;
 }
 
