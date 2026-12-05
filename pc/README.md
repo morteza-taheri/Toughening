@@ -94,7 +94,7 @@ The test suite is run with the command above; check the current run output rathe
   - `records`: `record_id TEXT PRIMARY KEY`, `record_type TEXT NOT NULL`,
     `pc_received_ms INTEGER NOT NULL`, `payload_json TEXT NOT NULL`,
     `schema_version INTEGER NOT NULL`.
-  - `schema_version`: `version INTEGER PRIMARY KEY`.
+  - `schema_version`: `version INTEGER PRIMARY KEY` (latest version 2).\n  - Indexes: `idx_records_type_received` and `idx_records_received`.
 * **`commit_record()`** — atomic INSERT with PRIMARY KEY idempotency.
   Duplicate `record_id` returns `"duplicate"` without raising.
 * **`check_same_thread=False`** — required because FastAPI/uvicorn runs
