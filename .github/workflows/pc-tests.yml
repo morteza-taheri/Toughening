@@ -6,6 +6,7 @@ on:
       - main
       - feature/shared-nozzle-temperature-sensors
       - feature/esp32-live-pressure-shared-temperatures
+      - feature/pc-admin-database-location-audit
   pull_request:
     branches:
       - main
