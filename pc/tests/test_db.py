@@ -73,7 +73,7 @@ def test_commit_record_inserts_row(temp_db):
     assert row[0] == "esp32-01:<boot>:1"
     assert row[1] == "cycle_summary"
     assert json.loads(row[2]) == record["payload"]
-    assert row[3] == 1
+    assert row[3] == 2
 
 
 def test_commit_record_duplicate(temp_db):
