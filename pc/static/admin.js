@@ -309,17 +309,19 @@
   }
 
   function normalizeFolderPath(value) {
-    const raw = String(value || '').trim();
-    if (/^[A-Za-z]:[\\/]*$/.test(raw)) return raw.slice(0, 2) + '/';
-    if (/^\\/+$/.test(raw)) return '/';
-    return raw.replace(/[\\/]+$/, '');
+    let path = String(value || '').trim();
+    if (/^[A-Za-z]:[\\/]*$/.test(path)) return path.slice(0, 2) + '/';
+    while (path.length > 1 && (path.endsWith('/') || path.endsWith('\\\\'))) {
+      path = path.slice(0, -1);
+    }
+    return path;
   }
 
   async function saveSettings() {
     const dbDirectory = normalizeFolderPath($('#cfg-db-path').value);
 
     const values = {
-      db_path: dbDirectory ? (dbDirectory === '/' ? '/' : dbDirectory.replace(/\\/$/, '')) + '/' + dbFilename : '',
+      db_path: dbDirectory ? (dbDirectory.endsWith('/') ? dbDirectory : dbDirectory + '/') + dbFilename : '',
       backup_dir: $('#cfg-backup-dir').value.trim(),
       backup_hour: Number($('#cfg-backup-hour').value),
       backup_retention: Number($('#cfg-backup-retention').value),
