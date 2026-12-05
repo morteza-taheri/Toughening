@@ -185,7 +185,7 @@ async def admin_settings_put_endpoint(
         updates = body.get("settings") if isinstance(body, dict) else None
         if not isinstance(updates, dict) or not updates:
             raise ValueError("settings must be a non-empty object")
-        result = _apply_admin_settings(updates)
+        result = await asyncio.to_thread(_apply_admin_settings, updates)
         _restart_backup_scheduler_from_config()
         pc_admin.admin_log("settings_updated",
                            detail="keys=" + ",".join(sorted(updates)),
