@@ -1112,7 +1112,7 @@ def validate_payload(message: dict) -> Tuple[bool, Optional[str]]:
                 return False, "invalid_payload"
             if message_type == "live_state":
                 fields = (
-                    ("raw_temperature_voltage", "number"),
+                    ("raw_temperature_voltage", "number_or_null"),
                     ("converted_temperature", "number_or_null"),
                     ("channel_state", "str"),
                 )
