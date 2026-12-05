@@ -458,10 +458,6 @@ static bool pbkdf2Sha256(const String &password,
             if ((iteration & 0x3FFUL) == 0) {
                 if (feedWatchdog) {
                     esp_task_wdt_reset();
-    if (static_cast<uint32_t>(now - lastSensorScanMs) >= 2UL) {
-        lastSensorScanMs = now;
-        sensorAcquisitionScanStep();
-    }
                 }
                 vTaskDelay(1);
             }
@@ -2194,6 +2190,10 @@ void setup() {
 void loop() {
     uint32_t now = millis();
     esp_task_wdt_reset();
+    if (static_cast<uint32_t>(now - lastSensorScanMs) >= 2UL) {
+        lastSensorScanMs = now;
+        sensorAcquisitionScanStep();
+    }
     if (ledReconfigPending) {
         ledReconfigPending = false;
         applyLedPin();
