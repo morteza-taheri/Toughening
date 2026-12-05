@@ -42,7 +42,7 @@
       'backup.none': 'هنوز پشتیبانی وجود ندارد.', 'backup.nodir': 'پوشهٔ پشتیبان تنظیم نشده است (TOUGHENING_BACKUP_DIR یا backup_dir در pc/config.json).',
       'backup.count': '{n} فایل · نگهداشت: {r} · ساعت پشتیبان‌گیری روزانه: {h}', 'backup.done': 'پشتیبان ساخته شد: {p}', 'backup.fail': 'پشتیبان‌گیری ناموفق: {e}',
       'settings.title': 'تنظیمات پشتیبان و پایگاه داده', 'settings.save': 'ذخیره', 'settings.hint': 'متغیرهای محیطی بر مقدار ذخیره‌شده اولویت دارند.',
-      'settings.db_path': 'مسیر پایگاه داده', 'settings.backup_dir': 'پوشه پشتیبان', 'settings.backup_hour': 'ساعت پشتیبان‌گیری', 'settings.retention': 'تعداد نگهداری', 'settings.saved': 'تنظیمات ذخیره شد', 'settings.env': 'با متغیر محیطی کنترل می‌شود: {v}',
+      'settings.db_path': 'پوشهٔ ذخیرهٔ پایگاه داده', 'settings.db_dir_hint': 'مسیر پوشه را وارد کنید؛ نام فایل فعلی حفظ می‌شود. هنگام تغییر مسیر، پایگاه داده به‌صورت امن کپی می‌شود و فایل قبلی باقی می‌ماند.', 'settings.moved': 'پایگاه داده با موفقیت به مسیر جدید کپی و فعال شد. نسخهٔ قبلی حفظ شده است.', 'settings.backup_dir': 'پوشه پشتیبان', 'settings.backup_hour': 'ساعت پشتیبان‌گیری', 'settings.retention': 'تعداد نگهداری', 'settings.saved': 'تنظیمات ذخیره شد', 'settings.env': 'با متغیر محیطی کنترل می‌شود: {v}',
       'check.ok': 'سالم ✓ ({ms} میلی‌ثانیه)', 'check.bad': 'مشکل در پایگاه داده: {m}', 'check.run': 'در حال بررسی…',
       'rec.info': '{t} رکورد · نمایش {a} تا {b}', 'rec.empty': 'رکوردی یافت نشد.', 'ago': 'پیش',
     },
@@ -74,7 +74,7 @@
       'backup.none': 'No backups yet.', 'backup.nodir': 'Backup directory not configured (TOUGHENING_BACKUP_DIR or backup_dir in pc/config.json).',
       'backup.count': '{n} file(s) · retention: {r} · daily backup hour: {h}', 'backup.done': 'Backup created: {p}', 'backup.fail': 'Backup failed: {e}',
       'settings.title': 'Backup and database settings', 'settings.save': 'Save', 'settings.hint': 'Environment variables override saved values.',
-      'settings.db_path': 'Database path', 'settings.backup_dir': 'Backup directory', 'settings.backup_hour': 'Backup hour', 'settings.retention': 'Retention count', 'settings.saved': 'Settings saved', 'settings.env': 'Controlled by environment variable: {v}',
+      'settings.db_path': 'Database storage folder', 'settings.db_dir_hint': 'Enter a folder path; the current database filename is preserved. On change, the database is copied safely and the previous file is kept.', 'settings.moved': 'Database copied and switched successfully. The previous database file was retained.', 'settings.backup_dir': 'Backup directory', 'settings.backup_hour': 'Backup hour', 'settings.retention': 'Retention count', 'settings.saved': 'Settings saved', 'settings.env': 'Controlled by environment variable: {v}',
       'check.ok': 'Healthy ✓ ({ms} ms)', 'check.bad': 'Database problem: {m}', 'check.run': 'Checking…',
       'rec.info': '{t} record(s) · showing {a}-{b}', 'rec.empty': 'No records found.', 'ago': 'ago',
     },
@@ -275,6 +275,17 @@
     } catch (e) { hint.textContent = e.message; }
   }
 
+  let dbFilename = 'toughening.db';
+  function splitDatabasePath(value) {
+    const normalized = String(value || '').replace(/[\\/]+$/, '');
+    const separator = Math.max(normalized.lastIndexOf('/'), normalized.lastIndexOf('\\'));
+    if (separator < 0) return { directory: '.', filename: normalized || dbFilename };
+    return {
+      directory: normalized.slice(0, separator) || normalized.slice(0, 1),
+      filename: normalized.slice(separator + 1) || dbFilename,
+    };
+  }
+
   async function loadSettings() {
     try {
       const d = await api('/api/admin/settings');
@@ -284,7 +295,13 @@
         .forEach(([key, id]) => {
           const item = set[key] || {};
           const input = $('#' + id);
-          input.value = item.value == null ? '' : item.value;
+          if (key === 'db_path') {
+            const parts = splitDatabasePath(item.value);
+            dbFilename = parts.filename || 'toughening.db';
+            input.value = parts.directory;
+          } else {
+            input.value = item.value == null ? '' : item.value;
+          }
           input.disabled = !item.editable;
           input.title = item.environment ? t('settings.env', { v: item.environment }) : '';
         });
@@ -292,8 +309,9 @@
   }
 
   async function saveSettings() {
+    const dbDirectory = $('#cfg-db-path').value.trim().replace(/[\\/]+$/, '');
     const values = {
-      db_path: $('#cfg-db-path').value.trim(),
+      db_path: dbDirectory ? dbDirectory + '/' + dbFilename : '',
       backup_dir: $('#cfg-backup-dir').value.trim(),
       backup_hour: Number($('#cfg-backup-hour').value),
       backup_retention: Number($('#cfg-backup-retention').value),
@@ -303,13 +321,13 @@
       if (input && input.disabled) delete values[key];
     });
     try {
-      await api('/api/admin/settings', {
+      const result = await api('/api/admin/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ settings: values }),
       });
       $('#settings-result').className = 'hint ok';
-      $('#settings-result').textContent = t('settings.saved');
+      $('#settings-result').textContent = result.database_moved ? t('settings.moved') : t('settings.saved');
       loadStatus(); loadBackups();
     } catch (e) {
       $('#settings-result').className = 'hint bad';
