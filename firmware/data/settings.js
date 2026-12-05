@@ -135,11 +135,10 @@
   }
 
   /* ---------- System ---------- */
-  // Output-capable GPIOs excluding: 0/5/12/15 (strapping), 1/3 (UART0),
-  // 6–11 (flash), 21/22 (I2C, DR-37), 34–39 (input only).
-  // GPIO2 is the DevKit on-board LED and the firmware default (must match
-  // ALLOWED_LED_PINS in main.cpp, otherwise the System tab could never be saved).
-  const LED_PINS = [2, 4, 13, 14, 16, 17, 18, 19, 23, 25, 26, 27, 32, 33];
+  // Keep this allow-list identical to ALLOWED_LED_PINS in main.cpp.
+  // MUX address pins, pressure/status inputs and the proposed OneWire bus
+  // are deliberately excluded from user-selectable LED outputs.
+  const LED_PINS = [2, 4, 13, 14, 23, 26, 32, 33];
   function system(root) {
     const wdt = inp({ class: 'input', value: T.numT(S.wdt_sec), inputmode: 'numeric', maxlength: 3 });
     const gpio = h('select', { class: 'input' }, LED_PINS.map((p) => h('option', { value: String(p), text: 'پایهٔ ' + num(p), selected: p === S.led.gpio })));

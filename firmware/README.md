@@ -38,13 +38,16 @@ The firmware advertises protocol **1.2.0** and a 34-channel `hello`. Live-state 
 
 ## Build
 
-Compile only:
+Build the firmware and the web filesystem separately:
 
 ```bat
 pio run -e esp32dev
+pio run -e esp32dev -t buildfs
 ```
 
-No upload or flash operation is performed by this guide. Flashing and hardware tests require their own authorization and verification.
+The first command produces `firmware.bin`; the second produces `spiffs.bin` from `firmware/data`. **When the web UI changes, both images must be deployed**: upload the firmware image and upload the SPIFFS image (`pio run -e esp32dev -t uploadfs`). Updating only `firmware.bin` does not replace the web files already stored in SPIFFS.
+
+No upload or flash operation is performed by CI or by this guide. Flashing and hardware tests require their own authorization and verification.
 
 ## Security and environment
 

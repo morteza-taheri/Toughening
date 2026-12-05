@@ -24,11 +24,17 @@ jobs:
         run: python -m pip install --upgrade platformio
       - name: Check embedded web UI JavaScript syntax
         run: |
-          node --check firmware/data/calibration.js
           node --check firmware/data/app.js
+          node --check firmware/data/dashboard.js
+          node --check firmware/data/settings.js
+          node --check firmware/data/calibration.js
+          node firmware/tests/web_ui_contract.mjs
       - name: Build production firmware
         working-directory: firmware
         run: pio run -e esp32dev
+      - name: Build production SPIFFS web interface image
+        working-directory: firmware
+        run: pio run -e esp32dev -t buildfs
       - name: Build development firmware
         working-directory: firmware
         run: pio run -e esp32dev_devpw
@@ -39,4 +45,5 @@ jobs:
           path: |
             firmware/.pio/build/esp32dev/firmware.bin
             firmware/.pio/build/esp32dev/firmware.elf
+            firmware/.pio/build/esp32dev/spiffs.bin
           if-no-files-found: error
