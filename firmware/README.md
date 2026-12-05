@@ -20,9 +20,11 @@ See [ESP32 Hardware Revision](../docs/ESP32_HARDWARE_REVISION.md) for the curren
 
 ## Compile
 
-Production build:
+Production build (PlatformIO platform is pinned in `platformio.ini` for reproducibility):
 
     pio run -e esp32dev
+
+The GitHub Actions workflow publishes the production `firmware.bin` and `firmware.elf` as the `toughening-esp32-production-firmware` artifact after both production and development compile checks pass.
 
 Development-only password build:
 
