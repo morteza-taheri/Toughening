@@ -88,7 +88,7 @@ static const uint32_t DEV_PASSWORD_PRINT_MS = 60000UL;
 
 // Firmware and protocol identifiers for the shared-temperature channel model.
 static const char *FIRMWARE_VERSION = "0.4.0";
-static const char *WEB_UI_VERSION = "0.3.0";
+static const char *WEB_UI_VERSION = "0.4.0";
 static const char *PROTOCOL_VERSION = "1.2.0";
 static const char *DEVICE_ID = "esp32-01";
 static const char *BUILD_DATE = __DATE__ " " __TIME__;
