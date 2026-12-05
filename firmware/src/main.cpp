@@ -1121,7 +1121,7 @@ static void addPublicSettings(JsonObject document) {
     polarity["reset_input"] = settings.resetPolarity;
     JsonObject calibrationRoot = document["calibration"].to<JsonObject>();
     calibrationRoot["channel_count"] = CHANNEL_COUNT;
-    calibrationRoot["topology"] = "32_pressure_2_shared_temperature";
+    calibrationRoot["topology"] = "32_pressure_2_digital_ds18b20";
     JsonArray channels = calibrationRoot["channels"].to<JsonArray>();
     for (uint8_t number = 1; number <= CHANNEL_COUNT; ++number) {
         uint8_t zero = number - 1;
