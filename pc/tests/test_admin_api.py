@@ -19,6 +19,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from pc.server import app
+import pc.server as server_module
+from pc import config as pc_config
+from pc import db as pc_db
 from pc.admin import (
     make_password_hash,
     password_hash_from_base64,
@@ -188,3 +191,69 @@ class TestTriggerBackup:
             data = r.json()
             assert "path" in data
             assert data["path"].endswith(".sqlite")
+
+
+class TestDatabaseFolderSwitch:
+    def test_folder_change_copies_data_and_switches_live_connection(
+        self, tmp_path, monkeypatch
+    ):
+        """Admin path change copies the active WAL DB and preserves the old file."""
+        monkeypatch.delenv("TOUGHENING_DB_PATH", raising=False)
+        config_file = tmp_path / "pc-config.json"
+        monkeypatch.setattr(pc_config, "_CONFIG_FILE", config_file)
+
+        source_dir = tmp_path / "original"
+        target_dir = tmp_path / "new-location"
+        source_dir.mkdir()
+        target_dir.mkdir()
+        source_path = source_dir / "toughening.db"
+        target_path = target_dir / "toughening.db"
+
+        previous = server_module._db_conn
+        if previous is not None:
+            previous.close()
+        server_module._db_conn = None
+        pc_config.update_file_config({"db_path": str(source_path)})
+
+        try:
+            conn = server_module.init_persistence()
+            assert pc_db.commit_record(conn, {
+                "record_id": "move-test-1",
+                "type": "system_event",
+                "payload": {"event_code": "database_move"},
+            }) == "inserted"
+
+            result = server_module._apply_admin_settings({"db_path": str(target_path)})
+
+            assert result["database_moved"] is True
+            assert Path(result["active_db_path"]) == target_path
+            assert source_path.exists(), "the original database must be retained"
+            assert target_path.exists()
+            assert server_module._db_conn.execute(
+                "SELECT COUNT(*) FROM records WHERE record_id = ?",
+                ("move-test-1",),
+            ).fetchone()[0] == 1
+            assert pc_db.get_db_path() == str(target_path)
+
+            # Existing non-empty destinations must never be overwritten.
+            occupied = tmp_path / "occupied.db"
+            occupied_conn = pc_db.open_db(str(occupied))
+            pc_db.init_db(occupied_conn)
+            pc_db.commit_record(occupied_conn, {
+                "record_id": "do-not-overwrite",
+                "type": "system_event",
+                "payload": {},
+            })
+            occupied_conn.close()
+            with pytest.raises(ValueError, match="already exists"):
+                server_module._apply_admin_settings({"db_path": str(occupied)})
+            check = pc_db.open_db(str(occupied))
+            assert check.execute(
+                "SELECT COUNT(*) FROM records WHERE record_id = ?",
+                ("do-not-overwrite",),
+            ).fetchone()[0] == 1
+            check.close()
+        finally:
+            if server_module._db_conn is not None:
+                server_module._db_conn.close()
+            server_module._db_conn = None
