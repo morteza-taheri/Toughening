@@ -43,18 +43,21 @@
 
   /* ---------- summary + toolbar ---------- */
   function renderSummary() {
-    const conf = chans.filter((c) => c.mode).length;
-    const lin = chans.filter((c) => c.mode === 'linear').length;
+    const pressure = chans.filter((c) => c.quantity === 'pressure');
+    const conf = pressure.filter((c) => c.mode).length;
+    const lin = pressure.filter((c) => c.mode === 'linear').length;
+    const digitalTemps = chans.filter((c) => c.quantity === 'temperature').length;
     const box = T.clear($('#sum'));
     const card = (n, label, cls, kind) => h('button', {
       class: 'sum' + (cls ? ' ' + cls : ''), type: 'button',
       onclick: () => { filter.kind = kind; syncFilterUI(); renderTable(); },
     }, h('b', { text: num(n) }), h('span', { text: label }));
     box.append(
-      card(conf, 'پیکربندی‌شده از ۳۴ کانال', '', 'all'),
-      card(lin, 'خطی (۲ نقطه)', '', 'all'),
-      card(conf - lin, 'غیرخطی (۵ نقطه)', '', 'all'),
-      card(chans.length - conf, 'پیکربندی نشده', 'un', 'unconfigured'));
+      card(conf, 'فشار پیکربندی‌شده از ۳۲ کانال', '', 'pressure'),
+      card(lin, 'خطی (۲ نقطه)', '', 'pressure'),
+      card(conf - lin, 'غیرخطی (۵ نقطه)', '', 'pressure'),
+      card(digitalTemps, 'دمای دیجیتال مستقیم', '', 'temperature'),
+      card(pressure.length - conf, 'فشار پیکربندی‌نشده', 'un', 'unconfigured'));
   }
   const KINDS = [['all', 'همه'], ['pressure', 'فشار'], ['temperature', 'دما'], ['unconfigured', 'پیکربندی نشده']];
   let countEl, searchEl;
@@ -77,7 +80,7 @@
   function matches(c) {
     if (filter.kind === 'pressure' && c.quantity !== 'pressure') return false;
     if (filter.kind === 'temperature' && c.quantity !== 'temperature') return false;
-    if (filter.kind === 'unconfigured' && c.mode) return false;
+    if (filter.kind === 'unconfigured' && (c.quantity !== 'pressure' || c.mode)) return false;
     const q = latin(filter.q);
     if (!q) return true;
     if (/^\d+$/.test(q)) return c.channel_id === +q || c.station_id === +q;
@@ -95,7 +98,7 @@
     rows.forEach((c) => {
       const tr = h('tr', {
         tabindex: '0', 'aria-selected': c.channel_id === selId ? 'true' : 'false',
-        dataset: { id: String(c.channel_id), alt: String((c.station_id || 0) % 2), un: c.mode ? '0' : '1' },
+        dataset: { id: String(c.channel_id), alt: String((c.station_id || 0) % 2), un: c.quantity === 'pressure' && !c.mode ? '1' : '0' },
         class: flashIds && flashIds.includes(c.channel_id) ? 'flash' : null,
         onclick: () => select(c.channel_id),
         onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(c.channel_id); } },
@@ -104,7 +107,9 @@
         h('td', { text: c.quantity === 'temperature' ? 'کل خط' : stationLabel(c.station_id) }),
         h('td', { text: c.quantity === 'temperature' ? sharedSideLabel(c.shared_side) : T.NOZZLE[c.nozzle_id] }),
         h('td', null, h('span', { class: 'q' + (c.quantity === 'temperature' ? ' t' : '') }, h('i'), T.QTY[c.quantity])),
-        h('td', { class: 'mode' }, c.mode ? h('span', { class: 'badge ok', text: T.MODE[c.mode] }) : h('span', { class: 'badge un', text: 'پیکربندی نشده' })),
+        h('td', { class: 'mode' }, c.quantity === 'temperature'
+          ? h('span', { class: 'badge ok', text: 'دیجیتال مستقیم · DS18B20' })
+          : c.mode ? h('span', { class: 'badge ok', text: T.MODE[c.mode] }) : h('span', { class: 'badge un', text: 'پیکربندی نشده' })),
         h('td', { class: 'hide-s', text: c.mode ? num((c.points || []).length) : '—' }),
         h('td', { class: 'hide-s' }, c.mode ? h('span', { class: isDefWin(c.valid_window) ? 'muted' : null, text: winText(c.valid_window || DEF_WIN) }) : '—'));
       tb.append(tr);
@@ -176,6 +181,22 @@
       return;
     }
     const c = byId(selId), unit = T.UNIT_LONG[c.quantity];
+    if (c.quantity === 'temperature') {
+      const R = (edRefs = { digitalTemperature: true });
+      R.badge = h('span', { class: 'badge ok', text: 'DS18B20 · دیجیتال مستقیم' });
+      R.liveV = h('b', { text: '—' });
+      R.liveOut = h('span', { class: 'muted' });
+      ed.append(
+        h('div', { class: 'card-h' },
+          h('div', null, h('h2', null, 'کانال ' + num(c.channel_id) + ' ', R.badge),
+            h('p', { class: 'ed-sub', text: chTitle(c) })),
+          h('button', { class: 'btn ghost sm ed-close', type: 'button', 'aria-label': 'بستن ویرایشگر', onclick: () => select(null) }, icon('x'), 'بستن')),
+        h('div', { class: 'live' }, h('i', { class: 'dot' }), 'دمای زنده', R.liveV, R.liveOut),
+        h('div', { class: 'sect banner info' }, icon('info'),
+          h('p', { text: 'این کانال از سنسور دیجیتال DS18B20 استفاده می‌کند. مقدار دما مستقیماً بر حسب درجهٔ سانتی‌گراد دریافت می‌شود و به کالیبراسیون ولتاژی نیاز ندارد. شناسهٔ ROM ثابت سنسور در Firmware تعیین می‌شود.' })));
+      refresh();
+      return;
+    }
     const R = (edRefs = { rows: [] });
     R.badge = h('span', { class: 'badge' });
     R.liveV = h('b', { text: '—' });
@@ -247,7 +268,20 @@
 
   function refresh() {
     if (!edRefs || !selId) return;
-    const R = edRefs, c = byId(selId), cal = parsed(), errs = CM.validate(cal), dirty = isDirty();
+    const R = edRefs, c = byId(selId);
+    if (R.digitalTemperature) {
+      const sensor = live && live.shared_temperatures && live.shared_temperatures[c.shared_side];
+      const state = sensor ? sensor.channel_state : 'unconfigured';
+      R.badge.className = 'badge ' + (state === 'valid' ? 'ok' : state === 'out_of_range' ? 'prop' : 'un');
+      R.badge.textContent = 'DS18B20 · ' + (state === 'valid' ? 'فعال' : state === 'out_of_range' ? 'خطا / قطع' : 'ROM تنظیم نشده');
+      R.liveV.textContent = !sensor || sensor.converted_temperature == null
+        ? 'بدون داده' : num(sensor.converted_temperature, 2) + ' °C';
+      R.liveOut.textContent = state === 'valid' ? 'خواندن دیجیتال معتبر' :
+        state === 'out_of_range' ? 'خواندن نامعتبر؛ مقدار صفر جایگزین نشده است' :
+        'شناسهٔ ثابت ROM برای این سمت هنوز تنظیم نشده است';
+      return;
+    }
+    const cal = parsed(), errs = CM.validate(cal), dirty = isDirty();
     // inline field state
     R.rows.forEach((r, i) => {
       r.vi.setAttribute('aria-invalid', errs.some((e) => e.row === i && e.field === 'voltage') ? 'true' : 'false');

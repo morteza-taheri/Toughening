@@ -126,8 +126,8 @@ def minimal_payload(msg_type):
             "event_time_valid": 1,
             "stations": [],
             "shared_temperatures": {
-                "upper": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
-                "lower": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
+                "upper": {"raw_temperature_voltage": None, "converted_temperature": None, "channel_state": "unconfigured"},
+                "lower": {"raw_temperature_voltage": None, "converted_temperature": None, "channel_state": "unconfigured"},
             },
             "invalid_channel_count_now": 0,
             "volatile_loss_counter": 0,

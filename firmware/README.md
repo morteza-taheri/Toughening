@@ -17,16 +17,24 @@ There are 34 active logical sensor channels. The DR-31 ADC/MUX design has 64 phy
 - Calibration settings are stored per active logical channel.
 - When the previous 64-entry calibration blob is found in NVS, migration copies only the 32 old nozzle-pressure calibration entries into their new channel IDs.
 - The 32 legacy per-nozzle temperature calibrations are not copied to the shared sensors.
-- New channels 33 and 34 are left unconfigured and must receive their own calibration points.
+- Pressure channels 1–32 use the existing 0–5 V pressure calibration.
+- Channels 33 and 34 are digital DS18B20 readings in °C and bypass voltage calibration; the legacy voltage calibration slots for these channels are not applied.
 - Pressure calibration migration uses old IDs `P1,T1,P2,T2` per station and new pressure IDs 1–32 in station-major upper/lower order.
 
 ## Protocol
 
-The firmware advertises protocol **1.2.0** and a 34-channel `hello`. Its current live-state shape contains pressure-only nozzle objects and a top-level `shared_temperatures` object with `upper` and `lower` readings.
+The firmware advertises protocol **1.2.0** and a 34-channel `hello`. Live-state contains 32 calibrated pressure readings and two direct DS18B20 temperature readings in the top-level `shared_temperatures.upper/lower` objects. Since DS18B20 is digital, `raw_temperature_voltage` is sent as `null`; the actual reading is `converted_temperature` in °C.
 
-## Important implementation limitation
+## Acquisition implementation and hardware configuration
 
-**ADC/MUX acquisition and real sensor sampling are not implemented in this change.** The revised API, dashboard and WebSocket data structures currently use unconfigured placeholder readings. The physical acquisition loop, channel scanner, real conversion pipeline and hardware verification remain future work. Do not interpret the new JSON shape as proof that the hardware is already sampling the 34 inputs.
+- Pressure acquisition scans 16 stations through the two pressure MUX paths and the active-low PLC status MUX. ADC1-only inputs are used so Wi-Fi does not conflict with ADC2.
+- DS18B20 uses one shared three-wire OneWire bus for both sensors. Conversion is asynchronous (12-bit, up to 750 ms) so the main loop and watchdog are not blocked.
+- The proposed DATA pin is GPIO25. Verify this against the actual wiring before connecting the sensors. Use a 4.7 kΩ pull-up from DATA to 3.3 V and power both sensors in normal three-wire mode (VDD, GND, DATA); do not use parasite power.
+- At boot, the firmware prints every discovered 8-byte ROM address. Copy the correct upper and lower ROMs into the constants TM_DS18B20_UPPER_ROM and TM_DS18B20_LOWER_ROM in src/sensor_acquisition.h. The firmware deliberately does not assign roles by discovery order. Until both fixed ROMs are configured, temperature readings remain null/unconfigured.
+- A disconnected sensor, failed scratchpad/CRC read or out-of-range reading is reported as null/out_of_range, never as 0 °C.
+- The pressure reconstruction uses the nominal 5.0/3.3 front-end ratio. Verify the actual resistor divider and ADC node voltage with a meter before connecting the ESP32. ADC clipping cannot be corrected by calibration.
+
+**CI verifies compilation only.** No physical ESP32, MUX, pressure sensor, PLC optocoupler or DS18B20 bench test has been performed. GPIO25 and the OneWire pull-up arrangement must be confirmed against the final wiring before deployment.
 
 ## Build
 
@@ -42,5 +50,5 @@ No upload or flash operation is performed by this guide. Flashing and hardware t
 
 - Wi-Fi and admin credentials must remain out of source control.
 - Development password-display builds must never be deployed.
-- PlatformIO Core and platform resolution should be checked on the build machine before relying on reproducibility.
+- The ESP32 platform is pinned to espressif32@6.12.0; DS18B20 support uses DallasTemperature and OneWire libraries.
 - Do not change Windows networking, firewall or scheduled tasks through automated code changes.

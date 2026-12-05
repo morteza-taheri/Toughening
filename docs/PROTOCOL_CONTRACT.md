@@ -178,7 +178,7 @@ The physical ADC/MUX assembly retains 64 input paths of capacity (DR-31); `chann
 | `stations[].nozzles[].channel_state` | string | Yes | Pressure-channel state: `unconfigured`, `valid`, or `out_of_range`. |
 | `shared_temperatures` | object | Yes | Exactly two line-wide temperature readings: `upper` and `lower`. |
 | `shared_temperatures.upper`, `shared_temperatures.lower` | object | Yes | One object per shared temperature channel (33 and 34 respectively). |
-| `shared_temperatures.*.raw_temperature_voltage` | number | Yes | Raw shared-temperature voltage, never modified. |
+| `shared_temperatures.*.raw_temperature_voltage` | number or null | Yes | Legacy analog field; `null` for DS18B20 because the digital sensor has no analog output voltage. |
 | `shared_temperatures.*.converted_temperature` | number or null | Yes | Converted temperature in °C; `null` when unconfigured, out-of-range or invalid. |
 | `shared_temperatures.*.channel_state` | string | Yes | State of that shared sensor: `unconfigured`, `valid`, or `out_of_range`. |
 | `invalid_channel_count_now` | integer | Yes | Instantaneous, live-only, non-durable count of active logical channels (34 total) currently out of range (DR-07-C1). |
@@ -188,7 +188,7 @@ The physical ADC/MUX assembly retains 64 input paths of capacity (DR-31); `chann
 | `alarm_state` | string | Yes | Exactly `"inactive"` or `"active"` (DR-34). |
 | `warning_state` | string | Yes | Exactly `"inactive"`, `"active"` or `"acknowledged"` (DR-34). |
 
-The per-nozzle object contains **pressure only**. Temperature is not duplicated across stations or nozzles; the two shared sensor objects appear once at the top level.
+The per-nozzle object contains **pressure only**. Temperature is not duplicated across stations or nozzles; the two shared sensor objects appear once at the top level. For the selected DS18B20 implementation, `converted_temperature` is the direct digital reading in °C; it is not passed through the pressure-voltage calibration path. `raw_temperature_voltage` remains present for schema compatibility and is `null`.
 
 ```json
 {
@@ -224,7 +224,7 @@ The per-nozzle object contains **pressure only**. Temperature is not duplicated 
     ],
     "shared_temperatures": {
       "upper": {
-        "raw_temperature_voltage": 0,
+        "raw_temperature_voltage": null,
         "converted_temperature": null,
         "channel_state": "unconfigured"
       },

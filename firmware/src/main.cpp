@@ -38,6 +38,7 @@
 #include <freertos/semphr.h>
 #include <memory>
 #include <new>
+#include "sensor_acquisition.h"
 
 // ===========================================================================
 // DEVELOPMENT FLAG
@@ -86,8 +87,8 @@ static const uint32_t DEV_PASSWORD_PRINT_MS = 60000UL;
 #endif
 
 // Firmware and protocol identifiers for the shared-temperature channel model.
-static const char *FIRMWARE_VERSION = "0.3.0";
-static const char *WEB_UI_VERSION = "0.3.0";
+static const char *FIRMWARE_VERSION = "0.4.0";
+static const char *WEB_UI_VERSION = "0.4.0";
 static const char *PROTOCOL_VERSION = "1.2.0";
 static const char *DEVICE_ID = "esp32-01";
 static const char *BUILD_DATE = __DATE__ " " __TIME__;
@@ -144,10 +145,10 @@ static const uint32_t PC_HANDSHAKE_WINDOW_MS = 6000UL;
 static const uint32_t AP_CHECK_MS = 5000UL;
 static const size_t MAX_PC_MESSAGE = 8192;
 
-// LED GPIO allow-list from API.md section 7, plus GPIO2 (on-board LED of the
-// ESP32 DevKit and the firmware default; driving it after boot is harmless).
+// LED GPIO allow-list excludes all pins assigned to the pressure MUX,
+// ADC/status paths and the proposed DS18B20 OneWire bus in this revision.
 static const int ALLOWED_LED_PINS[] = {
-    2, 4, 13, 14, 16, 17, 18, 19, 23, 25, 26, 27, 32, 33
+    2, 4, 13, 14, 23, 26, 32, 33
 };
 
 struct CalibrationPoint {
@@ -208,6 +209,7 @@ static String bootId;
 static uint32_t messageSequence = 1;
 static uint32_t lastLedMs = 0;
 static uint32_t lastBrowserPushMs = 0;
+static uint32_t lastSensorScanMs = 0;
 static uint32_t lastApCheckMs = 0;
 static uint32_t pcBackoffMs = PC_BACKOFF_INITIAL_MS;
 static uint32_t restartAtMs = 0;
@@ -651,10 +653,16 @@ static void settingsSanitize() {
             *polarity = "active_low";
         }
     }
-    for (uint8_t channel = 0; channel < CHANNEL_COUNT; ++channel) {
+    for (uint8_t channel = 0; channel < PRESSURE_CHANNEL_COUNT; ++channel) {
         if (!calibrationIsSane(settings.calibration[channel])) {
             settings.calibration[channel] = emptyCalibration();
         }
+    }
+    // DS18B20 channels are digital °C readings, not analog-voltage channels.
+    // Discard legacy temperature voltage calibrations rather than exposing
+    // settings that the direct digital measurement path would silently ignore.
+    for (uint8_t channel = PRESSURE_CHANNEL_COUNT; channel < CHANNEL_COUNT; ++channel) {
+        settings.calibration[channel] = emptyCalibration();
     }
 }
 
@@ -1077,9 +1085,11 @@ static bool validateSettingsPatch(JsonObjectConst patch,
                                       .as<JsonArrayConst>();
         for (JsonObjectConst channel : channels) {
             int number = channel["channel_id"] | 0;
-            if (number < 1 || number > CHANNEL_COUNT) {
+            if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
                 addValidationError(details, "calibration.channels",
-                                   "unknown_channel");
+                                   number > PRESSURE_CHANNEL_COUNT
+                                       ? "digital_channel_no_calibration"
+                                       : "unknown_channel");
                 continue;
             }
             CalibrationChannel calibration;
@@ -1111,7 +1121,7 @@ static void addPublicSettings(JsonObject document) {
     polarity["reset_input"] = settings.resetPolarity;
     JsonObject calibrationRoot = document["calibration"].to<JsonObject>();
     calibrationRoot["channel_count"] = CHANNEL_COUNT;
-    calibrationRoot["topology"] = "32_pressure_2_shared_temperature";
+    calibrationRoot["topology"] = "32_pressure_2_digital_ds18b20";
     JsonArray channels = calibrationRoot["channels"].to<JsonArray>();
     for (uint8_t number = 1; number <= CHANNEL_COUNT; ++number) {
         uint8_t zero = number - 1;
@@ -1131,35 +1141,83 @@ static void addPublicSettings(JsonObject document) {
             output["shared_side"] = number == sharedTemperatureChannelId(true)
                 ? "upper" : "lower";
         }
-        if (calibration.mode == 0) {
+        output["calibration_supported"] = pressure;
+        if (!pressure) {
+            output["sensor_type"] = "DS18B20";
             output["mode"] = nullptr;
-        } else if (calibration.mode == 1) {
-            output["mode"] = "linear";
+            output["points"].to<JsonArray>();
+            output["valid_window"] = nullptr;
         } else {
-            output["mode"] = "nonlinear";
+            if (calibration.mode == 0) {
+                output["mode"] = nullptr;
+            } else if (calibration.mode == 1) {
+                output["mode"] = "linear";
+            } else {
+                output["mode"] = "nonlinear";
+            }
+            JsonArray points = output["points"].to<JsonArray>();
+            for (uint8_t point = 0; point < calibration.pointCount; ++point) {
+                JsonObject item = points.add<JsonObject>();
+                item["voltage"] = calibration.points[point].voltage;
+                item["value"] = calibration.points[point].value;
+            }
+            JsonArray window = output["valid_window"].to<JsonArray>();
+            window.add(calibration.windowMin);
+            window.add(calibration.windowMax);
         }
-        JsonArray points = output["points"].to<JsonArray>();
-        for (uint8_t point = 0; point < calibration.pointCount; ++point) {
-            JsonObject item = points.add<JsonObject>();
-            item["voltage"] = calibration.points[point].voltage;
-            item["value"] = calibration.points[point].value;
-        }
-        JsonArray window = output["valid_window"].to<JsonArray>();
-        window.add(calibration.windowMin);
-        window.add(calibration.windowMax);
     }
 }
 
-// Serialize the Phase 2D-1 placeholder state.
-static void addPlaceholderState(JsonDocument &document) {
+// Convert a reconstructed pressure-sensor voltage using its saved calibration.
+static bool calibratedPressure(uint8_t channelNumber, float voltage,
+                               float &converted, const char *&state) {
+    CalibrationChannel calibration;
+    {
+        StateLock lock;
+        if (channelNumber < 1 || channelNumber > PRESSURE_CHANNEL_COUNT) {
+            state = "unconfigured";
+            return false;
+        }
+        calibration = settings.calibration[channelNumber - 1];
+    }
+    if (calibration.mode == 0 || calibration.pointCount < 2) {
+        state = "unconfigured";
+        return false;
+    }
+    if (!isfinite(voltage) || voltage < calibration.windowMin
+        || voltage > calibration.windowMax) {
+        state = "out_of_range";
+        return false;
+    }
+    uint8_t segment = 0;
+    while (segment + 1 < calibration.pointCount - 1
+           && voltage > calibration.points[segment + 1].voltage) {
+        ++segment;
+    }
+    const CalibrationPoint &left = calibration.points[segment];
+    const CalibrationPoint &right = calibration.points[segment + 1];
+    const float span = right.voltage - left.voltage;
+    if (!isfinite(span) || span <= 0.0f) {
+        state = "unconfigured";
+        return false;
+    }
+    const float fraction = (voltage - left.voltage) / span;
+    converted = left.value + fraction * (right.value - left.value);
+    if (!isfinite(converted)) {
+        state = "out_of_range";
+        return false;
+    }
+    state = "valid";
+    return true;
+}
+
+// Serialize current hardware readings for the ESP32 browser dashboard.
+static void addLiveState(JsonDocument &document) {
     document["uptime_ms"] = millis();
     document["cycle_counter"] = 0;
     int rssi = 0;
-    if (apBestRssi(rssi)) {
-        document["wifi_rssi"] = rssi;
-    } else {
-        document["wifi_rssi"] = nullptr;
-    }
+    if (apBestRssi(rssi)) document["wifi_rssi"] = rssi;
+    else document["wifi_rssi"] = nullptr;
     document["ap_clients"] = WiFi.softAPgetStationNum();
     document["free_heap"] = ESP.getFreeHeap();
     if (TM_ENABLE_PC_WEBSOCKET_CLIENT) {
@@ -1167,30 +1225,49 @@ static void addPlaceholderState(JsonDocument &document) {
     } else {
         document["ws_connected"] = nullptr;
     }
+    SensorSnapshot snapshot = {};
+    sensorAcquisitionCopy(snapshot);
+
     StateLock lock;
     JsonArray stations = document["stations"].to<JsonArray>();
     for (uint8_t station = 1; station <= STATION_COUNT; ++station) {
+        const uint8_t stationIndex = station - 1;
         JsonObject output = stations.add<JsonObject>();
         output["station_id"] = station;
-        output["name"] = settings.stationNames[station - 1];
-        output["activation"] = false;
-        output["state"] = "idle";
+        output["name"] = settings.stationNames[stationIndex];
+        output["activation"] = snapshot.stationActive[stationIndex];
+        output["state"] = snapshot.stationActive[stationIndex] ? "active" : "idle";
         output["cycle_number"] = nullptr;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
         for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
+            const uint8_t nozzleIndex = nozzle - 1;
             JsonObject item = nozzles.add<JsonObject>();
             item["nozzle_id"] = nozzle;
-            item["raw_pressure_voltage"] = 0.0f;
-            item["converted_pressure"] = nullptr;
-            item["pressure_state"] = "unconfigured";
+            const bool sampled = snapshot.pressureSampled[stationIndex][nozzleIndex];
+            const float rawVoltage = snapshot.pressureVoltage[stationIndex][nozzleIndex];
+            float converted = 0.0f;
+            const char *state = "unconfigured";
+            const bool valid = sampled && calibratedPressure(
+                pressureChannelId(station, nozzle), rawVoltage, converted, state);
+            item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
+            if (valid) item["converted_pressure"] = converted;
+            else item["converted_pressure"] = nullptr;
+            item["pressure_state"] = state;
         }
     }
+
     JsonObject shared = document["shared_temperatures"].to<JsonObject>();
-    for (const char *side : {"upper", "lower"}) {
-        JsonObject sensor = shared[side].to<JsonObject>();
-        sensor["raw_temperature_voltage"] = 0.0f;
-        sensor["converted_temperature"] = nullptr;
-        sensor["channel_state"] = "unconfigured";
+    for (uint8_t side = 0; side < TM_SHARED_TEMPERATURES; ++side) {
+        JsonObject sensor = shared[side == 0 ? "upper" : "lower"].to<JsonObject>();
+        sensor["raw_temperature_voltage"] = nullptr;
+        if (snapshot.temperatureValid[side]) {
+            sensor["converted_temperature"] = snapshot.temperatureC[side];
+            sensor["channel_state"] = "valid";
+        } else {
+            sensor["converted_temperature"] = nullptr;
+            sensor["channel_state"] = snapshot.temperatureConfigured[side]
+                ? "out_of_range" : "unconfigured";
+        }
     }
 }
 
@@ -1200,7 +1277,7 @@ static String stateJson(bool includeType) {
     if (includeType) {
         document["type"] = "state";
     }
-    addPlaceholderState(document);
+    addLiveState(document);
     String result;
     serializeJson(document, result);
     return result;
@@ -1262,33 +1339,59 @@ static void sendPcHello() {
     logInfo("ws", "hello sent");
 }
 
-// Send the v1.2.0 placeholder live_state message to the PC.
+// Send v1.2.0 live_state using the 32 pressure and two shared temperature channels.
 static void sendPcLiveState() {
     JsonDocument document;
     JsonObject payload = beginPcEnvelope(document, "live_state");
     payload["event_time"] = 0;
     payload["event_time_valid"] = 0;
+
+    SensorSnapshot snapshot = {};
+    sensorAcquisitionCopy(snapshot);
     JsonArray stations = payload["stations"].to<JsonArray>();
+    uint16_t invalidChannels = 0;
+
     for (uint8_t station = 1; station <= STATION_COUNT; ++station) {
+        const uint8_t stationIndex = station - 1;
         JsonObject output = stations.add<JsonObject>();
         output["station_id"] = station;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
         for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
+            const uint8_t nozzleIndex = nozzle - 1;
             JsonObject item = nozzles.add<JsonObject>();
             item["nozzle_id"] = nozzle;
-            item["raw_pressure_voltage"] = 0.0f;
-            item["converted_pressure"] = nullptr;
-            item["channel_state"] = "unconfigured";
+            const bool sampled = snapshot.pressureSampled[stationIndex][nozzleIndex];
+            const float rawVoltage = snapshot.pressureVoltage[stationIndex][nozzleIndex];
+            float converted = 0.0f;
+            const char *state = "unconfigured";
+            const bool valid = sampled && calibratedPressure(
+                pressureChannelId(station, nozzle), rawVoltage, converted, state);
+            item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
+            if (valid) item["converted_pressure"] = converted;
+            else item["converted_pressure"] = nullptr;
+            item["channel_state"] = state;
+            if (strcmp(state, "out_of_range") == 0) ++invalidChannels;
         }
     }
+
     JsonObject shared = payload["shared_temperatures"].to<JsonObject>();
-    for (const char *side : {"upper", "lower"}) {
-        JsonObject sensor = shared[side].to<JsonObject>();
-        sensor["raw_temperature_voltage"] = 0.0f;
-        sensor["converted_temperature"] = nullptr;
-        sensor["channel_state"] = "unconfigured";
+    for (uint8_t side = 0; side < TM_SHARED_TEMPERATURES; ++side) {
+        JsonObject sensor = shared[side == 0 ? "upper" : "lower"].to<JsonObject>();
+        // DS18B20 is a digital 1-Wire sensor and has no meaningful analog
+        // sensor-output voltage. Keep the legacy field present but null.
+        sensor["raw_temperature_voltage"] = nullptr;
+        if (snapshot.temperatureValid[side]) {
+            sensor["converted_temperature"] = snapshot.temperatureC[side];
+            sensor["channel_state"] = "valid";
+        } else {
+            sensor["converted_temperature"] = nullptr;
+            sensor["channel_state"] = snapshot.temperatureConfigured[side]
+                ? "out_of_range" : "unconfigured";
+            if (snapshot.temperatureConfigured[side]) ++invalidChannels;
+        }
     }
-    payload["invalid_channel_count_now"] = 0;
+
+    payload["invalid_channel_count_now"] = invalidChannels;
     payload["volatile_loss_counter"] = 0;
     payload["data_loss_pending"] = false;
     payload["journal_pressure_indicator"] = false;
@@ -1872,8 +1975,8 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
     }
     int source = body["source_channel"] | 0;
     JsonArrayConst targets = body["targets"].as<JsonArrayConst>();
-    if (source < 1 || source > CHANNEL_COUNT || targets.size() == 0
-        || targets.size() > CHANNEL_COUNT) {
+    if (source < 1 || source > PRESSURE_CHANNEL_COUNT || targets.size() == 0
+        || targets.size() > PRESSURE_CHANNEL_COUNT) {
         sendError(request, 400, "validation");
         return;
     }
@@ -1887,7 +1990,7 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
         sendJson(request, 400, validation);
         return;
     }
-    bool sourcePressure = source % 2 == 1;
+    const bool sourcePressure = true;
     JsonDocument output;
     output["ok"] = true;
     JsonArray results = output["results"].to<JsonArray>();
@@ -1902,7 +2005,10 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
             if (target < 1 || target > CHANNEL_COUNT) {
                 result["ok"] = false;
                 result["error"] = "unknown_channel";
-            } else if ((target % 2 == 1) != sourcePressure) {
+            } else if (target > PRESSURE_CHANNEL_COUNT) {
+                result["ok"] = false;
+                result["error"] = "digital_channel_no_calibration";
+            } else if ((target <= PRESSURE_CHANNEL_COUNT) != sourcePressure) {
                 result["ok"] = false;
                 result["error"] = "quantity_mismatch";
             } else {
@@ -2079,6 +2185,8 @@ void setup() {
     } else if (!SPIFFS.exists("/index.html")) {
         logInfo("fs", "index.html missing: run 'pio run -t uploadfs'");
     }
+    sensorAcquisitionBegin();
+    logInfo("sensors", "pressure acquisition and DS18B20 bus initialized");
     registerStaticRoutes();
     registerApiRoutes();
     browserWs.onEvent(browserWebSocketEvent);
@@ -2101,6 +2209,10 @@ void setup() {
 void loop() {
     uint32_t now = millis();
     esp_task_wdt_reset();
+    if (static_cast<uint32_t>(now - lastSensorScanMs) >= 2UL) {
+        lastSensorScanMs = now;
+        sensorAcquisitionScanStep();
+    }
     if (ledReconfigPending) {
         ledReconfigPending = false;
         applyLedPin();
