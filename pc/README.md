@@ -360,3 +360,24 @@ New cycle summaries store pressure statistics under `nozzles[]` and store the up
 The transition receiver accepts legacy protocol v1.1.1 `hello` messages with `channel_count: 64` and the old per-nozzle temperature payload. Current v1.2.0 messages must declare `channel_count: 34` and include `shared_temperatures` in both `live_state` and `cycle_summary`.
 
 **Hardware limitation:** this PC update does not cause the firmware to sample analog inputs. The current firmware data structures and UI use placeholder readings until the ADC/MUX acquisition and calibration pipeline is implemented and verified.
+
+
+## Admin database location and storage safety
+
+* The Admin → Settings page accepts the **database folder**. The existing
+  database filename is preserved when the folder is changed.
+* A database-folder change is applied live under the same lock used for
+  durable record commits. The SQLite online backup API copies the current
+  database (including a consistent WAL snapshot) to the new location before
+  the active connection is switched. The original database file is retained
+  as a rollback copy; a non-empty destination is never overwritten.
+* After a successful switch, the daily backup scheduler is restarted against
+  the new active database. If the TOUGHENING_DB_PATH environment variable is
+  set, the field is read-only and the environment variable remains authoritative.
+* Schema v2 adds indexes on (record_type, pc_received_ms, record_id) and
+  (pc_received_ms, record_id) for the admin record browser and history
+  queries. The existing records and schema_version tables remain the only
+  application tables; the per-type schema is still NOT APPROVED.
+* The PC Admin panel is loopback-only: http://127.0.0.1:8000/admin.
+  Its first-run 16-character password is written once to
+  pc/admin_actions.log; the stored config contains only the PBKDF2 hash.
