@@ -1,7 +1,7 @@
 // Settings page: separate tabs, every change applies live and persists locally.
-import { prefs, setPref, replacePrefs, DEFAULTS, THEMES, ACCENTS, FONTS, FONT_LABELS, RANGES, t, h, int, pad2, esc, toast, download, stationName } from "./core.js";
-import { icon } from "./icons.js";
-import { api, live, STATION_IDS } from "./store.js";
+import { prefs, setPref, replacePrefs, DEFAULTS, THEMES, ACCENTS, FONTS, FONT_LABELS, RANGES, t, h, int, pad2, esc, toast, download, stationName } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, live, STATION_IDS } from "./store.js?v=1.2.1";
 
 const TABS = [
   { id: "appearance", icon: "palette" },
@@ -69,12 +69,17 @@ const PANES = {
       group(null,
         row(t("set.fontSize"), null, h("div", { class: "slider-wrap" }, h("span", { class: "a-small" }, "A"), size, h("span", { class: "a-big" }, "A"), sizeVal)),
         row(t("set.digits"), null, seg("digits", [["fa", t("set.digits.fa")], ["latin", t("set.digits.latin")]]))),
-      group(t("set.preview"), h("div", { class: "type-preview" },
-        h("p", { class: "eyebrow" }, t("detail.live")),
-        h("h2", {}, `${stationName(7)}`),
-        h("div", { class: "tp-values" },
-          h("div", {}, h("span", {}, t("pressure")), h("b", {}, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US", { minimumFractionDigits: 2 }).format(1.24), h("small", {}, ` ${prefs.pUnit}`))),
-          h("div", {}, h("span", {}, t("temperature")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(63), h("small", {}, ` ${prefs.tUnit}`)))))),
+      group(t("set.preview"),
+        h("div", { class: "type-preview" },
+          h("p", { class: "eyebrow" }, t("detail.live")),
+          h("h2", {}, `${stationName(7)}`),
+          h("div", { class: "tp-values" },
+            h("div", {}, h("span", {}, t("pressure")), h("b", {}, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US", { minimumFractionDigits: 2 }).format(1.24), h("small", {}, ` ${prefs.pUnit}`))),
+            h("div", {}, h("span", {}, t("temperature.upper")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(63), h("small", {}, ` ${prefs.tUnit}`))),
+            h("div", {}, h("span", {}, t("temperature.lower")), h("b", { class: "heat" }, new Intl.NumberFormat(prefs.digits === "fa" ? "fa-IR" : "en-US").format(61), h("small", {}, ` ${prefs.tUnit}`)))
+          )
+        )
+      ),
     ];
   },
   locale() {
@@ -119,7 +124,7 @@ const PANES = {
         cell("info", t("set.deviceFw"), esc(live.device?.firmware_version || "—")),
         cell("server", t("set.deviceHost"), esc(live.device?.host || "—")),
         cell("activity", t("set.messages"), int(live.messages)),
-        cell("layers", t("set.protocol"), "1.1.1"),
+        cell("layers", t("set.protocol"), "1.2.0"),
         cell("database", "SQLite", "WAL"),
       ].join("");
     };

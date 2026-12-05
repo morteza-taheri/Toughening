@@ -1,8 +1,8 @@
 # TOUGHENING MACHINE — PROTOCOL / MESSAGE CONTRACT
 
-> ## STATUS: **APPROVED — final, 2026-10-06**
+> ## STATUS: **APPROVED — amended v1.2.0, 2026-11-28 (DR-51)**
 >
-> This document is approved **as the message contract** (user decision, 2026-10-05). It was exercised from both sides in Phase 2A: the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it.
+> This document was originally approved as the message contract on 2026-10-05 and is amended to v1.2.0 under DR-51. The PC server and current firmware WebSocket/telemetry scaffolding use the revised 34-channel message shape. The firmware's ADC/MUX scan and real sensor-sampling pipeline are not implemented by this amendment.
 > Per `docs/PROJECT_SPECIFICATION.md` §12.1 and §21, **explicit user approval of this document is required before Phase 2A may begin**, and Phase 2A additionally requires the user's **explicit statement that Phase 2A is authorized**.
 > **This contract is revisable by an explicit decision round; nothing in it is frozen against future amendment.**
 > **Phase 2A complete. Phase 2B complete. Phase 3 and later phases remain NOT AUTHORIZED.**
@@ -10,12 +10,12 @@
 | Field | Value |
 |---|---|
 | Document | `docs/PROTOCOL_CONTRACT.md` |
-| Status | **APPROVED — final, 2026-10-06** |
-| Version | 1.1.1 |
-| Date | 2026-10-06 |
-| Companion | `docs/PROJECT_SPECIFICATION.md` v0.7.6 |
-| Supersedes | v1.1.0 (2026-10-06, Decision Round E: PC envelope defined). **Revised 2026-10-05 (v1.1.0):** `reset_command`, `reset_result`, `live_state` alarm/warning states. Earlier: v1.0.0 (2026-10-05, final approval). Earlier: v0.2.4, v0.2.3, v0.2.2, v0.2.1, v0.2.0 (withdrawn — structurally corrupt) and v0.1.0 (2026-10-04). |
-| Implementation status | **PC skeleton and simulator exist (`pc/`); firmware skeleton exists and compiles (`firmware/`). No SQLite, no flashing, no hardware interaction.** |
+| Status | **APPROVED — amended v1.2.0, 2026-11-28 (DR-51)** |
+| Version | 1.2.0 |
+| Date | 2026-11-28 |
+| Companion | `docs/PROJECT_SPECIFICATION.md` v0.9.0 |
+| Supersedes | v1.1.1 (2026-10-06, Decision Round E: PC envelope defined). v1.2.0 amends the v1.1.1 sensor payload topology under DR-51 while retaining the PC envelope and message catalogue. Earlier: v1.1.0 (DR-34 reset messages and alarm/warning states), v1.0.0 (2026-10-05, final approval), and v0.2.4 and earlier (withdrawn drafts). |
+| Implementation status | **The PC server persists records in SQLite and the PC/firmware code contains the v1.2.0 payload structure. Real ADC/MUX acquisition and physical sensor wiring are not implemented or verified by this contract.** |
 
 ---
 
@@ -31,13 +31,13 @@ Every field in every table carries **exactly one** status label, shown at the en
 
 Message rows in §3.2 carry a **Status** column: `[spec §12.1]` (the message type is named in specification §12.1) or `[proposed addition]` (it is **not** in §12.1; this draft proposes it).
 
-**No numeric protocol constant, calibration point, sensor value or hardware value appears anywhere in this document.** All examples use obvious placeholders.
+**No calibration point, measured sensor value or new electrical hardware value is approved by this contract.** Protocol identifiers and counts (including the 34 active channels) are explicit; measurement examples use placeholders.
 
 ---
 
 ## 1. Scope
 
-This draft describes the message contract between the **ESP32** and the **Windows PC** described in specification sections 2, 12 and 15.
+This contract defines the v1.2.0 wire format between the **ESP32** and the **Windows PC** described in specification sections 2, 12 and 15. It includes the DR-51 active channel map: 32 per-nozzle pressure channels and two shared temperature channels.
 
 **This document deliberately does NOT decide:**
 
@@ -74,8 +74,8 @@ Every ESP32-originated message carries the following envelope. Envelope fields a
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `protocol_version` | string | Yes | Semantic version of this contract, string form `"MAJOR.MINOR.PATCH"`. *(PROPOSED: `"1.0.0"`)* |
-| `type` | string | Yes | One of the 16 values in §3.2. *(spec-derived)* |
+| `protocol_version` | string | Yes | Semantic version of this contract, string form `"MAJOR.MINOR.PATCH"`. Current value: `"1.2.0"` (DR-51). |
+| `type` | string | Yes | One of the message types listed in §3.2. *(spec-derived / proposed additions)* |
 | `message_id` | string | Yes | Unique per **message transmission**, for logging and transport-level duplicate detection. *(PROPOSED: `"{device_id}:{boot_id}:{seq}"`)* |
 | `device_id` | string | Yes | Fixed identifier of the single ESP32; not a network address, never changes. *(PROPOSED: `"esp32-01"`)* |
 | `boot_id` | string | Yes | Identifies one boot session; scopes all uptime reasoning. *(spec-derived)* |
@@ -92,7 +92,7 @@ Every ESP32-originated message carries the following envelope. Envelope fields a
 
 **PC-originated messages** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`) carry the PC envelope defined in §3.17, §3.18, and §3.19. The PC has no `boot_id`, `device_id`, `message_id`, `seq`, or `record_id`; correlation uses `pc_id` + `pc_seq`. `ts_sent_valid` is 1 by default per DR-17 (PC clock accuracy is sufficient without NTP). It is 0 only when the PC clock is known to be invalid.
 
-**`protocol_version` mirrors this document's version number.** This document is currently **v1.1.1**, so every example below carries `"protocol_version": "1.1.1"`.
+**`protocol_version` mirrors this document's version number.** This document is currently **v1.2.0**, so every example below carries `"protocol_version": "1.2.0"`.
 
 Every example in this contract carries the current protocol version. When a future firmware or server speaks a different version, version negotiation will be defined in a future contract revision.
 
@@ -131,15 +131,17 @@ Sent once after the connection opens, before any other message.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `firmware_version` | string | Yes | Identifies the running firmware build. *(PROPOSED: dotted string)* |
-| `protocol_versions_supported` | array of string | Yes | Versions the firmware can speak. *(PROPOSED: list of `"MAJOR.MINOR.PATCH"`)* |
-| `boot_id` | string | Yes | Duplicated in the payload for convenience; the envelope value is authoritative. *(spec-derived)* |
-| `station_count` | integer | Yes | Always 16 in this design. *(PROPOSED: `16`)* |
-| `channel_count` | integer | Yes | Always 64 in this design. *(PROPOSED: `64`)* |
+| `firmware_version` | string | Yes | Identifies the running firmware build. |
+| `protocol_versions_supported` | array of string | Yes | Versions the device firmware supports. A device implementing this amended contract advertises `1.2.0`; this PC-side branch does not update firmware acquisition code. |
+| `boot_id` | string | Yes | Duplicated in the payload for convenience; the envelope value is authoritative. |
+| `station_count` | integer | Yes | `16`. |
+| `channel_count` | integer | Yes | **34 active logical measurement channels**: pressure 1–32, shared upper temperature 33, shared lower temperature 34 (DR-51). The previous v1.1.1 topology used 64 logical channels. |
+
+The physical ADC/MUX assembly retains 64 input paths of capacity (DR-31); `channel_count` reports the active logical measurement channels in the revised topology, not the MUX capacity.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "hello",
   "message_id": "esp32-01:<boot_id>:1",
   "device_id": "esp32-01",
@@ -149,17 +151,15 @@ Sent once after the connection opens, before any other message.
   "ts_sent_valid": 1,
   "payload": {
     "firmware_version": "<string>",
-    "protocol_versions_supported": ["..."],
+    "protocol_versions_supported": ["1.2.0"],
     "boot_id": "<boot_id>",
     "station_count": 16,
-    "channel_count": 64
+    "channel_count": 34
   }
 }
 ```
 
----
-
-
+**Migration compatibility:** the PC receiver may accept a legacy v1.1.1 `hello` with `channel_count: 64` while an older device is being replaced. A v1.2.0 `hello` must declare `channel_count: 34`. The legacy 64-channel per-nozzle-temperature payload shape is not the v1.2.0 shape.
 
 ### 3.4 `live_state` — ESP32 → PC, 1 Hz, non-durable
 
@@ -167,33 +167,32 @@ Sent once after the connection opens, before any other message.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `event_time` | integer | Yes | UTC epoch ms; the canonical name (§11.6). *(spec-derived)* |
-| `event_time_valid` | integer | Yes | `0` or `1`; invariant `event_time IS NULL ⇔ event_time_valid = 0` (§11.3). *(spec-derived)* |
-| `stations` | array | Yes | One entry per station; each carries `station_id` and a `nozzles` array. *(PROPOSED: one entry per station, stations 1–16)* |
-| `stations[].station_id` | integer | Yes | Station number 1–16. *(PROPOSED)* |
-| `stations[].nozzles` | array | Yes | One entry per nozzle (2 per station). *(PROPOSED)* |
-| `stations[].nozzles[].nozzle_id` | integer | Yes | Nozzle index within the station. *(PROPOSED: `1` or `2`)* |
-| `stations[].nozzles[].raw_pressure_voltage` | number | Yes | **Raw, never modified.** *(spec-derived, §4.2)* |
-| `stations[].nozzles[].raw_temperature_voltage` | number | Yes | **Raw, never modified.** *(spec-derived, §4.2)* |
-| `stations[].nozzles[].converted_pressure` | number or null | Yes | Converted pressure in bar; `null` when unconfigured, out-of-range or invalid. **Never `0`** as a substitute for null. *(spec-derived, §6.3, D-D12)* |
-| `stations[].nozzles[].converted_temperature` | number or null | Yes | Converted temperature in °C; `null` under the same conditions. **Never `0`** as a substitute for null. *(spec-derived, §6.3, D-D12)* |
-| `stations[].nozzles[].channel_state` | string | Yes | Exactly one of `unconfigured`, `valid`, `out_of_range`. *(spec-derived, §8.1)* |
-| `invalid_channel_count_now` | integer | Yes | Instantaneous, live-only, **non-durable**, channel-counting — not a per-sample record. **DR-07-C1.** *(spec-derived)* |
-| `volatile_loss_counter` | integer | Yes | Temporary overwrite counter per **DR-25.8**; **volatile** under **D-D9 Option C**. *(PROPOSED: non-negative integer, resets on reboot)* |
-| `data_loss_pending` | boolean | Yes | Flag that unsurfaced loss exists and has not yet been reported as `data_loss`. *(PROPOSED: `true` or `false`)* |
-| `journal_pressure_indicator` | boolean | Yes | Whether the record store is nearing capacity. The **threshold is OPEN (D-D6)**; this message must not assert a threshold value. *(PROPOSED: `true` or `false`; threshold OPEN — D-D6)* |
-| `alarm_state` | string | Yes | **Added in v1.1.0 (DR-34).** Exactly `"inactive"` or `"active"`. A summary field so the GUI need not query history. *(PROPOSED: one of those two)* |
-| `warning_state` | string | Yes | **Added in v1.1.0 (DR-34).** Exactly `"inactive"`, `"active"` or `"acknowledged"`. *(PROPOSED: one of those three)* |
+| `event_time` | integer | Yes | UTC epoch ms; the canonical name (§11.6). |
+| `event_time_valid` | integer | Yes | `0` or `1`; invariant `event_time IS NULL ⇔ event_time_valid = 0` (§11.3). |
+| `stations` | array | Yes | One entry per station; each carries `station_id` and a `nozzles` array. |
+| `stations[].station_id` | integer | Yes | Station number 1–16. |
+| `stations[].nozzles` | array | Yes | Two nozzle-pressure entries per station. |
+| `stations[].nozzles[].nozzle_id` | integer | Yes | Nozzle index: `1` = upper, `2` = lower. |
+| `stations[].nozzles[].raw_pressure_voltage` | number | Yes | Raw nozzle-pressure voltage, never modified. |
+| `stations[].nozzles[].converted_pressure` | number or null | Yes | Pressure in bar; `null` when unconfigured, out-of-range or invalid. Never substitute zero for an invalid value. |
+| `stations[].nozzles[].channel_state` | string | Yes | Pressure-channel state: `unconfigured`, `valid`, or `out_of_range`. |
+| `shared_temperatures` | object | Yes | Exactly two line-wide temperature readings: `upper` and `lower`. |
+| `shared_temperatures.upper`, `shared_temperatures.lower` | object | Yes | One object per shared temperature channel (33 and 34 respectively). |
+| `shared_temperatures.*.raw_temperature_voltage` | number | Yes | Raw shared-temperature voltage, never modified. |
+| `shared_temperatures.*.converted_temperature` | number or null | Yes | Converted temperature in °C; `null` when unconfigured, out-of-range or invalid. |
+| `shared_temperatures.*.channel_state` | string | Yes | State of that shared sensor: `unconfigured`, `valid`, or `out_of_range`. |
+| `invalid_channel_count_now` | integer | Yes | Instantaneous, live-only, non-durable count of active logical channels (34 total) currently out of range (DR-07-C1). |
+| `volatile_loss_counter` | integer | Yes | Temporary overwrite counter per DR-25.8; volatile under D-D9 Option C. |
+| `data_loss_pending` | boolean | Yes | Flag that unsurfaced loss exists and has not yet been reported as `data_loss`. |
+| `journal_pressure_indicator` | boolean | Yes | Whether the record store is nearing capacity; threshold remains OPEN (D-D6). |
+| `alarm_state` | string | Yes | Exactly `"inactive"` or `"active"` (DR-34). |
+| `warning_state` | string | Yes | Exactly `"inactive"`, `"active"` or `"acknowledged"` (DR-34). |
 
-**The field set above is required-in-schema. The packing structure — array layout, nesting, flattening, encoding — remains OPEN** and is **not** decided by this contract. *(OPEN — packing)*
-
-**`volatile_loss_counter`** is **temporary** in this draft; whether it becomes durable is **OPEN** (D-D9 Option C). `data_loss_pending` is a flag only and carries no count.
-
-**Station simultaneity is unresolved.** Whether all 16 stations appear in one message or are split is listed in §8. *(OPEN — HW-02, HW-03)*
+The per-nozzle object contains **pressure only**. Temperature is not duplicated across stations or nozzles; the two shared sensor objects appear once at the top level.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "live_state",
   "message_id": "esp32-01:<boot_id>:2",
   "device_id": "esp32-01",
@@ -211,14 +210,30 @@ Sent once after the connection opens, before any other message.
           {
             "nozzle_id": 1,
             "raw_pressure_voltage": 0,
-            "raw_temperature_voltage": 0,
             "converted_pressure": null,
-            "converted_temperature": null,
+            "channel_state": "unconfigured"
+          },
+          {
+            "nozzle_id": 2,
+            "raw_pressure_voltage": 0,
+            "converted_pressure": null,
             "channel_state": "unconfigured"
           }
         ]
       }
     ],
+    "shared_temperatures": {
+      "upper": {
+        "raw_temperature_voltage": 0,
+        "converted_temperature": null,
+        "channel_state": "unconfigured"
+      },
+      "lower": {
+        "raw_temperature_voltage": 0,
+        "converted_temperature": null,
+        "channel_state": "unconfigured"
+      }
+    },
     "invalid_channel_count_now": 0,
     "volatile_loss_counter": 0,
     "data_loss_pending": false,
@@ -229,48 +244,52 @@ Sent once after the connection opens, before any other message.
 }
 ```
 
----
+**Migration compatibility:** v1.1.1 legacy live-state records placed temperature fields inside each nozzle object. The v1.2.0 schema uses the required top-level `shared_temperatures` object and pressure-only nozzle entries.
 
 ### 3.5 `cycle_summary` — ESP32 → PC, durable
 
 One record per completed cycle. Aggregation principle: **one counter value per cycle, never one record per sample** (§7.3).
 
-**Per-nozzle fields** (each nozzle reports independently; 2 nozzles per station):
-
-`valid_samples_temperature` and `temp_conversion_configured` are **different kinds of value and must not be conflated.** `valid_samples_temperature` is a **three-state counter** — `NULL` (conversion unconfigured, not measured), `0` (measured, none valid), or `n ≥ 1`. `temp_conversion_configured` is a **two-state boolean** — `false` (unconfigured) or `true` (configured). Per §6.3, collapsing `NULL` and `0` is prohibited: *"not measured"* and *"measured as zero"* are different facts.
+**Per-nozzle pressure fields** (two pressure channels per station):
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `nozzle_id` | integer | Yes | Nozzle index within the station. *(PROPOSED: `1` or `2`)* |
-| `valid_samples_pressure` | integer or null | Yes | Count of acquisition passes in which that nozzle's pressure was valid. The general "NULL, not 0" rule is stated at spec §6.5. Whether NULL applies specifically when pressure conversion is unconfigured is **OPEN** — DR-27 explicitly leaves this undecided. *(spec-derived, §6.1, §6.5; NULL-when-unconfigured is OPEN — DR-27)* |
-| `valid_samples_temperature` | integer or null | Yes | **Three-state:** `null` = conversion unconfigured; `0` = measured, none valid; `n≥1` = one or more valid. Collapsing `null` and `0` is **prohibited**. *(spec-derived, §6.3, D-D12)* For pressure, the equivalent NULL-when-unconfigured question is **OPEN** — see the `valid_samples_pressure` row. |
-| `temp_conversion_configured` | boolean | Yes | True when this channel's calibration is configured and valid. Per D-D12: `false` when unconfigured; `true` when configured (whether or not any sample was valid). *(spec-derived, D-D12)* |
-| `pressure_avg`, `pressure_min`, `pressure_max` | number or null | Yes | Over **valid** samples only; `null` when none exist; never `0`. *(spec-derived, §6.3)* |
-| `temperature_avg`, `temperature_min`, `temperature_max` | number or null | Yes | Over **valid** samples only; `null` when none exist; never `0`. *(spec-derived, §6.3)* |
+| `nozzle_id` | integer | Yes | `1` = upper nozzle; `2` = lower nozzle. |
+| `valid_samples_pressure` | integer | Yes | Non-negative count of valid pressure samples; never `NULL` (DR-44). |
+| `pressure_avg`, `pressure_min`, `pressure_max` | number or null | Yes | Statistics over valid pressure samples only; `null` when none exist. |
+
+**Shared temperature fields** (one pair of sensor statistics per station cycle, representing the line-wide sensors):
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `shared_temperatures` | object | Yes | Contains exactly `upper` (channel 33) and `lower` (channel 34). |
+| `shared_temperatures.*.valid_samples_temperature` | integer or null | Yes | Three-state counter: `null` = conversion unconfigured; `0` = configured, no valid samples; `n ≥ 1` = valid samples. D-D12. |
+| `shared_temperatures.*.temp_conversion_configured` | boolean | Yes | `false` if that shared sensor calibration is unconfigured/invalid; `true` when configured and valid. |
+| `shared_temperatures.*.temperature_avg`, `temperature_min`, `temperature_max` | number or null | Yes | Statistics over valid samples only; `null` when none exist. |
+
+The D-D12 `NULL` versus numeric-zero distinction applies independently to upper and lower shared temperature channels. Temperature calibration flags and aggregates do **not** belong to the per-nozzle pressure entries.
 
 **Cycle-level fields:**
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `station_id` | integer | Yes | Station 1–16 that owns this cycle. *(spec-derived, §9.7)* |
-| `cycle_start_ms` | integer or null | Yes | Canonical cycle-start name (**DR-02**). *(spec-derived)* |
-| `start_time_valid` | integer | Yes | Validity flag for `cycle_start_ms`. **No start-side NULL invariant exists** — that question is **OPEN** (§11.6). *(spec-derived)* |
-| `cycle_end_ms` | integer or null | Yes | `null` when the cycle did not end normally. *(spec-derived, §9.5)* |
-| `end_time_valid` | integer | Yes | Symmetric end-side invariant: **`end_time_valid = 0` ⇔ `cycle_end_ms IS NULL`**. *(spec-derived, §11.6)* |
-| `duration_ms` | integer or null | Yes | `null` when not derivable. *(spec-derived, §9.4)* |
-| `duration_basis` | string or null | Yes | Only `'null'`, `'calendar'`, `'uptime_same_boot'` (**DR-03**). Bidirectional invariant **DR-03b**: `duration_ms IS NULL ⇔ duration_basis = 'null'`. No other value may appear. *(spec-derived)* |
-| `faulted_channel_count` | integer | Yes | Cumulative count of distinct channels with ≥1 `out_of_range` condition in the cycle; reset at cycle start. **DR-07-C2.** *(spec-derived)* |
-| `fault_transition_count` | null | Yes | **`null` in this draft, always.** **DR-07-C3 is OPEN**; §7.4 forbids implementing it and requires `null`, because `0` would assert a measurement claim never made. *(spec-derived, DR-07-C3)* |
-| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Count of acquisition passes in which **both** nozzles' pressure was valid **in the same pass**. Counted **directly from same-pass validity**, never derived as `min()` of the per-nozzle totals — a `min()` is a proxy, not a measurement. `null` in this draft. *(spec-derived, §6.4; OPEN — HW-02, HW-03)* |
-| `valid_samples_temperature_both_nozzles` | integer or null | Yes | Same, for temperature. `null` in this draft. *(spec-derived, §6.4; OPEN — HW-02, HW-03)* |
+| `station_id` | integer | Yes | Station 1–16 that owns this cycle. |
+| `cycle_start_ms` | integer or null | Yes | Canonical cycle-start name (DR-02). |
+| `start_time_valid` | integer | Yes | Validity flag for `cycle_start_ms`. |
+| `cycle_end_ms` | integer or null | Yes | `null` when the cycle did not end normally. |
+| `end_time_valid` | integer | Yes | `0` or `1`; `end_time_valid = 0` ⇔ `cycle_end_ms IS NULL`. |
+| `duration_ms` | integer or null | Yes | `null` when not derivable. |
+| `duration_basis` | string or null | Yes | Only `'null'`, `'calendar'`, `'uptime_same_boot'` (DR-03); bidirectional invariant DR-03b. |
+| `faulted_channel_count` | integer | Yes | Cumulative count of distinct active logical channels (of 34) with at least one `out_of_range` condition during the cycle (DR-07-C2). |
+| `fault_transition_count` | null | Yes | `null` in this contract until PCC-41 and Q17 are resolved. |
+| `valid_samples_pressure_both_nozzles` | integer or null | Yes | Same-pass count for both nozzle-pressure channels of this station; `null` in this contract until the device defines and validates the acquisition-pass boundary and can substantiate the count. Sequential scanning is established by DR-40. |
+| `valid_samples_temperature_both_sides` | integer or null | Yes | If computed, means same-pass validity of both line-wide shared temperature channels (upper and lower); `null` in this contract until the device defines and validates the acquisition-pass boundary and can substantiate the count. |
 
 **`record_id` is the cycle's stable identifier.** It is assigned once when the cycle record is created and is the deduplication key on replay (§12.2).
 
-**Station simultaneity is unresolved.** HW-02 and HW-03 remain **OPEN**, so the two `*_both_nozzles` counters stay `null` and no simultaneity claim may be made.
-
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "cycle_summary",
   "message_id": "esp32-01:<boot_id>:3",
   "device_id": "esp32-01",
@@ -286,28 +305,34 @@ One record per completed cycle. Aggregation principle: **one counter value per c
       {
         "nozzle_id": 1,
         "valid_samples_pressure": 0,
-        "valid_samples_temperature": null,
-        "temp_conversion_configured": false,
         "pressure_avg": null,
         "pressure_min": null,
-        "pressure_max": null,
-        "temperature_avg": null,
-        "temperature_min": null,
-        "temperature_max": null
+        "pressure_max": null
       },
       {
         "nozzle_id": 2,
         "valid_samples_pressure": 0,
-        "valid_samples_temperature": null,
-        "temp_conversion_configured": false,
         "pressure_avg": null,
         "pressure_min": null,
-        "pressure_max": null,
+        "pressure_max": null
+      }
+    ],
+    "shared_temperatures": {
+      "upper": {
+        "valid_samples_temperature": null,
+        "temp_conversion_configured": false,
+        "temperature_avg": null,
+        "temperature_min": null,
+        "temperature_max": null
+      },
+      "lower": {
+        "valid_samples_temperature": null,
+        "temp_conversion_configured": false,
         "temperature_avg": null,
         "temperature_min": null,
         "temperature_max": null
       }
-    ],
+    },
     "cycle_start_ms": 0,
     "start_time_valid": 1,
     "cycle_end_ms": 0,
@@ -317,15 +342,12 @@ One record per completed cycle. Aggregation principle: **one counter value per c
     "faulted_channel_count": 0,
     "fault_transition_count": null,
     "valid_samples_pressure_both_nozzles": null,
-    "valid_samples_temperature_both_nozzles": null
+    "valid_samples_temperature_both_sides": null
   }
 }
 ```
 
-**Note:** the example above shows `valid_samples_pressure: 0` alongside `temp_conversion_configured: false` for illustration only. Whether `valid_samples_pressure` becomes `null` when pressure conversion is unconfigured is **OPEN — DR-27**. The `0` shown is **not** an assertion of that answer.
-
----
-
+**Pressure counter invariant:** `valid_samples_pressure` is a non-negative integer and never `NULL` (DR-44). **Temperature counter invariant:** for each shared side, `NULL` means unconfigured and `0` means configured but no valid sample (D-D12).
 
 ### 3.6 `alarm_event` — ESP32 → PC, durable
 
@@ -336,17 +358,19 @@ One record per completed cycle. Aggregation principle: **one counter value per c
 | `event_time` | integer | Yes | UTC epoch ms. *(spec-derived)* |
 | `event_time_valid` | integer | Yes | `0` or `1`. *(spec-derived)* |
 | `channel_id` | integer | Yes | Channel that raised the condition. *(spec-derived, §5)* |
-| `station_id` | integer | Yes | Station 1–16. *(spec-derived, §5)* |
-| `nozzle_id` | integer | Yes | Nozzle 1–2. *(PROPOSED: `1` or `2`)* |
+| `station_id` | integer or null | Yes | For channels 1–32, station derived from the station-major pressure mapping. For shared temperature channels 33/34, `null`. |
+| `nozzle_id` | integer or null | Yes | For channels 1–32, `1` = upper and `2` = lower. For shared temperature channels 33/34, `null`. |
 | `alarm_state` | string | Yes | Alarm transition vocabulary resolved by **D-C1** — Alarm-to-Warning transitions return the software state and are logged as events. *(spec-derived, DR-25.1)* |
 | `physical_output_state` | string | Yes | Stays energized until the shared reset input is used; software states follow measured values independently (**D-C2 / DR-25.2**). *(spec-derived)* |
 | `raw_voltage` | number | Yes | Raw voltage of the reading. **Never modified.** *(spec-derived, §4.2)* |
+
+**Logical channel ownership:** channels 1–32 are nozzle-pressure channels ordered station-major (upper then lower for each station). For channel `c` in that range, `station_id = floor((c-1)/2)+1` and `nozzle_id = ((c-1) mod 2)+1`. Channel 33 is the line-wide shared upper-temperature sensor and channel 34 is the line-wide shared lower-temperature sensor; both use `station_id: null` and `nozzle_id: null`. These are logical channel identifiers, not physical PCB pin numbers.
 
 Out-of-range / invalid sensor data is a **data-validity condition plus a system event** — no physical alarm, no escalation (**D-C5 / DR-25.5**).
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "alarm_event",
   "message_id": "esp32-01:<boot_id>:4",
   "device_id": "esp32-01",
@@ -386,7 +410,7 @@ Device-level events. The **event vocabulary is OPEN** and is not invented here.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "system_event",
   "message_id": "esp32-01:<boot_id>:5",
   "device_id": "esp32-01",
@@ -424,7 +448,7 @@ Validation happens **on the ESP32 before saving**: rejection of empty, non-numer
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "settings_change",
   "message_id": "esp32-01:<boot_id>:6",
   "device_id": "esp32-01",
@@ -467,7 +491,7 @@ Per §9.5(b), **D-D2 is OPEN — NOT APPROVED**: no detection mechanism may be i
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "interrupted_cycle",
   "message_id": "esp32-01:<boot_id>:7",
   "device_id": "esp32-01",
@@ -511,7 +535,7 @@ Durable journal capacity is "whatever internal flash allows (no time target)"; w
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "data_loss",
   "message_id": "esp32-01:<boot_id>:8",
   "device_id": "esp32-01",
@@ -542,14 +566,14 @@ Durable journal capacity is "whatever internal flash allows (no time target)"; w
 |---|---|---|---|
 | `event_time` | integer | Yes | UTC epoch ms of the **first** sample of the occurrence. *(spec-derived)* |
 | `event_time_valid` | integer | Yes | `0` or `1`. *(spec-derived)* |
-| `channel_id` | integer | Yes | Channel that entered `out_of_range`. *(spec-derived, §5)* |
+| `channel_id` | integer | Yes | Active logical channel 1–34 that entered `out_of_range`: 1–32 pressure, 33 shared upper temperature, 34 shared lower temperature (DR-51). |
 | `raw_voltage` | number | Yes | **Never modified.** *(spec-derived, §4.2, DR-04A)* |
 | `sample_count` | integer | Yes | Number of samples in the occurrence. **Count finalization is OPEN** — DR-25.9 leaves it unresolved. *(OPEN — DR-25.9)* |
 | `conversion_result` | null | Yes | **`NULL`**, never `0`, for an out-of-range reading. *(spec-derived, §6.3, D-D12)* |
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "raw_voltage_record",
   "message_id": "esp32-01:<boot_id>:9",
   "device_id": "esp32-01",
@@ -586,7 +610,7 @@ PC-originated: this message carries no `boot_id`, `seq` or `ts_sent_*`, because 
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "time_sync",
   "payload": {
     "pc_time_ms": 0,
@@ -608,7 +632,7 @@ PC-originated: this message carries no `boot_id`, `seq` or `ts_sent_*`, because 
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "time_sync_reply",
   "message_id": "esp32-01:<boot_id>:10",
   "device_id": "esp32-01",
@@ -633,10 +657,10 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 |---|---|---|---|
 | `config_kind` | string | Yes | Which configuration group is being set. *(PROPOSED: `"calibration"`, `"polarity"`, `"debounce"`)* |
 | `request_id` | string | No | Correlates this request with its `config_result`. **Optional on read** so existing contract examples remain valid; when present it is **echoed unchanged** by `config_result`. *(PROPOSED: `"{device_id}:{boot_id}:{seq}"` of the request)* |
-| `channel_id` | integer | No | Target channel for per-channel settings. **Every one of the 64 channels is configured separately** (DR-27). *(spec-derived, DR-27)* |
+| `channel_id` | integer | No | Target active logical channel 1–34. Channels 1–32 are nozzle pressure (station-major, upper then lower per station); channel 33 is shared upper temperature; channel 34 is shared lower temperature (DR-51). Calibration is per active channel. |
 | `conversion_mode` | string | No | **LINEAR** (two points) or **NON-LINEAR** (five points, piecewise-linear). Polynomial, scale/offset and equation-based (NTC) conversions are **DEFERRED**. *(spec-derived, DR-27)* |
-| `points` | array | No | Calibration points in **ADC-input volts (0–3.3 V, after any divider)**. Must be finite with distinct, ascending voltages. **No default or example values are given here.** *(spec-derived, DR-27; values OPEN)* |
-| `valid_window` | object | No | Optional per-channel valid-voltage window; default 0–3.3 V. *(spec-derived, DR-27)* |
+| `points` | array | No | Calibration points in **ADC-input volts (0–5 V, after any divider)** (DR-30). Must be finite with distinct, ascending voltages. No calibration values are supplied by this contract. |
+| `valid_window` | object | No | Optional per-channel valid-voltage window; default 0–5 V (DR-30). |
 | `polarity` | string | No | Active level of station inputs, alarm output and reset input; configurable per input or globally — **which granularity is OPEN**. *(OPEN — DR-28)* |
 | `hysteresis`, `debounce` | number | No | **D-C4 is APPROVED (DR-25.4):** hysteresis and debounce are **configurable** on the ESP32 settings page, and the approved **default is no delay and no hysteresis (immediate evaluation)**. **This contract states no numeric default value and no numeric range** — those remain an implementation choice to be recorded in the firmware, not here. Interaction with the undecided **DR-07-C3** remains **OPEN**. *(spec-derived, DR-25.4; interaction with DR-07-C3 OPEN)* |
 
@@ -644,7 +668,7 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "config_set",
   "payload": {
     "config_kind": "<string>",
@@ -674,7 +698,7 @@ Carries calibration, polarity and hysteresis/debounce settings. **Authentication
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "config_result",
   "message_id": "esp32-01:<boot_id>:11",
   "device_id": "esp32-01",
@@ -710,7 +734,7 @@ Each element of `records` is a full message object with its own envelope (`proto
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "batch",
   "message_id": "esp32-01:<boot_id>:12",
   "device_id": "esp32-01",
@@ -721,7 +745,7 @@ Each element of `records` is a full message object with its own envelope (`proto
   "payload": {
     "records": [
       {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "cycle_summary",
         "message_id": "esp32-01:<boot_id>:13",
         "device_id": "esp32-01",
@@ -743,7 +767,7 @@ Each element of `records` is a full message object with its own envelope (`proto
           "faulted_channel_count": 0,
           "fault_transition_count": null,
           "valid_samples_pressure_both_nozzles": null,
-          "valid_samples_temperature_both_nozzles": null
+          "valid_samples_temperature_both_sides": null
         }
       }
     ],
@@ -770,7 +794,7 @@ Sent by the PC **only after** the record is committed to SQLite (§12.2). Uses t
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "ack",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -799,7 +823,7 @@ Uses the PC envelope defined in §3.1.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "nack",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -837,7 +861,7 @@ Non-durable: no `record_id`, no `ack`.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "reset_command",
   "pc_id": "pc-01",
   "pc_seq": 0,
@@ -865,7 +889,7 @@ Non-durable: no `record_id`, no `ack`.
 
 ```json
 {
-  "protocol_version": "1.1.1",
+  "protocol_version": "1.2.0",
   "type": "reset_result",
   "message_id": "esp32-01:<boot_id>:15",
   "device_id": "esp32-01",
@@ -937,9 +961,9 @@ These rules restate the specification. They are **not** changed by this draft.
 |---|---|---|
 | Unknown **major** version | A message with an unknown major `protocol_version` is rejected with a logged `nack` and **causes no state change**. | §12.1 — **established** |
 | Unknown **minor** version | Exact handling is not decided. | **OPEN** |
-| Version value | The concrete `protocol_version` string to adopt is not decided. | **OPEN** |
+| Version value | Current contract version is `1.2.0` (DR-51). | **RESOLVED** |
 | Type and value validation | Reject **empty**, **non-numeric**, `NaN`, **`Infinity`**, wrong type, out-of-range values and invalid ordering. | §15.3 — **established** |
-| Calibration points | Points must be finite with distinct, ascending voltages in **ADC-input volts (0–3.3 V)**. | DR-27 — **established** |
+| Calibration points | Points must be finite with distinct, ascending voltages in **ADC-input volts (0–5 V)**. | DR-27, DR-30 — **established** |
 | Division safety | Invalid settings must never cause a divide-by-zero or an invalid output. | §15.3 — **established** |
 | Invalid settings | Invalid settings must never be saved. | §15.3 — **established** |
 
@@ -1000,7 +1024,7 @@ These rules restate the specification. They are **not** changed by this draft.
 | One raw-voltage record per `out_of_range` entry | §4.2 | **DR-25.9** |
 | Polarity configuration | §5.1, §15.5 | **DR-28** |
 | Settings authentication | §15.5 | **DR-22** |
-| Whether NULL-vs-0 extends to pressure counters | §6.3, §6.5 | **OPEN — DR-27** |
+| Pressure sample counter NULL-vs-0 | §6.2, §6.5 | **RESOLVED by DR-44** — `valid_samples_pressure` is always a non-negative integer, never `NULL`; no `pressure_conversion_configured` flag is added. |
 
 ---
 
@@ -1034,14 +1058,14 @@ These rules restate the specification. They are **not** changed by this draft.
 | 21 | Transport address plan and DHCP behaviour. | **OPEN — D-B2** |
 | 22 | Windows network, firewall and adapter configuration. | **OPEN — D-B3** |
 | 23 | `config_result` rejection-reason vocabulary. | **OPEN** |
-| 24 | **Envelope fields applicable to a PC-originated message** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`). The PC has no `boot_id` and no device-local sequence, so those envelope fields do not apply; correlation uses `pc_id` + `pc_seq`. | **RESOLVED in Contract v1.1.1 (Decision Round E). The PC envelope is defined in §3.1 and shown in §3.17, §3.18, §3.19. Applies to time_sync, config_set, ack, nack, reset_command.** |
-| 25 | Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressure conversion is unconfigured. DR-27 leaves this **OPEN**. | **OPEN — DR-27** |
+| 24 | **Envelope fields applicable to a PC-originated message** (`time_sync`, `config_set`, `ack`, `nack`, `reset_command`). The PC has no `boot_id` and no device-local sequence, so those envelope fields do not apply; correlation uses `pc_id` + `pc_seq`. | **RESOLVED in Contract v1.1.1 (Decision Round E) and retained unchanged in v1.2.0. The PC envelope is defined in §3.1 and shown in §3.17, §3.18, §3.19.** |
+| 25 | Whether `valid_samples_pressure` may be `NULL` when pressure conversion is unconfigured. | **RESOLVED by DR-44 (2026-10-08):** always a non-negative integer; never `NULL`. |
 
 ---
 
 ## 9. Non-inference
 
-* This contract is APPROVED (final, 2026-10-05). It was exercised from both sides in Phase 2A: the PC server implements it, the firmware skeleton defers its contract-driven parts by name, and 21 tests exercise it (11 pass; 10 skip with a contract-OPEN or missing-subsystem reason).
+* The message contract was originally approved on 2026-10-05 and is amended here to v1.2.0 under DR-51. The PC server, simulator, demo feed, history API, operator UI and firmware WebSocket/telemetry scaffolding use the revised topology. Firmware code also contains the 34-channel calibration model and legacy NVS migration path. Real ADC/MUX acquisition, physical sensor wiring and migration against a deployed legacy NVS image remain unverified.
 * It remains **revisable by an explicit decision round**; nothing in it is frozen against future amendment.
 * The gate (§21) also required the user's **explicit statement that Phase 2A is authorized**; that statement was given. **D-B4 is MET (0.6.0)**, but a met gate condition is **not** an authorization.
 * It creates **no** SQL schema, **no** migration and **no** hardware dependency.
@@ -1050,7 +1074,7 @@ These rules restate the specification. They are **not** changed by this draft.
 ---
 ## 10. Protocol test cases (names and intent only — no code)
 
-**No test is written, executed or claimed to pass.** No implementation exists. These are names and intent, to be implemented only if and when Phase 2A is authorized.
+The table below defines protocol acceptance cases. PC-side tests exist under `pc/tests/`; listing a case here does not claim that it passed in this revision. Firmware acquisition and hardware verification remain separate.
 
 | # | Test case | Intent | Expected result |
 |---|---|---|---|
@@ -1068,9 +1092,11 @@ These rules restate the specification. They are **not** changed by this draft.
 | T-P12 | `duration_basis` value set | Send a `duration_basis` outside `'null'`, `'calendar'`, `'uptime_same_boot'`. | Rejected; no fourth value is accepted. |
 | T-P13 | `duration_ms` / `duration_basis` invariant | Send `duration_ms = null` with `duration_basis != 'null'`, and the reverse. | Both rejected — the **DR-03b** bidirectional invariant holds. |
 | T-P14 | Invalid values are `NULL`, never `0` | Produce an out-of-range or unconfigured reading. | The value is `NULL`, **not** `0` and **not** clamped. |
-| T-P15 | `fault_transition_count` remains `NULL` | Exercise a fault transition. | The field stays `NULL`; it is never implemented while **DR-07-C3** is open, and never reported as `0`. |
+| T-P15 | `fault_transition_count` remains `NULL` | Exercise a fault transition. | The field stays `NULL` in contract v1.2.0 until the separately proposed PCC-41 / Q17 changes are resolved; it is never represented as `0` when not computable. |
 | T-P16 | `reset_command` `target` validation *(added v1.1.0, DR-34)* | Send `reset_command` with `target` = `"alarm"`, `"warning"`, `"all"`, then with `"bogus"` and with `target` omitted. | The three legal values are accepted; `"bogus"` and an omitted `target` are rejected. **No `ack` is sent** — `reset_result` is the response. |
 | T-P17 | `reset_result` echoes and reports post-reset state *(added v1.1.0, DR-34)* | Send a `reset_command` carrying `request_id` and `pc_id`; send a second carrying neither. | The reply's `request_id` is echoed unchanged when present and absent when not; `accepted`, `alarm_state` and `warning_state` are always present, and `alarm_state` / `warning_state` are one of their permitted values. |
+| T-P18 | DR-51 shared-temperature topology *(added v1.2.0)* | Send a v1.2.0 `hello` with 34 active channels and a `live_state` / `cycle_summary` containing pressure-only nozzle objects plus the shared upper/lower temperature pair. | The 34-channel shape is accepted; missing shared temperatures or temperature fields inside a current nozzle object are rejected. |
+| T-P19 | Shared temperature event ownership *(added v1.2.0)* | Send alarm and raw-voltage events for logical channels 33 and 34. | Both channels are identified as global upper/lower temperature sensors with `station_id: null` and `nozzle_id: null`; logical IDs outside 1–34 are rejected. |
 
 ---
 
@@ -1099,9 +1125,9 @@ Rejected alternative: making `request_id` **mandatory**, which would invalidate 
 
 ### 11.3 Gap 5 — `live_state` mandatory field content — **PROPOSED**
 
-The required-in-schema field set is now fixed in §3.4: `event_time`, `event_time_valid`, `stations[].station_id`, `stations[].nozzles[].nozzle_id`, `raw_pressure_voltage`, `raw_temperature_voltage`, `converted_pressure` (or `null`), `converted_temperature` (or `null`), `channel_state` (`unconfigured` | `valid` | `out_of_range`), `invalid_channel_count_now`, `volatile_loss_counter`, `data_loss_pending`, `journal_pressure_indicator`.
+The required-in-schema field set is fixed in §3.4: `event_time`, `event_time_valid`, `stations[].station_id`, `stations[].nozzles[].nozzle_id`, per-nozzle `raw_pressure_voltage` and `converted_pressure`, top-level `shared_temperatures.upper/lower` objects containing `raw_temperature_voltage`, `converted_temperature` and `channel_state`, `invalid_channel_count_now`, `volatile_loss_counter`, `data_loss_pending`, `journal_pressure_indicator`, `alarm_state` and `warning_state`.
 
-**The packing structure remains OPEN** and is not decided here. The `journal_pressure_indicator` threshold remains **OPEN — D-D6**.
+The v1.2.0 nozzle and shared-temperature field placement is defined in §3.4. The `journal_pressure_indicator` threshold remains **OPEN — D-D6**.
 
 ### 11.4 Gap 6 — `record_seq` separate from `seq` — **PROPOSED**
 
@@ -1123,19 +1149,19 @@ The required-in-schema field set is now fixed in §3.4: `event_time`, `event_tim
 
 **The two fields never appear together.** A `batch` carrying N records is answered by **one** `ack` with `acked_record_ids` of length N — not by N separate `ack` messages. Rejected alternative: replacing the singular field, which would break T-P05 and T-P10.
 
-### 11.6 Gap 8 — `pressure_conversion_configured` — **NOT RESOLVED, DELIBERATELY**
+### 11.6 Gap 8 — pressure sample counter NULL-vs-0 — **RESOLVED BY DR-44**
 
-Whether the D-D12 NULL-vs-0 rule extends to `valid_samples_pressure` when pressure conversion is unconfigured is **OPEN — DR-27** (spec §6.3, §6.5; PCC-29, §8 item 25).
+DR-44 (2026-10-08) explicitly decides that `valid_samples_pressure` is always a non-negative integer, including when pressure conversion is unconfigured. It is never `NULL`. No `pressure_conversion_configured` flag is added. The D-D12 three-state NULL/zero semantics apply only to the two shared temperature channels.
 
-**This contract does not resolve it and the server skeleton must not decide it.** The read point is marked in `pc/server.py` with a comment pointing here. `valid_samples_pressure` therefore accepts either `integer` or `null` and **no branch on its value is permitted** until DR-27 is decided.
+The v1.2.0 server schema validates pressure sample counters as integers; no pressure NULL-vs-0 inference remains open.
 
-### 11.7 Open at the end of Phase 2A
+### 11.7 Remaining open items
 
-Gap 8 remains **OPEN**. The `journal_pressure_indicator` threshold (D-D6), `live_state` packing, transport encryption, credential storage, PC→ESP32 config authentication, `nack` reason vocabulary, and retry/timeout/backoff values all remain **OPEN** and are listed in §8.
+The `journal_pressure_indicator` threshold (D-D6), transport encryption, credential storage, PC→ESP32 config authentication, `nack` reason vocabulary, and retry/timeout/backoff values remain **OPEN** and are listed in §8. The v1.2.0 `live_state` data shape is defined in §3.4.
 
 ---
 
-*End of document — TOUGHENING MACHINE Protocol / Message Contract v1.1.0 — APPROVED, final 2026-10-05.*
+*End of document — TOUGHENING MACHINE Protocol / Message Contract v1.2.0 — APPROVED, amended 2026-11-28 under DR-51.*
 
 
 

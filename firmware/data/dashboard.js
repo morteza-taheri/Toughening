@@ -49,28 +49,39 @@
       h('span', null, h('i', { class: 'dot', style: '--c:var(--warn)' }), 'کانال خارج از محدوده', lg.oor),
       h('span', null, h('i', { class: 'dot', style: '--c:var(--unconf)' }), 'کانال پیکربندی نشده', lg.un));
 
-    /* ---------- tiles ---------- */
+    /* ---------- shared temperature sensors and station pressure tiles ---------- */
     const tiles = [];
-    function channelCell(qty) {
+    function channelCell(qty, label) {
       const v = h('b', { text: '—' }), u = h('small'), r = h('div', { class: 'ch-r', text: '\u00a0' });
       const el = h('div', { class: 'ch', dataset: { s: 'none' } },
-        h('div', { class: 'ch-k' }, T.QTY[qty], h('i', { class: 'dot' })),
+        h('div', { class: 'ch-k' }, label || T.QTY[qty], h('i', { class: 'dot' })),
         h('div', { class: 'ch-v' }, v, u), r);
       return { el, v, u, r, qty };
     }
+    const sharedCells = {
+      upper: channelCell('temperature', 'دمای مشترک نازل بالا'),
+      lower: channelCell('temperature', 'دمای مشترک نازل پایین'),
+    };
+    T.clear($('#shared-temperatures')).append(
+      h('div', { class: 'shared-temp-heading' }, icon('thermo'), 'دو سنسور دمای مشترک خط'),
+      h('div', { class: 'shared-temp-grid' },
+        ...['upper', 'lower'].map((side) =>
+          h('article', { class: 'shared-temp-card' },
+            h('div', { class: 'shared-temp-label' }, side === 'upper' ? 'نازل‌های بالا' : 'نازل‌های پایین'),
+            sharedCells[side].el))));
     function buildTile(i) {
       const t = { no: h('div', { class: 'tile-no', text: num(i) }), name: h('b'), sub: h('span') };
       t.pill = h('span', { class: 'pill', text: '…' });
       t.actTxt = h('span', { text: '—' });
       t.act = h('span', { class: 'act', dataset: { on: 'false' } }, h('i', { class: 'dot' }), t.actTxt);
       t.cyc = h('b', { text: '—' });
-      t.nz = [1, 2].map((n) => ({ p: channelCell('pressure'), t: channelCell('temperature'), n }));
+      t.nz = [1, 2].map((n) => ({ p: channelCell('pressure'), n }));
       t.el = h('article', { class: 'tile', dataset: { state: 'idle' } },
         h('div', { class: 'tile-h' }, t.no, h('div', { class: 'tile-t' }, t.name, t.sub), t.pill),
         h('div', { class: 'tile-m' }, t.act, h('span', null, 'چرخه', t.cyc)),
         t.nz.map((z) => h('div', { class: 'nz' },
           h('div', { class: 'nz-l' }, h('i', { text: z.n === 1 ? '▲' : '▼' }), T.NOZZLE[z.n]),
-          z.p.el, z.t.el)));
+          z.p.el)));
       t.name.textContent = 'ایستگاه ' + num(i);
       return t;
     }
@@ -80,17 +91,17 @@
     const set = (el, txt) => { if (el.textContent !== txt) el.textContent = txt; };
     const setData = (el, k, v) => { if (el.dataset[k] !== v) el.dataset[k] = v; };
 
-    function renderChannel(c, nozzle) {
+    function renderChannel(c, reading) {
       const p = c.qty === 'pressure';
-      const st = nozzle ? nozzle[p ? 'pressure_state' : 'temperature_state'] : null;
-      const val = nozzle ? nozzle[p ? 'converted_pressure' : 'converted_temperature'] : null;
-      const raw = nozzle ? nozzle[p ? 'raw_pressure_voltage' : 'raw_temperature_voltage'] : null;
+      const st = reading ? reading[p ? 'pressure_state' : 'channel_state'] : null;
+      const val = reading ? reading[p ? 'converted_pressure' : 'converted_temperature'] : null;
+      const raw = reading ? reading[p ? 'raw_pressure_voltage' : 'raw_temperature_voltage'] : null;
       const s = T.CH_STATE[st] ? st : 'none';
       setData(c.el, 's', s);
       if (s === 'valid' && val != null) { set(c.v, num(val, p ? 2 : 1)); set(c.u, T.UNIT[c.qty]); }
       else { set(c.v, s === 'none' ? '—' : T.CH_STATE[s]); set(c.u, ''); }
       set(c.r, raw != null ? 'ولتاژ ' + num(raw, 3) : '\u00a0');
-      c.el.title = T.QTY[c.qty] + ': ' + (T.CH_STATE[s] || 'بدون داده');
+      c.el.title = (p ? T.QTY.pressure : T.QTY.temperature) + ': ' + (T.CH_STATE[s] || 'بدون داده');
     }
 
     function render(d) {
@@ -111,11 +122,16 @@
         set(t.cyc, inCycle && s.cycle_number != null ? num(s.cycle_number) : '—');
         t.nz.forEach((z) => {
           const n = (s.nozzles || []).find((x) => x.nozzle_id === z.n);
-          renderChannel(z.p, n); renderChannel(z.t, n);
-          if (n) {
-            [n.pressure_state, n.temperature_state].forEach((x) => { if (x === 'out_of_range') oor++; if (x === 'unconfigured') un++; });
-          }
+          renderChannel(z.p, n);
+          if (n && n.pressure_state === 'out_of_range') oor++;
+          if (n && n.pressure_state === 'unconfigured') un++;
         });
+      });
+      ['upper', 'lower'].forEach((side) => {
+        const sensor = d.shared_temperatures && d.shared_temperatures[side];
+        renderChannel(sharedCells[side], sensor);
+        if (sensor && sensor.channel_state === 'out_of_range') oor++;
+        if (sensor && sensor.channel_state === 'unconfigured') un++;
       });
       Object.keys(counts).forEach((k) => set(lg[k], num(counts[k])));
       set(lg.oor, num(oor)); set(lg.un, num(un));

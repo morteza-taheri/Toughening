@@ -496,3 +496,17 @@ dialog::backdrop { background: #0a0f12a8; }
 .editor .seg { display: flex; flex-wrap: nowrap; }
 .editor .seg label { flex: 1 1 auto; }
 .editor .seg span { justify-content: center; padding-inline: 6px; font-size: .84rem; white-space: nowrap; gap: 6px; }
+
+/* Two line-wide temperature inputs; station tiles are pressure-only. */
+.shared-temp-section { display: grid; gap: 10px; margin-block-end: 18px; }
+.shared-temp-heading { display: flex; align-items: center; gap: 8px; color: var(--live); font-weight: 800; }
+.shared-temp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shared-temp-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.shared-temp-label { margin-block-end: 8px; color: var(--muted); font-weight: 700; font-size: .9rem; }
+.nz { grid-template-columns: 44px minmax(0, 1fr); }
+@media (max-width: 560px) { .shared-temp-grid { grid-template-columns: 1fr; } }
+
+.copy-channel-grid { max-height: 52vh; overflow: auto; margin-block: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.copy-channel-list { display: grid; gap: 6px; }
+.copy-channel-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--bg-2); }
+.copy-channel-item small { color: var(--muted); }

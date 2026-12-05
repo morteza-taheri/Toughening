@@ -1,5 +1,5 @@
 // Live state (from /ws/gui) and read-API helpers.
-import { prefs } from "./core.js";
+import { prefs } from "./core.js?v=1.2.1";
 
 export const STATION_IDS = Array.from({ length: 16 }, (_, i) => i + 1);
 
@@ -42,13 +42,67 @@ export function stationLive(id) {
   return s || null;
 }
 
+export function hasSharedTemperatureSensors() {
+  const shared = live.last?.shared_temperatures;
+  return !!shared && typeof shared.upper === "object" && shared.upper !== null
+    && typeof shared.lower === "object" && shared.lower !== null;
+}
+
+export function sharedTemperatureForSide(side) {
+  if (side !== "upper" && side !== "lower") return null;
+  const current = live.last?.shared_temperatures?.[side];
+  if (current && typeof current === "object") return current;
+
+  // Legacy v1.1.1 exposed one temperature reading per station/nozzle.
+  // Keep the new two-sensor UI while presenting a transparent side average
+  // until the device starts sending the v1.2.0 shared_temperatures object.
+  const nozzleId = side === "upper" ? 1 : 2;
+  const records = (Array.isArray(live.last?.stations) ? live.last.stations : [])
+    .map(station => (station.nozzles || []).find(n => Number(n.nozzle_id) === nozzleId))
+    .filter(Boolean);
+  const readings = records
+    .filter(record => record.converted_temperature != null && Number.isFinite(Number(record.converted_temperature)))
+    .map(record => Number(record.converted_temperature));
+  const voltages = records
+    .filter(record => record.raw_temperature_voltage != null && Number.isFinite(Number(record.raw_temperature_voltage)))
+    .map(record => Number(record.raw_temperature_voltage));
+  const average = values => values.length
+    ? values.reduce((sum, value) => sum + value, 0) / values.length
+    : null;
+  const channelState = records.some(record => record.channel_state === "out_of_range")
+    ? "out_of_range"
+    : readings.length
+      ? "valid"
+      : records.length && records.every(record => record.channel_state === "unconfigured")
+        ? "unconfigured" : "offline";
+
+  return {
+    channel_state: channelState,
+    converted_temperature: average(readings),
+    raw_temperature_voltage: average(voltages),
+    temperature_avg: average(readings),
+    temperature_min: readings.length ? Math.min(...readings) : null,
+    temperature_max: readings.length ? Math.max(...readings) : null,
+    legacy_fallback: true,
+    source_station_count: records.length,
+    valid_station_count: readings.length,
+  };
+}
+
 export function stationState(id) {
   const s = stationLive(id);
   if (!s || isStale()) return "offline";
   const ns = Array.isArray(s.nozzles) ? s.nozzles : [];
   if (!ns.length) return "offline";
-  if (ns.some(n => n.channel_state === "out_of_range")) return "attention";
-  if (ns.every(n => n.channel_state === "unconfigured")) return "unconfigured";
+
+  const nozzleStates = ns.map(n => n.channel_state);
+  const states = [...nozzleStates];
+  if (hasSharedTemperatureSensors()) {
+    const shared = live.last.shared_temperatures;
+    states.push(shared.upper.channel_state, shared.lower.channel_state);
+  }
+  if (states.includes("out_of_range")) return "attention";
+  if (nozzleStates.every(state => state === "unconfigured")) return "unconfigured";
   return "healthy";
 }
 

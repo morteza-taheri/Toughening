@@ -1,37 +1,26 @@
-"""TOUGHENING MACHINE — PC side protocol simulator (Phase 2A).
+"""TOUGHENING MACHINE — PC-side protocol simulator.
 
-PROPOSED — NOT APPROVED. Plays the ESP32 role only: it connects as a
-WebSocket client and sends the 12 ESP32-originated message types from
-PROTOCOL_CONTRACT.md v0.2.4 §3.2.
+This script plays the ESP32 role for PC-side protocol testing. It sends
+Protocol Contract v1.2.0 messages with the revised topology: each nozzle
+reports pressure only, while shared upper/lower temperature readings are
+carried in a separate top-level object.
 
-NO INVENTED VALUES. Every numeric field is 0, 1 or null; every string is
-a contract placeholder. No calibration, sensor or hardware value appears
-in this file.
-
-OPEN ITEMS THIS SCRIPT DELIBERATELY DOES NOT DECIDE
- ----------------------------------------------------
- * Gap 8 / DR-27 — whether `valid_samples_pressure` becomes `null` when
-   pressure conversion is unconfigured. OPEN. This script never branches
-   on that value; it sends `null` as the placeholder the contract shows
-   and asserts nothing about its meaning.
- * `nack` reason vocabulary (§8 item 3 — OPEN). The script does not send
-   messages designed to trigger any particular reason code.
- * Retry limit, timeout and backoff values (§8 item 4 — OPEN). The only
-   timing here is the local 1-second pacing between messages, which is a
-   simulator convenience, not a protocol value.
- * PC-side envelope (§8 item 24 — OPEN). The 4 PC-originated messages are
-   NOT simulated, precisely because that envelope is unresolved.
- * `live_state` packing structure (§3.4 — OPEN). One station and one
-   nozzle are sent to exercise the path; no packing scheme is implied.
- * PC -> ESP32 configuration authentication (§8 item 5 — OPEN).
- * Journal-pressure threshold behind `journal_pressure_indicator`
-   (D-D6 — OPEN). The flag is sent; no threshold is asserted.
+The simulator exercises message validation only. It does not simulate
+ADC/MUX acquisition, real sensor measurements, calibration or hardware.
 """
 
-import argparse
-import asyncio
-import json
-import sys
+NO INVENTED MEASUREMENT VALUES. Sensor measurements are placeholders only;
+no calibration, sensor or hardware value appears in this file. Device
+metadata such as station_count and channel_count describes the selected
+simulation topology.
+
+CURRENT PLACEHOLDER RULES
+ -----------------------
+ * DR-44: `valid_samples_pressure` is a non-negative integer, never null.
+ * D-D12: each shared temperature counter is null when its own conversion is
+   unconfigured, and may be zero only when configured with no valid samples.
+ * Same-pass both-nozzle counters remain null because this simulator does not
+   implement a physical acquisition schedule.
 
 import websockets
 
@@ -44,6 +33,53 @@ LOOP_DELAY_S = 1.0
 
 DEVICE_ID = "esp32-01"
 BOOT_ID = "<boot_id>"
+
+
+def build_live_state_payload() -> dict:
+    """Build a placeholder live-state frame for the revised 34-channel model.
+
+    Nozzle 1 is upper and nozzle 2 is lower. Pressure remains per nozzle;
+    temperature is reported once per line-wide upper/lower sensor.
+    """
+    return {
+        "event_time": 0,
+        "event_time_valid": 1,
+        "stations": [{
+            "station_id": 1,
+            "nozzles": [
+                {
+                    "nozzle_id": 1,
+                    "raw_pressure_voltage": 0,
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                },
+                {
+                    "nozzle_id": 2,
+                    "raw_pressure_voltage": 0,
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                },
+            ],
+        }],
+        "shared_temperatures": {
+            "upper": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+            "lower": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+        },
+        "invalid_channel_count_now": 0,
+        "volatile_loss_counter": 0,
+        "data_loss_pending": False,
+        "journal_pressure_indicator": False,
+        "alarm_state": "inactive",
+        "warning_state": "inactive",
+    }
 
 # The console on Windows may use cp1252, which cannot encode the arrow
 # characters used below. Reconfigure stdout so the script never crashes
@@ -63,13 +99,13 @@ PC_ORIGINATED = ("time_sync", "config_set", "ack", "nack")
 
 
 def envelope(msg_type: str, seq: int, payload: dict, record_seq=None) -> dict:
-    """Build the ESP32-originated envelope required by contract §3.1.
+    """Build the ESP32-originated envelope required by contract v1.2.0 §3.1.
 
     Gap 6: message_id uses `seq`; record_id uses `record_seq`. They are
     therefore DIFFERENT strings for every durable record.
     """
     message = {
-        "protocol_version": "1.0.0",
+        "protocol_version": "1.2.0",
         "type": msg_type,
         "message_id": f"{DEVICE_ID}:{BOOT_ID}:{seq}",
         "device_id": DEVICE_ID,
@@ -98,41 +134,43 @@ def build_messages() -> list:
             "protocol_versions_supported": ["..."],
             "boot_id": BOOT_ID,
             "station_count": 16,
-            "channel_count": 64,
+            "channel_count": 34,
         }),
-        envelope("live_state", 2, {
-            "event_time": 0,
-            "event_time_valid": 1,
-            "stations": [{
-                "station_id": 1,
-                "nozzles": [{
-                    "nozzle_id": 1,
-                    "raw_pressure_voltage": 0,
-                    "raw_temperature_voltage": 0,
-                    "converted_pressure": None,
-                    "converted_temperature": None,
-                    "channel_state": "unconfigured",
-                }],
-            }],
-            "invalid_channel_count_now": 0,
-            "volatile_loss_counter": 0,
-            "data_loss_pending": False,
-            "journal_pressure_indicator": False,
-        }),
+        envelope("live_state", 2, build_live_state_payload()),
         envelope("cycle_summary", 3, {
             "station_id": 1,
-            "nozzles": [{
-                "nozzle_id": 1,
-                "valid_samples_pressure": 0,
-                "valid_samples_temperature": None,
-                "temp_conversion_configured": False,
-                "pressure_avg": None,
-                "pressure_min": None,
-                "pressure_max": None,
-                "temperature_avg": None,
-                "temperature_min": None,
-                "temperature_max": None,
-            }],
+            "nozzles": [
+                {
+                    "nozzle_id": 1,
+                    "valid_samples_pressure": 0,
+                    "pressure_avg": None,
+                    "pressure_min": None,
+                    "pressure_max": None,
+                },
+                {
+                    "nozzle_id": 2,
+                    "valid_samples_pressure": 0,
+                    "pressure_avg": None,
+                    "pressure_min": None,
+                    "pressure_max": None,
+                },
+            ],
+            "shared_temperatures": {
+                "upper": {
+                    "valid_samples_temperature": None,
+                    "temp_conversion_configured": False,
+                    "temperature_avg": None,
+                    "temperature_min": None,
+                    "temperature_max": None,
+                },
+                "lower": {
+                    "valid_samples_temperature": None,
+                    "temp_conversion_configured": False,
+                    "temperature_avg": None,
+                    "temperature_min": None,
+                    "temperature_max": None,
+                },
+            },
             "cycle_start_ms": 0,
             "start_time_valid": 1,
             "cycle_end_ms": 0,
@@ -142,7 +180,7 @@ def build_messages() -> list:
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_nozzles": None,
+            "valid_samples_temperature_both_sides": None,
         }, record_seq=1),
         envelope("alarm_event", 4, {
             "event_time": 0,
@@ -210,6 +248,10 @@ def build_messages() -> list:
             "records": [envelope("cycle_summary", 13, {
                 "station_id": 1,
                 "nozzles": ["..."],
+                "shared_temperatures": {
+                    "upper": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                    "lower": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                },
                 "cycle_start_ms": 0,
                 "start_time_valid": 1,
                 "cycle_end_ms": 0,
@@ -219,7 +261,7 @@ def build_messages() -> list:
                 "faulted_channel_count": 0,
                 "fault_transition_count": None,
                 "valid_samples_pressure_both_nozzles": None,
-                "valid_samples_temperature_both_nozzles": None,
+                "valid_samples_temperature_both_sides": None,
             }, record_seq=8)],
             "record_count": 1,
             "has_more": False,
@@ -267,25 +309,7 @@ async def send_messages(socket, messages, loop=False):
             print("Entering live_state loop mode (Ctrl+C to stop)...")
             while True:
                 seq += 1
-                message = envelope("live_state", seq, {
-                    "event_time": 0,
-                    "event_time_valid": 1,
-                    "stations": [{
-                        "station_id": 1,
-                        "nozzles": [{
-                            "nozzle_id": 1,
-                            "raw_pressure_voltage": 0,
-                            "raw_temperature_voltage": 0,
-                            "converted_pressure": None,
-                            "converted_temperature": None,
-                            "channel_state": "unconfigured",
-                        }],
-                    }],
-                    "invalid_channel_count_now": 0,
-                    "volatile_loss_counter": 0,
-                    "data_loss_pending": False,
-                    "journal_pressure_indicator": False,
-                })
+                message = envelope("live_state", seq, build_live_state_payload())
                 print(f"→ live_state (loop {seq})")
                 await socket.send(json.dumps(message))
                 await asyncio.sleep(LOOP_DELAY_S)

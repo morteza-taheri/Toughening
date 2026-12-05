@@ -4,7 +4,7 @@
 
 `pc/simulator.py` stays the contract-pure ESP32 simulator (values 0/1/null).
 This script exists only so the operator GUI can be seen with realistic-looking
-motion: 16 stations x 2 nozzles, 12+ hours of cycle history and a few events.
+motion: 16 stations, 32 nozzle-pressure sensors and two shared temperature sensors, 12+ hours of cycle history and a few events.
 All numbers here are synthetic and carry no meaning for the real machine.
 Every record it writes has a record_id starting with "demo:" so it can be
 removed with --purge.
@@ -59,23 +59,30 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
     duration = random.randint(150, 260) * 1000
     nozzles = []
     for nz in (1, 2):
-        p, c = _pressure(sid, nz, end_ms), _temperature(sid, nz, end_ms)
-        spread_p, spread_c = random.uniform(0.03, 0.08), random.uniform(1.0, 2.8)
+        p = _pressure(sid, nz, end_ms)
+        spread_p = random.uniform(0.03, 0.08)
         nozzles.append({
             "nozzle_id": nz,
             "valid_samples_pressure": random.randint(140, 180),
-            "valid_samples_temperature": random.randint(140, 180),
-            "temp_conversion_configured": True,
             "pressure_avg": p,
             "pressure_min": round(p - spread_p, 3),
             "pressure_max": round(p + spread_p * (1.6 if faulted else 1.0), 3),
-            "temperature_avg": c,
-            "temperature_min": round(c - spread_c, 2),
-            "temperature_max": round(c + spread_c, 2),
         })
+    shared_temperatures = {}
+    for side, nz in (("upper", 1), ("lower", 2)):
+        temp = _temperature(0, nz, end_ms)
+        spread = random.uniform(1.0, 2.8)
+        shared_temperatures[side] = {
+            "valid_samples_temperature": random.randint(140, 180),
+            "temp_conversion_configured": True,
+            "temperature_avg": temp,
+            "temperature_min": round(temp - spread, 2),
+            "temperature_max": round(temp + spread, 2),
+        }
     return {
         "station_id": sid,
         "nozzles": nozzles,
+        "shared_temperatures": shared_temperatures,
         "cycle_start_ms": end_ms - duration,
         "start_time_valid": 1,
         "cycle_end_ms": end_ms,
@@ -84,8 +91,8 @@ def _cycle_payload(sid: int, end_ms: int, faulted: bool) -> dict:
         "duration_basis": "calendar",
         "faulted_channel_count": 1 if faulted else 0,
         "fault_transition_count": None,
-        "valid_samples_pressure_both_nozzles": random.randint(130, 170),
-        "valid_samples_temperature_both_nozzles": random.randint(130, 170),
+        "valid_samples_pressure_both_nozzles": None,
+        "valid_samples_temperature_both_sides": None,
     }
 
 
@@ -152,25 +159,35 @@ def live_payload(tick: int) -> dict:
         nozzles = []
         for nz in (1, 2):
             if sid in UNCONFIGURED:
-                nozzles.append({"nozzle_id": nz, "raw_pressure_voltage": round(random.uniform(0.4, 0.5), 3),
-                                "raw_temperature_voltage": round(random.uniform(0.6, 0.7), 3),
-                                "converted_pressure": None, "converted_temperature": None,
-                                "channel_state": "unconfigured"})
+                nozzles.append({
+                    "nozzle_id": nz,
+                    "raw_pressure_voltage": round(random.uniform(0.4, 0.5), 3),
+                    "converted_pressure": None,
+                    "channel_state": "unconfigured",
+                })
                 continue
-            p, c = _pressure(sid, nz, now), _temperature(sid, nz, now)
+            p = _pressure(sid, nz, now)
             oor = (sid, nz) in OUT_OF_RANGE
             invalid += 1 if oor else 0
             nozzles.append({
                 "nozzle_id": nz,
                 "raw_pressure_voltage": round(4.93 if oor else p / 2.0 * 5 / 2.2, 3),
-                "raw_temperature_voltage": round(c / 100 * 5 * 0.8, 3),
                 "converted_pressure": None if oor else p,
-                "converted_temperature": c,
                 "channel_state": "out_of_range" if oor else "valid",
             })
         stations.append({"station_id": sid, "nozzles": nozzles})
+
+    shared_temperatures = {}
+    for side, nz in (("upper", 1), ("lower", 2)):
+        c = _temperature(0, nz, now)
+        shared_temperatures[side] = {
+            "raw_temperature_voltage": round(c / 100 * 5 * 0.8, 3),
+            "converted_temperature": c,
+            "channel_state": "valid",
+        }
     return {
         "event_time": now, "event_time_valid": 1, "stations": stations,
+        "shared_temperatures": shared_temperatures,
         "invalid_channel_count_now": invalid, "volatile_loss_counter": 0,
         "data_loss_pending": False, "journal_pressure_indicator": False,
         "alarm_state": "inactive", "warning_state": "inactive",
@@ -178,7 +195,7 @@ def live_payload(tick: int) -> dict:
 
 
 def envelope(msg_type: str, seq: int, payload: dict, record_id=None, record_seq=None) -> dict:
-    msg = {"protocol_version": "1.1.1", "type": msg_type, "message_id": f"esp32-01:demo:{seq}",
+    msg = {"protocol_version": "1.2.0", "type": msg_type, "message_id": f"esp32-01:demo:{seq}",
            "device_id": "esp32-01", "boot_id": "demo", "seq": seq, "ts_sent_ms": _now_ms(),
            "ts_sent_valid": 1, "payload": payload}
     if record_id:

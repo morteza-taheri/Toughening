@@ -13,8 +13,8 @@ The per-type database schema (§14) is still PROPOSED — NOT APPROVED.
 Only the minimal `records` table exists for the commit-before-ACK and
 idempotent-replay invariants.
 
-Contract: [`docs/PROTOCOL_CONTRACT.md`](../docs/PROTOCOL_CONTRACT.md) v1.1.1
-Specification: [`docs/PROJECT_SPECIFICATION.md`](../docs/PROJECT_SPECIFICATION.md) v0.7.6
+Contract: [`docs/PROTOCOL_CONTRACT.md`](../docs/PROTOCOL_CONTRACT.md) v1.2.0
+Specification: [`docs/PROJECT_SPECIFICATION.md`](../docs/PROJECT_SPECIFICATION.md) v0.9.0
 
 ## Run the server
 
@@ -30,14 +30,14 @@ In another terminal, with the server running:
 
     pc\venv\Scripts\python.exe pc\simulator.py
 
-Sends the 12 ESP32-originated message types with ~1 s between each.
+Sends the ESP32-originated protocol sample messages with ~1 s between each.
 It plays the ESP32 role and skips the 4 PC-originated types.
 
 ## Run the tests
 
     pc\venv\Scripts\python.exe -m pytest pc/tests/ -v
 
-**Current: 56 passed, 14 skipped (70 tests).**
+The test suite is run with the command above; check the current run output rather than relying on a hard-coded historical count.
 
 ## Files
 
@@ -57,14 +57,14 @@ It plays the ESP32 role and skips the 4 PC-originated types.
 | `tests/__init__.py` | Empty; makes test discovery predictable on Windows. |
 | `venv/` | Virtual environment. Git-ignored, never committed. |
 
-## Phase 2A gaps resolved in contract v1.1.0
+## Historical Phase 2A gap notes
 
 * **Gap 3** — `request_id` on `config_set`, echoed by `config_result` (optional).
 * **Gap 4** — D-C4 wording: hysteresis/debounce configurable; no numeric values.
 * **Gap 5** — `live_state` required field set fixed; packing still OPEN.
 * **Gap 6** — `record_seq` separate from `seq`; `record_id` ≠ `message_id`.
 * **Gap 7** — batch answered by one `ack` with `acked_record_ids`.
-* **Gap 8** — **NOT resolved.** NULL-vs-0 for `valid_samples_pressure` stays OPEN (DR-27).
+* **Gap 8** — Resolved by DR-44 and carried into contract v1.2.0: `valid_samples_pressure` is a non-negative integer and never `NULL`; no `pressure_conversion_configured` flag is added.
 
 ## Phase 2C Stage 1 additions
 
@@ -121,8 +121,8 @@ It plays the ESP32 role and skips the 4 PC-originated types.
 
 * **PC envelope** — every server-emitted `ack`, `nack`, and `reset_result`
   now carries the PC envelope defined in `docs/PROTOCOL_CONTRACT.md`
-  v1.1.1 §3.1:
-  - `protocol_version`: `"1.1.1"`
+  v1.2.0 §3.1:
+  - `protocol_version`: `"1.2.0"`
   - `type`: message type
   - `pc_id`: `"pc-01"` (PROPOSED)
   - `pc_seq`: monotonic per PC process
@@ -309,3 +309,54 @@ Phase 2A completes.
 * ESP32 ↔ PC link: the PC must be connected to the ESP32 access point and
   get `192.168.4.2` (the firmware default target), and Windows Firewall must
   allow inbound TCP 8000 for python.exe on that network.
+## PC console UI versioning
+
+The independently versioned browser console currently reports **UI v1.2.1**.
+For every UI release, bump `CONSOLE_VERSION` in
+`pc/static/js/app.js`, update the asset query versions for `console.css` and
+`app.js` in `pc/static/index.html`, and update the local JavaScript module
+import query versions (`?v=...`) to the same value. This invalidates the full
+module graph, not only the entry script. The displayed console version is
+intentionally separate from the connected firmware version and supported
+wire-protocol versions.
+
+## Shared temperature sensor model (DR-51 / protocol v1.2.0)
+
+The current topology is **34 active logical channels**:
+
+- Channels 1–32: pressure for the 32 nozzles, station-major (upper then lower for each station).
+- Channel 33: the shared upper-nozzle temperature sensor.
+- Channel 34: the shared lower-nozzle temperature sensor.
+
+The approved ADC/MUX hardware has 64 physical input paths of capacity. The remaining 30 paths are not assigned to active sensors by DR-51.
+
+### Live-state payload
+
+Each station carries two pressure-only nozzle objects. Temperature appears once at the top level:
+
+```json
+{
+  "shared_temperatures": {
+    "upper": {
+      "raw_temperature_voltage": 0,
+      "converted_temperature": null,
+      "channel_state": "unconfigured"
+    },
+    "lower": {
+      "raw_temperature_voltage": 0,
+      "converted_temperature": null,
+      "channel_state": "unconfigured"
+    }
+  }
+}
+```
+
+### Cycle history and reports
+
+New cycle summaries store pressure statistics under `nozzles[]` and store the upper/lower temperature statistics in `shared_temperatures.upper/lower`. Station charts, cycle tables, CSV exports and report averages follow this split. Old database records that stored temperature statistics inside nozzle 1/2 remain readable through a legacy-to-upper/lower display fallback; they are not re-emitted in the current v1.2.0 payload.
+
+### Protocol migration
+
+The transition receiver accepts legacy protocol v1.1.1 `hello` messages with `channel_count: 64` and the old per-nozzle temperature payload. Current v1.2.0 messages must declare `channel_count: 34` and include `shared_temperatures` in both `live_state` and `cycle_summary`.
+
+**Hardware limitation:** this PC update does not cause the firmware to sample analog inputs. The current firmware data structures and UI use placeholder readings until the ADC/MUX acquisition and calibration pipeline is implemented and verified.

@@ -1,38 +1,44 @@
-# Static assets — TOUGHENING MACHINE operator GUI
+# Static assets — TOUGHENING MACHINE operator console
 
-Local-only assets served by the PC-side FastAPI server. No CDN,
-no external resources, no Internet required.
+These local assets are served by the PC FastAPI application from `/static/`.
+The console is offline-capable: it uses local JavaScript modules, local fonts,
+and no CDN or external runtime resources.
 
-## Files
+## Actual file layout
 
-| File | Purpose |
+| Path | Responsibility |
 |---|---|
-| `index.html` | Skeleton layout: header, three panels, footer. |
-| `style.css` | Styles, RTL support via CSS logical properties. |
-| `app.js` | Language/calendar toggles, i18n rendering. |
-| `i18n/en.json` | English strings. |
-| `i18n/fa.json` | Persian strings. |
-| `README.md` | This file. |
+| `index.html` | Document shell, theme prepaint, mount points and cache-versioned entry point |
+| `console.css` | Responsive UI, RTL/LTR layouts, themes, charts and shared-temperature cards |
+| `js/app.js` | Application bootstrap, routing, navigation and page lifecycle |
+| `js/core.js` | Formatting, preferences, localisation access and DOM helpers |
+| `js/i18n.js` | Persian and English operator-facing strings |
+| `js/components.js` | Live detail, history charts, shared temperature panel and statistics |
+| `js/pages-monitor.js` | Dashboard, station list, cycle history table and station CSV |
+| `js/pages-data.js` | Events, report preview and database-derived exports |
+| `js/pages-settings.js` | Appearance, language, dashboard, station and system preferences |
+| `js/store.js` | Live device state, WebSocket updates and shared-temperature accessors |
+| `js/chart.js` | History chart rendering |
+| `js/icons.js` | Inline icon catalogue |
+| `fonts/` | Local Vazirmatn font files |
+| `README.md` | This file |
 
-## Adding a string
+## Current sensor model
 
-1. Choose a unique key (e.g. `panel.live.newField`).
-2. Add it to **both** `i18n/en.json` and `i18n/fa.json` with the same key.
-3. In `index.html`, add `data-i18n="panel.live.newField"` to the element.
-4. Do NOT hardcode user-visible English strings in HTML.
+The console follows DR-51 and Protocol Contract v1.2.0:
 
-## Adding a new language
+- 16 stations, each with an upper and a lower nozzle.
+- 32 individual pressure channels: one per nozzle.
+- One line-wide upper temperature sensor (logical channel 33).
+- One line-wide lower temperature sensor (logical channel 34).
+- Temperature is shown once as a shared pair; it is not duplicated as a per-nozzle measurement.
+- The legacy v1.1.1 per-nozzle-temperature shape remains readable during migration, but is not the current display or emission model.
 
-1. Create `i18n/<lang>.json` (e.g. `i18n/ar.json`).
-2. Copy all keys from `en.json`.
-3. Translate values.
-4. Update `app.js` language detection if the new language code
-   needs special handling.
+## Localisation and layout rules
 
-## Rules
-
-- No inline `<script>` or `<style>`.
-- No web fonts.
-- No JS frameworks.
-- No CDN references.
-- All user-visible text comes from i18n JSON.
+- Add every new operator-facing string to both `fa` and `en` in `js/i18n.js`.
+- Use translation keys through `t(key)`; do not hardcode visible text in page templates.
+- Keep layouts responsive and use CSS logical properties for RTL/LTR compatibility.
+- Reuse components from `components.js` in the page modules.
+- Do not add a CDN, remote font, external framework, or Internet dependency.
+- When changing a JavaScript module referenced by `index.html`, increment the cache query version if the browser could otherwise retain stale assets.

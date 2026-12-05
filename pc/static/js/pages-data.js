@@ -1,8 +1,8 @@
 // Events and Reports pages.
-import { prefs, t, h, num, int, pad2, fmtTime, fmtDate, fmtDateTime, stationName, esc, download } from "./core.js";
-import { icon } from "./icons.js";
-import { api, STATION_IDS } from "./store.js";
-import { makeRange, resolveRange, rangeControl, rangeLabel } from "./components.js";
+import { prefs, t, h, num, int, pad2, fmtTime, fmtDate, fmtDateTime, stationName, esc, download } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { api, STATION_IDS } from "./store.js?v=1.2.1";
+import { makeRange, resolveRange, rangeControl, rangeLabel } from "./components.js?v=1.2.1";
 
 const EVENT_TYPES = ["alarm_event", "system_event", "settings_change", "interrupted_cycle", "data_loss", "raw_voltage_record"];
 const EVENT_ICON = { alarm_event: "alert", system_event: "server", settings_change: "settings", interrupted_cycle: "activity", data_loss: "database", raw_voltage_record: "gauge" };
@@ -13,7 +13,9 @@ function eventDetail(e) {
   const bits = [];
   if (p.station_id) bits.push(`${stationName(p.station_id)}`);
   if (p.nozzle_id) bits.push(`${t("nozzle")} ${pad2(p.nozzle_id)}`);
-  if (p.channel_id !== undefined) bits.push(`CH ${pad2(p.channel_id)}`);
+  if (p.channel_id === 33) bits.push(t("temperature.upper"));
+  else if (p.channel_id === 34) bits.push(t("temperature.lower"));
+  else if (p.channel_id !== undefined) bits.push(`CH ${pad2(p.channel_id)}`);
   if (p.alarm_state) bits.push(`${t("kpi.alarm")}: ${t(`state.${p.alarm_state}`)}`);
   if (p.event_code) bits.push(p.event_code);
   if (p.settings_affected?.length) bits.push(p.settings_affected.join("، "));
@@ -134,7 +136,16 @@ export function reportsPage(root) {
     const maxC = Math.max(1, ...Object.values(perStation));
     const w = resolveRange(range);
     const cyc = f.filter(r => r.record_type === "cycle_summary");
-    const avgOf = key => { const v = cyc.flatMap(r => (r.payload?.nozzles || []).map(z => z[key])).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const avgOfPressure = key => { const v = cyc.flatMap(r => (r.payload?.nozzles || []).map(z => z[key])).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const avgOfSharedTemperature = (side, key) => {
+      const v = cyc.map(r => {
+        const shared = r.payload?.shared_temperatures;
+        if (shared && shared[side]) return shared[side][key];
+        const legacyNozzleId = side === "upper" ? 1 : 2;
+        return (r.payload?.nozzles || []).find(z => Number(z.nozzle_id) === legacyNozzleId)?.[key];
+      }).filter(Number.isFinite);
+      return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    };
     sheet.innerHTML = `
       <header class="sheet-head"><div><p class="eyebrow">${esc(t("reports.preview"))}</p><h2>${esc(t("app.name"))} · ${esc(t("page.reports"))}</h2>
         <p class="sheet-range">${esc(fmtDateTime(w.since))}  →  ${esc(fmtDateTime(w.until))}</p></div>
@@ -142,15 +153,16 @@ export function reportsPage(root) {
       <div class="sheet-kpis">
         <div><span>${esc(t("stat.cycles"))}</span><b>${int(counts.cycle_summary)}</b></div>
         <div><span>${esc(t("type.alarm_event"))}</span><b class="${counts.alarm_event ? "danger" : ""}">${int(counts.alarm_event)}</b></div>
-        <div><span>${esc(t("pressure"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOf("pressure_avg"), 2)}<small> ${esc(prefs.pUnit)}</small></b></div>
-        <div><span>${esc(t("temperature"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOf("temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
+        <div><span>${esc(t("pressure"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfPressure("pressure_avg"), 2)}<small> ${esc(prefs.pUnit)}</small></b></div>
+        <div><span>${esc(t("temperature.upper"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("upper", "temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
+        <div><span>${esc(t("temperature.lower"))} · ${esc(t("stat.avg"))}</span><b>${num(avgOfSharedTemperature("lower", "temperature_avg"), 1)}<small> ${esc(prefs.tUnit)}</small></b></div>
       </div>
       <h4>${esc(t("reports.cyclesPerStation"))}</h4>
       <div class="bars">${STATION_IDS.map(id => `<div class="bar${stations.has(id) ? "" : " off"}" title="${esc(stationName(id))}"><span class="bar-v">${int(perStation[id])}</span><span class="bar-fill" style="height:${(perStation[id] / maxC) * 100}%"></span><span class="bar-l">${pad2(id)}</span></div>`).join("")}</div>
       <h4>${esc(t("reports.byType"))}</h4>
       <table class="table compact"><tbody>${ALL_TYPES.filter(x => types.has(x)).map(x => `<tr><td>${esc(t(`type.${x}`))}</td><td class="num">${int(counts[x])}</td><td class="bar-cell"><span style="width:${f.length ? (counts[x] / f.length) * 100 : 0}%"></span></td></tr>`).join("")}</tbody></table>
       ${f.length ? "" : `<div class="empty-state small">${icon("reports", 26)}<b>${esc(t("reports.empty"))}</b></div>`}
-      <footer class="sheet-foot">${esc(t("reports.generated"))}: ${esc(fmtDateTime(Date.now()))} · PC-01 · Contract v1.1.1</footer>`;
+      <footer class="sheet-foot">${esc(t("reports.generated"))}: ${esc(fmtDateTime(Date.now()))} · PC-01 · Contract v1.2.0</footer>`;
   }
 
   function exportCSV() {

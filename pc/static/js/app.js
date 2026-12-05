@@ -1,10 +1,14 @@
 // Toughening console — shell + hash router.
-import { prefs, setPref, onPrefs, applyPrefs, t, esc, fmtTime, fmtDate, pad2 } from "./core.js";
-import { icon } from "./icons.js";
-import { connectLive, onLive, live, linkState as combinedLinkState } from "./store.js";
-import { dashboardPage, stationPage } from "./pages-monitor.js";
-import { eventsPage, reportsPage } from "./pages-data.js";
-import { settingsPage } from "./pages-settings.js";
+import { prefs, setPref, onPrefs, applyPrefs, t, esc, fmtTime, fmtDate, pad2 } from "./core.js?v=1.2.1";
+import { icon } from "./icons.js?v=1.2.1";
+import { connectLive, onLive, live, linkState as combinedLinkState } from "./store.js?v=1.2.1";
+import { dashboardPage, stationPage } from "./pages-monitor.js?v=1.2.1";
+import { eventsPage, reportsPage } from "./pages-data.js?v=1.2.1";
+import { settingsPage } from "./pages-settings.js?v=1.2.1";
+
+// Bump this version for every PC console UI update. Keep index.html asset
+// query versions in sync so browsers do not retain stale CSS/module assets.
+const CONSOLE_VERSION = "1.2.1";
 
 const ROUTES = {
   dashboard: { page: dashboardPage, icon: "dashboard", section: "monitor" },
@@ -45,15 +49,23 @@ function drawLink() {
   const el = document.getElementById("sb-link"); if (!el) return;
   const st = linkState();
   el.className = `sb-foot link-${st}`;
-  el.innerHTML = `<span class="pulse"></span><div><b>${esc(t(`conn.${st}`))}</b><small>${esc(deviceLine())}</small></div>`;
+  el.innerHTML = `<span class="pulse"></span><div class="sb-foot-info">
+    <b>${esc(t(`conn.${st}`))}</b>
+    <small class="sb-ui-version">${esc(t("version.console"))} v${CONSOLE_VERSION}</small>
+    <small class="sb-device-meta">${esc(deviceLine())}</small>
+  </div>`;
   const tl = document.getElementById("top-link");
   if (tl) { tl.className = `top-link link-${st}`; tl.innerHTML = `<span class="pulse"></span>${esc(t(`conn.${st}`))}`; }
 }
 
 function deviceLine() {
   const d = live.device;
-  const fw = d?.firmware_version ? ` · fw ${d.firmware_version}` : "";
-  return `${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01 · v1.1.1${fw}`;
+  const details = [`${(d?.device_id || "MICROCONTROLLER-01").toUpperCase()} · PC-01`];
+  if (d?.firmware_version) details.push(`FW ${d.firmware_version}`);
+  if (Array.isArray(d?.protocol_versions_supported) && d.protocol_versions_supported.length) {
+    details.push(`Protocol ${d.protocol_versions_supported.join("/")}`);
+  }
+  return details.join(" · ");
 }
 
 function drawTopbar() {

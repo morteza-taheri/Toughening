@@ -34,12 +34,18 @@ EVENT_TYPES = (
     "raw_voltage_record",
 )
 
+# Temperature fields are intentionally absent from current nozzle rows.
+# _shared_temperatures() reads old v1.1.1 nozzle temperature values only
+# as a compatibility fallback for existing database history.
 NOZZLE_FIELDS = (
     "nozzle_id",
     "pressure_avg", "pressure_min", "pressure_max",
+    "valid_samples_pressure",
+)
+
+SHARED_TEMPERATURE_FIELDS = (
     "temperature_avg", "temperature_min", "temperature_max",
-    "valid_samples_pressure", "valid_samples_temperature",
-    "temp_conversion_configured",
+    "valid_samples_temperature", "temp_conversion_configured",
 )
 
 
@@ -105,6 +111,7 @@ def _downsample(points: list, limit: int) -> list:
 
 
 def _nozzles(payload: dict) -> list:
+    """Return nozzle pressure statistics only; legacy temperature keys are ignored."""
     out = []
     for n in payload.get("nozzles") or []:
         if not isinstance(n, dict):
@@ -112,9 +119,33 @@ def _nozzles(payload: dict) -> list:
         row = {}
         for key in NOZZLE_FIELDS:
             val = n.get(key)
-            row[key] = val if key in ("nozzle_id", "temp_conversion_configured") else _num(val)
+            row[key] = val if key == "nozzle_id" else _num(val)
         out.append(row)
     return out
+
+
+def _shared_temperatures(payload: dict) -> dict:
+    """Return the two line-wide temperature aggregates.
+
+    Old records are still readable: their nozzle 1/2 temperature aggregates
+    are treated as the historical upper/lower equivalents.
+    """
+    source = payload.get("shared_temperatures")
+    result = {}
+    for side, nozzle_id in (("upper", 1), ("lower", 2)):
+        sensor = source.get(side) if isinstance(source, dict) else None
+        if not isinstance(sensor, dict):
+            sensor = next(
+                (n for n in payload.get("nozzles") or []
+                 if isinstance(n, dict) and n.get("nozzle_id") == nozzle_id),
+                {},
+            )
+        row = {}
+        for key in SHARED_TEMPERATURE_FIELDS:
+            value = sensor.get(key)
+            row[key] = value if key == "temp_conversion_configured" else _num(value)
+        result[side] = row
+    return result
 
 
 def _cycle_rows(conn: sqlite3.Connection, station_id: Optional[int] = None):
@@ -147,6 +178,7 @@ def station_history(conn, station_id: int, since_ms=None, until_ms=None,
                 "duration_basis": payload.get("duration_basis"),
                 "faulted_channel_count": _num(payload.get("faulted_channel_count")),
                 "nozzles": _nozzles(payload),
+                "shared_temperatures": _shared_temperatures(payload),
             })
     points.sort(key=lambda p: p["t"])
     total = len(points)
@@ -181,7 +213,7 @@ def stations_overview(conn, since_ms=None, until_ms=None) -> dict:
         rows.sort(key=lambda r: r[0])
         spark = [
             {"t": t, "p": _first_nozzle_value(p, "pressure_avg"),
-             "c": _first_nozzle_value(p, "temperature_avg")}
+             "c": _num((_shared_temperatures(p).get("upper") or {}).get("temperature_avg"))}
             for t, p in rows
         ]
         last = rows[-1] if rows else None

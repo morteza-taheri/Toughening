@@ -49,6 +49,36 @@ def test_overview_has_sixteen_stations():
     assert ov["stations"][4]["cycle_count"] == 1
 
 
+def test_station_history_returns_shared_temperatures_separately():
+    conn = _conn()
+    now = history.now_ms()
+    pc_db.commit_record(conn, {"record_id": "shared", "type": "cycle_summary", "payload": {
+        "station_id": 1, "cycle_end_ms": now, "end_time_valid": 1,
+        "faulted_channel_count": 0, "duration_ms": 1000,
+        "nozzles": [
+            {"nozzle_id": 1, "pressure_avg": 1.1, "pressure_min": 1.0, "pressure_max": 1.2, "valid_samples_pressure": 10},
+            {"nozzle_id": 2, "pressure_avg": 1.3, "pressure_min": 1.2, "pressure_max": 1.4, "valid_samples_pressure": 10},
+        ],
+        "shared_temperatures": {
+            "upper": {"temperature_avg": 60.0, "temperature_min": 59.0, "temperature_max": 61.0, "valid_samples_temperature": 10, "temp_conversion_configured": True},
+            "lower": {"temperature_avg": 55.0, "temperature_min": 54.0, "temperature_max": 56.0, "valid_samples_temperature": 10, "temp_conversion_configured": True},
+        },
+    }})
+    point = history.station_history(conn, 1)["points"][0]
+    assert [n["pressure_avg"] for n in point["nozzles"]] == [1.1, 1.3]
+    assert "temperature_avg" not in point["nozzles"][0]
+    assert point["shared_temperatures"]["upper"]["temperature_avg"] == 60.0
+    assert point["shared_temperatures"]["lower"]["temperature_avg"] == 55.0
+
+
+def test_legacy_nozzle_temperature_history_maps_to_shared_sides():
+    conn = _conn()
+    _cycle(conn, "legacy", 1, history.now_ms())
+    point = history.station_history(conn, 1)["points"][0]
+    assert point["shared_temperatures"]["upper"]["temperature_avg"] == 50.0
+    assert point["shared_temperatures"]["lower"]["temperature_avg"] is None
+
+
 def test_history_endpoint_rejects_unknown_station():
     client = TestClient(app)
     assert client.get("/api/stations/17/history").status_code == 404

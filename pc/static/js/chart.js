@@ -1,5 +1,5 @@
 // Dependency-free SVG time-series chart (dual axis, min–max band, crosshair).
-import { num, fmtTime, fmtShortDate, esc } from "./core.js";
+import { num, fmtTime, fmtShortDate, esc } from "./core.js?v=1.2.1";
 
 const NS = "http://www.w3.org/2000/svg";
 const STEPS = [5, 10, 15, 30, 60, 120, 180, 360, 720, 1440].map(m => m * 60000);

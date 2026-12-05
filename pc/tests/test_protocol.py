@@ -1,6 +1,6 @@
 """Protocol tests for the TOUGHENING MACHINE PC-side server (Phase 2C Stage 2C-3f).
 
-Contract under test: docs/PROTOCOL_CONTRACT.md v1.1.1
+Contract under test: docs/PROTOCOL_CONTRACT.md v1.2.0
 Specification:        docs/PROJECT_SPECIFICATION.md v0.7.6
 
 Test IDs T-P01 … T-P17 are the contract §10 test list, used verbatim.
@@ -90,7 +90,7 @@ def _test_db():
 def envelope(msg_type, seq, payload=None, record_seq=None):
     """Build a valid ESP32-originated envelope per contract §3.1."""
     message = {
-        "protocol_version": "1.1.0",
+        "protocol_version": "1.2.0",
         "type": msg_type,
         "message_id": f"{DEVICE_ID}:{BOOT_ID}:{seq}",
         "device_id": DEVICE_ID,
@@ -115,16 +115,20 @@ def minimal_payload(msg_type):
     if msg_type == "hello":
         return {
             "firmware_version": "?",
-            "protocol_versions_supported": ["1.1.0"],
+            "protocol_versions_supported": ["1.2.0"],
             "boot_id": BOOT_ID,
             "station_count": 16,
-            "channel_count": 64,
+            "channel_count": 34,
         }
     if msg_type == "live_state":
         return {
             "event_time": 0,
             "event_time_valid": 1,
             "stations": [],
+            "shared_temperatures": {
+                "upper": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
+                "lower": {"raw_temperature_voltage": 0, "converted_temperature": None, "channel_state": "unconfigured"},
+            },
             "invalid_channel_count_now": 0,
             "volatile_loss_counter": 0,
             "data_loss_pending": False,
@@ -135,7 +139,14 @@ def minimal_payload(msg_type):
     if msg_type == "cycle_summary":
         return {
             "station_id": 1,
-            "nozzles": [],
+            "nozzles": [
+                {"nozzle_id": 1, "valid_samples_pressure": 0, "pressure_avg": None, "pressure_min": None, "pressure_max": None},
+                {"nozzle_id": 2, "valid_samples_pressure": 0, "pressure_avg": None, "pressure_min": None, "pressure_max": None},
+            ],
+            "shared_temperatures": {
+                "upper": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+                "lower": {"valid_samples_temperature": None, "temp_conversion_configured": False, "temperature_avg": None, "temperature_min": None, "temperature_max": None},
+            },
             "cycle_start_ms": 0,
             "start_time_valid": 1,
             "cycle_end_ms": 0,
@@ -145,7 +156,7 @@ def minimal_payload(msg_type):
             "faulted_channel_count": 0,
             "fault_transition_count": None,
             "valid_samples_pressure_both_nozzles": None,
-            "valid_samples_temperature_both_nozzles": None,
+            "valid_samples_temperature_both_sides": None,
         }
     if msg_type == "alarm_event":
         return {
@@ -426,7 +437,7 @@ def test_tp04_nan_infinity_empty_and_wrong_types_rejected():
     """
     for literal in ("NaN", "Infinity", "-Infinity"):
         raw = (
-            '{"protocol_version":"1.1.0","type":"hello","message_id":"m",'
+            '{"protocol_version":"1.2.0","type":"hello","message_id":"m",'
             '"device_id":"d","boot_id":"b","seq":%s,"ts_sent_ms":0,'
             '"ts_sent_valid":1,"payload":{}}' % literal
         )
@@ -646,7 +657,7 @@ def test_tp11_deprecated_aliases_not_accepted():
          "duration_basis": "calendar",
          "faulted_channel_count": 0, "fault_transition_count": None,
          "valid_samples_pressure_both_nozzles": None,
-         "valid_samples_temperature_both_nozzles": None,
+         "valid_samples_temperature_both_sides": None,
          "time": 0},
         record_seq=900,
     )
@@ -662,10 +673,10 @@ def test_tp11_deprecated_aliases_not_accepted():
     # Direct unit check: valid payload passes, alias payload fails
     ok, reason = validate_payload(envelope("hello", 1, {
         "firmware_version": "?",
-        "protocol_versions_supported": ["1.1.0"],
+        "protocol_versions_supported": ["1.2.0"],
         "boot_id": BOOT_ID,
         "station_count": 16,
-        "channel_count": 64,
+        "channel_count": 34,
     }))
     assert ok, f"valid hello payload should pass: {reason}"
 
@@ -763,14 +774,24 @@ def test_tp14_invalid_values_are_null_never_zero():
                     {
                         "nozzle_id": 1,
                         "raw_pressure_voltage": 0,
-                        "raw_temperature_voltage": 0,
                         "converted_pressure": None,
-                        "converted_temperature": None,
                         "channel_state": "out_of_range",
                     },
                 ],
             }
         ],
+        "shared_temperatures": {
+            "upper": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+            "lower": {
+                "raw_temperature_voltage": 0,
+                "converted_temperature": None,
+                "channel_state": "unconfigured",
+            },
+        },
         "invalid_channel_count_now": 0,
         "volatile_loss_counter": 0,
         "data_loss_pending": False,
@@ -782,16 +803,232 @@ def test_tp14_invalid_values_are_null_never_zero():
     assert roundtrip(message, expect_reply=False) is None
     nozzle = message["payload"]["stations"][0]["nozzles"][0]
     assert nozzle["converted_pressure"] is None
-    assert nozzle["converted_temperature"] is None
+    assert "converted_temperature" not in nozzle
+    assert message["payload"]["shared_temperatures"]["upper"]["converted_temperature"] is None
+    assert message["payload"]["shared_temperatures"]["lower"]["converted_temperature"] is None
+
+
+def test_hello_accepts_revised_34_channel_announcement():
+    """The PC-side receiver accepts the revised 32+2 channel count."""
+    payload = minimal_payload("hello")
+    payload["channel_count"] = 34
+    ok, reason = validate_payload(envelope("hello", 1, payload))
+    assert ok, reason
+
+    payload["channel_count"] = 35
+    ok, reason = validate_payload(envelope("hello", 2, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+
+def test_legacy_111_channel_announcement_remains_accepted():
+    """The transition server still accepts the last 64-channel contract."""
+    payload = minimal_payload("hello")
+    payload["channel_count"] = 64
+    message = envelope("hello", 1, payload)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
+
+
+def test_live_state_accepts_shared_upper_and_lower_temperature_sensors():
+    """The additive PC payload supports two shared line-wide temperature inputs."""
+    payload = minimal_payload("live_state")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [
+            {
+                "nozzle_id": 1,
+                "raw_pressure_voltage": 0,
+                "converted_pressure": None,
+                "channel_state": "unconfigured",
+            },
+            {
+                "nozzle_id": 2,
+                "raw_pressure_voltage": 0,
+                "converted_pressure": None,
+                "channel_state": "unconfigured",
+            },
+        ],
+    }]
+    payload["shared_temperatures"] = {
+        "upper": {
+            "raw_temperature_voltage": 0,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        },
+        "lower": {
+            "raw_temperature_voltage": 0,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        },
+    }
+    ok, reason = validate_payload(envelope("live_state", 1, payload))
+    assert ok, reason
+
+    del payload["shared_temperatures"]["lower"]
+    ok, reason = validate_payload(envelope("live_state", 2, payload))
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_legacy_v111_cycle_summary_with_nozzle_temperatures_remains_readable():
+    """The migration path still accepts the v1.1.1 per-nozzle temperature shape."""
+    payload = minimal_payload("cycle_summary")
+    payload.pop("shared_temperatures")
+    payload.pop("valid_samples_temperature_both_sides")
+    payload["valid_samples_temperature_both_nozzles"] = None
+    for nozzle in payload["nozzles"]:
+        nozzle.update({
+            "valid_samples_temperature": None,
+            "temp_conversion_configured": False,
+            "temperature_avg": None,
+            "temperature_min": None,
+            "temperature_max": None,
+        })
+    message = envelope("cycle_summary", 35, payload, record_seq=35)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
+
+
+def test_v120_cycle_summary_requires_shared_temperature_data():
+    """Current cycle summaries separate nozzle pressure from shared temperature."""
+    payload = minimal_payload("cycle_summary")
+    ok, reason = validate_payload(envelope("cycle_summary", 25, payload))
+    assert ok, reason
+
+    missing_shared = dict(payload)
+    missing_shared.pop("shared_temperatures")
+    ok, reason = validate_payload(envelope("cycle_summary", 26, missing_shared))
+    assert not ok
+    assert reason == "invalid_payload"
+
+    nozzle_temperature = dict(payload)
+    nozzle_temperature["nozzles"] = [
+        {
+            "nozzle_id": 1,
+            "valid_samples_pressure": 0,
+            "pressure_avg": None,
+            "pressure_min": None,
+            "pressure_max": None,
+            "temperature_avg": 52.0,
+        },
+        {
+            "nozzle_id": 2,
+            "valid_samples_pressure": 0,
+            "pressure_avg": None,
+            "pressure_min": None,
+            "pressure_max": None,
+        },
+    ]
+    ok, reason = validate_payload(envelope("cycle_summary", 27, nozzle_temperature))
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_live_state_rejects_single_nozzle_station():
+    """Every station has both pressure channels in the current topology."""
+    payload = minimal_payload("live_state")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [{
+            "nozzle_id": 1,
+            "raw_pressure_voltage": 0,
+            "converted_pressure": None,
+            "channel_state": "unconfigured",
+        }],
+    }]
+    ok, reason = validate_payload(envelope("live_state", 30, payload))
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_channel_ids_stop_at_34():
+    """The current protocol rejects IDs outside the active logical channel map."""
+    payload = minimal_payload("alarm_event")
+    payload["channel_id"] = 35
+    ok, reason = validate_payload(envelope("alarm_event", 31, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+    # Shared temperature channels have no station/nozzle owner.
+    payload["channel_id"] = 34
+    payload["station_id"] = None
+    payload["nozzle_id"] = None
+    ok, reason = validate_payload(envelope("alarm_event", 32, payload))
+    assert ok, reason
+
+
+def test_v120_shared_temperature_counter_null_zero_semantics():
+    """D-D12 is independently applied to the shared upper and lower channels."""
+    payload = minimal_payload("cycle_summary")
+
+    # Unconfigured conversion must use NULL, not numeric zero.
+    upper = payload["shared_temperatures"]["upper"]
+    upper["temp_conversion_configured"] = False
+    upper["valid_samples_temperature"] = 0
+    ok, reason = validate_payload(envelope("cycle_summary", 28, payload))
+    assert not ok
+    assert reason == "invalid_value"
+
+    # Configured conversion may report zero valid samples.
+    upper["temp_conversion_configured"] = True
+    upper["valid_samples_temperature"] = 0
+    ok, reason = validate_payload(envelope("cycle_summary", 29, payload))
+    assert ok, reason
+
+
+def test_legacy_v111_live_state_with_per_nozzle_temperatures_remains_readable():
+    """Legacy live data remains readable only under the legacy protocol."""
+    payload = minimal_payload("live_state")
+    payload.pop("shared_temperatures")
+    payload["stations"] = [{
+        "station_id": 1,
+        "nozzles": [{
+            "nozzle_id": 1,
+            "raw_pressure_voltage": 0,
+            "raw_temperature_voltage": 0,
+            "converted_pressure": None,
+            "converted_temperature": None,
+            "channel_state": "unconfigured",
+        }],
+    }]
+    message = envelope("live_state", 20, payload)
+    message["protocol_version"] = "1.1.1"
+    ok, reason = validate_payload(message)
+    assert ok, reason
+
+    # The old field shape is not the current v1.2.0 shape.
+    current = envelope("live_state", 21, payload)
+    ok, reason = validate_payload(current)
+    assert not ok
+    assert reason == "invalid_payload"
+
+
+def test_v120_shared_temperature_alarm_has_no_station_or_nozzle_owner():
+    """Channels 33/34 represent line-wide temperature inputs."""
+    payload = minimal_payload("alarm_event")
+    payload.update({"channel_id": 33, "station_id": None, "nozzle_id": None})
+    ok, reason = validate_payload(envelope("alarm_event", 22, payload))
+    assert ok, reason
+
+    payload["channel_id"] = 34
+    ok, reason = validate_payload(envelope("alarm_event", 23, payload))
+    assert ok, reason
+
+    payload["channel_id"] = 35
+    ok, reason = validate_payload(envelope("alarm_event", 24, payload))
+    assert not ok
+    assert reason == "invalid_value"
 
 
 def test_tp15_fault_transition_count_remains_null():
-    """T-P15: "Exercise a fault transition." Expected: "The field stays
-    NULL; it is never implemented while DR-07-C3 is open, and never
-    reported as 0."
+    """T-P15: the contract keeps this value NULL pending PCC-41 / Q17.
 
-    DR-07-C3 is OPEN so the server neither computes nor replaces the
-    field; a null value passes through untouched.
+    DR-45 approved the counter's meaning, but its aggregation grain is
+    unresolved and the contract/schema amendment has not been applied.
+    The server therefore passes NULL through without replacing it by zero.
     """
     payload = minimal_payload("cycle_summary")
     message = envelope("cycle_summary", 1, payload, record_seq=1)
@@ -979,7 +1216,7 @@ def test_pc_envelope_on_server_replies():
         "faulted_channel_count": 0,
         "fault_transition_count": None,
         "valid_samples_pressure_both_nozzles": None,
-        "valid_samples_temperature_both_nozzles": None,
+        "valid_samples_temperature_both_sides": None,
     }, record_seq=2)
     reply = roundtrip(message)
     assert reply is not None and reply["type"] == "nack"
@@ -1004,7 +1241,7 @@ def test_pc_envelope_on_server_replies():
 def test_validate_pc_envelope_accepts_valid():
     """A well-formed PC envelope passes validation."""
     msg = {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "ack",
         "pc_id": "pc-01",
         "pc_seq": 0,
@@ -1019,7 +1256,7 @@ def test_validate_pc_envelope_accepts_valid():
 def test_validate_pc_envelope_rejects_invalid():
     """Missing fields, wrong types and invalid values are rejected."""
     base = {
-        "protocol_version": "1.1.1",
+        "protocol_version": "1.2.0",
         "type": "ack",
         "pc_id": "pc-01",
         "pc_seq": 0,
