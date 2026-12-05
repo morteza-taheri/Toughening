@@ -28,6 +28,7 @@ jobs:
           node --check firmware/data/dashboard.js
           node --check firmware/data/settings.js
           node --check firmware/data/calibration.js
+          node firmware/tests/web_ui_contract.mjs
       - name: Build production firmware
         working-directory: firmware
         run: pio run -e esp32dev
