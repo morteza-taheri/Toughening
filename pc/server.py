@@ -521,11 +521,7 @@ PAYLOAD_SCHEMAS = {
             "alarm_state": "str",
             "warning_state": "str",
         },
-        "optional": {
-            # Additive v1.1.2 extension: the two physical DS18B20 sensors
-            # serve the complete upper/lower nozzle groups, not each nozzle.
-            "shared_temperatures": "obj",
-        },
+        "optional": {},
         "enums": {
             "alarm_state": {"inactive", "active"},
             "warning_state": {"inactive", "active", "acknowledged"},
