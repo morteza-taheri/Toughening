@@ -88,7 +88,7 @@ static const uint32_t DEV_PASSWORD_PRINT_MS = 60000UL;
 
 // Firmware and protocol identifiers for the shared-temperature channel model.
 static const char *FIRMWARE_VERSION = "0.4.0";
-static const char *WEB_UI_VERSION = "0.4.0";
+static const char *WEB_UI_VERSION = "0.4.1";
 static const char *PROTOCOL_VERSION = "1.2.0";
 static const char *DEVICE_ID = "esp32-01";
 static const char *BUILD_DATE = __DATE__ " " __TIME__;
@@ -1858,7 +1858,7 @@ static void handlePassword(AsyncWebServerRequest *request,
     sendRawJson(request, 200, "{\"ok\":true}");
 }
 
-// Handle GET /api/state: return live placeholder state after authentication.
+// Handle GET /api/state: return the current 32-pressure + shared-temperature snapshot.
 static void handleState(AsyncWebServerRequest *request) {
     if (!requireSession(request, false)) {
         return;
