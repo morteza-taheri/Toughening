@@ -164,28 +164,21 @@ class TestGuiWebSocket:
             server._gui_clients.clear()
             conn.close()
 
-    def test_dead_gui_client_pruned(self, tmp_path):
-        """A GUI client that raises during send is removed from the set."""
+    def test_dead_gui_client_pruned(self):
+        """A GUI client that raises during send is removed deterministically."""
+        import anyio
         import pc.server as server
-        db_path = str(tmp_path / "test.db")
-        server._db_conn = None
+
+        class DeadGuiClient:
+            async def send_text(self, _message):
+                raise RuntimeError("simulated disconnected browser")
+
         server._gui_clients.clear()
-        conn = pc_db.open_db(db_path)
-        pc_db.init_db(conn)
-        server._db_conn = conn
+        dead_client = DeadGuiClient()
+        server._gui_clients.add(dead_client)
         try:
-            gui_ws = GUI_CLIENT.websocket_connect(WS_GUI_PATH).__enter__()
-            with device_client.websocket_connect(WS_DEVICE_PATH) as device_ws:
-                message = _make_live_state()
-                device_ws.send_json(message)
-                gui_ws.close()
-                import time
-                deadline = time.monotonic() + 1.0
-                while server._gui_clients and time.monotonic() < deadline:
-                    time.sleep(0.01)
+            anyio.run(server._broadcast_to_gui, _make_live_state())
+            assert dead_client not in server._gui_clients
             assert len(server._gui_clients) == 0
-            gui_ws.__exit__(None, None, None)
         finally:
-            server._db_conn = None
             server._gui_clients.clear()
-            conn.close()
