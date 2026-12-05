@@ -69,7 +69,8 @@ This is five conductors, not six. A six-position connector is selected to provid
 
 ## 7. Important unresolved hardware-to-firmware inputs
 
-These items are deliberately not guessed: Do not release a PCB or finalize channel mapping until this is reconciled.
+These items are deliberately not guessed. The pressure-channel count is resolved; the following electrical and software details remain prerequisites for a safe, complete implementation:
+- Exact connector contact orientation and connector/cable part numbers.
 - Exact GPIO assignment for S0–S3, both ADC1 inputs, station-status input, One-Wire DATA, and status/diagnostic LED.
 - Exact PLC optocoupler topology and whether the 16 first-stage optocouplers are located on the motherboard or station interface.
 - Exact divider resistor values, Schottky part number/orientation, pull-ups, and grounding/return topology.
