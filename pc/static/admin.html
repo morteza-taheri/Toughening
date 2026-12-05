@@ -54,8 +54,9 @@
           <button id="btn-settings-save" class="btn primary" type="button" data-i18n="settings.save">ذخیره</button>
         </div>
         <p class="hint" data-i18n="settings.hint">متغیرهای محیطی بر مقدار ذخیره‌شده اولویت دارند.</p>
+        <p class="hint" data-i18n="settings.db_dir_hint">مسیر پوشهٔ محلی را وارد کنید؛ نام فایل فعلی حفظ می‌شود. هنگام تغییر مسیر، پایگاه داده کپی می‌شود و فایل قبلی باقی می‌ماند. از پوشه‌های شبکه‌ای استفاده نکنید.</p>
         <form id="settings-form" class="settings-form">
-          <label><span data-i18n="settings.db_path">مسیر پایگاه داده</span><input id="cfg-db-path" name="db_path" dir="ltr"></label>
+          <label><span data-i18n="settings.db_path">پوشهٔ ذخیرهٔ پایگاه داده</span><input id="cfg-db-path" name="db_path" dir="ltr" autocomplete="off" placeholder="D:/Toughening/Data"></label>
           <label><span data-i18n="settings.backup_dir">پوشه پشتیبان</span><input id="cfg-backup-dir" name="backup_dir" dir="ltr"></label>
           <label><span data-i18n="settings.backup_hour">ساعت پشتیبان‌گیری</span><input id="cfg-backup-hour" name="backup_hour" type="number" min="0" max="23"></label>
           <label><span data-i18n="settings.retention">تعداد نگهداری</span><input id="cfg-backup-retention" name="backup_retention" type="number" min="1" max="10000"></label>
@@ -140,6 +141,6 @@
 
   <footer data-i18n="footer">Toughening Machine · پنل مدیریت (DR-50) · دسترسی فقط از همین رایانه (loopback)</footer>
 
-  <script src="/static/admin.js?v=2"></script>
+  <script src="/static/admin.js?v=3"></script>
 </body>
 </html>

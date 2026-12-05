@@ -17,7 +17,7 @@ from typing import Optional
 from pathlib import Path
 
 DEFAULT_DB_PATH = "pc/toughening.db"
-DEFAULT_SCHEMA_VERSION = 1
+DEFAULT_SCHEMA_VERSION = 2
 
 # Repository root (parent of pc/). Relative DB paths are resolved against it,
 # so the server finds the same database whatever the working directory is
@@ -93,6 +93,10 @@ def init_db(conn: sqlite3.Connection) -> None:
         CREATE TABLE IF NOT EXISTS schema_version (
             version INTEGER PRIMARY KEY
         );
+        CREATE INDEX IF NOT EXISTS idx_records_type_received
+            ON records (record_type, pc_received_ms DESC, record_id DESC);
+        CREATE INDEX IF NOT EXISTS idx_records_received
+            ON records (pc_received_ms DESC, record_id DESC);
         """
     )
     conn.execute(

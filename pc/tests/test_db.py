@@ -40,7 +40,7 @@ def test_init_db_creates_tables(temp_db):
     assert "records" in table_names
     assert "schema_version" in table_names
     version = conn.execute("SELECT version FROM schema_version").fetchone()
-    assert version[0] == 1
+    assert version[0] == 2
 
 
 def test_init_db_idempotent(temp_db):
@@ -73,7 +73,7 @@ def test_commit_record_inserts_row(temp_db):
     assert row[0] == "esp32-01:<boot>:1"
     assert row[1] == "cycle_summary"
     assert json.loads(row[2]) == record["payload"]
-    assert row[3] == 1
+    assert row[3] == 2
 
 
 def test_commit_record_duplicate(temp_db):
@@ -137,3 +137,15 @@ def test_wal_two_connections_see_same_data(temp_db):
     assert row[0] == "esp32-01:<boot>:wal"
     assert row[1] == "system_event"
     db.close_db(conn2)
+
+
+def test_init_db_creates_query_indexes(temp_db):
+    """Schema v2 adds indexes for type-filtered and chronological admin queries."""
+    conn, _ = temp_db
+    indexes = {
+        row[0] for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='index'"
+        ).fetchall()
+    }
+    assert "idx_records_type_received" in indexes
+    assert "idx_records_received" in indexes

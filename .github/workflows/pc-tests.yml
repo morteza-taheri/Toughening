@@ -6,6 +6,7 @@ on:
       - main
       - feature/shared-nozzle-temperature-sensors
       - feature/esp32-live-pressure-shared-temperatures
+      - feature/pc-admin-database-location-audit
   pull_request:
     branches:
       - main
@@ -23,6 +24,10 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: pc/requirements.txt
+      - name: Check PC browser JavaScript syntax
+        run: |
+          node --check pc/static/admin.js
+          for file in pc/static/js/*.js; do node --check "$file"; done
       - name: Install PC dependencies
         run: python -m pip install -r pc/requirements.txt pytest
       - name: Run PC test suite
