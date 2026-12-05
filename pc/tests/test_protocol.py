@@ -952,7 +952,10 @@ def test_v120_channel_ids_stop_at_34():
     assert not ok
     assert reason == "invalid_value"
 
+    # Shared temperature channels have no station/nozzle owner.
     payload["channel_id"] = 34
+    payload["station_id"] = None
+    payload["nozzle_id"] = None
     ok, reason = validate_payload(envelope("alarm_event", 32, payload))
     assert ok, reason
 
