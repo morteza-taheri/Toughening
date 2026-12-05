@@ -9,7 +9,7 @@
 - Input power: machine 24 V DC.
 - Separate regulated rails: 5 V for pressure sensors / 5 V-side logic, and a dedicated 3.3 V supply for the ESP32 3V3 rail. Do not connect the external 3.3 V supply and the board's 5 V/VIN supply simultaneously. The 3.3 V rail must be within ESP32 limits during Wi-Fi current peaks.
 - Pressure sensors: 5 V supply, linear 0.5–4.5 V output for 0–4 bar; expected operating pressure 0.7–2 bar; required display increment/accuracy target stated by the user is 0.1 bar.
-- Pressure acquisition: two CD74HC4067 16-channel multiplexers, with their four address inputs shared.
+- Pressure acquisition: two CD74HC4067 16-channel multiplexers, with their four address inputs shared. Each station contributes two independent analog signals: upper-nozzle pressure and lower-nozzle pressure. Total = 16 × 2 = 32 pressure channels.
 - Station status: one CD74HC4067 16-channel multiplexer for the 16 PLC station-active signals.
 - MUX address control: four independent PC817 optocouplers, one per shared address line, driven from ESP32 GPIOs through 300-ohm resistors as specified by the user.
 - Station status input: 24 V PLC outputs, user-specified 4.7 kΩ series resistor and optocoupler LED input stage; selected status is transferred to an ESP32 digital input through a PC817 interface.
@@ -52,17 +52,31 @@ The user's 4.7 kΩ value is retained as the stated design value, not independent
 
 Use a three-wire One-Wire bus (VDD, GND, DATA) rather than parasite power. The DATA pull-up value and bus topology must be selected for the actual cable length and number of probes. Firmware must identify the two probes by ROM address, not discovery order, so upper/lower temperature labels remain stable after replacement or bus enumeration changes. Sensor-disconnected and CRC/read errors must be represented as invalid data, not 0 °C.
 
-## 6. Important unresolved hardware-to-firmware inputs
+## 6. Station cable and connector
 
-These items are deliberately not guessed:
-- **Pressure channel count / station connector mismatch:** two 16-channel analog MUXes provide 32 pressure inputs, while the described per-station 4P4C cable carries only one analog pressure signal. The existing application model has 16 stations × 2 nozzles (32 pressure channels). Confirm whether each station has one or two pressure sensors and how both analog signals reach the motherboard. Do not release a PCB or finalize channel mapping until this is reconciled.
+The user confirmed that every station has two pressure sensors (upper and lower). Each station cable therefore carries **five electrical conductors** through a **six-position modular connector** (6P6C / RJ12-style); one contact is intentionally spare. Proposed pin assignment, viewed consistently from the mating face and to be frozen against the selected connector datasheet before PCB routing:
+
+| Contact | Signal | Direction / domain | Notes |
+|---|---|---|---|
+| 1 | +5 V | Motherboard → station | Sensor supply; verify aggregate current and connector/contact rating |
+| 2 | GND | Common return | Sensor supply and analog reference return |
+| 3 | Upper pressure analog | Station → motherboard | 0.5–4.5 V nominal sensor output |
+| 4 | Lower pressure analog | Station → motherboard | 0.5–4.5 V nominal sensor output |
+| 5 | PLC station-active | PLC → motherboard | 24 V field signal; must enter the current-limited optocoupler stage before any low-voltage logic/MUX |
+| 6 | Spare / NC | — | Leave unconnected at both ends; label clearly |
+
+This is five conductors, not six. A six-position connector is selected to provide one spare contact and reduce the risk of confusing connector position with conductor count. Confirm cable conductor count, pin numbering orientation, connector current rating, strain relief, and 24 V miswire protection before PCB release. Keep analog signal return/reference routing deliberate; do not assume the 24 V PLC return and analog ground can be bonded arbitrarily.
+
+## 7. Important unresolved hardware-to-firmware inputs
+
+These items are deliberately not guessed: Do not release a PCB or finalize channel mapping until this is reconciled.
 - Exact GPIO assignment for S0–S3, both ADC1 inputs, station-status input, One-Wire DATA, and status/diagnostic LED.
 - Exact PLC optocoupler topology and whether the 16 first-stage optocouplers are located on the motherboard or station interface.
 - Exact divider resistor values, Schottky part number/orientation, pull-ups, and grounding/return topology.
 - DS18B20 cable length, probe power arrangement, and ROM addresses.
-- Whether the two global temperatures should remain duplicated into each station's upper/lower nozzle view for backward compatibility, or become two explicit global fields in the protocol and PC GUI.
+- Whether the two global temperatures should remain duplicated into each station's upper/lower nozzle view for backward compatibility, or become two explicit global fields in the protocol and PC GUI. Physical temperature sensor count is two; the current 64-channel calibration/data model is legacy and must not be mistaken for 64 physical sensors.
 
-## 7. Firmware migration rules
+## 8. Firmware migration rules
 
 - Preserve Wi-Fi AP, web server, authentication, NVS, settings, calibration validation, WebSocket reconnect, watchdog, and existing PC message envelope.
 - Do not report placeholder zeros as real measurements.
@@ -70,6 +84,11 @@ These items are deliberately not guessed:
 - Keep the existing PC contract v1.1.1 unchanged until the temperature representation and channel-count decision are approved. A protocol/schema/UI migration must be coordinated across docs/PROTOCOL_CONTRACT.md, pc/server.py, pc/static/, simulator/demo feeds, and tests.
 - The old ADS1115 + 4× analog MUX + PCF8574T design is superseded for this branch. Do not add those libraries or retain their hardware assumptions in new acquisition code.
 
-## 8. Branch verification
+## 9. Branch verification
 
 A firmware build and hardware bench test are required. GitHub source edits alone do not establish electrical safety or ADC accuracy. No claim of a successful compile, flash, or physical test may be made until those tests are actually run.
+
+
+## 10. Amendment after station wiring clarification
+
+The user confirmed the corrected station wiring: two separate analog pressure outputs (upper and lower), +5 V, common GND, and one 24 V PLC active/inactive signal. This resolves the earlier 16-versus-32 pressure-channel ambiguity. The selected connector is six-position with five populated conductors and one reserved NC contact. This amendment does not authorize guessing GPIO numbers, divider ratios, optocoupler polarity, or protocol/UI migration.
