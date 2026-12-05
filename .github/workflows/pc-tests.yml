@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/shared-nozzle-temperature-sensors
+      - feature/esp32-live-pressure-shared-temperatures
   pull_request:
     branches:
       - main
