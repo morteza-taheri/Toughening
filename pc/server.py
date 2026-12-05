@@ -191,7 +191,7 @@ async def admin_settings_put_endpoint(
                            detail="keys=" + ",".join(sorted(updates)),
                            user=admin["username"])
         return result
-    except (ValueError, TypeError, json.JSONDecodeError) as exc:
+    except (ValueError, TypeError, OSError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
 
