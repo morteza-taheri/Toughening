@@ -6,13 +6,14 @@
 
 See [ESP32 Hardware Revision](../docs/ESP32_HARDWARE_REVISION.md) for the current architecture and open electrical items.
 
-- Two CD74HC4067 16-channel analog MUXes for pressure acquisition; four shared address lines.
+- Two CD74HC4067 16-channel analog MUXes for pressure acquisition (32 inputs total: upper + lower pressure at each of 16 stations); four shared address lines.
 - One CD74HC4067 16-channel MUX for station PLC status.
 - Four PC817-isolated MUX address controls.
 - Two DS18B20 One-Wire temperature sensors (upper and lower groups).
 - ESP32 ADC1 for the two analog pressure paths; ADS1115 removed.
 - Dedicated 3.3 V rail for ESP32 and 5 V rail for sensors / low-voltage MUX domain.
 - PLC 24 V inputs are isolated before any signal reaches the MUX logic domain.
+- Each station uses a six-position modular connector with five populated conductors: +5 V, GND, upper pressure analog, lower pressure analog, and PLC 24 V active status; contact 6 is spare/NC.
 
 **Important:** the current `src/main.cpp` still contains placeholder live sensor values. Do not treat the current firmware as measuring real pressure or temperature until the acquisition implementation is completed and bench-verified. The 32-pressure-channel vs 16-cable-analog-wire discrepancy and exact GPIO/electrical mapping must be resolved before PCB release.
 
