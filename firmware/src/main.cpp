@@ -653,10 +653,16 @@ static void settingsSanitize() {
             *polarity = "active_low";
         }
     }
-    for (uint8_t channel = 0; channel < CHANNEL_COUNT; ++channel) {
+    for (uint8_t channel = 0; channel < PRESSURE_CHANNEL_COUNT; ++channel) {
         if (!calibrationIsSane(settings.calibration[channel])) {
             settings.calibration[channel] = emptyCalibration();
         }
+    }
+    // DS18B20 channels are digital °C readings, not analog-voltage channels.
+    // Discard legacy temperature voltage calibrations rather than exposing
+    // settings that the direct digital measurement path would silently ignore.
+    for (uint8_t channel = PRESSURE_CHANNEL_COUNT; channel < CHANNEL_COUNT; ++channel) {
+        settings.calibration[channel] = emptyCalibration();
     }
 }
 
@@ -1079,9 +1085,11 @@ static bool validateSettingsPatch(JsonObjectConst patch,
                                       .as<JsonArrayConst>();
         for (JsonObjectConst channel : channels) {
             int number = channel["channel_id"] | 0;
-            if (number < 1 || number > CHANNEL_COUNT) {
+            if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
                 addValidationError(details, "calibration.channels",
-                                   "unknown_channel");
+                                   number > PRESSURE_CHANNEL_COUNT
+                                       ? "digital_channel_no_calibration"
+                                       : "unknown_channel");
                 continue;
             }
             CalibrationChannel calibration;
@@ -1133,22 +1141,30 @@ static void addPublicSettings(JsonObject document) {
             output["shared_side"] = number == sharedTemperatureChannelId(true)
                 ? "upper" : "lower";
         }
-        if (calibration.mode == 0) {
+        output["calibration_supported"] = pressure;
+        if (!pressure) {
+            output["sensor_type"] = "DS18B20";
             output["mode"] = nullptr;
-        } else if (calibration.mode == 1) {
-            output["mode"] = "linear";
+            output["points"].to<JsonArray>();
+            output["valid_window"] = nullptr;
         } else {
-            output["mode"] = "nonlinear";
+            if (calibration.mode == 0) {
+                output["mode"] = nullptr;
+            } else if (calibration.mode == 1) {
+                output["mode"] = "linear";
+            } else {
+                output["mode"] = "nonlinear";
+            }
+            JsonArray points = output["points"].to<JsonArray>();
+            for (uint8_t point = 0; point < calibration.pointCount; ++point) {
+                JsonObject item = points.add<JsonObject>();
+                item["voltage"] = calibration.points[point].voltage;
+                item["value"] = calibration.points[point].value;
+            }
+            JsonArray window = output["valid_window"].to<JsonArray>();
+            window.add(calibration.windowMin);
+            window.add(calibration.windowMax);
         }
-        JsonArray points = output["points"].to<JsonArray>();
-        for (uint8_t point = 0; point < calibration.pointCount; ++point) {
-            JsonObject item = points.add<JsonObject>();
-            item["voltage"] = calibration.points[point].voltage;
-            item["value"] = calibration.points[point].value;
-        }
-        JsonArray window = output["valid_window"].to<JsonArray>();
-        window.add(calibration.windowMin);
-        window.add(calibration.windowMax);
     }
 }
 
@@ -1959,8 +1975,8 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
     }
     int source = body["source_channel"] | 0;
     JsonArrayConst targets = body["targets"].as<JsonArrayConst>();
-    if (source < 1 || source > CHANNEL_COUNT || targets.size() == 0
-        || targets.size() > CHANNEL_COUNT) {
+    if (source < 1 || source > PRESSURE_CHANNEL_COUNT || targets.size() == 0
+        || targets.size() > PRESSURE_CHANNEL_COUNT) {
         sendError(request, 400, "validation");
         return;
     }
@@ -1974,7 +1990,7 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
         sendJson(request, 400, validation);
         return;
     }
-    bool sourcePressure = source % 2 == 1;
+    const bool sourcePressure = true;
     JsonDocument output;
     output["ok"] = true;
     JsonArray results = output["results"].to<JsonArray>();
@@ -1989,7 +2005,10 @@ static void handleCalibrationCopy(AsyncWebServerRequest *request,
             if (target < 1 || target > CHANNEL_COUNT) {
                 result["ok"] = false;
                 result["error"] = "unknown_channel";
-            } else if ((target % 2 == 1) != sourcePressure) {
+            } else if (target > PRESSURE_CHANNEL_COUNT) {
+                result["ok"] = false;
+                result["error"] = "digital_channel_no_calibration";
+            } else if ((target <= PRESSURE_CHANNEL_COUNT) != sourcePressure) {
                 result["ok"] = false;
                 result["error"] = "quantity_mismatch";
             } else {
