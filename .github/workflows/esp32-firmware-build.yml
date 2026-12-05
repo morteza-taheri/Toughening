@@ -1,0 +1,38 @@
+name: ESP32 firmware build
+
+on:
+  push:
+    branches:
+      - main
+      - feature/esp32-live-pressure-shared-temperatures
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade platformio
+      - name: Build production firmware
+        working-directory: firmware
+        run: pio run -e esp32dev
+      - name: Build development firmware
+        working-directory: firmware
+        run: pio run -e esp32dev_devpw
+      - name: Upload production firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: toughening-esp32-production-firmware
+          path: |
+            firmware/.pio/build/esp32dev/firmware.bin
+            firmware/.pio/build/esp32dev/firmware.elf
+          if-no-files-found: error
