@@ -8,26 +8,26 @@ const html = readFileSync('firmware/data/index.html', 'utf8');
 function numbers(source, pattern, label) {
   const match = source.match(pattern);
   assert.ok(match, label + ' declaration must exist');
-  return match[1].match(/\\d+/g).map(Number).sort((a, b) => a - b);
+  return match[1].match(/\d+/g).map(Number).sort((a, b) => a - b);
 }
 
 const firmwarePins = numbers(
   firmware,
-  /ALLOWED_LED_PINS\\[\\]\\s*=\\s*\\{([\\s\\S]*?)\\}/,
+  /ALLOWED_LED_PINS\[\]\s*=\s*\{([\s\S]*?)\}/,
   'Firmware LED allow-list'
 );
 const uiPins = numbers(
   settings,
-  /const LED_PINS\\s*=\\s*\\[([\\s\\S]*?)\\]/,
+  /const LED_PINS\s*=\s*\[([\s\S]*?)\]/,
   'Web UI LED allow-list'
 );
 assert.deepEqual(uiPins, firmwarePins,
   'Web UI LED choices must exactly match the firmware allow-list');
 
-const routeBlock = firmware.match(/static const StaticRoute routes\\[\\]\\s*=\\s*\\{([\\s\\S]*?)\\n\\s*\\};/);
+const routeBlock = firmware.match(/static const StaticRoute routes\[\]\s*=\s*\{([\s\S]*?)\n\s*\};/);
 assert.ok(routeBlock, 'ESP32 static route table must exist');
 const servedFiles = new Set(
-  Array.from(routeBlock[1].matchAll(/\\{\\s*"[^"]+"\\s*,\\s*"([^"]+)"/g), m => m[1].replace(/^\\//, ''))
+  Array.from(routeBlock[1].matchAll(/\{\s*"[^"]+"\s*,\s*"([^"]+)"/g), m => m[1].replace(/^\//, ''))
 );
 for (const asset of ['index.html', 'style.css', 'app.js', 'dashboard.js', 'settings.js', 'calibration.js', 'Vazirmatn-subset.woff2']) {
   assert.ok(servedFiles.has(asset), 'ESP32 must serve ' + asset);
