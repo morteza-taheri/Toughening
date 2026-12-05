@@ -254,7 +254,7 @@ python -c "from pc.admin import make_password_hash, password_hash_to_base64; s,h
 * Purge demo data
 * Delete record
 * Restore backup
-* Change retention
+* Change database-record retention policy (backup-file retention count is configurable in Admin → Settings)
 * Multiple users
 
 ## Backup automation (Phase 2C-3h, DR-18)

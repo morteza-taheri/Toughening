@@ -27,8 +27,9 @@ Review fixes (2026-10-10):
 
 Read-only database tools added for the admin GUI (DR-50 MVP extension):
 per-type statistics, integrity check, record browser, backup download and
-audit-log viewer. Purge, record deletion, restore, retention changes and
-password change from the UI remain DEFERRED (DR-50).
+audit-log viewer. Purge, record deletion, database-record retention policy, restore and
+password change from the UI remain DEFERRED (DR-50). Backup-file retention
+count is configurable from Admin → Settings.
 """
 
 import base64
