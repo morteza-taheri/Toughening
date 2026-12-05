@@ -1,0 +1,31 @@
+name: ESP32 Firmware Build
+
+on:
+  push:
+    branches:
+      - feature/esp32-hardware-firmware-alignment
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-esp32:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade platformio
+      - name: Compile production firmware
+        run: pio run -d firmware -e esp32dev
+      - name: Compile development firmware
+        run: pio run -d firmware -e esp32dev_devpw
