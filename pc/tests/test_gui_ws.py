@@ -180,7 +180,9 @@ class TestGuiWebSocket:
                 device_ws.send_json(message)
                 gui_ws.close()
                 import time
-                time.sleep(0.1)
+                deadline = time.monotonic() + 1.0
+                while server._gui_clients and time.monotonic() < deadline:
+                    time.sleep(0.01)
             assert len(server._gui_clients) == 0
             gui_ws.__exit__(None, None, None)
         finally:
