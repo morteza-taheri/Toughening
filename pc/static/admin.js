@@ -308,10 +308,18 @@
     } catch (e) { toast(e.message, true); }
   }
 
+  function normalizeFolderPath(value) {
+    const raw = String(value || '').trim();
+    if (/^[A-Za-z]:[\\/]*$/.test(raw)) return raw.slice(0, 2) + '/';
+    if (/^\\/+$/.test(raw)) return '/';
+    return raw.replace(/[\\/]+$/, '');
+  }
+
   async function saveSettings() {
-    const dbDirectory = $('#cfg-db-path').value.trim().replace(/[\\/]+$/, '');
+    const dbDirectory = normalizeFolderPath($('#cfg-db-path').value);
+
     const values = {
-      db_path: dbDirectory ? dbDirectory + '/' + dbFilename : '',
+      db_path: dbDirectory ? (dbDirectory === '/' ? '/' : dbDirectory.replace(/\\/$/, '')) + '/' + dbFilename : '',
       backup_dir: $('#cfg-backup-dir').value.trim(),
       backup_hour: Number($('#cfg-backup-hour').value),
       backup_retention: Number($('#cfg-backup-retention').value),
