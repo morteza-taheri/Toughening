@@ -1,0 +1,52 @@
+#pragma once
+
+#include <Arduino.h>
+#include <stdint.h>
+
+static const uint8_t TM_SENSOR_STATIONS = 16;
+static const uint8_t TM_SENSOR_NOZZLES = 2;
+static const uint8_t TM_SHARED_TEMPERATURES = 2;
+
+struct SensorSnapshot {
+    float pressureVoltage[TM_SENSOR_STATIONS][TM_SENSOR_NOZZLES];
+    bool pressureSampled[TM_SENSOR_STATIONS][TM_SENSOR_NOZZLES];
+    bool stationActive[TM_SENSOR_STATIONS];
+    uint32_t stationSampleMs[TM_SENSOR_STATIONS];
+
+    float temperatureC[TM_SHARED_TEMPERATURES];
+    bool temperatureConfigured[TM_SHARED_TEMPERATURES];
+    bool temperatureValid[TM_SHARED_TEMPERATURES];
+    uint32_t temperatureSampleMs[TM_SHARED_TEMPERATURES];
+
+    uint32_t scanCount;
+};
+
+// Proposed ESP32 DevKit V1 pin map. GPIO25 is reserved here for the shared
+// three-wire OneWire bus; verify this against the final wiring before power-on.
+static const uint8_t TM_MUX_ADDR_GPIO[4] = {16, 17, 18, 19};
+static const uint8_t TM_PRESSURE_UPPER_ADC_GPIO = 34;
+static const uint8_t TM_PRESSURE_LOWER_ADC_GPIO = 35;
+static const uint8_t TM_STATION_STATUS_ADC_GPIO = 27;
+static const uint8_t TM_DS18B20_DATA_GPIO = 25;
+
+// DS18B20 ROMs must be filled with the two discovered 8-byte addresses.
+// Zero addresses deliberately remain unconfigured; firmware never assigns
+// upper/lower roles from enumeration order.
+static const uint8_t TM_DS18B20_UPPER_ROM[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+static const uint8_t TM_DS18B20_LOWER_ROM[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+
+// User-defined front-end range: 0..5 V at MUX output maps nominally to
+// 0..3.3 V at ESP32 ADC. Calibration is performed in reconstructed volts.
+static const float TM_ADC_FULL_SCALE_VOLTS = 3.3f;
+static const float TM_MUX_FULL_SCALE_VOLTS = 5.0f;
+static const uint16_t TM_ADC_SAMPLES = 4;
+static const uint16_t TM_MUX_SETTLE_US = 500;
+static const uint32_t TM_DS18B20_CONVERSION_MS = 750;
+static const uint32_t TM_DS18B20_STALE_MS = 3000;
+
+// PC817 address-line stages are assumed open-collector and inverted.
+static const bool TM_MUX_OPTO_INVERTED = true;
+
+void sensorAcquisitionBegin();
+void sensorAcquisitionScanStep();
+void sensorAcquisitionCopy(SensorSnapshot &destination);
