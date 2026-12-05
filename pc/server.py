@@ -23,6 +23,7 @@ OPEN item instead of choosing a value.
 
 import json
 import logging
+import os
 import sys
 import threading
 import time
@@ -184,7 +185,7 @@ async def admin_settings_put_endpoint(
         updates = body.get("settings") if isinstance(body, dict) else None
         if not isinstance(updates, dict) or not updates:
             raise ValueError("settings must be a non-empty object")
-        result = pc_admin.update_config_settings(updates)
+        result = _apply_admin_settings(updates)
         _restart_backup_scheduler_from_config()
         pc_admin.admin_log("settings_updated",
                            detail="keys=" + ",".join(sorted(updates)),
@@ -229,6 +230,7 @@ PROTOCOL_VERSION = "1.2.0"
 # SQLite persistence (Phase 2C Stage 2). Lazily initialised by
 # init_persistence(); tests set this directly via a fixture.
 _db_conn = None
+_db_lock = threading.RLock()
 
 # PC envelope state (Decision Round E, Contract v1.2.0 §3.1).
 _pc_seq = 0
@@ -369,16 +371,75 @@ def _restart_backup_scheduler_from_config():
 
 
 def init_persistence(db_path: Optional[str] = None):
-    """Open the database, create tables, and store the connection.
+    """Open the configured database once and retain its active connection."""
+    global _db_conn
+    with _db_lock:
+        if _db_conn is None:
+            conn = pc_db.open_db(db_path)
+            pc_db.init_db(conn)
+            _db_conn = conn
+        return _db_conn
 
-    Safe to call multiple times; only the first call opens a connection.
+
+def _apply_admin_settings(updates: dict) -> dict:
+    """Apply admin settings; safely copy and switch the active SQLite DB.
+
+    The previous database is retained. A non-empty destination is never
+    overwritten. Record commits and the connection swap share _db_lock.
     """
     global _db_conn
-    if _db_conn is None:
-        conn = pc_db.open_db(db_path)
-        pc_db.init_db(conn)
-        _db_conn = conn
-    return _db_conn
+    updates = dict(updates)
+    if "db_path" not in updates:
+        return pc_admin.update_config_settings(updates)
+
+    if os.environ.get("TOUGHENING_DB_PATH"):
+        raise ValueError("Database path is controlled by TOUGHENING_DB_PATH")
+    requested_path = str(updates["db_path"] or "").strip()
+    if not requested_path:
+        raise ValueError("Database path cannot be empty")
+
+    target_path = pc_db.resolve_path(requested_path)
+    current_path = pc_db.get_db_path()
+    normalized_target = os.path.normcase(os.path.realpath(target_path))
+    normalized_current = os.path.normcase(os.path.realpath(current_path))
+    if normalized_target == normalized_current:
+        return pc_admin.update_config_settings(updates)
+
+    with _db_lock:
+        old_conn = init_persistence()
+        Path(target_path).parent.mkdir(parents=True, exist_ok=True)
+        if os.path.exists(target_path):
+            raise ValueError("Destination database already exists; choose a new or empty folder")
+
+        new_conn = None
+        try:
+            new_conn = pc_db.open_db(target_path)
+            old_conn.backup(new_conn)
+            pc_db.init_db(new_conn)
+            result = pc_admin.update_config_settings(updates)
+        except Exception:
+            if new_conn is not None:
+                try:
+                    new_conn.close()
+                except Exception:
+                    pass
+            for suffix in ("", "-wal", "-shm"):
+                try:
+                    os.remove(target_path + suffix)
+                except OSError:
+                    pass
+            raise
+
+        _db_conn = new_conn
+        try:
+            old_conn.close()
+        except Exception:
+            log.exception("could not close previous SQLite connection after database switch")
+
+        result["database_moved"] = True
+        result["previous_db_path"] = current_path
+        result["active_db_path"] = target_path
+        return result
 
 
 def build_pc_envelope(msg_type: str, payload: dict) -> dict:
@@ -1382,7 +1443,8 @@ def dispatch(message: dict) -> Optional[dict]:
             return _nack_payload(None, "missing_record_id", retryable=False)
 
         if _db_conn is not None:
-            status = pc_db.commit_record(_db_conn, message)
+            with _db_lock:
+                status = pc_db.commit_record(_db_conn, message)
             if status == "error":
                 log.error(
                     "storage error for %s record_id=%r",
@@ -1410,7 +1472,8 @@ def dispatch(message: dict) -> Optional[dict]:
                 nested_id = _record_id(record)
                 log.info("batch record index=%d record_id=%r", index, nested_id)
                 if _db_conn is not None and nested_id is not None:
-                    status = pc_db.commit_record(_db_conn, record)
+                    with _db_lock:
+                        status = pc_db.commit_record(_db_conn, record)
                     if status == "error":
                         log.error(
                             "storage error for batch record index=%d record_id=%r",
