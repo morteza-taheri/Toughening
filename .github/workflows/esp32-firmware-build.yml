@@ -31,6 +31,9 @@ jobs:
       - name: Build production firmware
         working-directory: firmware
         run: pio run -e esp32dev
+      - name: Build production SPIFFS web interface image
+        working-directory: firmware
+        run: pio run -e esp32dev -t buildfs
       - name: Build development firmware
         working-directory: firmware
         run: pio run -e esp32dev_devpw
@@ -41,4 +44,5 @@ jobs:
           path: |
             firmware/.pio/build/esp32dev/firmware.bin
             firmware/.pio/build/esp32dev/firmware.elf
+            firmware/.pio/build/esp32dev/spiffs.bin
           if-no-files-found: error
