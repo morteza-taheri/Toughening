@@ -1208,8 +1208,11 @@ static void addLiveState(JsonDocument &document) {
     else document["wifi_rssi"] = nullptr;
     document["ap_clients"] = WiFi.softAPgetStationNum();
     document["free_heap"] = ESP.getFreeHeap();
-    document["ws_connected"] = TM_ENABLE_PC_WEBSOCKET_CLIENT
-        ? JsonVariant(static_cast<bool>(pcConnected)) : JsonVariant();
+    if (TM_ENABLE_PC_WEBSOCKET_CLIENT) {
+        document["ws_connected"] = static_cast<bool>(pcConnected);
+    } else {
+        document["ws_connected"] = nullptr;
+    }
     SensorSnapshot snapshot = {};
     sensorAcquisitionCopy(snapshot);
 
