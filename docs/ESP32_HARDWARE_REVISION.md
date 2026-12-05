@@ -1,6 +1,6 @@
 # ESP32 Hardware Revision — Pressure MUX + PLC Status + DS18B20
 
-**Status:** user-approved architecture direction; electrical implementation and GPIO allocation are not yet frozen.
+**Status:** user-approved architecture direction; pressure/status scan code implemented on the feature branch; electrical implementation and PCB pinout still require bench verification.
 **Scope:** hardware/firmware alignment on the dedicated feature branch. This document supersedes the earlier ADS1115/PCF8574T hardware proposal for this revision only. It does not silently amend the v1.1.1 wire protocol or the PC application.
 
 ## 1. Confirmed target architecture
@@ -11,12 +11,17 @@
 - Pressure sensors: 5 V supply, linear 0.5–4.5 V output for 0–4 bar; expected operating pressure 0.7–2 bar; required display increment/accuracy target stated by the user is 0.1 bar.
 - Pressure acquisition: two CD74HC4067 16-channel multiplexers, with their four address inputs shared. Each station contributes two independent analog signals: upper-nozzle pressure and lower-nozzle pressure. Total = 16 × 2 = 32 pressure channels.
 - Station status: one CD74HC4067 16-channel multiplexer for the 16 PLC station-active signals.
-- MUX address control: four independent PC817 optocouplers, one per shared address line, driven from ESP32 GPIOs through 300-ohm resistors as specified by the user.
-- Station status input: 24 V PLC outputs, user-specified 4.7 kΩ series resistor and optocoupler LED input stage; selected status is transferred to an ESP32 digital input through a PC817 interface.
+- MUX address control: four independent PC817 optocouplers, one per shared address line, driven from ESP32 GPIOs through 300-ohm resistors as specified by the user. Firmware currently assumes the PC817 transistor side is open-collector/pulled-up, so energizing an optocoupler pulls its MUX address bit LOW.
+- Station status input: 24 V PLC outputs, user-specified 4.7 kΩ series resistor and optocoupler LED input stage; selected status is transferred to an ESP32 digital input through a PC817 interface. Firmware polarity is fixed by the user as active-low with pull-up: LOW = active, HIGH = inactive.
 - Temperature: two DS18B20 digital sensors, one for the upper-nozzle group and one for the lower-nozzle group. ADS1115 is removed; use ESP32 ADC1 inputs for pressure.
 - The 5 V and 3.3 V domains, and the 24 V PLC domain, must be documented separately in the schematic. MUX/ESP32 pins must never be exposed directly to 24 V.
 
 ## 2. Acquisition model
+
+The user approved the nominal ADC scaling assumption: the divider maps 0–5.0 V at each pressure-MUX output to 0–3.3 V at the ESP32 ADC input. Firmware reads ADC1 in millivolts and reconstructs the sensor-side voltage using the nominal factor 5.0/3.3 before applying the existing 0–5 V calibration points. Per-channel calibration can compensate residual gain/offset error within the non-saturated ADC range; it cannot recover clipped readings. No exact resistor values are assumed.
+
+Current proposed ESP32 DevKit V1 pin map in `sensor_acquisition.h`: MUX address optocoupler controls GPIO16–19; upper/lower pressure ADC1 inputs GPIO34/GPIO35; final station-status optocoupler output GPIO27 with pull-up. These are implementation defaults, not a verified PCB pinout. Check the exact DevKit/module variant and optocoupler logic before wiring or flashing production hardware.
+
 
 The two analog MUX devices share S0–S3 and therefore select the same channel index at the same time. On each scan slot the firmware must:
 1. Drive the four isolated address lines.
@@ -71,9 +76,10 @@ This is five conductors, not six. A six-position connector is selected to provid
 
 These items are deliberately not guessed. The pressure-channel count is resolved; the following electrical and software details remain prerequisites for a safe, complete implementation:
 - Exact connector contact orientation and connector/cable part numbers.
-- Exact GPIO assignment for S0–S3, both ADC1 inputs, station-status input, One-Wire DATA, and status/diagnostic LED.
+- Exact DS18B20 One-Wire DATA pin and stable ROM addresses; temperature acquisition is not yet wired into the legacy PC schema.
+- Verify the proposed GPIO16–19, GPIO34/35, GPIO27 mapping against the actual board/PCB and verify the PC817 address-line polarity on the bench.
 - Exact PLC optocoupler topology and whether the 16 first-stage optocouplers are located on the motherboard or station interface.
-- Exact divider resistor values, Schottky part number/orientation, pull-ups, and grounding/return topology.
+- Exact divider resistor values, Schottky part number/orientation, pull-ups, and grounding/return topology. Firmware currently uses the nominal 5.0/3.3 reconstruction factor.
 - DS18B20 cable length, probe power arrangement, and ROM addresses.
 - Whether the two global temperatures should remain duplicated into each station's upper/lower nozzle view for backward compatibility, or become two explicit global fields in the protocol and PC GUI. Physical temperature sensor count is two; the current 64-channel calibration/data model is legacy and must not be mistaken for 64 physical sensors.
 
