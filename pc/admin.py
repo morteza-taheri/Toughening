@@ -48,8 +48,13 @@ from typing import Optional, Tuple
 
 from fastapi.requests import Request
 
-CONFIG_PATH = Path(__file__).parent / "admin.config.json"
-LOG_PATH = Path(__file__).parent / "admin_actions.log"
+_DATA_DIR = (
+    Path(os.environ["TOUGHENING_DATA_DIR"]).expanduser()
+    if os.environ.get("TOUGHENING_DATA_DIR")
+    else Path(__file__).parent
+)
+CONFIG_PATH = _DATA_DIR / "admin.config.json"
+LOG_PATH = _DATA_DIR / "admin_actions.log"
 ITERATIONS = 600_000
 SALT_BYTES = 16
 DKLEN = 32

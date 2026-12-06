@@ -1,0 +1,21 @@
+# Exact runtime dependency lock for CPython 3.13 x64.
+# Keep transitive dependencies pinned too; the package builder installs with
+# --no-deps so builds do not change when the package index changes.
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+colorama==0.4.6
+fastapi==0.115.6
+h11==0.16.0
+httptools==0.9.0
+idna==3.21
+pydantic==2.14.4
+pydantic-core==2.50.5
+python-dotenv==1.2.4
+PyYAML==6.0.4
+starlette==0.41.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn[standard]==0.34.0
+watchfiles==1.3.0
+websockets==14.1
