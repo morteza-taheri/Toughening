@@ -260,9 +260,11 @@ object. Report templates and PDF/Excel formats are not implemented.
 
 ## Known limitations and deferred decisions
 
-- The firmware does not yet scan the ADC/MUX or acquire real sensor readings;
-  current readings are placeholders until acquisition and calibration are
-  implemented and verified.
+- Firmware acquisition is implemented for the 32 pressure channels via the
+  ADC/MUX and the two shared DS18B20 temperature channels. Final pin and
+  sensor-ROM configuration, wiring checks, and physical bench validation
+  remain outstanding; temperature readings remain unconfigured until the ROMs
+  are set.
 - The legacy NVS migration copies only pressure calibrations. Shared
   temperature channels start unconfigured, and migration has not been checked
   against a deployed legacy NVS image.
