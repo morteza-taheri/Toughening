@@ -4,8 +4,8 @@ Minimal schema: only the `records` and `schema_version` tables.
 Per-type tables (cycles, alarm_events, etc.) are PROPOSED — NOT APPROVED
 (spec §14) and are intentionally NOT created here.
 
-Only stdlib sqlite3 is used. No ORM. No migrations yet
-(schema_version = 1 only).
+Only stdlib sqlite3 is used; no ORM. Schema version 2 adds query indexes.
+The schema_version table records applied schema versions.
 """
 
 import json
@@ -80,7 +80,11 @@ def open_db(path: Optional[str] = None) -> sqlite3.Connection:
 
 
 def init_db(conn: sqlite3.Connection) -> None:
-    """Create tables if missing and set schema_version = 1."""
+    """Create the current tables/indexes and record schema version 2.
+
+Existing version rows are retained as migration history; a fresh database
+starts with the current version only.
+"""
     conn.executescript(
         """
         CREATE TABLE IF NOT EXISTS records (
