@@ -31,7 +31,7 @@ def temp_db():
 
 
 def test_init_db_creates_tables(temp_db):
-    """init_db creates `records` and `schema_version` and sets version = 1."""
+    """init_db creates `records` and `schema_version` and records current version 2."""
     conn, _ = temp_db
     tables = conn.execute(
         "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
