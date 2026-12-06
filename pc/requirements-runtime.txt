@@ -1,0 +1,5 @@
+# Runtime dependencies for the self-contained Windows PC application.
+# Test-only tools (pytest and httpx) are intentionally excluded.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+websockets==14.1
