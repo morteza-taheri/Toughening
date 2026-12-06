@@ -1,6 +1,7 @@
 import json
+from pathlib import Path
 
-from pc import db, storage
+from pc import backup, db, storage
 
 
 def test_migrates_user_data_without_removing_legacy_files(tmp_path):
@@ -20,9 +21,17 @@ def test_migrates_user_data_without_removing_legacy_files(tmp_path):
         },
     ) == "inserted"
     db.close_db(connection)
+    legacy_backups = legacy / "backups"
+    legacy_backups.mkdir()
+    legacy_backup = backup.make_backup(str(legacy_db), str(legacy_backups))
+    assert legacy_backup is not None
 
     (legacy / "config.json").write_text(
-        json.dumps({"db_path": "pc/toughening.db"}), encoding="utf-8"
+        json.dumps({
+            "db_path": "pc/toughening.db",
+            "backup_dir": "pc/backups",
+        }),
+        encoding="utf-8",
     )
     (legacy / "admin.config.json").write_text(
         '{"username":"admin","username_hash":"legacy-hash","created":"now"}',
@@ -47,6 +56,10 @@ def test_migrates_user_data_without_removing_legacy_files(tmp_path):
     assert json.loads((data / "config.json").read_text(encoding="utf-8"))["db_path"] == str(
         data / "toughening.db"
     )
+    migrated_config = json.loads((data / "config.json").read_text(encoding="utf-8"))
+    assert migrated_config["backup_dir"] == str(data / "backups")
+    assert Path(legacy_backup).exists()
+    assert (data / "backups" / Path(legacy_backup).name).exists()
     assert (data / "admin.config.json").exists()
     assert (data / "admin_actions.log").exists()
     assert (data / "backups").is_dir()
@@ -80,3 +93,27 @@ def test_existing_user_database_is_never_overwritten(tmp_path):
     db.close_db(result)
     assert records == {"current"}
     assert (legacy / "toughening.db").exists()
+
+
+def test_migrates_relative_backups_from_existing_user_config_without_overwrite(tmp_path):
+    legacy = tmp_path / "installed app" / "pc"
+    legacy_backups = legacy / "backups"
+    legacy_backups.mkdir(parents=True)
+    legacy_backup = legacy_backups / "backup_existing.sqlite"
+    legacy_backup.write_bytes(b"legacy backup")
+
+    data = tmp_path / "user data"
+    destination_backups = data / "backups"
+    destination_backups.mkdir(parents=True)
+    destination_backup = destination_backups / legacy_backup.name
+    destination_backup.write_bytes(b"keep existing backup")
+    (data / "config.json").write_text(
+        json.dumps({"backup_dir": "pc/backups"}), encoding="utf-8"
+    )
+
+    storage.initialize_user_data(data, legacy)
+
+    config = json.loads((data / "config.json").read_text(encoding="utf-8"))
+    assert config["backup_dir"] == str(destination_backups)
+    assert legacy_backup.read_bytes() == b"legacy backup"
+    assert destination_backup.read_bytes() == b"keep existing backup"

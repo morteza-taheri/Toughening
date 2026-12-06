@@ -9,7 +9,6 @@ from pathlib import Path
 
 
 _DATA_ENV = "TOUGHENING_DATA_DIR"
-_LEGACY_FILES = ("config.json", "admin.config.json", "admin_actions.log")
 
 
 def _copy_file_if_missing(source: Path, destination: Path) -> bool:
@@ -61,7 +60,12 @@ def _copy_database_if_missing(source: Path, destination: Path) -> bool:
     return True
 
 
-def _remap_legacy_database_setting(config_path: Path, database_path: Path) -> None:
+def _migrate_legacy_config(
+    config_path: Path,
+    database_path: Path,
+    backup_dir: Path,
+    legacy_dir: Path,
+) -> None:
     if not config_path.is_file():
         return
     try:
@@ -71,13 +75,39 @@ def _remap_legacy_database_setting(config_path: Path, database_path: Path) -> No
         return
     if not isinstance(config, dict):
         return
+    changed = False
     configured_path = config.get("db_path")
-    if not isinstance(configured_path, str):
-        return
-    if configured_path.replace("\\", "/").casefold() != "pc/toughening.db":
+    if (
+        isinstance(configured_path, str)
+        and configured_path.replace("\\", "/").casefold() == "pc/toughening.db"
+    ):
+        config["db_path"] = str(database_path)
+        changed = True
+
+    configured_backup_dir = config.get("backup_dir")
+    if isinstance(configured_backup_dir, str) and configured_backup_dir:
+        relative_backup_dir = Path(configured_backup_dir).expanduser()
+        if not relative_backup_dir.is_absolute():
+            resolved_backup_dir = (legacy_dir.parent / relative_backup_dir).resolve()
+            legacy_root = legacy_dir.parent.resolve()
+            try:
+                resolved_backup_dir.relative_to(legacy_root)
+                is_local_legacy_backup = True
+            except ValueError:
+                is_local_legacy_backup = False
+
+            if is_local_legacy_backup:
+                if resolved_backup_dir.is_dir():
+                    for backup in resolved_backup_dir.glob("backup_*.sqlite"):
+                        _copy_file_if_missing(backup, backup_dir / backup.name)
+                config["backup_dir"] = str(backup_dir)
+            else:
+                config["backup_dir"] = str(resolved_backup_dir)
+            changed = True
+
+    if not changed:
         return
 
-    config["db_path"] = str(database_path)
     fd, temporary = tempfile.mkstemp(
         prefix=".config.", suffix=".tmp", dir=str(config_path.parent)
     )
@@ -107,11 +137,17 @@ def initialize_user_data(
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "backups").mkdir(parents=True, exist_ok=True)
 
-    for filename in _LEGACY_FILES:
+    _copy_file_if_missing(legacy / "config.json", destination / "config.json")
+    for filename in ("admin.config.json", "admin_actions.log"):
         _copy_file_if_missing(legacy / filename, destination / filename)
 
     legacy_database = legacy / "toughening.db"
     user_database = destination / "toughening.db"
     _copy_database_if_missing(legacy_database, user_database)
-    _remap_legacy_database_setting(destination / "config.json", user_database)
+    _migrate_legacy_config(
+        destination / "config.json",
+        user_database,
+        destination / "backups",
+        legacy,
+    )
     return destination

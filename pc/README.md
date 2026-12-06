@@ -83,10 +83,13 @@ On first start, if the previous `pc` data files are beside the extracted
 application, the program copies `toughening.db`, `config.json`,
 `admin.config.json`, and `admin_actions.log` into the user-data directory.
 The database is migrated through SQLite's online backup API (including WAL
-committed data), and the source files are never deleted or overwritten. If the
+committed data); relative backup folders configured in `config.json` are
+copied into the new `backups` folder. Source files are never deleted or
+overwritten, and absolute custom backup locations remain configured. If the
 old application is elsewhere, stop its server first, make a separate backup,
 then copy those four files into the new package's `pc` folder before launching
-it. The launcher will migrate the files and retain the originals.
+it. Also copy any relative custom backup folder to the same relative location.
+The launcher will migrate the files and retain the originals.
 
 The ZIP contains no local database, admin credentials, audit log, venv, or
 tests. Keep independent backups before upgrades and do not delete the old

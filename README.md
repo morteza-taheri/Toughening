@@ -41,10 +41,13 @@ audit log, and default backups under `%LOCALAPPDATA%\Toughening`, separate from
 the extracted program files. Replacing or re-extracting the program does not
 replace those files. If the old `pc` data files are beside the extracted
 application, the first start copies them into the user-data folder using a
-SQLite online backup; it leaves the old files in place. If the previous
-application is in a different folder, stop it and copy its `toughening.db`,
-`config.json`, `admin.config.json`, and `admin_actions.log` into the new
-application's `pc` folder before the first start. Keep a separate backup.
+SQLite online backup; it also migrates relative backup folders, and leaves
+the old files in place. Absolute custom backup paths are retained. If the
+previous application is in a different folder, stop it and copy its
+`toughening.db`, `config.json`, `admin.config.json`, and `admin_actions.log`
+into the new application's `pc` folder before the first start. Copy any
+relative custom backup folder to the same relative location too. Keep a
+separate backup.
 The portable launcher's `TOUGHENING_DATA_DIR` environment variable can
 override the default user-data location.
 
