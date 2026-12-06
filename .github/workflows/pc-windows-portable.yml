@@ -1,0 +1,37 @@
+name: PC Windows portable package
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "pc/**"
+      - "tools/build_windows_portable.ps1"
+      - ".github/workflows/pc-windows-portable.yml"
+  workflow_dispatch:
+
+jobs:
+  portable-package:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up matching Python build environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.14"
+      - name: Build portable application
+        shell: powershell
+        run: ./tools/build_windows_portable.ps1
+      - name: Verify PC test suite
+        shell: powershell
+        run: |
+          python -m pip install -r pc/requirements.txt
+          python -m pytest pc/tests -q
+      - name: Upload self-contained Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Toughening-PC-Windows-x64
+          path: dist/Toughening-PC-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
