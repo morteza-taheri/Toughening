@@ -56,15 +56,26 @@ function Start-PortableServer {
 
 function Stop-PortableServer {
     $runtimePath = [System.IO.Path]::GetFullPath($script:runtime)
-    $children = Get-CimInstance Win32_Process |
+    $deadline = (Get-Date).AddSeconds(10)
+    do {
+        $children = Get-CimInstance Win32_Process |
+            Where-Object { $_.ExecutablePath -and $_.ExecutablePath -ieq $runtimePath }
+        foreach ($child in $children) {
+            Stop-Process -Id ([int]$child.ProcessId) -Force -ErrorAction SilentlyContinue
+        }
+        if ($children.Count -eq 0) { break }
+        Start-Sleep -Milliseconds 250
+    } while ((Get-Date) -lt $deadline)
+
+    $remaining = Get-CimInstance Win32_Process |
         Where-Object { $_.ExecutablePath -and $_.ExecutablePath -ieq $runtimePath }
-    foreach ($child in $children) {
-        Stop-Process -Id ([int]$child.ProcessId) -Force -ErrorAction SilentlyContinue
+    if ($remaining) {
+        throw "Could not stop bundled server process(es): $($remaining.ProcessId -join ', ')."
     }
     if ($script:launchProcess -and -not $script:launchProcess.HasExited) {
         Stop-Process -Id $script:launchProcess.Id -Force
     }
-    Start-Sleep -Milliseconds 500
+    Start-Sleep -Seconds 1
     $script:serverProcessId = $null
     $script:launchProcess = $null
 }
