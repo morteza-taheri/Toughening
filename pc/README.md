@@ -67,10 +67,30 @@ and CI.
 | tests/ | PC-side automated tests. |
 | static/ | Local operator and admin web interfaces. |
 
-## Data and configuration
+## Data, configuration, and upgrades
 
-The portable package writes runtime data under its extracted application
-folder unless overridden by documented environment variables or pc/config.json.
-Back up the database and configuration before replacing an existing package.
-Admin configuration and audit logs are local runtime files and must not be
-committed to source control.
+The portable launcher stores its SQLite database, settings, admin password
+hash, audit log, and default backups under:
+
+    %LOCALAPPDATA%\Toughening
+
+This is separate from the extracted program folder, so extracting a program
+update does not overwrite the data. Set `TOUGHENING_DATA_DIR` before starting
+to use a different persistent data directory. `TOUGHENING_DB_PATH` and
+`TOUGHENING_BACKUP_DIR` can also override the database and backup paths.
+
+On first start, if the previous `pc` data files are beside the extracted
+application, the program copies `toughening.db`, `config.json`,
+`admin.config.json`, and `admin_actions.log` into the user-data directory.
+The database is migrated through SQLite's online backup API (including WAL
+committed data), and the source files are never deleted or overwritten. If the
+old application is elsewhere, stop its server first, make a separate backup,
+then copy those four files into the new package's `pc` folder before launching
+it. The launcher will migrate the files and retain the originals.
+
+The ZIP contains no local database, admin credentials, audit log, venv, or
+tests. Keep independent backups before upgrades and do not delete the old
+application or data until the new installation has been verified.
+
+Admin configuration, settings, and audit logs are local runtime files and
+must not be committed to source control.

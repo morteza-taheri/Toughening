@@ -36,6 +36,18 @@ factory PC does not need Python installed.
 3. Double-click START-TOUGHENING.bat.
 4. Open http://127.0.0.1:8000/.
 
+The portable launcher keeps the SQLite database, admin credentials, settings,
+audit log, and default backups under `%LOCALAPPDATA%\Toughening`, separate from
+the extracted program files. Replacing or re-extracting the program does not
+replace those files. If the old `pc` data files are beside the extracted
+application, the first start copies them into the user-data folder using a
+SQLite online backup; it leaves the old files in place. If the previous
+application is in a different folder, stop it and copy its `toughening.db`,
+`config.json`, `admin.config.json`, and `admin_actions.log` into the new
+application's `pc` folder before the first start. Keep a separate backup.
+The portable launcher's `TOUGHENING_DATA_DIR` environment variable can
+override the default user-data location.
+
 Do not copy a pc/venv directory between computers. Virtual environments
 contain absolute interpreter paths and are development tools, not portable
 application packages. See the PC application guide.
