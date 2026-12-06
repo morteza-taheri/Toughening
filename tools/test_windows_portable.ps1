@@ -12,12 +12,19 @@ $launcher = Join-Path $appRoot "START-TOUGHENING.bat"
 $dataRoot = Join-Path $testRoot "Local AppData\Toughening"
 $stdout = Join-Path $testRoot "server.stdout.log"
 $stderr = Join-Path $testRoot "server.stderr.log"
+$listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
+$listener.Start()
+$testPort = $listener.LocalEndpoint.Port
+$listener.Stop()
+$baseUrl = "http://127.0.0.1:$testPort"
+$webSocketUrl = "ws://127.0.0.1:$testPort/ws/gui"
 $login = "admin"
 $password = "PortableSmokeSecret"
 $launchProcess = $null
 $serverProcessId = $null
 $oldDataDir = $env:TOUGHENING_DATA_DIR
 $oldAdminPassword = $env:TOUGHENING_ADMIN_DEFAULT_PASS
+$oldPort = $env:TOUGHENING_PORT
 
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw $Message }
@@ -41,7 +48,7 @@ function Start-PortableServer {
         if ($child) { $script:serverProcessId = [int]$child.ProcessId }
 
         try {
-            $health = Invoke-RestMethod -Uri "http://127.0.0.1:8000/health" -TimeoutSec 2
+            $health = Invoke-RestMethod -Uri "$script:baseUrl/health" -TimeoutSec 2
             if ($health.status -eq "ok") { return }
         }
         catch {
@@ -56,14 +63,28 @@ function Start-PortableServer {
 
 function Stop-PortableServer {
     $runtimePath = [System.IO.Path]::GetFullPath($script:runtime)
+    $processIds = @()
+    if ($script:serverProcessId) { $processIds += [int]$script:serverProcessId }
+    $listeners = Get-NetTCPConnection -LocalPort $script:testPort -State Listen -ErrorAction SilentlyContinue
+    foreach ($connection in $listeners) {
+        $processIds += [int]$connection.OwningProcess
+    }
+
     $deadline = (Get-Date).AddSeconds(10)
     do {
         $children = Get-CimInstance Win32_Process |
             Where-Object { $_.ExecutablePath -and $_.ExecutablePath -ieq $runtimePath }
         foreach ($child in $children) {
-            Stop-Process -Id ([int]$child.ProcessId) -Force -ErrorAction SilentlyContinue
+            $processIds += [int]$child.ProcessId
         }
-        if ($children.Count -eq 0) { break }
+        $processIds = @($processIds | Select-Object -Unique)
+        foreach ($processId in $processIds) {
+            if (Get-Process -Id $processId -ErrorAction SilentlyContinue) {
+                Stop-Process -Id $processId -Force -ErrorAction SilentlyContinue
+            }
+        }
+        $remaining = @($processIds | Where-Object { Get-Process -Id $_ -ErrorAction SilentlyContinue })
+        if ($remaining.Count -eq 0 -and $children.Count -eq 0) { break }
         Start-Sleep -Milliseconds 250
     } while ((Get-Date) -lt $deadline)
 
@@ -124,6 +145,7 @@ try {
 
     $env:TOUGHENING_DATA_DIR = $dataRoot
     $env:TOUGHENING_ADMIN_DEFAULT_PASS = $password
+    $env:TOUGHENING_PORT = [string]$testPort
     $legacyDir = Join-Path $appRoot "pc"
     $seedScript = Join-Path $testRoot "seed_legacy.py"
     @'
@@ -156,17 +178,17 @@ salt, password_hash = admin.make_password_hash("PortableSmokeSecret")
     if ($LASTEXITCODE -ne 0) { throw "Could not create the legacy-data migration fixture." }
 
     Start-PortableServer
-    $rootPage = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:8000/"
+    $rootPage = Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/"
     Assert-True ($rootPage.StatusCode -eq 200) "Operator page did not return HTTP 200."
 
     $adminPage = Invoke-WebRequest -UseBasicParsing `
-        -Uri "http://127.0.0.1:8000/admin" `
+        -Uri "$baseUrl/admin" `
         -Headers @{ Authorization = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$login`:$password")) }
     Assert-True ($adminPage.StatusCode -eq 200) "Authenticated admin page did not return HTTP 200."
 
     $socket = [System.Net.WebSockets.ClientWebSocket]::new()
     $cancel = [Threading.CancellationToken]::None
-    $null = $socket.ConnectAsync([Uri]"ws://127.0.0.1:8000/ws/gui", $cancel).GetAwaiter().GetResult()
+    $null = $socket.ConnectAsync([Uri]$webSocketUrl, $cancel).GetAwaiter().GetResult()
     Assert-True ($socket.State -eq [System.Net.WebSockets.WebSocketState]::Open) "GUI WebSocket did not connect."
     $null = $socket.CloseAsync([System.Net.WebSockets.WebSocketCloseStatus]::NormalClosure, "smoke test", $cancel).GetAwaiter().GetResult()
     $socket.Dispose()
@@ -174,9 +196,9 @@ salt, password_hash = admin.make_password_hash("PortableSmokeSecret")
     $headers = @{
         Authorization = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$login`:$password"))
     }
-    $dbInfo = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/admin/db" -Headers $headers
+    $dbInfo = Invoke-RestMethod -Uri "$baseUrl/api/admin/db" -Headers $headers
     Assert-True ($dbInfo.db_path -eq (Join-Path $dataRoot "toughening.db")) "The app did not use the stable user-data database path."
-    $backup = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/api/admin/backup" -Headers $headers
+    $backup = Invoke-RestMethod -Method Post -Uri "$baseUrl/api/admin/backup" -Headers $headers
     Assert-True ($backup.path -and (Test-Path $backup.path)) "The admin backup endpoint failed."
 
     $verifyScript = Join-Path $testRoot "verify_data.py"
@@ -216,7 +238,7 @@ with sqlite3.connect(backups[-1]) as connection:
 
     Stop-PortableServer
     Start-PortableServer
-    $secondHealth = Invoke-RestMethod -Uri "http://127.0.0.1:8000/health" -TimeoutSec 5
+    $secondHealth = Invoke-RestMethod -Uri "$baseUrl/health" -TimeoutSec 5
     Assert-True ($secondHealth.status -eq "ok") "Server did not restart successfully."
     & $runtime $verifyScript
     if ($LASTEXITCODE -ne 0) { throw "Persisted data did not survive a server restart." }
@@ -227,5 +249,6 @@ finally {
     Stop-PortableServer
     if ($null -ne $oldDataDir) { $env:TOUGHENING_DATA_DIR = $oldDataDir } else { Remove-Item Env:TOUGHENING_DATA_DIR -ErrorAction SilentlyContinue }
     if ($null -ne $oldAdminPassword) { $env:TOUGHENING_ADMIN_DEFAULT_PASS = $oldAdminPassword } else { Remove-Item Env:TOUGHENING_ADMIN_DEFAULT_PASS -ErrorAction SilentlyContinue }
+    if ($null -ne $oldPort) { $env:TOUGHENING_PORT = $oldPort } else { Remove-Item Env:TOUGHENING_PORT -ErrorAction SilentlyContinue }
     if (Test-Path $testRoot) { Remove-Item $testRoot -Recurse -Force }
 }
