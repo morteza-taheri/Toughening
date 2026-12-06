@@ -24,6 +24,29 @@ The DR-31 ADC/MUX assembly has 64 physical input paths of capacity. Under DR-51,
 - [Firmware guide](firmware/README.md)
 - [AI standing rules](.clinerules/00-toughening-machine.md)
 
+## Implementation status
+
+- The PC operator console, server, simulator, history API, and demo feed are
+  in `pc/`.
+- The firmware source in this branch uses protocol v1.2.0: 34 active logical
+  channels, shared upper/lower temperature objects, a revised calibration UI,
+  and a legacy NVS migration path.
+- The firmware does **not** yet implement ADC/MUX scanning or real sensor
+  acquisition. Live readings remain placeholders until that work is
+  implemented and verified.
+- The firmware migration copies only the 32 legacy pressure calibrations into
+  channels 1–32. Shared temperature channels 33 and 34 start unconfigured.
+  This migration has not been verified against a deployed legacy NVS image.
+- DR-51 defines no physical PCB, wiring, or electrical-value changes.
+
+## Protocol compatibility
+
+Protocol v1.2.0 uses 34 active channels and a top-level
+`shared_temperatures` object. The PC migration receiver can also read legacy
+v1.1.1 / 64-channel messages and historical cycle records that stored
+temperature statistics per nozzle. See the [protocol contract](docs/PROTOCOL_CONTRACT.md)
+for the complete message definitions.
+
 ## Windows PC application
 
 The PC application is distributed as a self-contained Windows x64 ZIP package.
