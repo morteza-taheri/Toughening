@@ -3,8 +3,10 @@
  *
  * Open decisions intentionally left unresolved:
  * DR-10, DR-12, DR-25.4, DR-26, D-D2, HW-02, HW-03, HW-14,
- * DR-48, and DR-49. This phase contains no ADC, MUX, ADS1115,
- * PCF8574T, Wire, SPI, or sensor-acquisition code.
+ * DR-48, and DR-49. Sensor acquisition is now implemented in
+ * sensor_acquisition.h/.cpp: 32 pressure channels through the ADC/MUX
+ * paths plus two shared DS18B20 channels. Final pin/ROM configuration
+ * and physical bench validation remain required before deployment.
  *
  * Review fixes applied in this revision (see CHANGES_REPORT.md):
  *  - PBKDF2 no longer blocks the async TCP task long enough to trip the
