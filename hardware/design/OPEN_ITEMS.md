@@ -10,7 +10,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 5. **Firmware polarity:** retain TM_MUX_OPTO_INVERTED=true only with the specified active-low LED wiring. Verify channel 0–15 is selected correctly in a logic-analyzer/bench test.
 6. **Pressure divider:** select fixed precision resistor values and tolerances; measure actual ratio. Do not use the two 10 kΩ trimmers as the production divider without a compelling test requirement.
 7. **BAT54S protection:** verify exact pinout/topology. Select a valid clamp arrangement supported by the datasheet; do not assume BAT54S is BAT54C.
-8. **PLC input circuit and polarity:** preserve the user-confirmed series path PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, with PC817 pin 2 returning to PLC 0 V. On the output side, PC817 pin 4 goes to +3V3_LOGIC; pin 3 drives the MUX-S channel and has a 10 kΩ pull-down to GND_LOGIC. This produces active-HIGH status (active PLC = HIGH, inactive PLC = LOW), which conflicts with the currently documented firmware active-LOW interpretation. Resolve the MUX-S / GPIO27 polarity before schematic freeze; do not alter the proven field-side circuit. Calculate LED current and 4.7 kΩ resistor power/voltage rating; a nominal ~0.10 W dissipation may be too close to the limit of some 0805 parts.
+8. **PLC input circuit — confirmed active-low:** preserve the user-confirmed series path PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, with PC817 pin 2 returning to PLC 0 V. On the output side, PC817 pin 4 goes to the corresponding MUX-S channel, pin 3 goes to GND_LOGIC, and GPIO27 uses its internal INPUT_PULLUP at the MUX-S common output. Do not connect the collector to +3V3 and do not add a per-channel pull-down. Active PLC turns the optocoupler on and pulls the selected signal LOW; inactive PLC leaves it HIGH. This matches firmware's active-LOW station interpretation. Calculate LED current and 4.7 kΩ resistor power/voltage rating; nominal ~0.10 W dissipation may be too close to the limit of some 0805 parts.
 9. **Power budget:** measure or obtain maximum current for ESP32 Wi-Fi peak, 32 pressure sensors, three mux modules, optocouplers, LEDs and DS18B20 probes. Confirm LM2596 module thermal capacity at 24 V input.
 10. **External 3.3 V injection:** define DevKit 3V3 pin connection and USB programming/service procedure to avoid regulator contention or back-feed.
 11. **Ground topology:** the two LM2596 modules are non-isolated; explicitly join their 0 V references for +5V_MUX, GND_LOGIC and ESP32 operation. Define the intentional single-point GND_SENSOR-to-ESP32 ADC ground bond. Keep PLC_RETURN_0V isolated through PC817; review cable shield/chassis separately.
@@ -29,12 +29,12 @@ Current firmware file firmware/src/sensor_acquisition.h proposes:
 - address GPIOs: 16, 17, 18, 19;
 - upper pressure ADC: GPIO34;
 - lower pressure ADC: GPIO35;
-- station status input: GPIO27 (polarity currently unresolved against the user-confirmed emitter-follower input);
+- station status input: GPIO27 with INPUT_PULLUP; selected active station reads LOW through its PC817 open-collector output;
 - DS18B20 data: GPIO25;
 - TM_MUX_OPTO_INVERTED=true;
 - pressure voltage reconstruction based on nominal 5.0/3.3 ratio.
 
-The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is active-HIGH at each MUX-S channel and therefore does not currently match firmware's active-LOW station-active interpretation. No firmware edit is made in this hardware-only change. Resolve the status polarity before wiring or schematic freeze.
+The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is conventional open-collector: PC817 collector to MUX-S channel, emitter to GND_LOGIC, with GPIO27 INPUT_PULLUP at the MUX-S common output. Active PLC pulls the selected channel LOW, matching firmware's active-LOW station-active interpretation. No firmware polarity change is required.
 
 ## C. Bench validation sequence (before machine installation)
 1. Power the board from a current-limited bench supply; verify no short and correct polarity.
@@ -44,7 +44,7 @@ The four MUX-address optocouplers use active-low LED drive and emitter-follower 
 5. Test all 16 address combinations and confirm channel 0–15 mapping on all three muxes.
 6. Apply known safe voltages to each pressure channel; confirm no MUX or ADC pin exceeds its permitted range.
 7. Verify analog readings at 0.5, 2.5 and 4.5 V per channel and across all 32 paths; check settling after channel switching.
-8. Test each PLC input in its already-validated 0 V / +24 V states; verify the expected active-HIGH signal at each MUX-S channel, field-to-logic isolation, and the final selected-channel polarity at GPIO27. Confirm firmware interpretation or add an explicitly documented inversion.
+8. Test each PLC input in its already-validated 0 V / +24 V states; verify active PLC produces LOW and inactive PLC produces HIGH at GPIO27 through the selected MUX-S channel, and verify field-to-logic isolation.
 9. Verify DS18B20 ROM mapping, CRC handling, disconnection behavior and shared-bus operation.
 10. Run full 16-station scan with Wi-Fi active; confirm no ADC2 dependency and no missed channels.
 11. Record measured divider ratios, ADC error, channel-to-channel crosstalk, noise and temperature.
