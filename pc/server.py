@@ -49,6 +49,7 @@ import pc.config
 import pc.backup
 import pc.history
 import pc.admin as pc_admin
+import pc.storage
 
 app = FastAPI(title="Toughening Machine PC side (Phase 2C Stage 2C-3i)")
 
@@ -309,6 +310,7 @@ async def _start_backup_scheduler():
     but does NOT prevent the server from starting.
     """
     global _backup_stop_event, _backup_thread
+    pc.storage.initialize_user_data()
     # DR-50: create the admin config (and the one-time password in the audit
     # log) on first start. Nothing used to create it, so /admin was always 503.
     if not pc_admin.CONFIG_PATH.exists():

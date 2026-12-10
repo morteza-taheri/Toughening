@@ -32,9 +32,19 @@ from typing import Any, Optional
 # authoritative.
 DEFAULT_BACKUP_HOUR = 2
 DEFAULT_BACKUP_RETENTION = 30
-DEFAULT_DB_PATH = "pc/toughening.db"
-
-_CONFIG_FILE = Path(__file__).resolve().parent / "config.json"
+_DATA_DIR = (
+    Path(os.environ["TOUGHENING_DATA_DIR"]).expanduser()
+    if os.environ.get("TOUGHENING_DATA_DIR")
+    else None
+)
+DEFAULT_DB_PATH = (
+    str(_DATA_DIR / "toughening.db") if _DATA_DIR else "pc/toughening.db"
+)
+_CONFIG_FILE = (
+    _DATA_DIR / "config.json"
+    if _DATA_DIR
+    else Path(__file__).resolve().parent / "config.json"
+)
 
 _ENV_KEYS = {
     "db_path": "TOUGHENING_DB_PATH",
@@ -45,7 +55,7 @@ _ENV_KEYS = {
 
 _DEFAULTS = {
     "db_path": DEFAULT_DB_PATH,
-    "backup_dir": None,
+    "backup_dir": str(_DATA_DIR / "backups") if _DATA_DIR else None,
     "backup_hour": DEFAULT_BACKUP_HOUR,
     "backup_retention": DEFAULT_BACKUP_RETENTION,
 }
