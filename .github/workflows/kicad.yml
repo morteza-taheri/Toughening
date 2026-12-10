@@ -36,6 +36,10 @@ jobs:
       - name: Prepare output directory
         run: mkdir -p output/kicad
 
+      - name: Diagnose resistor and optocoupler net connectivity
+        continue-on-error: true
+        run: python3 .github/scripts/kicad_netlist_connectivity.py
+
       - name: Run schematic ERC
         id: erc
         run: |
