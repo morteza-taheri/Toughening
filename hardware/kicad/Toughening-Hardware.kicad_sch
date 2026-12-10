@@ -240,4 +240,8 @@
 
 
 
-(sheet_instances (path "/" (page "1"))) (embedded_fonts no))
+(sheet_instances (path "/" (page "1"))) (junction (at 83.82 191.77) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000960"))
+(junction (at 83.82 227.33) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000961"))
+(junction (at 83.82 262.89) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000962"))
+(junction (at 83.82 299.72) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000963"))
+(embedded_fonts no))
