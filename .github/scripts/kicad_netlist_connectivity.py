@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Export the KiCad netlist and verify the four MUX address optocoupler paths.
-
-This checks electrical connectivity independently of ERC wording. It deliberately
-fails if a resistor pin is not on the expected net or if its lower pin is not
-connected to the matching PC817 input LED pin.
-"""
+"""Validate the four approved PC817 MUX-address emitter-follower stages."""
 from __future__ import annotations
 
 import subprocess
@@ -14,7 +9,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCHEMATIC = Path("hardware/kicad/Toughening-Hardware.kicad_sch")
-CHANNELS = (("R1", "U3", "ESP32_GPIO16", "CH0"), ("R3", "U4", "ESP32_GPIO17", "CH1"), ("R5", "U5", "ESP32_GPIO18", "CH2"), ("R7", "U6", "ESP32_GPIO19", "CH3"))
+# LED resistor, optocoupler, pull-down, ESP32 control net, MUX address net.
+CHANNELS = (
+    ("R1", "U3", "R2", "ESP32_GPIO16", "MUX_S0"),
+    ("R3", "U4", "R4", "ESP32_GPIO17", "MUX_S1"),
+    ("R5", "U5", "R6", "ESP32_GPIO18", "MUX_S2"),
+    ("R7", "U6", "R8", "ESP32_GPIO19", "MUX_S3"),
+)
 
 
 def main() -> int:
@@ -31,55 +32,43 @@ def main() -> int:
 
         root = ET.parse(output).getroot()
         pin_to_net: dict[tuple[str, str], str] = {}
-        net_nodes: dict[str, set[tuple[str, str]]] = {}
         for net in root.findall(".//nets/net"):
-            # KiCad prefixes sheet-local net names with "/" in its XML netlist.
-            # Compare the logical label name, independent of sheet scope.
             name = net.get("name", "").lstrip("/")
-            nodes = {
-                (node.get("ref", ""), node.get("pin", ""))
-                for node in net.findall("node")
-            }
-            net_nodes[name] = nodes
-            for node in nodes:
-                pin_to_net[node] = name
+            for node in net.findall("node"):
+                pin_to_net[(node.get("ref", ""), node.get("pin", ""))] = name
 
         failures: list[str] = []
-        for resistor, opto, gpio_net, channel in CHANNELS:
-            top_net = pin_to_net.get((resistor, "1"))
-            led_net = pin_to_net.get((resistor, "2"))
-            opto_anode_net = pin_to_net.get((opto, "1"))
-            opto_cathode_net = pin_to_net.get((opto, "2"))
-            expected_led_net = f"OPTO_LED_{channel}"
-            print(
-                f"{channel}: {resistor}.1={top_net or 'UNCONNECTED'}; "
-                f"{resistor}.2={led_net or 'UNCONNECTED'}; "
-                f"{opto}.1={opto_anode_net or 'UNCONNECTED'}; "
-                f"{opto}.2={opto_cathode_net or 'UNCONNECTED'}"
-            )
-            if top_net != "+3V3_LOGIC":
+
+        def expect(ref: str, pin: str, net: str, purpose: str) -> None:
+            actual = pin_to_net.get((ref, pin))
+            print(f"{purpose}: {ref}.{pin}={actual or 'UNCONNECTED'}")
+            if actual != net:
                 failures.append(
-                    f"{resistor}.1 expected +3V3_LOGIC, got {top_net or 'UNCONNECTED'}"
-                )
-            if led_net != expected_led_net or opto_anode_net != expected_led_net:
-                failures.append(
-                    f"{channel} LED path expected {expected_led_net} on "
-                    f"{resistor}.2 and {opto}.1, got "
-                    f"{led_net or 'UNCONNECTED'} and {opto_anode_net or 'UNCONNECTED'}"
-                )
-            if opto_cathode_net != gpio_net:
-                failures.append(
-                    f"{opto}.2 expected {gpio_net}, got "
-                    f"{opto_cathode_net or 'UNCONNECTED'}"
+                    f"{purpose}: expected {ref}.{pin} on {net}, got {actual or 'UNCONNECTED'}"
                 )
 
+        for led_res, opto, pull, gpio, mux in CHANNELS:
+            # LED drive: +3V3 -> 300R -> PC817 anode; cathode -> ESP32 GPIO.
+            expect(led_res, "1", "+3V3_LOGIC", f"{mux} LED resistor supply")
+            led_net = pin_to_net.get((led_res, "2"))
+            expect(opto, "1", led_net or "__UNCONNECTED__", f"{mux} PC817 anode")
+            expect(opto, "2", gpio, f"{mux} PC817 cathode / GPIO")
+
+            # Emitter follower: collector at +5 V, emitter is the MUX address.
+            expect(opto, "4", "+5V_SYS", f"{mux} PC817 collector")
+            expect(opto, "3", mux, f"{mux} PC817 emitter")
+
+            # One 10k pull-down from emitter/address node to logic ground.
+            expect(pull, "1", mux, f"{mux} pull-down upper pin")
+            expect(pull, "2", "GND_LOGIC", f"{mux} pull-down ground")
+
         if failures:
-            print("\nNETLIST CONNECTIVITY FAILURES:", file=sys.stderr)
+            print("\nMUX ADDRESS CONNECTIVITY FAILURES:", file=sys.stderr)
             for failure in failures:
                 print(f"- {failure}", file=sys.stderr)
             return 1
 
-        print("\nAll four resistor-to-PC817 paths match the expected netlist.")
+        print("\nAll four approved PC817 emitter-follower stages pass netlist connectivity.")
         return 0
 
 
