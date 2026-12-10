@@ -77,23 +77,8 @@ jobs:
           tail = by_tag["sheet_instances"][0]
           embedded = by_tag.get("embedded_fonts", ["(embedded_fonts no)"])[0]
 
-          minimal = """(kicad_sch
-          (version 20250114)
-          (generator "eeschema")
-          (uuid "11111111-1111-4111-8111-111111111111")
-          (paper "A4")
-          (lib_symbols)
-          (sheet_instances (path "/" (page "1")))
-          )"""
-          actual_header = "(kicad_sch\\n" + "\\n".join(header + ["(lib_symbols)", tail]) + "\\n)"
-          tests = [
-              ("00_minimal_canonical", minimal),
-              ("01_minimal_original_version", minimal.replace("(version 20250114)", by_tag["version"][0])),
-              ("02_actual_header_empty_library", actual_header),
-              ("03_actual_header_canonical_version", actual_header.replace(by_tag["version"][0], "(version 20250114)")),
-          ]
-
-          for name, candidate in tests:
+          def run_test(name, forms):
+              candidate = "(kicad_sch\\n" + "\\n".join(forms) + "\\n)"
               path = Path(f"/tmp/{name}.kicad_sch")
               path.write_text(candidate)
               result = subprocess.run(
@@ -102,7 +87,30 @@ jobs:
               )
               print(f"\\n=== {name}: exit={result.returncode} ===")
               print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
-              if result.returncode != 0:
-                  print("FAILED CANDIDATE:")
-                  print(candidate)
-                    PY
+              return result.returncode == 0
+
+          base = header
+          lib_accumulated = []
+          for index, symbol in enumerate(lib_children, 1):
+              lib_accumulated.append(symbol)
+              lib = "(lib_symbols\\n" + "\\n".join(lib_accumulated) + "\\n)"
+              if not run_test(f"library_symbol_{index}_{tag(symbol)}", base + [lib, tail, embedded]):
+                  print("FIRST FAILING LIBRARY SYMBOL")
+                  break
+          else:
+              print("\\nAll custom library symbols accepted.")
+              excluded = set(required + ["lib_symbols", "sheet_instances", "embedded_fonts"])
+              root_accumulated = []
+              for index, form in enumerate(top, 1):
+                  form_tag = tag(form)
+                  if form_tag in excluded:
+                      continue
+                  root_accumulated.append(form)
+                  lib = "(lib_symbols\\n" + "\\n".join(lib_children) + "\\n)"
+                  if not run_test(f"root_form_{index}_{form_tag}", base + [lib] + root_accumulated + [tail, embedded]):
+                      print("FIRST FAILING ROOT SCHEMATIC FORM")
+                      print(form[:1500])
+                      break
+              else:
+                  print("\\nAll root schematic forms accepted by KiCad parser/ERC.")
+          PY
