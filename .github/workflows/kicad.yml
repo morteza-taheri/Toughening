@@ -1,0 +1,69 @@
+name: KiCad Export & ERC
+
+on:
+  push:
+    branches:
+      - main
+      - hardware/kicad-design
+    paths:
+      - "hardware/kicad/**"
+      - ".github/workflows/kicad.yml"
+  pull_request:
+    paths:
+      - "hardware/kicad/**"
+      - ".github/workflows/kicad.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kicad:
+    name: Schematic export and ERC
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version
+
+      - name: Prepare output directory
+        run: mkdir -p output/kicad
+
+      - name: Run schematic ERC
+        id: erc
+        continue-on-error: true
+        run: |
+          kicad-cli sch erc \
+            --exit-code-violations \
+            --severity-all \
+            -o output/kicad/erc.rpt \
+            hardware/kicad/Toughening-Hardware.kicad_sch
+
+      - name: Export schematic PDF
+        if: always()
+        run: |
+          kicad-cli sch export pdf \
+            -o output/kicad/Toughening-Hardware.pdf \
+            hardware/kicad/Toughening-Hardware.kicad_sch
+
+      - name: Upload KiCad reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-reports
+          path: output/kicad/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail if ERC reported violations
+        if: steps.erc.outcome == 'failure'
+        run: |
+          echo "KiCad ERC reported violations. Download the kicad-reports artifact."
+          exit 1
