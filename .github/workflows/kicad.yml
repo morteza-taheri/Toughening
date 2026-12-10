@@ -44,6 +44,12 @@ jobs:
           set -o pipefail
           python3 .github/scripts/kicad_netlist_connectivity.py 2>&1 | tee output/kicad/connectivity.txt
 
+      - name: Export schematic netlist for connectivity audit
+        run: |
+          kicad-cli sch export netlist \
+            -o output/kicad/Toughening-Hardware.net \
+            hardware/kicad/Toughening-Hardware.kicad_sch
+
       - name: Generate complete schematic ERC report
         id: erc_report
         run: |
