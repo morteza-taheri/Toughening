@@ -1,4 +1,4 @@
-(kicad_sch (version 20230121) (generator eeschema)
+(kicad_sch (version 20230121) (generator "eeschema")
 (uuid "d10c0000-0000-4000-8000-000000000001") (paper "A2")
 (title_block (title "Toughening — Power and MUX Address") (date "2026-12-10") (rev "DRAFT 0.2") (company "Toughening project"))
 (lib_symbols (symbol "Toughening:PC817C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
