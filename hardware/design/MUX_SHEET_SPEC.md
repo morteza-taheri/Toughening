@@ -37,6 +37,7 @@ The firmware scan reads three independently selected 16-channel banks using the 
 - U_MUX_STATUS is the third 16:1 device; its channel inputs connect to the 16 PC817 collector outputs MUX_S_CH01…MUX_S_CH16.
 - Each PC817 emitter connects to GND_LOGIC.
 - One external 4.7 kΩ pull-up connects SIG-S to +3V3_LOGIC at the common output / GPIO27.
+- **Logic-threshold clarification:** SIG-S is the MUX common analog terminal (Z), not a digital logic input of the 4067. Its 3.3 V pull-up is therefore evaluated against the analog switch terminal-voltage limits and ESP32 GPIO limits, not against the MUX VIH threshold. The VIH/VIL requirements apply to S0…S3 and E/EN. Keep the selected common-node voltage within 0…VCC and never allow it above the ESP32-safe input range. The 4.7 kΩ pull-up remains the single common pull-up; do not add 5 V pull-up.
 - GPIO27 is digital INPUT; active station = LOW. Do not add a 5 V pull-up or per-channel pull-down.
 - Keep PLC_RETURN_0V on the isolated PC817 input side; it must not cross the isolation barrier.
 
