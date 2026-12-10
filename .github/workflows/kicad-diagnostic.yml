@@ -6,6 +6,7 @@ on:
       - hardware/kicad-design
     paths:
       - ".github/workflows/kicad-diagnostic.yml"
+      - ".github/scripts/kicad_parser_isolation.py"
   workflow_dispatch:
 
 permissions:
@@ -18,4 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version
+      - name: Isolate schematic sections
         run: python3 .github/scripts/kicad_parser_isolation.py
