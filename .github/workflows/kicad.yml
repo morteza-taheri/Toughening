@@ -10,6 +10,8 @@ on:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
       - ".github/scripts/kicad_netlist_connectivity.py"
+      - ".github/scripts/validate_station_channel_map.py"
+      - "hardware/design/STATION_CHANNEL_MAP.csv"
   pull_request:
     paths:
       - "hardware/kicad/**"
@@ -38,6 +40,9 @@ jobs:
 
       - name: Prepare output directory
         run: mkdir -p output/kicad
+
+      - name: Validate canonical 16-station channel map
+        run: python3 .github/scripts/validate_station_channel_map.py
 
       - name: Diagnose resistor and optocoupler net connectivity
         run: |
