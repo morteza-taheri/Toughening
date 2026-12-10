@@ -82,9 +82,9 @@ For each analog path, schematic design must show:
 
 The 32 BAT54S devices must not be assigned as if each package were two independent common-rail clamp diodes. Confirm package pinout and diode arrangement from the exact manufacturer datasheet before drawing the protection network.
 
-## PLC optocoupler input — user-confirmed topology, polarity conflict open
+## PLC optocoupler input — confirmed active-low topology
 
-The user supplied the exact field/input topology used in the tested installation. Preserve this topology rather than substituting a different transistor arrangement:
+The user has corrected and confirmed the intended output-side topology. Preserve the field-side arrangement and use a conventional open-collector PC817 output:
 
 **PLC / isolated input side (per station):**
 - PLC PNP output: approximately +24 V when the station is active and approximately 0 V when inactive.
@@ -93,17 +93,15 @@ The user supplied the exact field/input topology used in the tested installation
 - The indicator LED and PC817 input LED are in the same series current path, as drawn by the user.
 - Keep PLC_RETURN_0V isolated from ESP32 / logic ground.
 
-**PC817 output side (per station), exactly as drawn:**
-- PC817 pin 4 (collector) → +3V3_LOGIC.
-- PC817 pin 3 (emitter) → station-status signal node.
-- 10 kΩ pull-down from that signal node to GND_LOGIC.
-- The station-status signal node is routed to its corresponding MUX-S channel.
+**PC817 output side (per station):**
+- PC817 pin 4 (collector) → corresponding MUX-S channel signal.
+- PC817 pin 3 (emitter) → GND_LOGIC.
+- Use the ESP32 GPIO27 internal pull-up (`INPUT_PULLUP`) at the MUX-S common output; do not add a per-channel 10 kΩ pull-down or connect the collector to +3V3.
+- The 16 PC817 collector outputs feed the 16 MUX-S channels. The selected channel is read at GPIO27.
 
-**Electrical polarity consequence:** with this emitter-follower output, an active PLC signal turns on the PC817 and drives the emitter/signal node HIGH; an inactive PLC signal leaves the transistor off and the 10 kΩ resistor pulls the node LOW. Therefore the physical status signal is **active-HIGH**. This is not compatible with the currently documented firmware behavior `digitalRead(GPIO27) == LOW` meaning station active, unless the status polarity is inverted elsewhere in the MUX/firmware path. Do not silently relabel this as active-low and do not change the user's proven field-side wiring.
+**Confirmed polarity:** PLC active (+24 V) illuminates the PC817 input LED; its output transistor conducts and pulls the selected MUX-S signal LOW. PLC inactive (approximately 0 V) turns the optocoupler off; the ESP32 internal pull-up makes the selected signal HIGH. Thus `LOW = station active`, matching the firmware's `digitalRead(GPIO27) == LOW` interpretation. Keep `INPUT_PULLUP` enabled. No firmware polarity change is required for this circuit.
 
-Before freezing the status sheet, trace the full MUX-S path and decide/document the required polarity handling. If the MUX is a transparent 16:1 channel selector, its common output preserves the selected channel's HIGH/LOW state; in that case firmware must interpret HIGH as active (or an explicit inverter must be added). Confirm whether GPIO27's internal pull-up should remain enabled; the per-channel 10 kΩ pull-downs already define the inactive state. Do not add a 5 V pull-up to SIG-S.
-
-**Electrical checks still required:** calculate the actual series current from the measured LED forward voltages and PLC high voltage; verify the 4.7 kΩ resistor's continuous power and voltage rating, especially for the stocked 0805 part. The nominal resistor dissipation is approximately 0.10 W for a 21 V drop, so a low-rated 0805 may have inadequate margin. Confirm PC817 LED current, CTR at the actual current, MUX input leakage, and signal settling. Verify PC817 SMD pin numbering against the exact purchased package.
+**Electrical checks still required:** calculate the actual series current from the measured LED forward voltages and PLC high voltage; verify the 4.7 kΩ resistor's continuous power and voltage rating, especially for the stocked 0805 part. The nominal resistor dissipation is approximately 0.10 W for a 21 V drop, so a low-rated 0805 may have inadequate margin. Confirm PC817 LED current, CTR at the actual current, MUX input leakage, and signal settling. Verify PC817 SMD pin numbering against the exact purchased package. Confirm that the ESP32 internal pull-up is adequate for the MUX module leakage and wiring capacitance; do not add a 5 V pull-up to SIG-S.
 
 ## Power and grounding domains
 
