@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - hardware/kicad-design
+      - hardware/kicad-rebuild
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
