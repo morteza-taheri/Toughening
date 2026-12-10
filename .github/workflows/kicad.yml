@@ -38,7 +38,6 @@ jobs:
 
       - name: Run schematic ERC
         id: erc
-        continue-on-error: true
         run: |
           kicad-cli sch erc \
             --exit-code-violations \
@@ -47,7 +46,7 @@ jobs:
             hardware/kicad/Toughening-Hardware.kicad_sch
 
       - name: Export schematic PDF
-        if: always()
+        if: success()
         run: |
           kicad-cli sch export pdf \
             -o output/kicad/Toughening-Hardware.pdf \
@@ -62,8 +61,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Fail if ERC reported violations
-        if: steps.erc.outcome == 'failure'
-        run: |
-          echo "KiCad ERC reported violations. Download the kicad-reports artifact."
-          exit 1
