@@ -54,3 +54,13 @@ Do not infer values for these from a generic module photograph or assign arbitra
 ## Legacy schematic
 
 The former `Toughening-Hardware.kicad_sch` is a known-incomplete single-sheet draft. It is preserved on the source branch and in Git history. The rebuild branch will replace it only after the new root and its hierarchy are internally consistent and can be opened/exported by KiCad CLI.
+
+## Critical interface consistency check — station cable / PLC isolation
+
+A potential conflict must be resolved before the CONNECTORS and PLC_INPUTS sheets are electrically frozen:
+
+- The station harness is currently described as five conductors, including only one shared 0 V conductor for the two 5 V pressure sensors and one station-active signal.
+- The frozen PLC input topology treats `PLC_RETURN_0V` as an isolated field-side return, distinct from `GND_LOGIC`.
+- A two-wire 24 V PLC optocoupler input requires both the PLC switched output and its return. If the station-active signal is merely a single conductor and its return is the same sensor 0 V conductor, the field-side isolation boundary may be defeated depending on where those returns are bonded.
+
+Therefore, do not silently connect `PLC_RETURN_0V` to sensor 0 V or `GND_LOGIC`. The connector sheet must show this as an unresolved interface until the real PLC output wiring and cable return arrangement are confirmed. Candidate solutions (not selected): provide a dedicated PLC return conductor using the sixth connector contact; use a genuinely isolated/dry-contact output with a defined two-wire loop; or explicitly approve a non-isolated shared-return architecture and revise the isolation requirement. The existing six-position connector has enough physical contacts for a dedicated return, but the user-confirmed five-wire harness definition must not be changed without evidence.
