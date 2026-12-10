@@ -32,7 +32,7 @@
 (symbol "CONN_2_1_1"
 (pin passive line (at -8.89 2.54 0) (length 5.08) (name "+24V" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 (pin passive line (at -8.89 -2.54 0) (length 5.08) (name "0V" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
-(symbol "ESP32_GPIO_PARTIAL" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+(symbol "Toughening:ESP32_GPIO_PARTIAL" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (id 0) (at 0 10.16 0) (effects (font (size 1.27 1.27))))
 (property "Value" "ESP32 DevKit V1 (GPIO subset)" (id 1) (at 0 -10.16 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
