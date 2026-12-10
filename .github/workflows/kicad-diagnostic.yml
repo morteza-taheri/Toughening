@@ -85,12 +85,13 @@ jobs:
           (lib_symbols)
           (sheet_instances (path "/" (page "1")))
           )"""
-          tests = [("00_minimal_canonical", minimal)]
-          for field in required:
-              partial = [by_tag[t][0] for t in required[:required.index(field) + 1]]
-              tests.append((f"header_through_{field}", "(kicad_sch\n" + "\n".join(partial + ["(lib_symbols)", tail]) + "\n)"))
-          tests.append(("actual_header_without_embedded", "(kicad_sch\n" + "\n".join(header + ["(lib_symbols)", tail]) + "\n)"))
-          tests.append(("actual_header_with_embedded", "(kicad_sch\n" + "\n".join(header + ["(lib_symbols)", tail, embedded]) + "\n)"))
+          actual_header = "(kicad_sch\\n" + "\\n".join(header + ["(lib_symbols)", tail]) + "\\n)"
+          tests = [
+              ("00_minimal_canonical", minimal),
+              ("01_minimal_original_version", minimal.replace("(version 20250114)", by_tag["version"][0])),
+              ("02_actual_header_empty_library", actual_header),
+              ("03_actual_header_canonical_version", actual_header.replace(by_tag["version"][0], "(version 20250114)")),
+          ]
 
           for name, candidate in tests:
               path = Path(f"/tmp/{name}.kicad_sch")
@@ -99,10 +100,9 @@ jobs:
                   ["kicad-cli", "sch", "erc", "-o", f"/tmp/{name}.rpt", str(path)],
                   text=True, capture_output=True
               )
-              print(f"\n=== {name}: exit={result.returncode} ===")
+              print(f"\\n=== {name}: exit={result.returncode} ===")
               print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
               if result.returncode != 0:
-                  print("FIRST FAILING HEADER STAGE")
+                  print("FAILED CANDIDATE:")
                   print(candidate)
-                  break
-          PY
+                    PY
