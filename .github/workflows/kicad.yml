@@ -58,6 +58,14 @@ jobs:
             -o output/kicad/Toughening-Hardware.pdf \
             hardware/kicad/Toughening-Hardware.kicad_sch
 
+      - name: Export schematic SVG
+        if: always() && steps.erc.outcome != 'skipped'
+        run: |
+          mkdir -p output/kicad/svg
+          kicad-cli sch export svg \\
+            -o output/kicad/svg/ \\
+            hardware/kicad/Toughening-Hardware.kicad_sch
+
       - name: Upload KiCad reports
         if: always()
         uses: actions/upload-artifact@v4
