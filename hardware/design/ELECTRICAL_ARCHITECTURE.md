@@ -32,12 +32,9 @@ All three multiplexers share four address bits S0–S3. The present firmware pin
 ## Key compatibility issue: 3.3 V MCU and 5 V mux
 The exact stocked module is described as CD74HC4067. If its VCC is 5 V, a 3.3 V ESP32 output is not guaranteed to meet the HC input HIGH threshold in all conditions. Also, analog terminals must remain within the mux's permitted analog range and the mux output must never exceed the ESP32 ADC absolute maximum.
 
-Do not connect 5 V-powered HC4067 address pins directly to ESP32 GPIOs. The chosen interface must be one of:
-- verified HCT-family mux parts with TTL-compatible input thresholds (only if the physical IC marking confirms HCT, not HC); or
-- a suitable 3.3-to-5 V logic buffer/level translator; or
-- a documented optocoupler interface whose collector pull-up voltage and polarity meet both the mux input and ESP32 safety requirements.
+Do not connect 5 V-powered HC4067 address pins directly to ESP32 GPIOs. The selected ECA module is advertised as CD74HC4067 / HP4067, not HCT. The current firmware already assumes four PC817 address stages with inverted logic. The candidate circuit is therefore: ESP32 GPIO drives the PC817 LED; the PC817 phototransistor is on the mux side; a 10 kΩ resistor pulls each collector/address node up to the 5 V mux rail. With this arrangement the MCU GPIO is not electrically connected to the 5 V address node. The four 10 kΩ parts are therefore expected to be pull-ups, not pull-downs, if this firmware convention is retained. Verify the exact polarity and startup state in the schematic.
 
-Because the stocked parts include PC817s allocated to the four address lines, the optocoupler implementation must be checked for output topology, pull-up rail, polarity, edge timing, and whether the 10 kΩ resistors are pull-downs or pull-ups in the actual circuit. Never pull an ESP32-connected node up to 5 V.
+Do not pull any ESP32-connected node up to 5 V. The PC817 interface is a level/polarity interface; it does not create system-wide galvanic isolation if the mux and ESP32 grounds are already common through the analog signal path.
 
 ## Pressure analog conditioning
 The firmware currently assumes a nominal 5.0 V full-scale mux signal is scaled to a nominal 3.3 V ADC full scale and reconstructs voltage by multiplying ADC volts by 5/3.3. The proposed two post-mux resistor dividers therefore need fixed, known values and a tolerance budget. The previously discussed 5.6 kΩ / 10 kΩ example is only a preliminary ratio and is not a released value.
