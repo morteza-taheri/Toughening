@@ -20,12 +20,12 @@ The firmware scan reads three independently selected 16-channel banks using the 
 - Proposed ESP32 GPIO assignment: GPIO16=S0, GPIO17=S1, GPIO18=S2, GPIO19=S3, subject to verification against the actual DevKit and address optocoupler circuit.
 - Existing firmware sets TM_MUX_OPTO_INVERTED=true. The schematic must preserve the matching active-low optocoupler LED drive and verify actual address polarity at the mux pins.
 - Four address optocoupler stages are shared across the three muxes; they are not 12 separate stages.
-- Existing OPEN_ITEMS specifies PC817 emitter-follower stages with collector to +5V_MUX, emitter to address input, 10 kΩ pull-down to GND_LOGIC, and 300 Ω LED series resistors from +3V3_LOGIC into GPIO-controlled sinks. This topology is provisional until measured; the address HIGH must be >=3.5 V at each mux S pin in all patterns and worst-case supply/temperature conditions. PC817 CTR alone does not guarantee this.
+- Existing OPEN_ITEMS specifies PC817 emitter-follower stages with collector to +5V_SYS, emitter to address input, 10 kΩ pull-down to GND_LOGIC, and 300 Ω LED series resistors from +3V3_LOGIC into GPIO-controlled sinks. This topology is provisional until measured; the address HIGH must be >=3.5 V at each mux S pin in all patterns and worst-case supply/temperature conditions. PC817 CTR alone does not guarantee this.
 - Provide an explicit common enable policy for all three muxes. Do not leave EN floating; default to disabled during reset and enable only after supplies/address pins are stable if the selected IC supports this safely.
 
 ## Analog signal path
 
-- U_MUX_UPPER and U_MUX_LOWER are targeted for +5V_MUX operation, pending exact IC/module confirmation.
+- U_MUX_UPPER and U_MUX_LOWER are targeted for +5V_SYS operation, pending exact IC/module confirmation.
 - Their inputs must stay within the selected mux's analog terminal range; the sensor nominal range is 0.5–4.5 V.
 - The two common outputs feed GPIO34 and GPIO35 only through separately calculated ADC conditioning/protection networks.
 - Never connect a 0–5 V mux output directly to an ESP32 ADC pin.
@@ -42,7 +42,7 @@ The firmware scan reads three independently selected 16-channel banks using the 
 
 ## Required net labels
 
-MUX_ADDR_S0…MUX_ADDR_S3, MUX_UPPER_OUT, MUX_LOWER_OUT, SIG-S, MUX_S_CH01…MUX_S_CH16, +5V_MUX, +3V3_LOGIC, GND_LOGIC, GND_SENSOR.
+MUX_ADDR_S0…MUX_ADDR_S3, MUX_UPPER_OUT, MUX_LOWER_OUT, SIG-S, MUX_S_CH01…MUX_S_CH16, +5V_SYS, +3V3_LOGIC, GND_LOGIC, GND_SENSOR.
 
 ## Release checks
 
