@@ -1,13 +1,6 @@
-name: KiCad Parser Isolation
+name: KiCad Parser Diagnostic
 
 on:
-  push:
-    branches:
-      - hardware/kicad-design
-    paths:
-      - ".github/workflows/kicad-diagnostic.yml"
-      - ".github/scripts/kicad_parser_isolation.py"
-      - "hardware/kicad/Toughening-Hardware.kicad_sch"
   workflow_dispatch:
 
 permissions:
