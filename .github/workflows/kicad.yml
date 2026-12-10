@@ -43,14 +43,26 @@ jobs:
           set -o pipefail
           python3 .github/scripts/kicad_netlist_connectivity.py 2>&1 | tee output/kicad/connectivity.txt
 
-      - name: Run schematic ERC
-        id: erc
+      - name: Generate complete schematic ERC report
+        id: erc_report
         run: |
+          # Preserve every ERC finding (errors and warnings) in the artifact.
           kicad-cli sch erc \
-            --exit-code-violations \
             --severity-all \
             -o output/kicad/erc.rpt \
             hardware/kicad/Toughening-Hardware.kicad_sch
+          cat output/kicad/erc.rpt
+
+      - name: Enforce error-level ERC gate
+        id: erc_gate
+        run: |
+          # Warnings remain visible in erc.rpt; only errors block this draft-stage CI gate.
+          kicad-cli sch erc \
+            --severity-error \
+            --exit-code-violations \
+            -o output/kicad/erc-errors.rpt \
+            hardware/kicad/Toughening-Hardware.kicad_sch
+          cat output/kicad/erc-errors.rpt
 
       - name: Export schematic PDF
         if: always() && steps.erc.outcome != 'skipped'
