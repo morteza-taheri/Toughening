@@ -59,6 +59,8 @@ The 10 kΩ emitter pull-down requires 0.35 mA at the minimum desired 3.5 V HIGH 
 
 **Therefore 3.5 V at each MUX address input is a bench acceptance requirement, not an assumed datasheet guarantee.** Measure all four channels at worst-case 3.0 V logic supply and across all four address combinations. If any channel fails to reach 3.5 V with margin, do not connect it to the HC4067; revise the interface rather than lowering the HC input threshold assumption.
 
+**Reference requirement:** the LM2596 modules are non-isolated buck converters. Their output 0 V references must be intentionally common: +5V_MUX return, GND_LOGIC and the ESP32 ground must share a defined 0 V reference for the emitter-follower address stages to work. GND_SENSOR must also have a deliberate single-point reference to the ESP32 ADC ground because the pressure outputs are single-ended. PLC_RETURN_0V remains isolated and must not be bonded to this common logic/sensor 0 V.
+
 Verify PC817 SMD pin numbering against the exact package datasheet and PCB footprint.
 
 ## Pressure analog conditioning
