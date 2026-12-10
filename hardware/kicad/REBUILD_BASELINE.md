@@ -55,12 +55,17 @@ Do not infer values for these from a generic module photograph or assign arbitra
 
 The former `Toughening-Hardware.kicad_sch` is a known-incomplete single-sheet draft. It is preserved on the source branch and in Git history. The rebuild branch will replace it only after the new root and its hierarchy are internally consistent and can be opened/exported by KiCad CLI.
 
-## Critical interface consistency check — station cable / PLC isolation
+## Confirmed six-wire station interface
 
-A potential conflict must be resolved before the CONNECTORS and PLC_INPUTS sheets are electrically frozen:
+The user has confirmed that all six contacts of the 6-position station socket are used. The six electrical roles are:
 
-- The station harness is currently described as five conductors, including only one shared 0 V conductor for the two 5 V pressure sensors and one station-active signal.
-- The frozen PLC input topology treats `PLC_RETURN_0V` as an isolated field-side return, distinct from `GND_LOGIC`.
-- A two-wire 24 V PLC optocoupler input requires both the PLC switched output and its return. If the station-active signal is merely a single conductor and its return is the same sensor 0 V conductor, the field-side isolation boundary may be defeated depending on where those returns are bonded.
+1. `PRESSURE_UPPER` — upper nozzle pressure analog output.
+2. `PRESSURE_LOWER` — lower nozzle pressure analog output.
+3. `+5V_SENSOR` — sensor supply.
+4. `GND_SENSOR` — pressure-sensor return.
+5. `PLC_STATION_ACTIVE_24V` — switched +24 V PLC signal.
+6. `PLC_RETURN_0V` — dedicated PLC field-side return.
 
-Therefore, do not silently connect `PLC_RETURN_0V` to sensor 0 V or `GND_LOGIC`. The connector sheet must show this as an unresolved interface until the real PLC output wiring and cable return arrangement are confirmed. Candidate solutions (not selected): provide a dedicated PLC return conductor using the sixth connector contact; use a genuinely isolated/dry-contact output with a defined two-wire loop; or explicitly approve a non-isolated shared-return architecture and revise the isolation requirement. The existing six-position connector has enough physical contacts for a dedicated return, but the user-confirmed five-wire harness definition must not be changed without evidence.
+`PLC_RETURN_0V` is a separate conductor from `GND_SENSOR` and `GND_LOGIC`. It must terminate only on the isolated input side of the station's PC817 circuit. Do not join these nets on the motherboard or in the cable connector. This resolves the previously noted ambiguity about the PLC return conductor.
+
+The physical 6P6C pin numbering, plug/socket viewing orientation, and cable continuity still need to be documented from the actual connector and harness before assigning pin numbers in the schematic. The electrical functions above are confirmed; do not treat the sixth contact as spare.
