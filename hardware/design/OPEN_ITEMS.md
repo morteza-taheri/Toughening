@@ -8,7 +8,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
 2. **MUX supply:** use +5 V as the design target for all three mux modules, after verifying module VCC range and actual board connections.
 3. **Address interface:** implement the four PC817 channels as emitter followers: collector to +5V_SYS, emitter to MUX S0–S3, 10 kΩ emitter pull-downs to GND_LOGIC, and active-low PC817 LEDs driven from +3V3_LOGIC through 300 Ω series resistors into ESP32 GPIOs. Verify PC817 SMD pin numbering.
-4. **Address HIGH-level acceptance:** measure at least 3.5 V at every mux address pin with the optocoupler on, using the lowest expected 3.3 V rail and all four address patterns. PC817 CTR is not a guaranteed emitter-follower output specification. If the threshold is not met with margin, revise the stage before connecting the MUX.
+4. **Address HIGH-level acceptance:** measure the address HIGH at every mux S pin and compare it with the exact selected IC's guaranteed VIH at maximum +5V_SYS, with margin, across all four address patterns and worst-case conditions. PC817 CTR is not a guaranteed emitter-follower output specification. If the threshold is not met with margin, revise the stage before connecting the MUX.
 5. **Firmware polarity:** retain TM_MUX_OPTO_INVERTED=true only with the specified active-low LED wiring. Verify channel 0–15 is selected correctly in a logic-analyzer/bench test.
 6. **Pressure divider:** select fixed precision resistor values and tolerances; measure actual ratio. Do not use the two 10 kΩ trimmers as the production divider without a compelling test requirement.
 7. **BAT54S protection:** verify exact pinout/topology. Select a valid clamp arrangement supported by the datasheet; do not assume BAT54S is BAT54C.
@@ -16,7 +16,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 9. **Power budget:** measure or obtain maximum current for ESP32 Wi-Fi peak, 32 pressure sensors, three mux modules, optocouplers, LEDs and DS18B20 probes. Confirm LM2596 module thermal capacity at 24 V input.
 10. **External 3.3 V injection:** define DevKit 3V3 pin connection and USB programming/service procedure to avoid regulator contention or back-feed.
 11. **Ground topology:** the two LM2596 modules are non-isolated; explicitly join their 0 V references for +5V_SYS, GND_LOGIC and ESP32 operation. Define the intentional single-point GND_SENSOR-to-ESP32 ADC ground bond. Keep PLC_RETURN_0V isolated through PC817; review cable shield/chassis separately.
-12. **6P6C pin numbering:** the six electrical roles are confirmed: upper pressure, lower pressure, +5V_SENSOR, GND_SENSOR, PLC_STxx_ACTIVE (+24 V when active), and dedicated PLC_RETURN_0V. Confirm the exact jack drawing/orientation, cable-view convention and continuity; publish pin-1 marking before assigning physical contact numbers. Do not join PLC_RETURN_0V to GND_SENSOR or GND_LOGIC.
+12. **6P6C pin numbering:** the six electrical roles are confirmed: upper pressure, lower pressure, +5V_SYS, GND_SENSOR, PLC_STxx_ACTIVE (+24 V when active), and dedicated PLC_RETURN_0V. Confirm the exact jack drawing/orientation, cable-view convention and continuity; publish pin-1 marking before assigning physical contact numbers. Do not join PLC_RETURN_0V to GND_SENSOR or GND_LOGIC.
 13. **Fuse ratings:** choose main and rail fuse ratings from load current, wire gauge, inrush and module limits; do not assign nominal values by guess.
 14. **PCB creepage/clearance:** determine based on actual installation environment, pollution degree, overvoltage category and required isolation rating. PC817 presence alone does not establish a certified isolation barrier.
 
@@ -50,7 +50,7 @@ The four MUX-address optocouplers use active-low LED drive and emitter-follower 
 1. Power the board from a current-limited bench supply; verify no short and correct polarity.
 2. Test each LM2596 module independently without ESP32 attached; adjust and measure output, ripple, startup and thermal rise.
 3. Verify 3.3 V and 5 V rail behavior under representative load.
-4. Verify all four PC817 address stages: LED current, emitter output voltage, off-state LOW, rise/fall time, and at least 3.5 V HIGH at each HC4067 S input.
+4. Verify all four PC817 address stages: LED current, emitter output voltage, off-state LOW, rise/fall time, and a HIGH level exceeding the exact selected HC/HCT part's guaranteed VIH at maximum +5V_SYS, with margin, at each S input.
 5. Test all 16 address combinations and confirm channel 0–15 mapping on all three muxes.
 6. Apply known safe voltages to each pressure channel; confirm no MUX or ADC pin exceeds its permitted range.
 7. Verify analog readings at 0.5, 2.5 and 4.5 V per channel and across all 32 paths; check settling after channel switching.
