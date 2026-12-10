@@ -1,11 +1,11 @@
 # KiCad Workspace
 
-This directory contains the native KiCad project workspace for the Toughening controller.
+This directory contains the native KiCad project workspace for the Toughening controller. On `hardware/kicad-rebuild`, the inherited schematic is retained as a legacy draft while the new seven-sheet design is being specified and rebuilt. Do not treat the legacy sheet's historical ERC snapshot as validation of the rebuild.
 
 ## Project files
 
 - `Toughening-Hardware.kicad_pro` — initial KiCad project settings.
-- `Toughening-Hardware.kicad_sch` — editable A3 portrait component-level draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels.
+- `Toughening-Hardware.kicad_sch` — inherited editable A3 portrait legacy draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels. The +5 V net label has been normalized to `+5V_SYS` on this rebuild branch; the legacy sheet is not yet the new hierarchical design.
 - `Toughening.kicad_sym` and `sym-lib-table` — reusable project-local custom symbol library and its registration.
 
 ## Current schematic coverage
@@ -32,17 +32,31 @@ This is a component-level draft, not a fully reviewed electrical release:
 
 KiCad 9.0.8 CLI parsing and PDF export have now been exercised in GitHub Actions. The complete schematic loads and exports to a one-page A3 portrait PDF. The current ERC snapshot is **4 errors and 8 warnings**: four `wire_dangling` errors on the repeated resistor-to-opto paths, four `unconnected_wire_endpoint` warnings on the resistor stubs, and four `global_label_dangling` warnings because the GPIO labels are not yet paired on other sheets. The custom symbol library is registered locally and CI installs the KiCad footprint library package. The remaining wire/pin connectivity must be corrected and verified in KiCad before this sheet is considered electrically valid. Do not generate production Gerbers from this draft.
 
+## Rebuild status on hardware/kicad-rebuild
+
+The new design is currently captured as engineering specifications, not as validated KiCad sheets. The planned hierarchy is POWER, ESP32, MUX, PRESSURE_INPUTS, PLC_INPUTS, TEMPERATURE and CONNECTORS. Capture specifications are maintained under `../design/`:
+
+- `POWER_SHEET_SPEC.md`
+- `ESP32_SHEET_SPEC.md`
+- `MUX_SHEET_SPEC.md`
+- `PRESSURE_INPUTS_SHEET_SPEC.md`
+- `PLC_INPUTS_SHEET_SPEC.md`
+- `TEMPERATURE_SHEET_SPEC.md`
+- `CONNECTORS_SHEET_SPEC.md`
+
+No new hierarchical root or child sheet has yet passed KiCad CLI parse/ERC on this branch. The legacy ERC snapshot above is historical only. The old connectivity checker and workflow are not yet approved for the new architecture; do not add this branch to CI path filters until the checker is rewritten for the three-MUX, six-wire-per-station design.
+
 ## Next sheets
 
-1. PLC_INPUTS — 16 isolated station-active inputs and MUX-S common output.
-2. PRESSURE_INPUTS — 32 pressure channels, two CD74HC4067 analog muxes, dividers and BAT54S protection.
-3. TEMPERATURE — two shared DS18B20 sensors.
-4. ESP32_CONNECTORS — DevKit headers, GPIO mapping, programming and test points.
-5. PCB — placement, grounding, isolation/clearance, routing and DRC after schematic freeze.
+1. Create a new hierarchical root and POWER sheet from the power specification.
+2. Add ESP32 and OneWire sheets and validate all cross-sheet labels.
+3. Add the three 16:1 MUX banks, 32 pressure channels and 16 isolated PLC inputs.
+4. Add the 16 six-position station connectors with pin numbers held TBD until the physical jack and harness are verified.
+5. Run KiCad CLI parse, ERC, netlist connectivity tests and export PDF/SVG before any PCB work.
 
 ## Design conventions
 
-- Use explicit net names: +24V_IN, +24V_PROTECTED, +24V_TO_BUCK_5V, +24V_TO_BUCK_3V3, +5V_SENSOR_MUX, +3V3_LOGIC, GND_LOGIC, GND_SENSOR, PLC_RETURN_0V, MUX_S0..S3, PRESSURE_UPPER_ADC, PRESSURE_LOWER_ADC, STATION_STATUS and ONEWIRE_DATA.
+- Use explicit net names: +24V_IN, +24V_PROTECTED, +24V_TO_BUCK_5V, +24V_TO_BUCK_3V3, +5V_SYS, +3V3_LOGIC, GND_LOGIC, GND_SENSOR, PLC_RETURN_0V, MUX_S0..S3, PRESSURE_UPPER_ADC, PRESSURE_LOWER_ADC, STATION_STATUS and ONEWIRE_DATA.
 - Separate sheets by power, pressure acquisition, PLC isolation, temperature, ESP32 and connectors.
 - Include test points and connector pin-1/orientation markings.
 - Run ERC and DRC; document all intentional exclusions.
