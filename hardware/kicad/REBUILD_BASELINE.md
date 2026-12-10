@@ -8,7 +8,7 @@ This document is the controlled baseline for replacing the fragile single-sheet 
 
 The rebuilt root schematic will contain these child sheets:
 
-1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, +5 V and +3.3 V rails, explicit logic/sensor return strategy.
+1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, a shared +5 V system rail and external +3.3 V rail, explicit logic/sensor return strategy. Capture details: `hardware/design/POWER_SHEET_SPEC.md`.
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping.
 3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, divider and clamp per channel, mux inputs, ADC outputs.
@@ -26,7 +26,7 @@ The rebuilt root schematic will contain these child sheets:
 - Three 16-channel mux devices/modules are required by the current firmware scan: two analog muxes for upper/lower pressure and one digital mux for station-active status. Exact IC/module marking and supply/logic thresholds must be verified. Current design target is CD74HC4067-class modules at +5 V, not a fabrication approval.
 - PLC field side remains isolated: PLC +24 V -> 4.7 kΩ series resistor (1206, >=0.25 W) -> red indicator LED -> PC817C pin 1; PC817C pin 2 -> PLC_RETURN_0V. Logic side: pin 4 collector -> corresponding MUX-S channel; pin 3 emitter -> GND_LOGIC. One external 4.7 kΩ pull-up from +3V3_LOGIC to SIG-S at MUX-S common / GPIO27. GPIO27 is INPUT; active station reads LOW. No per-channel pull-down and no 5 V pull-up.
 - Four MUX address optocoupler stages remain a separate circuit from the 16 PLC status channels. Their emitter-follower HIGH level must be measured >=3.5 V at every address pin under worst-case conditions before use.
-- LM2596 modules are non-isolated. Their 0 V references share the logic reference. PLC_RETURN_0V must not be bonded to GND_LOGIC.
+- LM2596 modules are non-isolated. Their 0 V references share the logic reference. `+5V_SYS` is the common 5 V rail for both pressure sensors and all three mux modules unless a later load/noise study justifies separation. `GND_SENSOR` bonds to `GND_LOGIC` at one explicit ADC-reference point. `PLC_RETURN_0V` must not be bonded to either.
 - External 3.3 V regulator is required; do not depend on the DevKit onboard 3.3 V regulator for the system load.
 
 ## Firmware-to-hardware consistency finding\n\nThe acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md` and `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`.\n\n## Explicitly unresolved — keep as TBD
