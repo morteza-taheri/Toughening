@@ -155,7 +155,8 @@ void sensorAcquisitionBegin() {
 
     pinMode(TM_PRESSURE_UPPER_ADC_GPIO, INPUT);
     pinMode(TM_PRESSURE_LOWER_ADC_GPIO, INPUT);
-    pinMode(TM_STATION_STATUS_ADC_GPIO, INPUT_PULLUP);
+    // SIG-S has an external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX common output.
+    pinMode(TM_STATION_STATUS_ADC_GPIO, INPUT);
 
     analogReadResolution(12);
     analogSetPinAttenuation(TM_PRESSURE_UPPER_ADC_GPIO, ADC_11db);
