@@ -40,7 +40,6 @@ jobs:
         id: erc
         run: |
           kicad-cli sch erc \
-            --verbose \
             --exit-code-violations \
             --severity-all \
             -o output/kicad/erc.rpt \
@@ -50,7 +49,6 @@ jobs:
         if: success()
         run: |
           kicad-cli sch export pdf \
-            --verbose \
             -o output/kicad/Toughening-Hardware.pdf \
             hardware/kicad/Toughening-Hardware.kicad_sch
 
