@@ -11,15 +11,17 @@ This is the user's supplied inventory for the first hardware-design pass. All li
 | 5 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
 | 6 | BAT54S Schottky diode | 32 | Proposed analog input protection | Pinout/topology verification required |
 | 7 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 2 reserved outputs, 2 reserved inputs | Verify exact CTR grade, pinout and footprint |
-| 8 | 4.7 kΩ SMD 0805 resistor | 16 | Existing/tested PLC input current limiting arrangement | Preserve tested circuit; verify package power |
-| 9 | Red SMD LED 0805 | 16 | Station-active indication | Preserve tested circuit and confirm current limit |
-| 10 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 emitter to MUX address net ground | Verify physical topology |
+| 8 | 4.7 kΩ SMD 1206 resistor, ≥0.25 W | 16 | Existing/tested PLC input current limiting arrangement | Value and topology preserved; package upgraded for power margin; confirm exact part working-voltage rating and derating |
+| 9 | Red SMD LED 0805 | 16 | Station-active indication, in series with PC817 input LED | Preserve tested circuit and confirm current limit / forward voltage |
+| 10 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
 | 11 | 300 Ω series resistors | 4 | PC817 address LED current limiting from +3V3_LOGIC | Previously selected address-drive value; confirm stock/footprint |
 | 12 | 10 kΩ trimmer potentiometer | 2 | Initially proposed ADC divider adjustment | Not recommended for fixed production divider; reserve pending review |
 | 13 | XH 3-pin connector | 2 | Upper/lower DS18B20 probes | Pinout and cable orientation TBD |
 | 14 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One bus normally needs one pull-up; second may be spare |
 | 15 | XH 4-pin connector | 1 | I2C expansion / service | Reserve; pinout TBD |
 | 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
+
+| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX-S common output / ESP32 GPIO27 | New requirement; GPIO27 configured as INPUT; verify signal settling |
 
 ## PC817 allocation
 
@@ -33,5 +35,6 @@ The two reserved input/output channels are not included in the current functiona
 
 ## Notes
 
-- No unlisted component is silently assumed to be in stock. The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
+- No unlisted component is silently assumed to be in stock.
+- The 16 PLC current-limit resistors remain 4.7 kΩ as already tested; only the package is changed to 1206, minimum 0.25 W. The separate 4.7 kΩ 0805 pull-up is one additional component and is not part of the 16-resistor PLC allocation. The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
 - A module's advertised peak current is not the same as guaranteed continuous current on the finished board.
