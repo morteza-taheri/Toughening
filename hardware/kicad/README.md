@@ -27,7 +27,7 @@ This is a component-level draft, not a fully reviewed electrical release:
 - Confirm the actual PC817 SMD pin numbering and package footprint against the purchased part.
 - Verify LED current through each 300 ohm resistor and ESP32 GPIO sink-current margin.
 - Confirm 24 V input polarity, fuse ratings, LM2596 input/output current, thermal rise, ripple and decoupling.
-- The exact field-side PLC input topology must remain consistent with the previously bench-tested circuit; this sheet does not yet include those 16 inputs.
+- The 16 PLC-status inputs are not yet drawn. Their user-confirmed topology is PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, pin 2 → PLC 0 V; output pin 4 → +3V3_LOGIC, pin 3 → MUX-S channel with 10 kΩ pull-down to GND_LOGIC. This produces active-HIGH status and conflicts with the currently documented active-LOW firmware interpretation; resolve this before schematic freeze.
 
 KiCad CLI/GUI ERC and visual review have not yet been run in the current authoring environment. The schematic must be opened in the target KiCad version, checked for parse errors, and reviewed with ERC before adding PCB footprints or routing. Do not generate production Gerbers from this draft.
 
