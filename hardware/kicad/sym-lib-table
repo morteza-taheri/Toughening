@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Toughening")(type "KiCad")(uri "${KIPRJMOD}/Toughening.kicad_sym")(options "")(descr "Toughening project custom symbols"))
+)
