@@ -30,57 +30,64 @@ jobs:
           import subprocess
 
           source = Path("hardware/kicad/Toughening-Hardware.kicad_sch").read_text()
-          forms = []
-          start = None
-          depth = 0
-          quoted = False
-          escaped = False
-          for i, ch in enumerate(source):
-              if quoted:
-                  if escaped:
-                      escaped = False
-                  elif ch == "\\\\":
-                      escaped = True
-                  elif ch == '"':
-                      quoted = False
-                  continue
-              if ch == '"':
-                  quoted = True
-              elif ch == '(':
-                  if depth == 0:
-                      start = i
-                  depth += 1
-              elif ch == ')':
-                  depth -= 1
-                  if depth == 0:
-                      forms.append(source[start:i + 1])
-          if depth or quoted:
-              raise SystemExit("Tokenizer found an unbalanced source file")
+
+          def child_forms(text, root_tag):
+              marker = "(" + root_tag
+              root = text.find(marker)
+              if root < 0:
+                  return []
+              open_at = text.find("(", root + len(marker))
+              if open_at < 0:
+                  return []
+              out, start, depth = [], None, 1
+              quoted = escaped = False
+              for i in range(open_at + 1, len(text)):
+                  ch = text[i]
+                  if quoted:
+                      if escaped:
+                          escaped = False
+                      elif ch == "\\\\":
+                          escaped = True
+                      elif ch == '"':
+                          quoted = False
+                      continue
+                  if ch == '"':
+                      quoted = True
+                  elif ch == "(":
+                      if depth == 1:
+                          start = i
+                      depth += 1
+                  elif ch == ")":
+                      depth -= 1
+                      if depth == 0:
+                          return out
+                      if depth == 1 and start is not None:
+                          out.append(text[start:i + 1])
+                          start = None
+              raise SystemExit(f"Unbalanced {root_tag} section")
 
           def tag(form):
               return form[1:].lstrip().split(None, 1)[0].split(")", 1)[0]
 
+          top = child_forms(source, "kicad_sch")
           by_tag = {}
-          for form in forms[1:]:
+          for form in top:
               by_tag.setdefault(tag(form), []).append(form)
 
           required = ["version", "generator", "uuid", "paper", "title_block"]
-          base = [forms[0]] + [by_tag[t][0] for t in required if t in by_tag]
-          lib = by_tag.get("lib_symbols", ["(lib_symbols)"])[0]
-          tail = by_tag.get("sheet_instances", ['(sheet_instances (path "/" (page "1")))'])[0]
+          header = [by_tag[t][0] for t in required]
+          lib_children = child_forms(by_tag["lib_symbols"][0], "lib_symbols")
+          tail = by_tag["sheet_instances"][0]
           embedded = by_tag.get("embedded_fonts", ["(embedded_fonts no)"])[0]
 
-          stages = [
-              ("00_base_and_library", []),
-              ("01_graphics_and_wires", ["text", "wire"]),
-              ("02_global_labels", ["global_label"]),
-              ("03_symbol_instances", ["symbol"]),
-          ]
-          accumulated = []
-          for name, tags in stages:
-              for t in tags:
-                  accumulated.extend(by_tag.get(t, []))
-              candidate = "\\n".join(base + [lib] + accumulated + [tail, embedded]) + "\\n"
+          candidates = []
+          candidates.append(("00_header_empty_library", header, []))
+          for index, symbol in enumerate(lib_children, 1):
+              candidates.append((f"lib_symbol_{index}_{tag(symbol)}", header, lib_children[:index]))
+
+          for name, head, symbols in candidates:
+              lib = "(lib_symbols\\n" + "\\n".join(symbols) + "\\n)"
+              candidate = "(kicad_sch\\n" + "\\n".join(head + [lib, tail, embedded]) + "\\n)"
               path = Path(f"/tmp/{name}.kicad_sch")
               path.write_text(candidate)
               result = subprocess.run(
@@ -89,9 +96,30 @@ jobs:
               )
               print(f"\\n=== {name}: exit={result.returncode} ===")
               print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
-              if result.returncode == 0:
-                  print("PARSER/ ERC COMMAND ACCEPTED THIS STAGE")
-              else:
-                  print("FIRST FAILING STAGE")
+              if result.returncode != 0:
+                  print("FIRST FAILING LIBRARY STAGE")
                   break
+          else:
+              print("\\nAll library definitions accepted. Testing remaining schematic sections...")
+              accumulated = []
+              for name, tags in [
+                  ("graphics_and_wires", ["text", "wire"]),
+                  ("global_labels", ["global_label"]),
+                  ("symbol_instances", ["symbol"]),
+              ]:
+                  for t in tags:
+                      accumulated.extend(by_tag.get(t, []))
+                  lib = "(lib_symbols\\n" + "\\n".join(lib_children) + "\\n)"
+                  candidate = "(kicad_sch\\n" + "\\n".join(head + [lib] + accumulated + [tail, embedded]) + "\\n)"
+                  path = Path(f"/tmp/{name}.kicad_sch")
+                  path.write_text(candidate)
+                  result = subprocess.run(
+                      ["kicad-cli", "sch", "erc", "-o", f"/tmp/{name}.rpt", str(path)],
+                      text=True, capture_output=True
+                  )
+                  print(f"\\n=== {name}: exit={result.returncode} ===")
+                  print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
+                  if result.returncode != 0:
+                      print("FIRST FAILING SCHEMATIC SECTION")
+                      break
           PY
