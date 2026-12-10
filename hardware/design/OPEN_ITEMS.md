@@ -1,6 +1,6 @@
 # Open Engineering Items and Verification Plan
 
-Status: open until evidenced by schematic review, calculations, or bench measurements.
+Status: open until evidenced by schematic review, calculations, or bench measurements. The initial KiCad power/address sheet is present at `hardware/kicad/Toughening-Hardware.kicad_sch`; it is a component-level draft and has not passed KiCad ERC.
 
 ## A. Resolve before schematic freeze
 1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
@@ -19,6 +19,12 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 14. **PCB creepage/clearance:** determine based on actual installation environment, pollution degree, overvoltage category and required isolation rating. PC817 presence alone does not establish a certified isolation barrier.
 
 ## B. Verify against firmware
+Current KiCad power/address sheet uses these corresponding nets:
+- J1 pin 1: +24V_IN; J1 pin 2: GND_LOGIC;
+- U1 LM2596 module: +24V_TO_BUCK_5V input, +5V_SENSOR_MUX output, GND_LOGIC return;
+- U2 LM2596 module: +24V_TO_BUCK_3V3 input, +3V3_LOGIC output, GND_LOGIC return;
+- four PC817C channels: ESP32_GPIO16..19, +3V3_LOGIC LED supply, +5V_SENSOR_MUX collector supply, MUX_S0..S3 emitters and 10 kΩ pull-downs to GND_LOGIC.
+
 Current firmware file firmware/src/sensor_acquisition.h proposes:
 - address GPIOs: 16, 17, 18, 19;
 - upper pressure ADC: GPIO34;
