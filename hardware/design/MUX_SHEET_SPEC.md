@@ -20,7 +20,7 @@ The firmware scan reads three independently selected 16-channel banks using the 
 - Proposed ESP32 GPIO assignment: GPIO16=S0, GPIO17=S1, GPIO18=S2, GPIO19=S3, subject to verification against the actual DevKit and address optocoupler circuit.
 - Existing firmware sets TM_MUX_OPTO_INVERTED=true. The schematic must preserve the matching active-low optocoupler LED drive and verify actual address polarity at the mux pins.
 - Four address optocoupler stages are shared across the three muxes; they are not 12 separate stages.
-- Existing OPEN_ITEMS specifies PC817 emitter-follower stages with collector to +5V_SYS, emitter to address input, 10 kΩ pull-down to GND_LOGIC, and 300 Ω LED series resistors from +3V3_LOGIC into GPIO-controlled sinks. This topology is provisional until measured; the address HIGH must be >=3.5 V at each mux S pin in all patterns and worst-case supply/temperature conditions. PC817 CTR alone does not guarantee this.
+- Existing OPEN_ITEMS specifies PC817 emitter-follower stages with collector to +5V_SYS, emitter to address input, 10 kΩ pull-down to GND_LOGIC, and 300 Ω LED series resistors from +3V3_LOGIC into GPIO-controlled sinks. This topology is provisional until measured; the address HIGH must exceed the selected IC's guaranteed VIH at the maximum actual +5V_SYS rail, with margin, at each S pin in all patterns and worst-case temperature. A fixed 3.5 V acceptance threshold is not sufficient for every 5 V 74HC4067 variant/supply condition. If the measured optocoupler stage cannot meet the datasheet VIH, select a compatible HCT device or redesign the level interface; do not waive the threshold. PC817 CTR alone does not guarantee the HIGH level.
 - Provide an explicit common enable policy for all three muxes. Do not leave EN floating; default to disabled during reset and enable only after supplies/address pins are stable if the selected IC supports this safely.
 
 ## Analog signal path
@@ -50,7 +50,7 @@ MUX_ADDR_S0…MUX_ADDR_S3, MUX_UPPER_OUT, MUX_LOWER_OUT, SIG-S, MUX_S_CH01…MUX
 1. Confirm exact mux IC marking and datasheet; confirm supply and analog input limits.
 2. Confirm module pin mapping, including EN and common output.
 3. Verify all 16 channel mappings on all three muxes.
-4. Measure address HIGH/LOW at the actual IC pins under worst-case loading.
+4. Measure address HIGH/LOW at the actual IC pins under worst-case loading; compare HIGH against the exact selected part's VIH at maximum rail voltage, with margin.
 5. Verify analog output conditioning ratio, ADC range and settling after channel changes.
 6. Measure crosstalk, leakage, noise and scan repeatability.
 7. No PCB footprint or fabrication release until exact module/IC and connector details are verified.
