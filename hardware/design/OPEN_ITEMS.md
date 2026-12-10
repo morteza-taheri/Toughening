@@ -34,7 +34,7 @@ Current firmware file firmware/src/sensor_acquisition.h proposes:
 - TM_MUX_OPTO_INVERTED=true;
 - pressure voltage reconstruction based on nominal 5.0/3.3 ratio.
 
-The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is conventional open-collector: PC817 collector to MUX-S channel, emitter to GND_LOGIC, with GPIO27 INPUT_PULLUP at the MUX-S common output. Active PLC pulls the selected channel LOW, matching firmware's active-LOW station-active interpretation. No firmware polarity change is required.
+The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is conventional open-collector: PC817 collector to MUX-S channel, emitter to GND_LOGIC, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output and GPIO27 configured as INPUT. Active PLC pulls the selected channel LOW, matching firmware's active-LOW station-active interpretation. No firmware polarity change is required.
 
 ## C. Bench validation sequence (before machine installation)
 1. Power the board from a current-limited bench supply; verify no short and correct polarity.
