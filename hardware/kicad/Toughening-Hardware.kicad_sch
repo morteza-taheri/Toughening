@@ -232,12 +232,12 @@
 
 
 
-(junction (at 83.82 187.96) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000970"))
-(junction (at 83.82 223.52) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000971"))
-(junction (at 83.82 259.08) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000972"))
-(junction (at 83.82 295.91) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000973"))
-(junction (at 83.82 191.77) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000974"))
-(junction (at 83.82 227.33) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000975"))
-(junction (at 83.82 262.89) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000976"))
-(junction (at 83.82 299.72) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000977"))
+
+
+
+
+
+
+
+
 (sheet_instances (path "/" (page "1"))) (embedded_fonts no))
