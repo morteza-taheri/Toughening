@@ -67,7 +67,7 @@ The user has confirmed that all six contacts of the 6-position station socket ar
 
 1. `PRESSURE_UPPER` — upper nozzle pressure analog output.
 2. `PRESSURE_LOWER` — lower nozzle pressure analog output.
-3. `+5V_SENSOR` — sensor supply.
+3. `+5V_SYS` — sensor supply.
 4. `GND_SENSOR` — pressure-sensor return.
 5. `PLC_STATION_ACTIVE_24V` — switched +24 V PLC signal.
 6. `PLC_RETURN_0V` — dedicated PLC field-side return.
