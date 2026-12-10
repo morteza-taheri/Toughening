@@ -46,7 +46,7 @@ jobs:
             hardware/kicad/Toughening-Hardware.kicad_sch
 
       - name: Export schematic PDF
-        if: success()
+        if: always() && steps.erc.outcome != 'skipped'
         run: |
           kicad-cli sch export pdf \
             -o output/kicad/Toughening-Hardware.pdf \
