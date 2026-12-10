@@ -252,7 +252,6 @@
 (pin "4" (uuid "d10c0000-0000-4000-8000-000000000974"))
 (instances (project "Toughening-Hardware" (path "/d10c0000-0000-4000-8000-000000000001/d10c0000-0000-4000-8000-000000000970" (reference "U7") (unit 1)))))
 (no_connect (at 210.82 224.79) (uuid "d10c0000-0000-4000-8000-000000000979"))
-(global_label "ESP32_GPIO16" (shape input) (at 210.82 224.79 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000975") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 210.82 224.92 0) (effects (font (size 1.27 1.27)) hide)))
 (global_label "ESP32_GPIO17" (shape input) (at 210.82 227.33 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000976") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 210.82 227.46 0) (effects (font (size 1.27 1.27)) hide)))
 (global_label "ESP32_GPIO18" (shape input) (at 210.82 232.41 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000977") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 210.82 232.54 0) (effects (font (size 1.27 1.27)) hide)))
 (global_label "ESP32_GPIO19" (shape input) (at 210.82 234.95 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000978") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 210.82 235.08 0) (effects (font (size 1.27 1.27)) hide)))
