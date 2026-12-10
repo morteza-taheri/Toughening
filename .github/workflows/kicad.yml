@@ -65,14 +65,14 @@ jobs:
           cat output/kicad/erc-errors.rpt
 
       - name: Export schematic PDF
-        if: always() && steps.erc.outcome != 'skipped'
+        if: always() && steps.erc_report.outcome != 'skipped'
         run: |
           kicad-cli sch export pdf \
             -o output/kicad/Toughening-Hardware.pdf \
             hardware/kicad/Toughening-Hardware.kicad_sch
 
       - name: Export schematic SVG
-        if: always() && steps.erc.outcome != 'skipped'
+        if: always() && steps.erc_report.outcome != 'skipped'
         run: |
           mkdir -p output/kicad/svg
           kicad-cli sch export svg \
