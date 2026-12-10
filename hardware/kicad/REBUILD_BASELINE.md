@@ -10,7 +10,7 @@ The rebuilt root schematic will contain these child sheets:
 
 1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, +5 V and +3.3 V rails, explicit logic/sensor return strategy.
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping.
-3. `MUX` — two 16:1 analog muxes for upper/lower pressure banks, shared S0..S3 address, enable handling and decoupling.
+3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, divider and clamp per channel, mux inputs, ADC outputs.
 5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27.
 6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface.
@@ -23,13 +23,13 @@ The rebuilt root schematic will contain these child sheets:
 - Pressure sensor: 5 V supply, nominal 0.5–4.5 V output for 0–4 bar. The ESP32 ADC must never be exposed to 5 V; divider/clamp implementation and tolerances remain an engineering calculation/review item.
 - Two shared DS18B20 temperature sensors, upper and lower.
 - ESP32 DevKit V1 30-pin; internal ADC inputs GPIO34/GPIO35 receive the two mux outputs. Address GPIOs GPIO16..GPIO19; station status GPIO27; OneWire GPIO25 (verify against the actual DevKit variant before release).
-- Two 16-channel analog muxes; exact IC/module marking and supply/logic thresholds must be verified. Current design target is CD74HC4067-class modules at +5 V, not a fabrication approval.
+- Three 16-channel mux devices/modules are required by the current firmware scan: two analog muxes for upper/lower pressure and one digital mux for station-active status. Exact IC/module marking and supply/logic thresholds must be verified. Current design target is CD74HC4067-class modules at +5 V, not a fabrication approval.
 - PLC field side remains isolated: PLC +24 V -> 4.7 kΩ series resistor (1206, >=0.25 W) -> red indicator LED -> PC817C pin 1; PC817C pin 2 -> PLC_RETURN_0V. Logic side: pin 4 collector -> corresponding MUX-S channel; pin 3 emitter -> GND_LOGIC. One external 4.7 kΩ pull-up from +3V3_LOGIC to SIG-S at MUX-S common / GPIO27. GPIO27 is INPUT; active station reads LOW. No per-channel pull-down and no 5 V pull-up.
 - Four MUX address optocoupler stages remain a separate circuit from the 16 PLC status channels. Their emitter-follower HIGH level must be measured >=3.5 V at every address pin under worst-case conditions before use.
 - LM2596 modules are non-isolated. Their 0 V references share the logic reference. PLC_RETURN_0V must not be bonded to GND_LOGIC.
 - External 3.3 V regulator is required; do not depend on the DevKit onboard 3.3 V regulator for the system load.
 
-## Explicitly unresolved — keep as TBD
+## Firmware-to-hardware consistency finding\n\nThe acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md` and `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`.\n\n## Explicitly unresolved — keep as TBD
 
 - Exact ESP32 DevKit V1 board/vendor revision and connector footprint.
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
