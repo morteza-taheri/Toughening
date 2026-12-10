@@ -16,7 +16,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 9. **Power budget:** measure or obtain maximum current for ESP32 Wi-Fi peak, 32 pressure sensors, three mux modules, optocouplers, LEDs and DS18B20 probes. Confirm LM2596 module thermal capacity at 24 V input.
 10. **External 3.3 V injection:** define DevKit 3V3 pin connection and USB programming/service procedure to avoid regulator contention or back-feed.
 11. **Ground topology:** the two LM2596 modules are non-isolated; explicitly join their 0 V references for +5V_MUX, GND_LOGIC and ESP32 operation. Define the intentional single-point GND_SENSOR-to-ESP32 ADC ground bond. Keep PLC_RETURN_0V isolated through PC817; review cable shield/chassis separately.
-12. **6P6C pin numbering:** confirm jack drawing/orientation and harness view; publish pin-1 marking.
+12. **6P6C pin numbering:** the six electrical roles are confirmed: upper pressure, lower pressure, +5V_SENSOR, GND_SENSOR, PLC_STxx_ACTIVE (+24 V when active), and dedicated PLC_RETURN_0V. Confirm the exact jack drawing/orientation, cable-view convention and continuity; publish pin-1 marking before assigning physical contact numbers. Do not join PLC_RETURN_0V to GND_SENSOR or GND_LOGIC.
 13. **Fuse ratings:** choose main and rail fuse ratings from load current, wire gauge, inrush and module limits; do not assign nominal values by guess.
 14. **PCB creepage/clearance:** determine based on actual installation environment, pollution degree, overvoltage category and required isolation rating. PC817 presence alone does not establish a certified isolation barrier.
 
