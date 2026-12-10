@@ -37,7 +37,6 @@ jobs:
         run: mkdir -p output/kicad
 
       - name: Diagnose resistor and optocoupler net connectivity
-        continue-on-error: true
         run: |
           set -o pipefail
           python3 .github/scripts/kicad_netlist_connectivity.py 2>&1 | tee output/kicad/connectivity.txt
