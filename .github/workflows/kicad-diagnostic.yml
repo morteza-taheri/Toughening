@@ -36,12 +36,9 @@ jobs:
               root = text.find(marker)
               if root < 0:
                   return []
-              open_at = text.find("(", root + len(marker))
-              if open_at < 0:
-                  return []
               out, start, depth = [], None, 1
               quoted = escaped = False
-              for i in range(open_at + 1, len(text)):
+              for i in range(root + len(marker), len(text)):
                   ch = text[i]
                   if quoted:
                       if escaped:
