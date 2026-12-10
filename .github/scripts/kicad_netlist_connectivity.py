@@ -33,7 +33,9 @@ def main() -> int:
         pin_to_net: dict[tuple[str, str], str] = {}
         net_nodes: dict[str, set[tuple[str, str]]] = {}
         for net in root.findall(".//nets/net"):
-            name = net.get("name", "")
+            # KiCad prefixes sheet-local net names with "/" in its XML netlist.
+            # Compare the logical label name, independent of sheet scope.
+            name = net.get("name", "").lstrip("/")
             nodes = {
                 (node.get("ref", ""), node.get("pin", ""))
                 for node in net.findall("node")
