@@ -38,7 +38,9 @@ jobs:
 
       - name: Diagnose resistor and optocoupler net connectivity
         continue-on-error: true
-        run: python3 .github/scripts/kicad_netlist_connectivity.py
+        run: |
+          set -o pipefail
+          python3 .github/scripts/kicad_netlist_connectivity.py 2>&1 | tee output/kicad/connectivity.txt
 
       - name: Run schematic ERC
         id: erc
