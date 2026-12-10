@@ -8,7 +8,7 @@ There are 16 stations and two pressure sensors per station, for 32 analog pressu
 
 - Upper nozzle sensors: PRESSURE_UPPER_ST01…PRESSURE_UPPER_ST16 → U_MUX_UPPER channels 0…15.
 - Lower nozzle sensors: PRESSURE_LOWER_ST01…PRESSURE_LOWER_ST16 → U_MUX_LOWER channels 0…15.
-- Each station sensor is powered from +5V_SENSOR and returns to GND_SENSOR.
+- Each station sensor is powered from +5V_SYS and returns to GND_SENSOR.
 - Sensor output nominally spans 0.5–4.5 V for 0–4 bar. Expected operating pressure is approximately 0.7–2 bar; retain the full sensor output range for electrical design and fault analysis.
 
 ## Per-channel connector interface
@@ -16,7 +16,7 @@ There are 16 stations and two pressure sensors per station, for 32 analog pressu
 For each station connector J_STxx:
 - PRESSURE_UPPER_STxx: upper pressure output.
 - PRESSURE_LOWER_STxx: lower pressure output.
-- +5V_SENSOR: supply to both sensors.
+- +5V_SYS: supply to both sensors.
 - GND_SENSOR: sensor return.
 - PLC_STxx_ACTIVE: isolated field-side PLC signal; not an analog signal.
 - PLC_RETURN_0V: dedicated field-side return for the PC817 input loop; never join to GND_SENSOR or GND_LOGIC.
@@ -52,7 +52,7 @@ Do not mix the two approaches or duplicate dividers unintentionally. The selecte
 ## Capture checklist
 
 1. Show 32 separately named pressure nets and the correct upper/lower mux channel mapping.
-2. Show +5V_SENSOR and GND_SENSOR on each station connector.
+2. Show +5V_SYS and GND_SENSOR on each station connector.
 3. Keep PLC_STxx_ACTIVE and PLC_RETURN_0V isolated from analog sensor ground.
 4. Show the two common-output ADC conditioning paths and clearly mark the chosen divider ratio.
 5. Add test points for both conditioned ADC signals and analog reference.
