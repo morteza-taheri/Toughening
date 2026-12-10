@@ -1,0 +1,97 @@
+name: KiCad Parser Isolation
+
+on:
+  push:
+    branches:
+      - hardware/kicad-design
+    paths:
+      - ".github/workflows/kicad-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version
+      - name: Isolate schematic sections
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          source = Path("hardware/kicad/Toughening-Hardware.kicad_sch").read_text()
+          forms = []
+          start = None
+          depth = 0
+          quoted = False
+          escaped = False
+          for i, ch in enumerate(source):
+              if quoted:
+                  if escaped:
+                      escaped = False
+                  elif ch == "\\\\":
+                      escaped = True
+                  elif ch == '"':
+                      quoted = False
+                  continue
+              if ch == '"':
+                  quoted = True
+              elif ch == '(':
+                  if depth == 0:
+                      start = i
+                  depth += 1
+              elif ch == ')':
+                  depth -= 1
+                  if depth == 0:
+                      forms.append(source[start:i + 1])
+          if depth or quoted:
+              raise SystemExit("Tokenizer found an unbalanced source file")
+
+          def tag(form):
+              return form[1:].lstrip().split(None, 1)[0].split(")", 1)[0]
+
+          by_tag = {}
+          for form in forms[1:]:
+              by_tag.setdefault(tag(form), []).append(form)
+
+          required = ["version", "generator", "uuid", "paper", "title_block"]
+          base = [forms[0]] + [by_tag[t][0] for t in required if t in by_tag]
+          lib = by_tag.get("lib_symbols", ["(lib_symbols)"])[0]
+          tail = by_tag.get("sheet_instances", ['(sheet_instances (path "/" (page "1")))'])[0]
+          embedded = by_tag.get("embedded_fonts", ["(embedded_fonts no)"])[0]
+
+          stages = [
+              ("00_base_and_library", []),
+              ("01_graphics_and_wires", ["text", "wire"]),
+              ("02_global_labels", ["global_label"]),
+              ("03_symbol_instances", ["symbol"]),
+          ]
+          accumulated = []
+          for name, tags in stages:
+              for t in tags:
+                  accumulated.extend(by_tag.get(t, []))
+              candidate = "\\n".join(base + [lib] + accumulated + [tail, embedded]) + "\\n"
+              path = Path(f"/tmp/{name}.kicad_sch")
+              path.write_text(candidate)
+              result = subprocess.run(
+                  ["kicad-cli", "sch", "erc", "-o", f"/tmp/{name}.rpt", str(path)],
+                  text=True, capture_output=True
+              )
+              print(f"\\n=== {name}: exit={result.returncode} ===")
+              print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
+              if result.returncode == 0:
+                  print("PARSER/ ERC COMMAND ACCEPTED THIS STAGE")
+              else:
+                  print("FIRST FAILING STAGE")
+                  break
+          PY
