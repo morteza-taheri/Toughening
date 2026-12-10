@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCHEMATIC = Path("hardware/kicad/Toughening-Hardware.kicad_sch")
-CHANNELS = (("R1", "U3"), ("R3", "U4"), ("R5", "U5"), ("R7", "U6"))
+CHANNELS = (("R1", "U3", "ESP32_GPIO16", "CH0"), ("R3", "U4", "ESP32_GPIO17", "CH1"), ("R5", "U5", "ESP32_GPIO18", "CH2"), ("R7", "U6", "ESP32_GPIO19", "CH3"))
 
 
 def main() -> int:
@@ -43,24 +43,32 @@ def main() -> int:
                 pin_to_net[node] = name
 
         failures: list[str] = []
-        for resistor, opto in CHANNELS:
+        for resistor, opto, gpio_net, channel in CHANNELS:
             top_net = pin_to_net.get((resistor, "1"))
-            bottom_net = pin_to_net.get((resistor, "2"))
+            led_net = pin_to_net.get((resistor, "2"))
             opto_anode_net = pin_to_net.get((opto, "1"))
+            opto_cathode_net = pin_to_net.get((opto, "2"))
+            expected_led_net = f"OPTO_LED_{channel}"
             print(
-                f"{resistor}: pin1={top_net or 'UNCONNECTED'}; "
-                f"pin2={bottom_net or 'UNCONNECTED'}; "
-                f"{opto}.1={opto_anode_net or 'UNCONNECTED'}"
+                f"{channel}: {resistor}.1={top_net or 'UNCONNECTED'}; "
+                f"{resistor}.2={led_net or 'UNCONNECTED'}; "
+                f"{opto}.1={opto_anode_net or 'UNCONNECTED'}; "
+                f"{opto}.2={opto_cathode_net or 'UNCONNECTED'}"
             )
             if top_net != "+3V3_LOGIC":
                 failures.append(
                     f"{resistor}.1 expected +3V3_LOGIC, got {top_net or 'UNCONNECTED'}"
                 )
-            if not bottom_net or bottom_net != opto_anode_net:
+            if led_net != expected_led_net or opto_anode_net != expected_led_net:
                 failures.append(
-                    f"{resistor}.2 must share a net with {opto}.1 "
-                    f"(got {bottom_net or 'UNCONNECTED'} vs "
-                    f"{opto_anode_net or 'UNCONNECTED'})"
+                    f"{channel} LED path expected {expected_led_net} on "
+                    f"{resistor}.2 and {opto}.1, got "
+                    f"{led_net or 'UNCONNECTED'} and {opto_anode_net or 'UNCONNECTED'}"
+                )
+            if opto_cathode_net != gpio_net:
+                failures.append(
+                    f"{opto}.2 expected {gpio_net}, got "
+                    f"{opto_cathode_net or 'UNCONNECTED'}"
                 )
 
         if failures:
