@@ -1,13 +1,13 @@
 # Open Engineering Items and Verification Plan
 
-Status: open until evidenced by schematic review, calculations, or bench measurements. The KiCad power/address sheet is present at `hardware/kicad/Toughening-Hardware.kicad_sch`; it is a component-level draft and has not passed KiCad ERC.
+Status: open until evidenced by schematic review, calculations, or bench measurements. The inherited `hardware/kicad/Toughening-Hardware.kicad_sch` is a legacy component-level draft, not the rebuilt hierarchical design. The rebuild branch currently contains capture specifications only; no new schematic page has yet been validated by KiCad ERC. The historical CI findings below refer to the legacy draft and must not be interpreted as results for the rebuild.
 
 **Latest CI verification (KiCad 9.0.8):** the schematic now parses and exports successfully to a one-page A3 portrait PDF. The latest ERC run reports 4 errors (`wire_dangling` on the four repeated resistor-to-opto paths) and 8 warnings (4 unconnected resistor-stub endpoints and 4 currently unmatched global GPIO labels). Custom symbol-library and footprint-library lookup warnings were removed by adding the project-local `Toughening.kicad_sym` library/table and installing `kicad-footprints` in CI. The remaining electrical connectivity findings are release blockers; do not treat parser/PDF success as ERC approval.
 
 ## A. Resolve before schematic freeze
 1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
 2. **MUX supply:** use +5 V as the design target for all three mux modules, after verifying module VCC range and actual board connections.
-3. **Address interface:** implement the four PC817 channels as emitter followers: collector to +5V_MUX, emitter to MUX S0–S3, 10 kΩ emitter pull-downs to GND_LOGIC, and active-low PC817 LEDs driven from +3V3_LOGIC through 300 Ω series resistors into ESP32 GPIOs. Verify PC817 SMD pin numbering.
+3. **Address interface:** implement the four PC817 channels as emitter followers: collector to +5V_SYS, emitter to MUX S0–S3, 10 kΩ emitter pull-downs to GND_LOGIC, and active-low PC817 LEDs driven from +3V3_LOGIC through 300 Ω series resistors into ESP32 GPIOs. Verify PC817 SMD pin numbering.
 4. **Address HIGH-level acceptance:** measure at least 3.5 V at every mux address pin with the optocoupler on, using the lowest expected 3.3 V rail and all four address patterns. PC817 CTR is not a guaranteed emitter-follower output specification. If the threshold is not met with margin, revise the stage before connecting the MUX.
 5. **Firmware polarity:** retain TM_MUX_OPTO_INVERTED=true only with the specified active-low LED wiring. Verify channel 0–15 is selected correctly in a logic-analyzer/bench test.
 6. **Pressure divider:** select fixed precision resistor values and tolerances; measure actual ratio. Do not use the two 10 kΩ trimmers as the production divider without a compelling test requirement.
@@ -23,7 +23,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 ## B. Verify against firmware
 Current KiCad power/address sheet uses these corresponding nets:
 - J1 pin 1: +24V_IN; J1 pin 2: GND_LOGIC;
-- U1 LM2596 module: +24V_TO_BUCK_5V input, +5V_SENSOR_MUX output, GND_LOGIC return;
+- U1 LM2596 module: +24V_TO_BUCK_5V input, +5V_SYS output, GND_LOGIC return;
 - U2 LM2596 module: +24V_TO_BUCK_3V3 input, +3V3_LOGIC output, GND_LOGIC return;
 - four PC817C channels: ESP32_GPIO16..19, +3V3_LOGIC LED supply, +5V_SENSOR_MUX collector supply, MUX_S0..S3 emitters and 10 kΩ pull-downs to GND_LOGIC.
 
