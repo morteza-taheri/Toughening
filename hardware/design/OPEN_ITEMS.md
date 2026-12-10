@@ -38,6 +38,14 @@ Current firmware file firmware/src/sensor_acquisition.h proposes:
 
 The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is conventional open-collector: PC817 collector to MUX-S channel, emitter to GND_LOGIC, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output and GPIO27 configured as INPUT. Active PLC pulls the selected channel LOW, matching firmware's active-LOW station-active interpretation. No firmware polarity change is required.
 
+## E. Architecture consistency findings from firmware review
+
+1. The acquisition code selects one station address and reads two analog mux outputs (GPIO34/GPIO35) plus a third shared station-status mux output (GPIO27). Therefore the physical architecture requires **three 16-channel mux devices/modules**: upper pressure, lower pressure, and station-active status. The phrase “two 16-channel muxes” applies only to pressure measurement; it must not be interpreted as the total mux count.
+2. The analog muxes are targeted at +5V_MUX, while the ESP32 ADC pins must remain within their safe input range. The exact divider topology and ratio are not yet established. Do not copy the firmware's nominal 5.0/3.3 reconstruction constant into the schematic as proof of a valid divider. Select the ratio from worst-case sensor output, 5V rail tolerance, resistor tolerance, mux transients and ESP32 ADC limits; then make firmware scaling/calibration match the measured divider.
+3. The current firmware reconstructs voltage using a fixed 5.0/3.3 multiplier. That is only correct for a divider whose ratio is exactly 3.3/5.0; any practical safety margin changes the ratio and must be reflected in firmware/calibration. Track this as a hardware/software interface item.
+4. TM_MUX_SETTLE_US=500 and four ADC samples are firmware assumptions, not validated settling guarantees. Bench-test the actual mux, divider, source impedance, ADC attenuation and channel-to-channel step response. Increase acquisition settling/discard the first conversion if measurements require it.
+5. GPIO27 is a digital status input despite its legacy ADC suffix in the variable name. Rename the constant to TM_STATION_STATUS_GPIO in a coordinated firmware change before release to avoid confusing analog and digital wiring.
+
 ## C. Bench validation sequence (before machine installation)
 1. Power the board from a current-limited bench supply; verify no short and correct polarity.
 2. Test each LM2596 module independently without ESP32 attached; adjust and measure output, ripple, startup and thermal rise.
