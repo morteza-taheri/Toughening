@@ -1,6 +1,8 @@
 # Open Engineering Items and Verification Plan
 
-Status: open until evidenced by schematic review, calculations, or bench measurements. The initial KiCad power/address sheet is present at `hardware/kicad/Toughening-Hardware.kicad_sch`; it is a component-level draft and has not passed KiCad ERC.
+Status: open until evidenced by schematic review, calculations, or bench measurements. The KiCad power/address sheet is present at `hardware/kicad/Toughening-Hardware.kicad_sch`; it is a component-level draft and has not passed KiCad ERC.
+
+**Latest CI verification (KiCad 9.0.8):** the schematic now parses and exports successfully to a one-page A3 portrait PDF. The latest ERC run reports 4 errors (`wire_dangling` on the four repeated resistor-to-opto paths) and 8 warnings (4 unconnected resistor-stub endpoints and 4 currently unmatched global GPIO labels). Custom symbol-library and footprint-library lookup warnings were removed by adding the project-local `Toughening.kicad_sym` library/table and installing `kicad-footprints` in CI. The remaining electrical connectivity findings are release blockers; do not treat parser/PDF success as ERC approval.
 
 ## A. Resolve before schematic freeze
 1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
