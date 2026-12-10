@@ -8,6 +8,7 @@ on:
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
+      - ".github/scripts/kicad_netlist_connectivity.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
