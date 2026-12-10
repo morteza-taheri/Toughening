@@ -9,11 +9,11 @@ This document is the controlled baseline for replacing the fragile single-sheet 
 The rebuilt root schematic will contain these child sheets:
 
 1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, a shared +5 V system rail and external +3.3 V rail, explicit logic/sensor return strategy. Capture details: `hardware/design/POWER_SHEET_SPEC.md`.
-2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping.
+2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping. Capture details: `hardware/design/ESP32_SHEET_SPEC.md`.
 3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, divider and clamp per channel, mux inputs, ADC outputs.
 5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27.
-6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface.
+6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface. Capture details: `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 7. `CONNECTORS` — motherboard 6P6C station connectors and field/power/service interfaces.
 
 ## Frozen design facts
@@ -29,7 +29,13 @@ The rebuilt root schematic will contain these child sheets:
 - LM2596 modules are non-isolated. Their 0 V references share the logic reference. `+5V_SYS` is the common 5 V rail for both pressure sensors and all three mux modules unless a later load/noise study justifies separation. `GND_SENSOR` bonds to `GND_LOGIC` at one explicit ADC-reference point. `PLC_RETURN_0V` must not be bonded to either.
 - External 3.3 V regulator is required; do not depend on the DevKit onboard 3.3 V regulator for the system load.
 
-## Firmware-to-hardware consistency finding\n\nThe acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md` and `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`.\n\n## Explicitly unresolved — keep as TBD
+## Firmware-to-hardware consistency finding
+
+The acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md`, `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`, and `hardware/design/ESP32_SHEET_SPEC.md`.
+
+The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire bus and upper/lower identity must be commissioned using the actual probes; see `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
+
+## Explicitly unresolved — keep as TBD
 
 - Exact ESP32 DevKit V1 board/vendor revision and connector footprint.
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
