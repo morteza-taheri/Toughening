@@ -77,14 +77,22 @@ jobs:
           tail = by_tag["sheet_instances"][0]
           embedded = by_tag.get("embedded_fonts", ["(embedded_fonts no)"])[0]
 
-          candidates = []
-          candidates.append(("00_header_empty_library", header, []))
-          for index, symbol in enumerate(lib_children, 1):
-              candidates.append((f"lib_symbol_{index}_{tag(symbol)}", header, lib_children[:index]))
+          minimal = """(kicad_sch
+          (version 20250114)
+          (generator "eeschema")
+          (uuid "11111111-1111-4111-8111-111111111111")
+          (paper "A4")
+          (lib_symbols)
+          (sheet_instances (path "/" (page "1")))
+          )"""
+          tests = [("00_minimal_canonical", minimal)]
+          for field in required:
+              partial = [by_tag[t][0] for t in required[:required.index(field) + 1]]
+              tests.append((f"header_through_{field}", "(kicad_sch\\n" + "\\n".join(partial + ["(lib_symbols)", tail]) + "\\n)"))
+          tests.append(("actual_header_without_embedded", "(kicad_sch\\n" + "\\n".join(header + ["(lib_symbols)", tail]) + "\\n)"))
+          tests.append(("actual_header_with_embedded", "(kicad_sch\\n" + "\\n".join(header + ["(lib_symbols)", tail, embedded]) + "\\n)"))
 
-          for name, head, symbols in candidates:
-              lib = "(lib_symbols\\n" + "\\n".join(symbols) + "\\n)"
-              candidate = "(kicad_sch\\n" + "\\n".join(head + [lib, tail, embedded]) + "\\n)"
+          for name, candidate in tests:
               path = Path(f"/tmp/{name}.kicad_sch")
               path.write_text(candidate)
               result = subprocess.run(
@@ -94,29 +102,7 @@ jobs:
               print(f"\\n=== {name}: exit={result.returncode} ===")
               print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
               if result.returncode != 0:
-                  print("FIRST FAILING LIBRARY STAGE")
+                  print("FIRST FAILING HEADER STAGE")
+                  print(candidate)
                   break
-          else:
-              print("\\nAll library definitions accepted. Testing remaining schematic sections...")
-              accumulated = []
-              for name, tags in [
-                  ("graphics_and_wires", ["text", "wire"]),
-                  ("global_labels", ["global_label"]),
-                  ("symbol_instances", ["symbol"]),
-              ]:
-                  for t in tags:
-                      accumulated.extend(by_tag.get(t, []))
-                  lib = "(lib_symbols\\n" + "\\n".join(lib_children) + "\\n)"
-                  candidate = "(kicad_sch\\n" + "\\n".join(head + [lib] + accumulated + [tail, embedded]) + "\\n)"
-                  path = Path(f"/tmp/{name}.kicad_sch")
-                  path.write_text(candidate)
-                  result = subprocess.run(
-                      ["kicad-cli", "sch", "erc", "-o", f"/tmp/{name}.rpt", str(path)],
-                      text=True, capture_output=True
-                  )
-                  print(f"\\n=== {name}: exit={result.returncode} ===")
-                  print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
-                  if result.returncode != 0:
-                      print("FIRST FAILING SCHEMATIC SECTION")
-                      break
           PY
