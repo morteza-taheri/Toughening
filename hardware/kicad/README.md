@@ -5,7 +5,8 @@ This directory contains the native KiCad project workspace for the Toughening co
 ## Project files
 
 - `Toughening-Hardware.kicad_pro` — initial KiCad project settings.
-- `Toughening-Hardware.kicad_sch` — editable A2 component-level draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels.
+- `Toughening-Hardware.kicad_sch` — editable A3 portrait component-level draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels.
+- `Toughening.kicad_sym` and `sym-lib-table` — reusable project-local custom symbol library and its registration.
 
 ## Current schematic coverage
 
@@ -29,7 +30,7 @@ This is a component-level draft, not a fully reviewed electrical release:
 - Confirm 24 V input polarity, fuse ratings, LM2596 input/output current, thermal rise, ripple and decoupling.
 - The native PLC_INPUTS KiCad sheet is still pending capture. Its frozen electrical capture specification is documented in `../design/PLC_INPUTS_SHEET_SPEC.md`: 16 × 4.7 kΩ 1206 (≥0.25 W) series resistors, 16 red 0805 indicators, 16 PC817C channels, and one external 4.7 kΩ 0805 pull-up on SIG-S / GPIO27. Their confirmed topology is PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, pin 2 → PLC 0 V; output pin 4 (collector) → MUX-S channel, pin 3 (emitter) → GND_LOGIC. GPIO27 uses one external 4.7 kΩ 0805 pull-up to +3V3_LOGIC at the MUX-S common output; configure GPIO27 as INPUT. No per-channel pull-down is used. Active PLC pulls the selected signal LOW, matching firmware's active-LOW station interpretation. The 16 tested 4.7 kΩ PLC series resistors retain their value but use 1206 packages rated at least 0.25 W; verify the exact part's working-voltage rating and derating.
 
-KiCad CLI/GUI ERC and visual review have not yet been run in the current authoring environment. The schematic must be opened in the target KiCad version, checked for parse errors, and reviewed with ERC before adding PCB footprints or routing. Do not generate production Gerbers from this draft.
+KiCad 9.0.8 CLI parsing and PDF export have now been exercised in GitHub Actions. The complete schematic loads and exports to a one-page A3 portrait PDF. The current ERC snapshot is **4 errors and 8 warnings**: four `wire_dangling` errors on the repeated resistor-to-opto paths, four `unconnected_wire_endpoint` warnings on the resistor stubs, and four `global_label_dangling` warnings because the GPIO labels are not yet paired on other sheets. The custom symbol library is registered locally and CI installs the KiCad footprint library package. The remaining wire/pin connectivity must be corrected and verified in KiCad before this sheet is considered electrically valid. Do not generate production Gerbers from this draft.
 
 ## Next sheets
 
