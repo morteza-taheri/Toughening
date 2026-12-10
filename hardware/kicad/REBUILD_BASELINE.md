@@ -11,7 +11,7 @@ The rebuilt root schematic will contain these child sheets:
 1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, a shared +5 V system rail and external +3.3 V rail, explicit logic/sensor return strategy. Capture details: `hardware/design/POWER_SHEET_SPEC.md`.
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping. Capture details: `hardware/design/ESP32_SHEET_SPEC.md`.
 3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
-4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, divider and clamp per channel, mux inputs, ADC outputs.
+4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, two pressure MUX banks, ADC outputs and the selected conditioning/protection topology (still TBD; common-output versus per-channel networks must be decided by calculation and bench evidence).
 5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27.
 6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface. Capture details: `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 7. `CONNECTORS` — motherboard 6P6C station connectors and field/power/service interfaces.
