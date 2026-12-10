@@ -88,7 +88,7 @@ Each PLC output drives one PC817 LED through its allocated 4.7 kΩ input resisto
 
 The exact indicator LED and resistor connection should reproduce the previously tested field circuit. Confirm the resistor package power rating and actual voltage across it from the tested configuration before releasing the schematic. Do not assume the 4.7 kΩ 0805 rating without checking its manufacturer specification.
 
-The selected MUX-S common output must have a safe logic reference to the ESP32 3.3 V domain; do not pull SIG-S up to 5 V. Confirm the status-channel truth table and input leakage in the schematic/bench test.
+The selected MUX-S common output is pulled up only to +3V3_LOGIC (the current firmware enables the ESP32 GPIO27 internal pull-up). Each PC817 status phototransistor is wired open-collector on its selected channel: collector to that MUX-S channel input, emitter to the isolated-side logic ground reference. When a station is active, the PC817 conducts and the selected SIG-S node is LOW; when inactive, the transistor is open and the common-output pull-up makes SIG-S HIGH. Because the 16:1 mux connects only the selected channel to SIG-S, a single pull-up at the common output is sufficient in principle; confirm leakage and settling on the actual module. Never pull SIG-S up to 5 V.
 
 ## Power and grounding domains
 
