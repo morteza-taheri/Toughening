@@ -232,27 +232,17 @@
 (junction (at 83.82 223.52) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000967"))
 (junction (at 83.82 259.08) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000968"))
 (junction (at 83.82 295.91) (diameter 0) (color 0 0 0 0) (uuid "d10c0000-0000-4000-8000-000000000969"))
+
+(wire (pts (xy 76.20 191.77) (xy 83.82 191.77)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000982"))
+(wire (pts (xy 83.82 191.77) (xy 83.82 187.96)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000983"))
+(wire (pts (xy 83.82 187.96) (xy 104.14 187.96)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000984"))
+(wire (pts (xy 76.20 227.33) (xy 83.82 227.33)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000985"))
+(wire (pts (xy 83.82 227.33) (xy 83.82 223.52)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000986"))
+(wire (pts (xy 83.82 223.52) (xy 104.14 223.52)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000987"))
+(wire (pts (xy 76.20 262.89) (xy 83.82 262.89)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000988"))
+(wire (pts (xy 83.82 262.89) (xy 83.82 259.08)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000989"))
+(wire (pts (xy 83.82 259.08) (xy 104.14 259.08)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000990"))
+(wire (pts (xy 76.20 299.72) (xy 83.82 299.72)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000991"))
+(wire (pts (xy 83.82 299.72) (xy 83.82 295.91)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000992"))
+(wire (pts (xy 83.82 295.91) (xy 104.14 295.91)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000993"))
 (embedded_fonts no))
-(global_label "+3V3_LOGIC" (shape input) (at 76.20 184.15 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000970") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 184.15 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A0" (shape input) (at 76.20 191.77 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000971") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 191.77 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A0" (shape input) (at 104.14 187.96 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000972") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 104.14 187.96 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "+3V3_LOGIC" (shape input) (at 76.20 219.71 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000973") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 219.71 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A1" (shape input) (at 76.20 227.33 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000974") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 227.33 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A1" (shape input) (at 104.14 223.52 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000975") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 104.14 223.52 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "+3V3_LOGIC" (shape input) (at 76.20 255.27 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000976") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 255.27 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A2" (shape input) (at 76.20 262.89 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000977") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 262.89 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A2" (shape input) (at 104.14 259.08 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000978") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 104.14 259.08 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "+3V3_LOGIC" (shape input) (at 76.20 292.10 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000979") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 292.10 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A3" (shape input) (at 76.20 299.72 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000980") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 76.20 299.72 0) (effects (font (size 1.27 1.27)) hide)))
-
-(global_label "MUX_LED_A3" (shape input) (at 104.14 295.91 0) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000981") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 104.14 295.91 0) (effects (font (size 1.27 1.27)) hide)))
