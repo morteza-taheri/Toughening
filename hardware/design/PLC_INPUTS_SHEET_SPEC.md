@@ -43,7 +43,22 @@ SIG-S ---> R_PULL_STATUS 4.7 kΩ 0805 ---> +3V3_LOGIC
 - Inactive PLC output turns the PC817 off and the common-node pull-up makes SIG-S HIGH.
 - Firmware interpretation remains `LOW = station active`.
 
-## Station connector interface (six active contacts)\n\nEach station connector carries the following electrical roles. Physical contact numbers are intentionally not assigned until the exact 6P6C jack drawing, viewing direction, and harness continuity are verified.\n\n| Contact role | Net | Description |\n|---|---|---|\n| Upper pressure | `PRESSURE_UPPER_STxx` | Analog output from upper nozzle pressure sensor |\n| Lower pressure | `PRESSURE_LOWER_STxx` | Analog output from lower nozzle pressure sensor |\n| Sensor supply | `+5V_SENSOR` | 5 V sensor supply |\n| Sensor return | `GND_SENSOR` | Pressure sensor 0 V return |\n| PLC active | `PLC_STxx_ACTIVE` | PLC switched +24 V signal, active when high |\n| PLC return | `PLC_RETURN_0V` | Dedicated field-side return for PC817 input LED circuit |\n\n`PLC_RETURN_0V` must remain separate from `GND_SENSOR` and `GND_LOGIC` through the connector and motherboard. It connects only to PC817 pin 2 on the isolated field side. Do not add a connector bridge or net tie.\n\n## Net naming
+## Station connector interface (six active contacts)
+
+Each station connector carries the following electrical roles. Physical contact numbers are intentionally not assigned until the exact 6P6C jack drawing, viewing direction, and harness continuity are verified.
+
+| Contact role | Net | Description |
+|---|---|---|
+| Upper pressure | `PRESSURE_UPPER_STxx` | Analog output from upper nozzle pressure sensor |
+| Lower pressure | `PRESSURE_LOWER_STxx` | Analog output from lower nozzle pressure sensor |
+| Sensor supply | `+5V_SYS` | 5 V sensor supply |
+| Sensor return | `GND_SENSOR` | Pressure sensor 0 V return |
+| PLC active | `PLC_STxx_ACTIVE` | PLC switched +24 V signal, active when high |
+| PLC return | `PLC_RETURN_0V` | Dedicated field-side return for PC817 input LED circuit |
+
+`PLC_RETURN_0V` must remain separate from `GND_SENSOR` and `GND_LOGIC` through the connector and motherboard. It connects only to PC817 pin 2 on the isolated field side. Do not add a connector bridge or net tie.
+
+## Net naming
 
 | Signal | Meaning |
 |---|---|
