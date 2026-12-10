@@ -19,7 +19,7 @@ The rebuilt root schematic will contain these child sheets:
 ## Frozen design facts
 
 - 16 stations; each station has upper and lower pressure channels (32 total).
-- Station harness has five used conductors: upper pressure analog, lower pressure analog, +5 V sensor supply, 0 V common, and PLC station-active input. The physical connector is a 6-position socket; unused position remains explicitly reserved until pinout/orientation is confirmed.
+- Station harness uses all six contacts of the 6-position socket: (1) upper pressure analog, (2) lower pressure analog, (3) +5 V sensor supply, (4) sensor 0 V / GND_SENSOR, (5) PLC station-active +24 V input, and (6) dedicated PLC_RETURN_0V. The sixth conductor is the isolated PLC return; it is not an unused/reserved contact.
 - Pressure sensor: 5 V supply, nominal 0.5–4.5 V output for 0–4 bar. The ESP32 ADC must never be exposed to 5 V; divider/clamp implementation and tolerances remain an engineering calculation/review item.
 - Two shared DS18B20 temperature sensors, upper and lower.
 - ESP32 DevKit V1 30-pin; internal ADC inputs GPIO34/GPIO35 receive the two mux outputs. Address GPIOs GPIO16..GPIO19; station status GPIO27; OneWire GPIO25 (verify against the actual DevKit variant before release).
@@ -35,7 +35,7 @@ The rebuilt root schematic will contain these child sheets:
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
 - Pressure divider resistor values/tolerance/power and BAT54S pinout/clamp topology.
 - Sensor analog return bonding point and cable shield/chassis strategy.
-- 6P6C jack pin numbering/orientation and unused sixth position.
+- 6P6C jack pin numbering/orientation and cable-view convention (electrical roles are now confirmed; physical pin numbers still require connector drawing/harness continuity check).
 - Fuse ratings, converter current/thermal margins, transient protection.
 - Exact PC817C SMD package/footprint and isolation/creepage requirements.
 - All connector footprints and mechanical dimensions.
