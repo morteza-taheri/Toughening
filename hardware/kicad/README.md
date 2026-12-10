@@ -5,41 +5,44 @@ This directory contains the native KiCad project workspace for the Toughening co
 ## Project files
 
 - `Toughening-Hardware.kicad_pro` — initial KiCad project settings.
-- `Toughening-Hardware.kicad_sch` — editable A3 functional draft for the power domains and four MUX address optocoupler channels.
+- `Toughening-Hardware.kicad_sch` — editable A2 component-level draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels.
 
-## Schematic status
+## Current schematic coverage
 
-The current sheet is an **editable functional drawing draft**, not yet a pin-level electrical schematic. It records the agreed topology and important acceptance conditions so the design can be reviewed in KiCad without treating unresolved electrical assumptions as released wiring.
+The current sheet now contains editable KiCad symbols and instances for:
+- J1, the two-pin 24 V DC input.
+- F1 main 24 V fuse and F2/F3 branch fuses.
+- U1/U2, represented as four-terminal LM2596 converter modules (not as the LM2596 IC).
+- Four PC817C optocouplers, four 300 ohm LED resistors, and four 10 kohm emitter pull-down resistors.
+- Global net labels for the power rails, ESP32 GPIO16..GPIO19, and MUX S0..S3.
 
-The next pass must replace/expand the functional blocks with actual library symbols, pins, wires, net labels, power symbols and test points. Then run ERC in the target KiCad version and review every warning. In particular:
+The two LM2596 modules are non-isolated. The schematic deliberately labels both module 0 V outputs as GND_LOGIC. PLC_RETURN_0V is not bonded to GND_LOGIC. The pressure-sensor return to ESP32 ADC ground still requires an explicit single-point connection decision in the acquisition sheet.
 
-- Verify the exact LM2596 module terminal order and common-ground arrangement.
-- Verify the PC817C SMD package pin numbering and footprint.
-- Draw each of the four PC817 emitter-follower channels explicitly and preserve the 10 kΩ pull-downs.
-- Keep the >=3.5 V MUX address HIGH-level bench test as a hard acceptance gate; it is not guaranteed by the PC817 CTR specification.
-- Confirm that the +5 V MUX supply reference and GND_LOGIC are intentionally common for the emitter-follower stages.
-- Do not treat the schematic as fabrication-ready or generate production Gerbers from this draft.
+## Important limitations — not released for fabrication
 
-## Planned project structure
+This is a component-level draft, not a fully reviewed electrical release:
+- The LM2596 module terminal order and connector orientation must be checked against the exact physical module.
+- Fuse-holder and PC817 SMD footprints are intentionally blank until the exact supplied part/package is confirmed.
+- PC817C emitter-follower HIGH level is not guaranteed by CTR alone. Every MUX address input must measure at least 3.5 V with the lowest expected 3V3 rail and all address patterns before connecting the CD74HC4067.
+- Confirm the actual PC817 SMD pin numbering and package footprint against the purchased part.
+- Verify LED current through each 300 ohm resistor and ESP32 GPIO sink-current margin.
+- Confirm 24 V input polarity, fuse ratings, LM2596 input/output current, thermal rise, ripple and decoupling.
+- The exact field-side PLC input topology must remain consistent with the previously bench-tested circuit; this sheet does not yet include those 16 inputs.
 
-    hardware/kicad/
-      Toughening-Hardware.kicad_pro
-      Toughening-Hardware.kicad_sch
-      Toughening-Hardware.kicad_pcb
-      sym-lib-table
-      fp-lib-table
-      lib/
-        symbols/
-        footprints/
-      fabrication/
-        gerber/
-        drill/
-        assembly/
+KiCad CLI/GUI ERC and visual review have not yet been run in the current authoring environment. The schematic must be opened in the target KiCad version, checked for parse errors, and reviewed with ERC before adding PCB footprints or routing. Do not generate production Gerbers from this draft.
+
+## Next sheets
+
+1. PLC_INPUTS — 16 isolated station-active inputs and MUX-S common output.
+2. PRESSURE_INPUTS — 32 pressure channels, two CD74HC4067 analog muxes, dividers and BAT54S protection.
+3. TEMPERATURE — two shared DS18B20 sensors.
+4. ESP32_CONNECTORS — DevKit headers, GPIO mapping, programming and test points.
+5. PCB — placement, grounding, isolation/clearance, routing and DRC after schematic freeze.
 
 ## Design conventions
 
-- Use explicit net names: +24V_FIELD, PLC_RETURN_0V, +5V_SENSOR, +5V_MUX, GND_SENSOR, +3V3_LOGIC, GND_LOGIC, MUX_ADDR0..3, PRESSURE_UPPER_ADC, PRESSURE_LOWER_ADC, STATION_STATUS, ONEWIRE_DATA.
+- Use explicit net names: +24V_IN, +24V_PROTECTED, +24V_TO_BUCK_5V, +24V_TO_BUCK_3V3, +5V_SENSOR_MUX, +3V3_LOGIC, GND_LOGIC, GND_SENSOR, PLC_RETURN_0V, MUX_S0..S3, PRESSURE_UPPER_ADC, PRESSURE_LOWER_ADC, STATION_STATUS and ONEWIRE_DATA.
 - Separate sheets by power, pressure acquisition, PLC isolation, temperature, ESP32 and connectors.
 - Include test points and connector pin-1/orientation markings.
 - Run ERC and DRC; document all intentional exclusions.
-- Do not publish Gerbers as production outputs until the release gate in ../design/OPEN_ITEMS.md is satisfied.
+- Do not publish fabrication outputs until the release gate in ../design/OPEN_ITEMS.md is satisfied.
