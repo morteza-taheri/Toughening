@@ -21,7 +21,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="kicad-netlist-") as tmp:
         output = Path(tmp) / "schematic.net"
         command = [
-            "kicad-cli", "sch", "export", "netlist",
+            "kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
             "-o", str(output), str(SCHEMATIC),
         ]
         result = subprocess.run(command, text=True, capture_output=True)
