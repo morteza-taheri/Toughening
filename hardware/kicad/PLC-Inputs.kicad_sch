@@ -248,6 +248,8 @@
 (wire (pts (xy 137.16 227.33) (xy 142.24 227.33)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900013"))
 (wire (pts (xy 36.83 264.16) (xy 31.75 264.16)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900014"))
 (wire (pts (xy 137.16 257.81) (xy 142.24 257.81)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900015"))
+(global_label "+3V3_LOGIC" (shape input) (at 224.79 281.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000328"))
+(global_label "SIG-S" (shape input) (at 224.79 274.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000329"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no)
 )
