@@ -6,18 +6,22 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-NETLIST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/kicad/PLC-Inputs.net")
-root = ET.parse(NETLIST).getroot()
+NETLISTS = [Path(arg) for arg in sys.argv[1:]] or [Path("output/kicad/PLC-Inputs.net"), Path("output/kicad/PLC-Inputs-09-16.net")]
 pin_to_net: dict[tuple[str, str], str] = {}
 net_nodes: dict[str, set[tuple[str, str]]] = {}
-for net in root.findall(".//nets/net"):
-    name = net.get("name", "").lstrip("/")
-    nodes = set()
-    for node in net.findall("node"):
-        key = (node.get("ref", ""), node.get("pin", ""))
-        pin_to_net[key] = name
-        nodes.add(key)
-    net_nodes[name] = nodes
+components: set[str] = set()
+for netlist in NETLISTS:
+    root = ET.parse(netlist).getroot()
+    components.update(item.get("ref", "") for item in root.findall(".//components/comp"))
+    for net in root.findall(".//nets/net"):
+        name = net.get("name", "").lstrip("/")
+        nodes = net_nodes.setdefault(name, set())
+        for node in net.findall("node"):
+            key = (node.get("ref", ""), node.get("pin", ""))
+            if key in pin_to_net and pin_to_net[key] != name:
+                raise SystemExit(f"Conflicting net assignment for {key}: {pin_to_net[key]} vs {name}")
+            pin_to_net[key] = name
+            nodes.add(key)
 
 failures: list[str] = []
 
@@ -63,8 +67,7 @@ for forbidden in ("GND_LOGIC", "GND_SENSOR"):
         failures.append(f"PLC_RETURN_0V is electrically joined to {forbidden}")
 
 # Exactly one shared pull-up component is permitted.
-refs = {item.get("ref") for item in root.findall(".//components/comp")}
-if "R_PULL_STATUS" not in refs:
+if "R_PULL_STATUS" not in components:
     failures.append("R_PULL_STATUS component is missing")
 
 if failures:
