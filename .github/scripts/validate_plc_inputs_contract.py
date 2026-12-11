@@ -40,6 +40,8 @@ for token in ("PRESSURE_UPPER_ST", "PRESSURE_LOWER_ST", "+5V_SYS",
     assert token in connector_spec, f"connector spec missing six-wire role: {token}"
 
 assert "PLC_RETURN_0V" in spec and "GND_LOGIC" in spec
+assert "PLC_ST01_ACTIVE … PLC_ST16_ACTIVE" in spec, "PLC spec must use canonical ACTIVE net names"
+assert "PLC_ST01_OUT" not in spec, "legacy PLC_STxx_OUT naming must not return"
 
 # Ensure the capture schedule covers all 16 unique channel reference/net groups.
 for i in range(1, 17):
