@@ -12,6 +12,7 @@ on:
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_station_channel_map.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
+      - ".github/scripts/validate_plc_inputs_netlist.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
       - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
   pull_request:
@@ -74,6 +75,9 @@ jobs:
             echo "::group::KiCad checks: ${name}"
             kicad-cli sch export netlist --format kicadxml \
               -o "output/kicad/${name}.net" "${schematic}" || failed=1
+            if [[ "${name}" == "PLC-Inputs" ]]; then
+              python3 .github/scripts/validate_plc_inputs_netlist.py "output/kicad/${name}.net" || failed=1
+            fi
             kicad-cli sch erc --severity-all \
               -o "output/kicad/${name}-erc.rpt" "${schematic}" || failed=1
             kicad-cli sch erc --severity-error --exit-code-violations \
