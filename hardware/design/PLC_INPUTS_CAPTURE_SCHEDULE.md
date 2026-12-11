@@ -45,6 +45,18 @@ The field-side return PLC_RETURN_0V is isolated. It must not be connected to GND
 | ST16 | R_ST16 | D_ST16 | U_ST16 | PLC_ST16_ACTIVE | MUX_S_CH16 |
 | Common | R_PULL_STATUS | — | — | +3V3_LOGIC | SIG-S → GPIO27 |
 
+## Conservative PLC input electrical envelope
+
+The following bounds deliberately ignore the forward-voltage drops of both the indicator LED and the PC817 input LED, so they overestimate resistor current and dissipation:
+
+| PLC input | Upper-bound current (V / 4.7 kΩ) | Upper-bound resistor power (V² / 4.7 kΩ) |
+|---:|---:|---:|
+| 24 V | 5.11 mA | 0.123 W |
+| 28 V | 5.96 mA | 0.167 W |
+| 30 V | 6.38 mA | 0.191 W |
+
+At 30 V, the 0.25 W nominal resistor rating has only 0.059 W margin before ambient-temperature derating and PCB thermal effects. Therefore 1206 / 0.25 W is a provisional minimum, not an unconditional approval: select a specific resistor whose rated power at the actual ambient temperature and PCB conditions exceeds the calculated dissipation, and whose continuous working-voltage rating is adequate. Also verify PC817C input current and CTR at the actual worst-case temperature and selected LED forward voltage. Do not increase the PLC voltage limit beyond 30 V without recalculation.
+
 ## KiCad capture checks
 
 1. Every channel must have unique R/D/U references and exactly the nets shown above.
