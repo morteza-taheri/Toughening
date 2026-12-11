@@ -1,6 +1,6 @@
 # PLC input capture implementation — next KiCad page
 
-Status: capture-ready electrical contract; native KiCad symbol placement and ERC remain pending.
+Status: capture-ready electrical contract; reusable native KiCad LED symbol is now available; 16-channel sheet placement and ERC remain pending.
 
 This file turns the frozen PLC input design into a deterministic, reviewable capture schedule. It is deliberately not a substitute for a native schematic or ERC report.
 
@@ -56,6 +56,10 @@ The following bounds deliberately ignore the forward-voltage drops of both the i
 | 30 V | 6.38 mA | 0.191 W |
 
 At 30 V, the 0.25 W nominal resistor rating has only 0.059 W margin before ambient-temperature derating and PCB thermal effects. Therefore 1206 / 0.25 W is a provisional minimum, not an unconditional approval: select a specific resistor whose rated power at the actual ambient temperature and PCB conditions exceeds the calculated dissipation, and whose continuous working-voltage rating is adequate. Also verify PC817C input current and CTR at the actual worst-case temperature and selected LED forward voltage. Do not increase the PLC voltage limit beyond 30 V without recalculation.
+
+## KiCad symbol preparation
+
+The shared symbol library now includes `Toughening:LED_INDICATOR`, with anode pin 1, cathode pin 2, and a provisional 0805 LED footprint. The footprint must be checked against the selected LED manufacturer's package drawing before PCB use. The symbol is a capture aid only; it does not imply that the 16-channel native schematic page has been completed.
 
 ## KiCad capture checks
 
