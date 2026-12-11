@@ -32,18 +32,23 @@ def same(ref_a: str, pin_a: str, ref_b: str, pin_b: str, purpose: str) -> None:
     if not a or a != b:
         failures.append(f"{purpose}: {ref_a}.{pin_a} ({a}) != {ref_b}.{pin_b} ({b})")
 
+def expect_either(ref: str, pins: tuple[str, str], nets: tuple[str, str], purpose: str) -> None:
+    actual = tuple(pin_to_net.get((ref, pin)) for pin in pins)
+    if actual not in (nets, tuple(reversed(nets))):
+        failures.append(f"{purpose}: {ref} pins {pins} expected unordered nets {nets}, got {actual}")
+
 for i in range(1, 17):
     n = f"{i:02d}"
     r, d, u = f"R_ST{n}", f"D_ST{n}", f"U_ST{n}"
-    expect(r, "1", f"PLC_ST{n}_ACTIVE")
-    same(r, "2", d, "1", f"ST{n} resistor-to-LED series node")
-    same(d, "2", u, "1", f"ST{n} LED-to-opto series node")
+    # Resistors are non-polarized; either pin may face the PLC input.
+    led_anode = pin_to_net.get((d, "1"), "")
+    expect_either(r, ("1", "2"), (f"PLC_ST{n}_ACTIVE", led_anode), f"ST{n} resistor-to-LED series path")
+    expect(u, "1", pin_to_net.get((d, "2"), ""))
     expect(u, "2", "PLC_RETURN_0V")
     expect(u, "4", f"MUX_S_CH{n}")
     expect(u, "3", "GND_LOGIC")
 
-expect("R_PULL_STATUS", "1", "+3V3_LOGIC")
-expect("R_PULL_STATUS", "2", "SIG-S")
+expect_either("R_PULL_STATUS", ("1", "2"), ("+3V3_LOGIC", "SIG-S"), "shared status pull-up")
 
 # The field return must contain only the sixteen PC817 input cathodes and no logic/sensor ground.
 return_nodes = net_nodes.get("PLC_RETURN_0V", set())
