@@ -62,7 +62,7 @@ Each station connector carries the following electrical roles. Physical contact 
 
 | Signal | Meaning |
 |---|---|
-| PLC_ST01_OUT … PLC_ST16_OUT | Individual PNP PLC outputs |
+| PLC_ST01_ACTIVE … PLC_ST16_ACTIVE | Individual PNP PLC active outputs (+24 V when active) |
 | PLC_RETURN_0V | Isolated PLC-side common return |
 | +3V3_LOGIC | ESP32 logic supply |
 | GND_LOGIC | PC817 output-side / ESP32 ground |
