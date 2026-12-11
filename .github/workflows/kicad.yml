@@ -78,21 +78,15 @@ jobs:
           for schematic in "${schematics[@]}"; do
             name="$(basename "${schematic}" .kicad_sch)"
             echo "::group::KiCad checks: ${name}"
-            if kicad-cli sch export netlist --format kicadxml \
-              -o "output/kicad/${name}.net" "${schematic}"; then
-            else
-              echo "Netlist export failed for ${schematic}; skipping netlist validation." >&2
+            if ! kicad-cli sch export netlist --format kicadxml -o "output/kicad/${name}.net" "${schematic}"; then
+              echo "Netlist export failed for ${schematic}" >&2
               failed=1
             fi
-            kicad-cli sch erc --severity-all \
-              -o "output/kicad/${name}-erc.rpt" "${schematic}" || failed=1
-            kicad-cli sch erc --severity-error --exit-code-violations \
-              -o "output/kicad/${name}-erc-errors.rpt" "${schematic}" || failed=1
-            kicad-cli sch export pdf \
-              -o "output/kicad/${name}.pdf" "${schematic}" || failed=1
+            kicad-cli sch erc --severity-all -o "output/kicad/${name}-erc.rpt" "${schematic}" || failed=1
+            kicad-cli sch erc --severity-error --exit-code-violations -o "output/kicad/${name}-erc-errors.rpt" "${schematic}" || failed=1
+            kicad-cli sch export pdf -o "output/kicad/${name}.pdf" "${schematic}" || failed=1
             mkdir -p "output/kicad/svg/${name}"
-            kicad-cli sch export svg \
-              -o "output/kicad/svg/${name}/" "${schematic}" || failed=1
+            kicad-cli sch export svg -o "output/kicad/svg/${name}/" "${schematic}" || failed=1
             echo "::endgroup::"
           done
           if [[ -f output/kicad/PLC-Inputs.net && -f output/kicad/PLC-Inputs-09-16.net ]]; then
