@@ -13,12 +13,14 @@ on:
       - ".github/scripts/validate_station_channel_map.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
+      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
   pull_request:
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
+      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
   workflow_dispatch:
 
 permissions:
