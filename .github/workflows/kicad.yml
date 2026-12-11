@@ -1,4 +1,5 @@
 name: KiCad Export & ERC
+# Trigger validation for the corrected PLC local-label syntax.
 
 on:
   push:
