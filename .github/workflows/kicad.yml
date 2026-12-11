@@ -56,47 +56,36 @@ jobs:
           set -o pipefail
           python3 .github/scripts/kicad_netlist_connectivity.py 2>&1 | tee output/kicad/connectivity.txt
 
-      - name: Export schematic netlist for connectivity audit
+      - name: Export netlists, ERC reports, PDF and SVG for every schematic
+        id: schematic_exports
+        shell: bash
         run: |
-          kicad-cli sch export netlist \
-            -o output/kicad/Toughening-Hardware.net \
-            hardware/kicad/Toughening-Hardware.kicad_sch
-
-      - name: Generate complete schematic ERC report
-        id: erc_report
-        run: |
-          # Preserve every ERC finding (errors and warnings) in the artifact.
-          kicad-cli sch erc \
-            --severity-all \
-            -o output/kicad/erc.rpt \
-            hardware/kicad/Toughening-Hardware.kicad_sch
-          cat output/kicad/erc.rpt
-
-      - name: Enforce error-level ERC gate
-        id: erc_gate
-        run: |
-          # Warnings remain visible in erc.rpt; only errors block this draft-stage CI gate.
-          kicad-cli sch erc \
-            --severity-error \
-            --exit-code-violations \
-            -o output/kicad/erc-errors.rpt \
-            hardware/kicad/Toughening-Hardware.kicad_sch
-          cat output/kicad/erc-errors.rpt
-
-      - name: Export schematic PDF
-        if: always() && steps.erc_report.outcome != 'skipped'
-        run: |
-          kicad-cli sch export pdf \
-            -o output/kicad/Toughening-Hardware.pdf \
-            hardware/kicad/Toughening-Hardware.kicad_sch
-
-      - name: Export schematic SVG
-        if: always() && steps.erc_report.outcome != 'skipped'
-        run: |
+          set -uo pipefail
+          shopt -s nullglob
+          schematics=(hardware/kicad/*.kicad_sch)
+          if (( ${#schematics[@]} == 0 )); then
+            echo "No KiCad schematics found" >&2
+            exit 1
+          fi
           mkdir -p output/kicad/svg
-          kicad-cli sch export svg \
-            -o output/kicad/svg/ \
-            hardware/kicad/Toughening-Hardware.kicad_sch
+          failed=0
+          for schematic in "${schematics[@]}"; do
+            name="$(basename "${schematic}" .kicad_sch)"
+            echo "::group::KiCad checks: ${name}"
+            kicad-cli sch export netlist --format kicadxml \
+              -o "output/kicad/${name}.net" "${schematic}" || failed=1
+            kicad-cli sch erc --severity-all \
+              -o "output/kicad/${name}-erc.rpt" "${schematic}" || failed=1
+            kicad-cli sch erc --severity-error --exit-code-violations \
+              -o "output/kicad/${name}-erc-errors.rpt" "${schematic}" || failed=1
+            kicad-cli sch export pdf \
+              -o "output/kicad/${name}.pdf" "${schematic}" || failed=1
+            mkdir -p "output/kicad/svg/${name}"
+            kicad-cli sch export svg \
+              -o "output/kicad/svg/${name}/" "${schematic}" || failed=1
+            echo "::endgroup::"
+          done
+          exit "${failed}"
 
       - name: Upload KiCad reports
         if: always()
