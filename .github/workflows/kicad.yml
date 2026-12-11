@@ -1,5 +1,5 @@
 name: KiCad Export & ERC
-# Trigger validation for the corrected PLC local-label syntax.
+# Trigger validation after synchronizing the embedded resistor symbol and improving PLC sheet readability.
 
 on:
   push:
