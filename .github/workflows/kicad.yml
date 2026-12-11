@@ -109,3 +109,5 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+
+# Re-run ERC after explicit PLC channel wire stubs.
