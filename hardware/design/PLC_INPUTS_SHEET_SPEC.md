@@ -24,7 +24,7 @@ PLC_RETURN_0V
 - The resistor, indicator LED, and PC817 input LED are in series, matching the user's tested arrangement.
 - Keep PLC_RETURN_0V on the isolated field side; do not connect it to GND_LOGIC.
 - R_STxx remains 4.7 kΩ. Only its package changes from 0805 to 1206.
-- Select the exact resistor only after checking continuous power, working-voltage rating, and derating. Estimated dissipation is approximately 0.094 W at a 21 V resistor drop; specify at least 0.25 W nominal rating.
+- Select the exact resistor only after checking continuous power, working-voltage rating, and derating. For a conservative upper-bound check that ignores the LED and optocoupler LED forward-voltage drops, a 4.7 kΩ resistor dissipates approximately 0.123 W at 24 V, 0.167 W at 28 V, and 0.191 W at 30 V. Therefore a 1206 / 0.25 W part is only a provisional minimum, not an automatic approval: verify its actual power derating at the maximum enclosure ambient, working-voltage rating, pulse/surge rating, and temperature rise. Recalculate if PLC voltage can exceed 30 V. The actual LED string will reduce resistor dissipation, but do not use that reduction as the sole design margin.
 
 ### Logic / MUX side
 
