@@ -29,8 +29,8 @@ spec = SPEC.read_text(encoding="utf-8")
 connector_spec = CONNECTORS.read_text(encoding="utf-8")
 
 # Guard the agreed electrical contract against accidental drift.
-for token in ("4.7k", "1206", "PC817", "GPIO27", "SIG-S",
-              "PLC_RETURN_0V", "GND_LOGIC", "active LOW"):
+for token in ("4.7 kΩ", "1206", "PC817", "GPIO27", "SIG-S",
+              "PLC_RETURN_0V", "GND_LOGIC", "LOW = station active"):
     assert token.lower() in spec.lower(), f"PLC input spec missing contract token: {token}"
 
 for token in ("PRESSURE_UPPER_ST", "PRESSURE_LOWER_ST", "+5V_SYS",
