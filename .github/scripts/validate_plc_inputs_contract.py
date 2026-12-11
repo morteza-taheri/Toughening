@@ -49,6 +49,11 @@ for i in range(1, 17):
         assert token in schedule, f"PLC capture schedule missing {token}"
 assert "R_PULL_STATUS" in schedule and "GPIO27" in schedule
 assert "No PCB fabrication release" in schedule
+
+# Guard the conservative 30 V resistor stress calculation against accidental removal.
+for token in ("30 V", "0.191 W", "0.25 W", "working-voltage rating",
+              "ambient-temperature derating", "CTR"):
+    assert token.lower() in schedule.lower(), f"PLC electrical envelope missing {token}"
 assert "PLC_RETURN_0V" in connector_spec and "GND_SENSOR" in connector_spec
 print("PLC input contract OK: 16 isolated active inputs mapped to MUX_S_CH01..16.")
 print("Six-wire harness roles and isolated PLC return are present in design specs.")
