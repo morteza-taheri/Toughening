@@ -11,6 +11,7 @@ from pathlib import Path
 MAP = Path("hardware/design/STATION_CHANNEL_MAP.csv")
 SPEC = Path("hardware/design/PLC_INPUTS_SHEET_SPEC.md")
 CONNECTORS = Path("hardware/design/CONNECTORS_SHEET_SPEC.md")
+SCHEDULE = Path("hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md")
 
 with MAP.open(newline="", encoding="utf-8") as stream:
     rows = list(csv.DictReader(stream))
@@ -27,6 +28,7 @@ for i, row in enumerate(rows, 1):
 
 spec = SPEC.read_text(encoding="utf-8")
 connector_spec = CONNECTORS.read_text(encoding="utf-8")
+schedule = SCHEDULE.read_text(encoding="utf-8")
 
 # Guard the agreed electrical contract against accidental drift.
 for token in ("4.7 kΩ", "1206", "PC817", "GPIO27", "SIG-S",
@@ -38,6 +40,16 @@ for token in ("PRESSURE_UPPER_ST", "PRESSURE_LOWER_ST", "+5V_SYS",
     assert token in connector_spec, f"connector spec missing six-wire role: {token}"
 
 assert "PLC_RETURN_0V" in spec and "GND_LOGIC" in spec
+
+# Ensure the capture schedule covers all 16 unique channel reference/net groups.
+for i in range(1, 17):
+    n = f"{i:02d}"
+    for token in (f"R_ST{n}", f"D_ST{n}", f"U_ST{n}",
+                  f"PLC_ST{n}_ACTIVE", f"MUX_S_CH{n}"):
+        assert token in schedule, f"PLC capture schedule missing {token}"
+assert "R_PULL_STATUS" in schedule and "GPIO27" in schedule
+assert "No PCB fabrication release" in schedule
 assert "PLC_RETURN_0V" in connector_spec and "GND_SENSOR" in connector_spec
 print("PLC input contract OK: 16 isolated active inputs mapped to MUX_S_CH01..16.")
 print("Six-wire harness roles and isolated PLC return are present in design specs.")
+print("PLC capture schedule covers all 16 channel blocks and the common SIG-S pull-up.")
