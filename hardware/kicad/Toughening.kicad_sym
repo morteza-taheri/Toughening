@@ -46,4 +46,15 @@
 (pin input line (at -10.16 2.54 0) (length 2.54) (name "GPIO17" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
 (pin input line (at -10.16 -2.54 0) (length 2.54) (name "GPIO18" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
 (pin input line (at -10.16 -5.08 0) (length 2.54) (name "GPIO19" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))))
+
+(symbol "LED_INDICATOR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes)
+(property "Reference" "D" (id 0) (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+(property "Value" "LED_INDICATOR" (id 1) (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "LED_SMD:LED_0805_2012Metric" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Datasheet" "~" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(symbol "LED_INDICATOR_0_1"
+(rectangle (start -2.54 1.27) (end 2.54 -1.27) (stroke (width 0.254) (type default)) (fill (type none))))
+(symbol "LED_INDICATOR_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
 )
