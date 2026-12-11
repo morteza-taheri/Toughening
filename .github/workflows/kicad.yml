@@ -42,6 +42,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad kicad-footprints
           kicad-cli version
+          # Load the repository's custom symbol library in the headless CI environment.
+          mkdir -p "$HOME/.config/kicad/9.0"
+          sed "s|\${KIPRJMOD}|\${GITHUB_WORKSPACE}/hardware/kicad|g" \
+            hardware/kicad/sym-lib-table > "$HOME/.config/kicad/9.0/sym-lib-table"
 
       - name: Prepare output directory
         run: mkdir -p output/kicad
