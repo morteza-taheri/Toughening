@@ -110,4 +110,4 @@ jobs:
           retention-days: 14
 
 
-# Re-run ERC after explicit PLC channel wire stubs.
+# Re-run ERC after promoting PLC channel interface labels to global labels.
