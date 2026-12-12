@@ -46,6 +46,9 @@ The logical hierarchical schematic is captured and passes root ERC/netlist check
 Do not suppress ERC warnings or infer connector pin numbering as a substitute for real physical verification.
 
 ## Next physical validation documents
+- `hardware/design/POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` — formula-based rail load budget, exact-module qualification, thermal/ripple/USB back-feed tests and fuse-release gates.
+
+
 
 - `hardware/design/PHYSICAL_FOOTPRINT_MEASUREMENT_CHECKLIST.md` — exact dimensions, pin mapping and orientation to capture from the delivered RJ11/RJ45/KF300/ESP32 parts before assigning footprints.
 - `hardware/design/BRINGUP_AND_BENCH_TEST_PLAN.md` — staged power, MUX address, pressure ADC, PLC optocoupler, OneWire and system acceptance tests.
