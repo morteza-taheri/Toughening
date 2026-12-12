@@ -10,7 +10,7 @@ source = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/usr/share/kicad/symb
 target = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("output/kicad/official-symbols/Connector-TestPoint.kicad_sym")
 
 text = source.read_text(encoding="utf-8")
-match = re.search(r'\\(symbol\\s+"TestPoint"(?:\\s|\\()', text)
+match = re.search(r'\(symbol\s+"TestPoint"(?:\s|\()', text)
 if not match:
     raise SystemExit(f"Official TestPoint symbol not found in {source}")
 
@@ -24,7 +24,7 @@ for index in range(start, len(text)):
     if in_string:
         if escaped:
             escaped = False
-        elif char == "\\\\":
+        elif char == "\\":
             escaped = True
         elif char == '"':
             in_string = False
@@ -45,8 +45,8 @@ if end is None:
 symbol = text[start:end]
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(
-    '(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")\\n'
-    + symbol + '\\n)\\n',
+    '(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")\n'
+    + symbol + '\n)\n',
     encoding="utf-8",
 )
 print(f"Extracted official Connector:TestPoint from {source}")
