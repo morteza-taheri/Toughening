@@ -62,7 +62,7 @@ The two reserved input/output channels are not included in the current functiona
 
 - No unlisted component is silently assumed to be in stock.
 - The 16 PLC current-limit resistors remain 4.7 kΩ as already tested; confirm working-voltage limit and power derating for the selected 1206 part. The two 12 kΩ and two 10 kΩ divider resistors are newly listed as a design candidate, not as a frozen or fabrication-approved BOM.
-- The separate 4.7 kΩ 0805 pull-up is one additional component and is not part of the 16-resistor PLC allocation.
+- The two 4.7 kΩ 0805 status pull-ups are separate components and are not part of the 16-resistor PLC allocation.
 - The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
 - R_GND_SENSOR_BOND is the only intended sensor-ground/logic-ground bond. Do not add a second bond and never connect PLC_RETURN_0V to either ground domain.
 - A module's advertised peak current is not the same as guaranteed continuous current on the finished board.
