@@ -14,7 +14,7 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 PR #10 (hardware rebuild) has been merged into `main`. On merge commit `bd7b95bbc1626f48ecdda3507fe1572579fa1a60`, the PC software tests, KiCad export/ERC workflow and ESP32 firmware workflow all completed successfully. The firmware workflow built the production firmware, production SPIFFS image and development firmware and uploaded the production artifact.
 
-The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root instantiates POWER_MUX_ADDRESS (page 4) and both PLC pages (ST01–ST08 page 2; ST09–ST16 page 3). The POWER_MUX_ADDRESS page is a re-parented copy of the legacy power/address schematic; the legacy file itself remains unchanged. The new root, POWER_MUX_ADDRESS, MUX and PLC child sheets have passed KiCad CLI export/ERC with no severity-Error exit. This does not establish warning-free ERC or electrical correctness. The three MUX banks are captured with shared address lines and the station 01–16 channel map; ESP32, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS remain to be captured. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
+The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root instantiates POWER_MUX_ADDRESS (page 4) and both PLC pages (ST01–ST08 page 2; ST09–ST16 page 3). The POWER_MUX_ADDRESS page is a re-parented copy of the legacy power/address schematic; the legacy file itself remains unchanged. The new root, POWER_MUX_ADDRESS, MUX and PLC child sheets have passed KiCad CLI export/ERC with no severity-Error exit. This does not establish warning-free ERC or electrical correctness. The three MUX banks are captured with shared address lines and the station 01–16 channel map; PRESSURE_INPUTS is now captured with two candidate 12k/10k dividers; ESP32, TEMPERATURE and CONNECTORS remain to be captured. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
 
 ## Connector architecture — selected, physical mapping pending
 
@@ -33,7 +33,7 @@ The new project is a partial hierarchical schematic, not a complete design. Func
 - POWER — 24 V input, protection/fusing, two non-isolated converter modules, rails, explicit ground-reference bond and test points.
 - ESP32 — controller, programming/USB interface, GPIO mapping and test points.
 - MUX — three 16:1 devices, address interface, enable handling and decoupling.
-- PRESSURE_INPUTS — 32 sensor channels, two ADC conditioning paths and protection.
+- PRESSURE_INPUTS — the two 12k/10k ADC divider paths are now captured. The 32 sensor nets feed the MUX bank; protection, optional filtering and physical test pads remain open.
 - PLC_INPUTS_A / PLC_INPUTS_B — already integrated as child sheets; validate the root export and cross-sheet connectivity.
 - TEMPERATURE — two shared DS18B20 probes and OneWire bus.
 - CONNECTORS — all 20 RJ11 jacks, two RJ45 ports and KF300 return terminal(s), after physical pinout verification.
