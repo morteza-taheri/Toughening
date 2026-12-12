@@ -44,7 +44,7 @@ The new design is currently captured as engineering specifications, not as valid
 - `TEMPERATURE_SHEET_SPEC.md`
 - `CONNECTORS_SHEET_SPEC.md`
 
-No new hierarchical root or child sheet has yet passed KiCad CLI parse/ERC on this branch. The legacy ERC snapshot above is historical only. The old connectivity checker and workflow are not yet approved for the new architecture; do not add this branch to CI path filters until the checker is rewritten for the three-MUX, six-wire-per-station design.
+No new hierarchical root or child sheet has yet passed KiCad CLI parse/ERC on this branch. The legacy ERC snapshot above is historical only. The old connectivity checker and workflow are not yet approved for the new architecture; do not add this branch to CI path filters until the checker is rewritten for the three-MUX, separate 6P4C pressure and RJ45/KF300 PLC interfaces.
 
 ## Next sheets
 
