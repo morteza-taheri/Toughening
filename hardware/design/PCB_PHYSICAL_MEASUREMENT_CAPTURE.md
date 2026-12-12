@@ -1,4 +1,4 @@
-# PCB Physical Measurement Capture — Remaining 33 Holds
+# PCB Physical Measurement Capture — Remaining Physical Holds
 
 Date: 2026-12-12  
 Purpose: close the remaining physical-footprint blockers so the provisional placement can become a complete PCB. Measurements must be tied to the exact purchased part, not a visually similar connector/module.
@@ -11,19 +11,27 @@ Purpose: close the remaining physical-footprint blockers so the provisional plac
 - Record the manufacturer and full MPN from the package or PCB silkscreen. If no MPN exists, record the seller item code and mark the identity as generic/unverified.
 - Measure hole centres from one fixed datum; do not measure centre-to-centre by eye from perspective photographs.
 
-## A. RJ11 6P4C right-angle PCB jacks — 20 positions
+## A. RJ11 right-angle PCB jacks — 20 positions
 
 Applies to ST01–ST16, TEMP_UPPER/LOWER and I2C_A/B if the same physical jack is used.
 
-- Body width, depth and height.
-- Confirm the 6-position / 4-populated-contact arrangement and count every actual PCB solder tail, including any separate mechanical locating pins.
+**New seller evidence supplied by the user:** ECA product 2171013037, “سوکت تلفن رایت مادگی 4P4C”, page:
+https://eshop.eca.ir/کانکتور-فیش-شبکه-و-تلفن/22501-سوکت-تلفن-رایت-مادگی-4p4c.html
+
+- ECA states overall connector dimensions: **14.5 × 13 × 16.5 mm**.
+- This is explicitly a **4P4C** connector, not the project's previously specified **6P4C** connector. Do not silently substitute it. Confirm the selected connector format before footprint assignment.
+- The seller page/image does not provide a complete dimensioned PCB tail/peg drawing.
+
+Still required for the exact selected variant:
+- Confirm 4P4C versus 6P4C and count every actual PCB solder tail, including separate mechanical locating pins.
+- Body width/depth/height orientation relative to mating face and PCB.
 - Every solder-tail centre X/Y, tail width/thickness and hole diameter.
 - Locating peg count, centre X/Y and peg diameter; identify plated versus non-plated holes.
-- Pin-1 orientation viewed from the mating face and viewed from the PCB underside.
+- Pin-1 orientation viewed from the mating face and PCB underside.
 - Mating-face direction and minimum plug insertion clearance beyond the board edge.
 - Confirm whether all 20 jacks are the exact same manufacturer/model.
 
-**Hold:** no footprint until the tail and peg coordinates are known. A generic RJ11 library footprint is not an acceptable substitute.
+**Hold:** body envelope is now documented, but no PCB footprint until the 4P4C/6P4C design choice and tail/peg coordinates are resolved. A generic RJ11 library footprint is not an acceptable substitute.
 
 ## B. RJ45 plastic jacks — 2 positions
 
@@ -64,14 +72,20 @@ A KEFA KF300-5.0 family datasheet exists, but it does not identify the delivered
 
 ## F. Three CD74HC4067 MUX modules — 3 positions
 
-For each module, record:
-- Module PCB width/length/thickness and component height.
+**New seller evidence supplied by the user:** ECA product 3011007139, page:
+https://eshop.eca.ir/سایر-ماژول-های-کاربردی/17679-ماژول-مالتی-پلکسر-16-کاناله-با-تراشه-cd74hc4067.html
+
+- The supplied ECA product image explicitly dimensions the module PCB outline as **40 × 12.5 mm**.
+- The page identifies the module as CD74HC4067 / HP4067 and advertises a 2–6 V supply range.
+- The image gives the overall board dimensions, but does not dimension the mounting-hole centres/diameters or provide a complete coordinate drawing for every header pad. The product photograph must not be used as a scale-accurate drill drawing.
+
+Still capture/verify:
+- PCB thickness and maximum component height, including underside parts.
 - Every header pin centre, row spacing, pitch and pin labels.
-- Mounting-hole centres/diameters.
+- Mounting-hole centres/diameters and edge offsets.
 - Connector orientation and any underside components.
 - Whether local 100 nF bypass and bulk capacitors are fitted on the module.
-
-Confirm whether all three modules are identical revisions.
+- Confirm all three purchased modules are the same PCB revision and compare their actual pin layouts.
 
 ## G. Two LM2596 converter modules — 2 positions
 
@@ -92,4 +106,4 @@ For each module, record:
 
 ## Release rule
 
-When these measurements are available, generate/verify each custom footprint, compare it against a 1:1 printed drawing and the physical part, then import all 108 components into the PCB. Only after the complete connector/module placement is stable should board outline, mounting holes, copper zones, creepage/clearance, routing and DRC be frozen.
+When the remaining mechanical data are available, generate/verify each custom footprint, compare it against a 1:1 printed drawing and the physical part, then import all components into the PCB. Only after the complete connector/module placement is stable should board outline, mounting holes, copper zones, creepage/clearance, routing and DRC be frozen.
