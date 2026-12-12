@@ -373,3 +373,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Added `ANALOG_GROUND_AND_MUX_RETURN_PATH_AUDIT.md` covering the schematic findings, proposed PCB current-return/Kelvin strategy, buck/ESP32 noise separation, instrumentation cautions and static/dynamic bench test matrix.
 - Required evidence: exact module decoupling, four-wire bond resistance, all-station return drop under load, sensor-local-vs-MUX input voltage, ADC reference shift during Wi-Fi/MUX activity, crosstalk, settling and a formally approved pressure-error budget.
 - **Hold:** retain the single intentional bond as the current logical architecture; do not add a second bond, arbitrarily split ground planes, add/change capacitors or release PCB copper geometry until placement/routing and bench evidence are reviewed.
+
+### H27. Pressure-input protection, rail injection and powered-off fault behavior — 2026-12-12
+
+- The 12 kΩ / 10 kΩ dividers are downstream of the two pressure MUXes and do not protect the 32 field MUX input pins. The MUX /E pins are tied enabled; no isolation may be assumed from an inactive channel state.
+- BAT54S upper rail clamps can leave a MUX input above VCC by the diode forward voltage and inject current into +5V_SYS. This must be checked against the MUX recommended operating range, absolute maximum/current limits and actual pin waveform; a Schottky clamp alone is not proof of protection.
+- The post-eFuse active shunt must be assessed during powered-off, brownout, startup and sensor-live/board-off conditions. Reverse blocking toward the buck does not absorb load-side injected current and does not by itself prevent phantom powering.
+- Added `PRESSURE_INPUT_POWER_SEQUENCE_AND_FAULT_INJECTION_AUDIT.md` with separate field-input, MUX-COM/ADC and 5 V energy boundaries; ESD/cable exposure, normal loading, series-resistor/divider interaction, simultaneous faults, sequencing cases and a controlled fault-injection matrix.
+- Existing 4.7 kΩ / 0.5 W per-channel resistor, 7.32 kΩ divider upper leg, BAT54S, TPS25940L-Q1 and active-shunt concepts remain evaluation candidates only. No part/value is approved; the resistor is not a fuse.
+- Required evidence: exact sensor output impedance/power-off behavior, exact MUX and ESP32 orderable parts, normal/transient/fault voltage envelopes, clamp current and rail rise, powered-off phantom-power measurements, ADC pin current, ESD/EFT environment, thermal/SOA tests, and full-chain accuracy/settling/crosstalk.
+- **Hold:** do not modify the protection schematic/BOM or release fabrication until the fault envelope and bench results close these gates.
