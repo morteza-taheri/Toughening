@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate hierarchical MUX channel mapping and pressure divider connectivity."""
+"""Validate hierarchical MUX mapping and the isolated status-signal interface."""
 from __future__ import annotations
 
 import sys
@@ -9,16 +9,12 @@ from pathlib import Path
 path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/kicad/Toughening-Controller.net")
 root = ET.parse(path).getroot()
 pin_to_net: dict[tuple[str, str], str] = {}
-net_nodes: dict[str, set[tuple[str, str]]] = {}
 components = {c.get("ref", "") for c in root.findall(".//components/comp")}
 
 for net in root.findall(".//nets/net"):
     name = net.get("name", "").lstrip("/")
-    nodes = net_nodes.setdefault(name, set())
     for node in net.findall("node"):
-        key = (node.get("ref", ""), node.get("pin", ""))
-        pin_to_net[key] = name
-        nodes.add(key)
+        pin_to_net[(node.get("ref", ""), node.get("pin", ""))] = name
 
 failures: list[str] = []
 
@@ -26,6 +22,11 @@ def expect(ref: str, pin: int | str, net: str) -> None:
     actual = pin_to_net.get((ref, str(pin)))
     if actual != net:
         failures.append(f"{ref}.{pin}: expected {net}, got {actual or 'UNCONNECTED'}")
+
+def require_components(refs: set[str], label: str) -> None:
+    missing = sorted(refs - components)
+    if missing:
+        failures.append(f"Missing {label} components: {missing}")
 
 required = {
     "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS", "U_ESP32",
@@ -46,7 +47,6 @@ for ref in ("U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS"):
                      (15, "GND_LOGIC"), (12, "GND_LOGIC"), (24, "+5V_SYS")):
         expect(ref, pin, net)
 
-# Input pin map from the TI datasheet, with I0 -> station 01 through I15 -> station 16.
 input_pin = {0: 9, 1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2,
              8: 23, 9: 22, 10: 21, 11: 20, 12: 19, 13: 18, 14: 17, 15: 16}
 for channel, pin in input_pin.items():
@@ -58,18 +58,17 @@ for channel, pin in input_pin.items():
 
 expect("U_MUX_UPPER", 1, "MUX_UPPER_OUT")
 expect("U_MUX_LOWER", 1, "MUX_LOWER_OUT")
-expect("U_MUX_STATUS", 1, "STATION_STATUS_SIG")
+expect("U_MUX_STATUS", 1, "STATUS_MUX_COM")
 
-# Logical ESP32 interface pins; numbers 1..10 are schematic-only, not
-# physical 30-pin DevKit header numbers.
+# ESP32 logical interface pins; these are not physical DevKit header numbers.
 for pin, net in ((1, "ESP32_GPIO16"), (2, "ESP32_GPIO17"),
                  (3, "ESP32_GPIO18"), (4, "ESP32_GPIO19"),
-                 (5, "DS18B20_DATA"), (6, "STATION_STATUS_SIG"),
+                 (5, "DS18B20_DATA"), (6, "STATION_STATUS_GPIO"),
                  (7, "PRESSURE_UPPER_ADC"), (8, "PRESSURE_LOWER_ADC"),
                  (9, "+3V3_LOGIC"), (10, "GND_LOGIC")):
     expect("U_ESP32", pin, net)
 
-# Both divider chains: MUX COM -> 12k -> ADC node -> 10k -> GND_SENSOR.
+# Pressure divider paths.
 for ref, pin, net in (
     ("R_PRESS_UPPER_TOP", 1, "MUX_UPPER_OUT"),
     ("R_PRESS_UPPER_TOP", 2, "PRESSURE_UPPER_ADC"),
@@ -82,15 +81,11 @@ for ref, pin, net in (
 ):
     expect(ref, pin, net)
 
-# The two off-board probes share one controller-end 4.7k pull-up.
 expect("R_DS18B20_PULLUP", 1, "+3V3_LOGIC")
 expect("R_DS18B20_PULLUP", 2, "DS18B20_DATA")
 expect("R_GND_SENSOR_BOND", 1, "GND_SENSOR")
 expect("R_GND_SENSOR_BOND", 2, "GND_LOGIC")
 
-# Abstract connector contact IDs (A-H) intentionally do not claim physical
-# RJ11/RJ45 contact numbering. These pins are logical-only until the delivered
-# connector orientation and footprint are verified.
 for station in range(1, 17):
     ref = f"J_ST{station:02d}"
     suffix = f"{station:02d}"
@@ -102,8 +97,7 @@ for station in range(1, 17):
 for idx, ref in enumerate(("J_PLC_A", "J_PLC_B")):
     first_station = idx * 8 + 1
     for offset, pin_name in enumerate("ABCDEFGH"):
-        station = first_station + offset
-        expect(ref, pin_name, f"PLC_ST{station:02d}_ACTIVE")
+        expect(ref, pin_name, f"PLC_ST{first_station + offset:02d}_ACTIVE")
 
 for ref in ("J_TEMP_UPPER", "J_TEMP_LOWER"):
     expect(ref, "A", "+3V3_LOGIC")
@@ -118,10 +112,51 @@ for ref in ("J_I2C_A", "J_I2C_B"):
 
 expect("J_PLC_RETURN", "A", "PLC_RETURN_0V")
 
+# Mandatory output stage: U3 COM is isolated from GPIO27 by the logic/driver/opto chain.
+status_refs = {
+    "U_STATUS_BUF", "Q_STATUS_LED", "U_STATUS_OPTO",
+    "R_STATUS_BASE", "R_STATUS_BE", "R_STATUS_LED",
+    "R_STATUS_GPIO_PU", "R_STATUS_MUX_PU", "C_STATUS_BUF",
+}
+require_components(status_refs, "station-status output stage")
+for ref, pin, net in (
+    ("U_STATUS_BUF", 1, "STATUS_MUX_COM"),       # HCT14 input
+    ("U_STATUS_BUF", 2, "STATUS_BUF_OUT"),       # HCT14 output
+    ("U_STATUS_BUF", 14, "+5V_SYS"),             # HCT14 VCC
+    ("U_STATUS_BUF", 7, "GND_LOGIC"),            # HCT14 GND
+    ("R_STATUS_BASE", 1, "STATUS_BUF_OUT"),
+    ("R_STATUS_BASE", 2, "STATUS_NPN_BASE"),
+    ("R_STATUS_BE", 1, "STATUS_NPN_BASE"),
+    ("R_STATUS_BE", 2, "GND_LOGIC"),
+    ("Q_STATUS_LED", 1, "STATUS_NPN_BASE"),      # NPN base
+    ("Q_STATUS_LED", 2, "STATUS_OPTO_K"),        # NPN collector
+    ("Q_STATUS_LED", 3, "GND_LOGIC"),            # NPN emitter
+    ("R_STATUS_LED", 1, "+5V_SYS"),
+    ("R_STATUS_LED", 2, "STATUS_OPTO_A"),
+    ("U_STATUS_OPTO", 1, "STATUS_OPTO_A"),       # PC817 LED anode
+    ("U_STATUS_OPTO", 2, "STATUS_OPTO_K"),       # PC817 LED cathode
+    ("U_STATUS_OPTO", 3, "GND_LOGIC"),           # PC817 transistor emitter
+    ("U_STATUS_OPTO", 4, "STATION_STATUS_GPIO"), # PC817 transistor collector
+    ("R_STATUS_GPIO_PU", 1, "+3V3_LOGIC"),
+    ("R_STATUS_GPIO_PU", 2, "STATION_STATUS_GPIO"),
+    ("R_STATUS_MUX_PU", 1, "+3V3_LOGIC"),
+    ("R_STATUS_MUX_PU", 2, "STATUS_MUX_COM"),
+    ("C_STATUS_BUF", 1, "+5V_SYS"),
+    ("C_STATUS_BUF", 2, "GND_LOGIC"),
+):
+    expect(ref, pin, net)
+
+mux_status_net = next((name for name in (n.get("name", "").lstrip("/") for n in root.findall(".//nets/net"))
+                       if name == "STATUS_MUX_COM"), None)
+gpio_status_net = next((name for name in (n.get("name", "").lstrip("/") for n in root.findall(".//nets/net"))
+                        if name == "STATION_STATUS_GPIO"), None)
+if mux_status_net is None or gpio_status_net is None or mux_status_net == gpio_status_net:
+    failures.append("U3 COM and ESP32 GPIO27 must be two distinct nets (STATUS_MUX_COM / STATION_STATUS_GPIO).")
+
 if failures:
-    print("HIERARCHICAL MUX / PRESSURE / TEMPERATURE NETLIST VALIDATION FAILED:", file=sys.stderr)
+    print("HIERARCHICAL MUX / PRESSURE / STATUS OUTPUT VALIDATION FAILED:", file=sys.stderr)
     for failure in failures:
         print(f"- {failure}", file=sys.stderr)
     raise SystemExit(1)
 
-print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers, the single OneWire pull-up and all ESP32 logical GPIO nets plus the single sensor/logic ground bond match the interface map.")
+print("Hierarchical netlist OK: 48 MUX inputs, pressure dividers, connectors, OneWire, ground bond, and the complete HCT14/NPN/PC817 status-output chain are connected to the approved nets.")
