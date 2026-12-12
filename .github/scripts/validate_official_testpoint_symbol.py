@@ -73,9 +73,20 @@ def main() -> None:
     name = sys.argv[3] if len(sys.argv) > 3 else "TestPoint"
     official = extract_symbol(official_path.read_text(encoding="utf-8"), name)
     project = extract_symbol(project_path.read_text(encoding="utf-8"), name)
-    if canonical(official) != canonical(project):
+    # Project libraries may carry local metadata (description, keywords, property
+    # placement and KiCad-version formatting). Compare the electrical/graphic
+    # definition instead: the nested unit expressions contain the pin numbers,
+    # electrical types, coordinates and drawing primitives.
+    def units(expression: str, symbol_name: str) -> list[str]:
+        pattern = re.compile(r'\\(symbol\\s+"' + re.escape(symbol_name) + r'_[0-9]+_[0-9]+"(?:\\s|\\()')
+        found: list[str] = []
+        for match in pattern.finditer(expression):
+            found.append(canonical(extract_symbol(expression[match.start():], match.group(0).split('"')[1])))
+        return found
+
+    if units(official, name) != units(project, name):
         raise SystemExit(
-            f"Project symbol {name!r} differs from official KiCad symbol in {official_path}"
+            f"Project symbol {name!r} pin/graphics definition differs from official KiCad symbol"
         )
     if '(in_bom yes)' not in canonical(project) or '(on_board yes)' not in canonical(project):
         raise SystemExit(f"Project symbol {name!r} must be in BOM and on board")
