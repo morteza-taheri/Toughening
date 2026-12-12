@@ -12,7 +12,9 @@
 - Two CD74HC4067 16:1 analog MUXes acquire 16 upper and 16 lower pressure outputs. Their S0–S3 address inputs are shared.
 - A third CD74HC4067 16:1 MUX selects the 16 PLC station-active signals.
 - Four PC817 optocouplers control the shared MUX address lines, each driven through the user-specified 300 Ω resistor. Firmware assumes an open-collector/pull-up interface and inverted logic; verify against the actual circuit.
-- PLC 24 V status is isolated before it reaches the low-voltage MUX/ESP32 domain. Firmware uses pull-up / active-low semantics: LOW = active, HIGH = inactive.
+- PLC 24 V status is isolated by one PC817 per station before it reaches the low-voltage status MUX domain. The third CD74HC4067 selects one of these 16 optocoupler transistor outputs.
+- **Mandatory second isolation stage after U3:** the common output of the status MUX must drive the LED side of a separate output PC817. The output PC817's transistor side alone connects to the ESP32 digital input GPIO27, with a 3.3 V-side pull-up. There must be no direct conductive connection from U3 COM to GPIO27 and no 5 V path to the ESP32 pin.
+- Preserve the intended active-low firmware semantics (LOW = active, HIGH = inactive) by choosing the output-PC817 LED/transistor polarity accordingly. The exact LED series resistor, pull-up, current, CTR margin, logic thresholds and startup/open-wire behavior are schematic/bench release gates; do not assume values before calculating them.
 - Two shared DS18B20 digital probes measure upper- and lower-nozzle group temperatures.
 
 ## 2. Firmware pin mapping
