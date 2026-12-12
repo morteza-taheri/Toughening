@@ -52,7 +52,6 @@ for i in range(1, 17):
     expect(u, "4", f"MUX_S_CH{n}")
     expect(u, "3", "GND_LOGIC")
 
-expect_either("R_PULL_STATUS", ("1", "2"), ("+3V3_LOGIC", "STATION_STATUS_SIG"), "shared status pull-up")
 
 # The field return must contain only the sixteen PC817 input cathodes and no logic/sensor ground.
 return_nodes = net_nodes.get("PLC_RETURN_0V", set())
@@ -66,9 +65,8 @@ for forbidden in ("GND_LOGIC", "GND_SENSOR"):
     if forbidden in net_nodes and net_nodes[forbidden] & return_nodes:
         failures.append(f"PLC_RETURN_0V is electrically joined to {forbidden}")
 
-# Exactly one shared pull-up component is permitted.
-if "R_PULL_STATUS" not in components:
-    failures.append("R_PULL_STATUS component is missing")
+# Station-status pull-ups are validated with the complete HCT14/NPN/PC817 output stage
+# by validate_hierarchical_mux_pressure.py in the integrated controller root netlist.
 
 if failures:
     print("\nPLC NETLIST VALIDATION FAILED:", file=sys.stderr)
