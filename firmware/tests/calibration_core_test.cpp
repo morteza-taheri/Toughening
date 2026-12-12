@@ -41,6 +41,25 @@ int main() {
     assert(tm_calibration::legacyPressureChannelId(17, 2) == 0);
 
     Channel c = linear();
+    assert(tm_calibration::validate(c) == tm_calibration::ValidationIssue::none);
+    Channel malformed = c;
+    malformed.pointCount = 1;
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::point_count);
+    malformed = c;
+    malformed.points[0].value = std::numeric_limits<float>::quiet_NaN();
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::not_finite);
+    malformed = c;
+    malformed.points[1].voltage = 5.1f;
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::voltage_range);
+    malformed = c;
+    malformed.points[1].voltage = malformed.points[0].voltage;
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::not_ascending);
+    malformed = c;
+    malformed.windowMax = malformed.windowMin;
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::window_invalid);
+    malformed = c;
+    malformed.mode = 3;
+    assert(tm_calibration::validate(malformed) == tm_calibration::ValidationIssue::invalid_mode);
     assert(tm_calibration::isSane(c));
     float value = -99.0f;
     assert(tm_calibration::convert(c, 0.5f, value) == Result::valid);
