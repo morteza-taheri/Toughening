@@ -25,21 +25,21 @@ The captured MUX-side net STATUS_MUX_COM is pulled up to +3V3_LOGIC through R_ST
 
 ## 3. Candidate interface topology
 
-Use one gate of a 5 V SN74HCT14 Schmitt-trigger inverter followed by an NPN low-side LED driver:
+Use one gate of a 5 V SN74HCT14D Schmitt-trigger inverter followed by an NPN low-side LED driver:
 
-1. U3 COM / STATUS_MUX_COM → SN74HCT14 gate 1 input (pin 1).
-2. SN74HCT14 VCC → +5V_SYS; GND → GND_LOGIC. Add a local 100 nF ceramic bypass capacitor at the IC supply pins.
+1. U3 COM / STATUS_MUX_COM → SN74HCT14D gate 1 input (pin 1).
+2. SN74HCT14D VCC → +5V_SYS; GND → GND_LOGIC. Add a local 100 nF ceramic bypass capacitor at the IC supply pins.
 3. HCT14 gate 1 output (pin 2) → R_STATUS_BASE 2.2 kΩ → MMBT3904LT1G base (pin 1).
 4. MMBT3904LT1G emitter (pin 2) → GND_LOGIC; R_STATUS_BE 100 kΩ from base to emitter.
 5. MMBT3904LT1G collector (pin 3) → PC817C #21 LED cathode.
 6. +5V_SYS → R_STATUS_LED 560 Ω → PC817C #21 LED anode.
 7. PC817 output transistor emitter → GND_LOGIC; collector → GPIO27.
 8. STATION_STATUS_GPIO / GPIO27 → R_STATUS_GPIO_PU 4.7 kΩ pull-up → +3V3_LOGIC. R_STATUS_MUX_PU is a separate 4.7 kΩ component on STATUS_MUX_COM.
-9. The 100 kΩ base-emitter resistor holds the NPN OFF by default. All unused SN74HCT14 inputs (pins 3, 5, 9, 11, 13) are tied to GND_LOGIC; unused outputs (pins 4, 6, 8, 10, 12) are left unconnected.
+9. The 100 kΩ base-emitter resistor holds the NPN OFF by default. All unused SN74HCT14D inputs (pins 3, 5, 9, 11, 13) are tied to GND_LOGIC; unused outputs (pins 4, 6, 8, 10, 12) are left unconnected.
 
 The inverter restores the active-low polarity: U3 LOW produces HCT14 HIGH, which turns on the NPN and the PC817 LED. U3 HIGH produces HCT14 LOW, turning the LED off.
 
-The SN74HCT14 is selected as a candidate because TI specifies a 4.5–5.5 V supply range and TTL-compatible Schmitt inputs. Its positive-going threshold maximum is 1.9 V at VCC=4.5 V and 2.1 V at VCC=5.5 V; its negative-going threshold maximum is 1.2 V and 1.4 V respectively. A 3.0 V minimum pull-up level and a verified low below 0.4 V provide useful input margin. Confirm exact operating limits and thresholds against the chosen manufacturer and grade before release.
+The SN74HCT14D is selected as a candidate because TI specifies a 4.5–5.5 V supply range and TTL-compatible Schmitt inputs. Its positive-going threshold maximum is 1.9 V at VCC=4.5 V and 2.1 V at VCC=5.5 V; its negative-going threshold maximum is 1.2 V and 1.4 V respectively. A 3.0 V minimum pull-up level and a verified low below 0.4 V provide useful input margin. Confirm exact operating limits and thresholds against the chosen manufacturer and grade before release.
 
 ## 4. Preliminary component values and checks
 
@@ -47,7 +47,7 @@ These are starting values for schematic capture and bench verification, not rele
 
 | Ref / function | Candidate | Reason / check |
 |---|---|---|
-| U_STATUS_BUF | SN74HCT14, one gate | TTL-compatible input accepts the 3.3 V U3 COM HIGH; powered from 5 V |
+| U_STATUS_BUF | SN74HCT14D, one gate | TTL-compatible input accepts the 3.3 V U3 COM HIGH; powered from 5 V |
 | Q_STATUS_LED | onsemi MMBT3904LT1G, SOT-23 | Low-side LED current switch; pin 1=B, 2=E, 3=C |
 | R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
@@ -107,6 +107,6 @@ The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in t
 
 - onsemi MMBT3904LT1G datasheet (SOT-23 Style 6: pin 1 base, pin 2 emitter, pin 3 collector): https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf
 
-- TI SN74HCT14 product page and datasheet: https://www.ti.com/product/SN74HCT14 and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
+- TI SN74HCT14D product page and datasheet: https://www.ti.com/product/SN74HCT14D and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 - TI CD74HC4067 datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
 - Sharp PC817 series datasheet reference: https://www.sharp-world.com/products/device/lineup/data/pdf/datasheet/pc817x_e.pdf
