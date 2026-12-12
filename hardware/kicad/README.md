@@ -97,3 +97,12 @@ The next physical-design contract is documented in `../design/PCB_LAYOUT_ARCHITE
 The first placement-only board is gated on measuring the exact delivered RJ11/RJ45/KF300 connectors, ESP32 DevKit, MUX modules, LM2596 modules, fuse holders and PC817C SMD package. The KF300 pitch discrepancy must be resolved on the physical part. Do not create generic footprints from product titles or assume RJ contact numbering.
 
 PCB layout is now an active engineering phase; fabrication remains HOLD until physical footprints, electrical power/protection calculations, isolation/clearance, board DRC, prototype bench tests and manufacturing outputs have all been reviewed.
+
+
+## Provisional PCB placement artifact
+
+The KiCad CI workflow now builds a native placement-only PCB from the authoritative `Toughening-Controller` hierarchical netlist using `.github/scripts/generate_provisional_pcb_placement.py`. The generator loads standard KiCad footprints, binds netlist pins to physical footprint pads, places the currently qualified passive/indicator/status components in functional groups, and writes a placement report. CI also asks KiCad CLI to export an SVG of the placement board, proving that the generated board file can be parsed and rendered by KiCad.
+
+Download the latest `kicad-reports` artifact from the branch's [KiCad Actions runs](https://github.com/morteza-taheri/Toughening/actions/workflows/kicad.yml). The generated board is named `provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb`; the placement report and SVG are in the same directory.
+
+**This is not the final controller PCB.** It intentionally has no Edge.Cuts outline, board dimensions, mounting holes, connector/module footprints, copper zones, routed tracks or fabrication outputs. Any component with unresolved physical identity/land pattern is explicitly held out. Do not manufacture this placement artifact. The next release gate is exact connector and module qualification followed by board outline, placement refinement, copper/routing, PCB DRC and 1:1 physical fit review.
