@@ -239,7 +239,7 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 
 - User proposed dedicating an internal ESP32 ADC input to measure the 5 V pressure-sensor rail and use the measured value as a ratiometric calibration parameter. Accepted for design evaluation.
 - Candidate pin GPIO32 / ADC1_CH4; GPIO34/35 remain pressure-MUX ADC1 inputs. GPIO33 retained as spare. ADC1 is required because Wi-Fi operates; do not use ADC2.
-- Initial divider study: 10 kΩ from +5V_SYS to ADC node, 15 kΩ from ADC node to GND_LOGIC, ratio 0.6; predicts 2.85–3.15 V for 4.75–5.25 V rail. This is a calculation candidate only, not a schematic/BOM release. Never connect +5 V directly to ESP32.
+- Initial divider study: 10 kΩ from +5V_SYS to ADC node, 12 kΩ from ADC node to GND_LOGIC, ratio 0.54545; predicts approximately 2.59–2.86 V for 4.75–5.25 V rail. This is a calculation candidate only, not a schematic/BOM release. Never connect +5 V directly to ESP32.
 - Measure the rail at the sensor distribution node, not only at the buck output. Verify connector-level drop and whether one common measurement represents all 32 sensors. Use Kelvin sense if layout permits.
 - Characterize ESP32 ADC nonlinearity, attenuation, noise, Wi-Fi interference, temperature drift and calibration against a DMM. Include divider tolerance and rail overshoot in the input-safety calculation.
 - Firmware change is gated: use measured V5 as the ratiometric reference only after confirming sensor transfer function and measurement calibration. A single rail reading cannot compensate individual cable/ground drops or sensor tolerances.
