@@ -496,3 +496,12 @@ No unassigned component is hidden or silently dropped. The exact hold reasons an
 - Successful verification run `49010296074`, commit `4faa45913a3780847d6894f50db05ccb335775fa`: **108 schematic components; 75 placed; 33 held; 0 missing library footprints; 0 pin-to-pad mismatches; 0 cross-footprint pad overlaps; minimum pad gap 1.050 mm.**
 - Remaining 33 physical holds: 24 connectors (20 RJ11, 2 RJ45, KF300, 24 V input terminal), 3 MUX modules, 2 LM2596 modules, 3 fuse holders and 1 ESP32 DevKit V1.
 - The PC817 footprint is suitable for provisional placement only. Confirm actual stock MPN and 1:1 physical fit before fabrication. The board still has no outline, routing, zones, or DRC release.
+
+
+### H39. Physical data needed to complete the remaining PCB placement
+
+The remaining 33 held components are now limited to physical items with unresolved dimensions/pin maps: 20 RJ11 jacks, 2 RJ45 jacks, 1 KF300 terminal, 1 24 V input terminal, 3 MUX modules, 2 LM2596 modules, 3 fuse holders and 1 ESP32 DevKit. Their exact measurement requirements are consolidated in `hardware/design/PCB_PHYSICAL_MEASUREMENT_CAPTURE.md`.
+
+The ECA RJ45 listing contributes a partial 15 × 12.8 × 17.7 mm body envelope and 2.54 mm pitch; the KEFA datasheet contributes a 5.0 mm KF300 family variant. Neither is sufficient to freeze the purchased parts' exact hole patterns. The remaining mechanical data cannot be inferred safely from product names or generic footprints.
+
+The PCB work continues in the meantime with the current 75-part native KiCad placement artifact. The next physical milestone is to qualify the 33 held footprints, then import all 108 components, establish the real board outline and mounting holes, and only then route and run full DRC.
