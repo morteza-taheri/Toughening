@@ -331,3 +331,14 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The LM2596 modules are non-isolated; +5V_SYS and +3V3_LOGIC share the common ground domain. Do not describe these rails as galvanically isolated.
 - Full audit and test matrix: `ESP32_DEVKIT_EXTERNAL_3V3_POWER_INTERFACE_AUDIT.md`.
 - **Hold:** no external +3V3_LOGIC connection to the DevKit 3V3 pin in the released BOM/PCB until the exact board and power path are verified.
+
+
+### H23. 24 V input protection compatibility and transient coordination — 2026-12-12
+
+- Audited the documented J1 → F1 → +24V_PROTECTED → F2/F3 → LM2596 topology. The current net name remains post-main-fuse only; reverse-polarity and transient protection are not implemented.
+- Derived normal planning envelope remains approximately 23.5–28.3 V from the identified SITOP PSE202U redundancy module; this is not a measured J1 envelope. The ECA LM2596 module item 3011015038 is seller-advertised for 5–35 V input, not a verified transient rating.
+- Critical compatibility gate: a TVS must have stand-off above the legitimate maximum continuous input, while its worst-case clamp at the defined surge current must remain below the lowest verified downstream limit. With only 6.7 V between the derived 28.3 V normal high and the advertised 35 V module ceiling, a conventional shunt TVS cannot be assumed to meet both conditions. Exact module capacitor/diode/controller ratings are unknown.
+- Do not select a TVS, fuse, reverse-polarity MOSFET or input capacitor by nominal 24 V alone. Obtain upstream PSU model/specifications, measure J1 across startup/load/switchover, characterize the surge waveform/source impedance and inspect both LM2596 modules.
+- Compare a coordinated TVS/fuse stage, an overvoltage disconnect/surge-stopper, and replacement with a documented converter whose input/surge ratings cover the actual environment. Calculate fuse clearing, TVS energy, capacitor derating, wiring and PCB loop inductance before schematic capture.
+- Detailed requirements and test plan: `24V_INPUT_PROTECTION_COMPATIBILITY_AUDIT.md`. No schematic/BOM/fuse/footprint value was changed or approved.
+- **Hold:** no PCB release until the input environment and downstream withstand limits are documented and the protection architecture passes controlled bench validation.
