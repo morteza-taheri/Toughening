@@ -48,7 +48,7 @@ Do **not** pull the OneWire data line up to +5 V. Verify the actual DS18B20 prob
 
 ## 3. Spare I²C connectors — RJ11 6P4C
 
-Use J_I2C_A and J_I2C_B, two spare 6P4C jacks for future I²C expansion. Four contacts are logically allocated:
+Use J_I2C_A and J_I2C_B, two 6P4C jacks for future I²C expansion. These RJ11 jacks replace the previously planned separate I²C terminal connectors; do not retain duplicate I²C terminal blocks in the BOM or schematic. Four contacts are logically allocated:
 - +3V3_LOGIC;
 - GND_LOGIC;
 - I2C_SDA;
