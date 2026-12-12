@@ -1,6 +1,6 @@
 # CONNECTORS Sheet Capture Specification
 
-Status: **connector family and quantities selected by user; exact manufacturer drawings, footprints, contact orientation and field validation remain open**.
+Status: **four logical connector child pages are captured and included in the root netlist; exact manufacturer drawings, physical contact numbering, footprints, orientation and field validation remain open**.
 
 ## Selected connector inventory
 
@@ -96,3 +96,10 @@ Do not use this terminal to bond PLC_RETURN_0V to GND_SENSOR or GND_LOGIC. Confi
 10. Export schematic/netlist/ERC and inspect the generated pages before PCB release.
 
 No fabrication-ready claim is permitted until exact footprints, contact mapping, electrical ratings and harness tests are complete.
+
+
+## Current logical schematic capture
+
+The hierarchy now has four connector child sheets: `PRESSURE_CONNECTORS_01_08`, `PRESSURE_CONNECTORS_09_16`, `PLC_CONNECTORS` and `AUX_CONNECTORS`. All connector footprints are intentionally blank. Schematic contact IDs A–D and A–H are abstract identifiers only; they do not claim any physical RJ11, RJ45 or KF300 pin numbering. The pressure, PLC, temperature, I²C and field-return net mapping is checked against the root hierarchical netlist. Physical contact orientation, pin-1 marker, PCB solder tails and exact footprint still require inspection of the delivered parts.
+
+The KF300 page currently assigns one logical contact A to PLC_RETURN_0V and marks contact B NC/reserved. This does not freeze the physical terminal quantity or field wiring arrangement.
