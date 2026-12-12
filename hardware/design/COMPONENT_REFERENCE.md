@@ -56,3 +56,21 @@ The user confirms the real PLC output has already been tested: approximately +24
 ## Status MUX output
 
 The 16 PC817 station-status transistor outputs feed the third MUX. The selected common output must be referenced safely to the ESP32 3.3 V logic domain; do not pull SIG-S up to 5 V. Verify the station-active LOW truth table with firmware's digitalRead(GPIO27)==LOW behavior.
+
+## MF563 5×20 mm fuse holder — provisional footprint
+
+The ECA listing identifies item **2190001265**, model **MF563**, as an open (no-cover) 5×20 mm fuse holder and advertises 22 mm lead spacing and 10 A / 110–220 VAC:
+https://eshop.eca.ir/جا-فیوزی-/21492-جافیوز-بدون-درب-5x20-مشکی-مدل-mf563.html
+
+The supplied product drawing was interpreted as the following nominal mechanical dimensions:
+
+- Lead centre-to-centre: 22.0 mm.
+- Main body plan: 25.0 × 9.9 mm.
+- Body height: 11.8 mm.
+- Rectangular lead section: 1.25 × 0.4 mm.
+- The 15.4 mm dimension is an overall vertical envelope from the body-top datum to the lead end; it is not the PCB body height.
+- The Ø3 mm feature belongs to the holder body drawing and is not a PCB mounting hole.
+
+A project-local footprint, `Toughening:FuseHolder_MF563_5x20`, is assigned to F1–F3. It uses 22 mm pad pitch, nominal 25 × 9.9 mm body outline and a **provisional** 1.5 × 0.6 mm plated slot. This slot is a CAD starting point only: inspect the actual delivered holder and obtain the PCB fabricator's plated-slot limits/tolerances before release. Check pad copper annulus, solder fillet access, body clearance and lead orientation against a 1:1 print or measured sample.
+
+The advertised 10 A and AC voltage rating do **not** establish a DC interrupt rating for the 24 VDC system. Select fuse type/current rating and DC voltage/breaking capacity from the actual load, inrush, wiring and fault-current analysis; do not infer them from the holder listing. F1–F3 fuse values remain TBD. This footprint assignment is provisional and does not release the PCB for fabrication.
