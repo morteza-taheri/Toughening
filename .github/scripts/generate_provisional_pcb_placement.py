@@ -31,6 +31,17 @@ def place_xy(ref):
         x = 32 + col * 13.0
         y = 35 + row * 42.0
         return (x, y) if m.group(1) == "D" else (x + 4.5, y)
+    m = re.fullmatch(r"U_ST(\\d{2})", ref)
+    if m:
+        station = int(m.group(1))
+        col = (station - 1) % 8
+        row = (station - 1) // 8
+        return (32 + col * 13.0, 48 + row * 42.0)
+    if ref in {"U3", "U4", "U5", "U6"}:
+        n = int(ref[1:]) - 3
+        return (35 + n * 20.0, 150)
+    if ref == "U_STATUS_OPTO":
+        return (235, 180)
     if re.fullmatch(r"R[1-8]", ref):
         n = int(ref[1:])
         return (35 + ((n - 1) % 4) * 15.0, 112 + ((n - 1) // 4) * 15.0)
@@ -99,7 +110,7 @@ def main():
             missing_libraries.append((ref, footprint_id, "invalid footprint identifier"))
             continue
         library, footprint_name = footprint_id.split(":", 1)
-        library_path = args.footprints / (library + ".pretty")
+        library_path = (Path("hardware/kicad/footprints") / (library + ".pretty")) if library == "Toughening" else (args.footprints / (library + ".pretty"))
         footprint_file = library_path / (footprint_name + ".kicad_mod")
         if not footprint_file.exists():
             missing_libraries.append((ref, footprint_id, str(footprint_file)))
@@ -162,6 +173,7 @@ def main():
         ("ONEWIRE PULL-UP", 185, 84, 1.1),
         ("SINGLE SENSOR-GROUND BOND", 205, 65, 1.1),
         ("STATUS OUTPUT — PARTIAL", 205, 105, 1.2),
+        ("PC817 SMT GULLWING CANDIDATE — VERIFY STOCK MPN", 32, 38, 0.9),
     ]
     for label, x, y, size in labels:
         text = pcbnew.PCB_TEXT(board)
