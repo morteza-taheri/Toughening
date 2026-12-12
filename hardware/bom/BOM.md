@@ -6,9 +6,9 @@ This BOM separates the user's supplied inventory (items 1–17) from later desig
 |---|---|---:|---|---|
 | 1 | LM2596 adjustable DC-DC buck module | 2 | 24 V to 5 V and 24 V to 3.3 V | Verify actual module topology, current and thermal rating |
 | 2 | CD74HC4067 16-channel mux module | 3 | Upper pressure, lower pressure, station status; all designed for 5 V VCC | Verify IC marking, VCC and board pin labels |
-| 3 | RJ11 6P4C right-angle PCB female jack | 20 | 16 pressure stations + 2 DS18B20 probes + 2 I²C expansion ports | Verify exact part drawing, pin numbering and footprint |
-| 4 | Plastic RJ45 connector | 2 | Sixteen isolated PLC active inputs, eight per connector | Verify exact voltage/current ratings and insulation; mark NOT ETHERNET |
-| 5 | KF300-2Pin screw terminal, blue | TBD | Separate shared PLC_RETURN_0V field return | Quantity, pitch and wire range TBD pending field-wiring plan |
+| 3 | RJ11 6P4C right-angle PCB female jack | 20 | 16 pressure stations + 2 DS18B20 probes + 2 I²C expansion ports | Jahan listing is not accessible for drawing/pinout; cross-reference C-E-Conn-6P4C-OnBoard has dimensions listed as unknown. Verify actual sample and footprint |
+| 4 | Plastic RJ45 PCB jack, ECA code 2171013002 | 2 | Sixteen isolated PLC active inputs, eight per connector | 8P8C, 2.54 mm pin pitch, listed −40…+85 °C, 125 V AC/DC and 1.5 A; exact contact numbering/peg-hole footprint still TBD; mark NOT ETHERNET |
+| 5 | KF300-2Pin screw terminal, blue, ECA code 2171012002 | TBD | Separate shared PLC_RETURN_0V field return | Listing says 5.0 mm pitch, 300 VAC, 16 A nominal, AWG14–22, −30…+120 °C; seller Q&A says 4.4 mm pin spacing. Verify actual part; do not assign footprint yet |
 | 6 | 2-way Phoenix-style screw terminal | 1 | 24 V input | Verify pitch/current rating |
 | 7 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
 | 8 | BAT54S Schottky diode | 32 in user-supplied stock | Unallocated stock for possible analog protection / spares | Do not assume one per pressure channel; final clamp topology and quantity TBD |
