@@ -23,7 +23,7 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 17 | 4.7 kΩ SMD 0805 resistor | 2 | Separate pull-ups: R_STATUS_MUX_PU on STATUS_MUX_COM and R_STATUS_GPIO_PU on STATION_STATUS_GPIO | Two distinct components/nets; GPIO27 configured as INPUT |
 | 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Provisional footprint: 0805; low calculated divider dissipation; exact purchased part and tolerance/power rating still to verify |
 | 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Provisional footprint: 0805; low calculated divider dissipation; exact purchased part and tolerance/power rating still to verify |
-| 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Design addition; not confirmed in stock; package/footprint TBD |
+| 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Provisional 0805 footprint candidate to match the passive layout; exact stock/package/power rating and assembly option still to verify. Keep the single-bond rule; do not fit a second link. |
 | 21 | Texas Instruments SN74HCT14D, SOIC-14 | 1 | 5 V Schmitt inverter between STATUS_MUX_COM and NPN driver | Captured symbol includes all 14 pins; verify exact manufacturer, package, unused gate handling and footprint |
 | 22 | onsemi MMBT3904LT1G, SOT-23 | 1 | Low-side PC817 #21 LED driver | Pin map 1=B, 2=E, 3=C per onsemi datasheet; not confirmed in stock |
 | 23 | 2.2 kΩ SMD 0805 resistor | 1 | HCT14 output to NPN base, R_STATUS_BASE | Candidate; not confirmed in stock |
