@@ -17,6 +17,8 @@ The DR-31 ADC/MUX assembly has 64 physical input paths of capacity. Under DR-51,
 
 ## Documentation
 
+- [Hardware design workspace](hardware/README.md) — electrical baseline, BOM, KiCad design status and verification plan
+
 - [Project Specification](docs/PROJECT_SPECIFICATION.md) — v0.9.0, DR-51 topology
 - [Protocol Contract](docs/PROTOCOL_CONTRACT.md) — v1.2.0
 - [Quick start](docs/START-HERE.md)

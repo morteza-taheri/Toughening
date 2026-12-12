@@ -155,7 +155,8 @@ void sensorAcquisitionBegin() {
 
     pinMode(TM_PRESSURE_UPPER_ADC_GPIO, INPUT);
     pinMode(TM_PRESSURE_LOWER_ADC_GPIO, INPUT);
-    pinMode(TM_STATION_STATUS_ADC_GPIO, INPUT_PULLUP);
+    // SIG-S has an external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX common output.
+    pinMode(TM_STATION_STATUS_GPIO, INPUT);
 
     analogReadResolution(12);
     analogSetPinAttenuation(TM_PRESSURE_UPPER_ADC_GPIO, ADC_11db);
@@ -186,7 +187,7 @@ void sensorAcquisitionScanStep() {
         readAdcMilliVoltsAveraged(TM_PRESSURE_UPPER_ADC_GPIO);
     const uint16_t lowerMilliVolts =
         readAdcMilliVoltsAveraged(TM_PRESSURE_LOWER_ADC_GPIO);
-    const bool active = digitalRead(TM_STATION_STATUS_ADC_GPIO) == LOW;
+    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
 
     const float upperVoltage = reconstructMuxVoltage(upperMilliVolts);
     const float lowerVoltage = reconstructMuxVoltage(lowerMilliVolts);

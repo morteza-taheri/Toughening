@@ -1,0 +1,88 @@
+# Open Engineering Items and Verification Plan
+
+Status: **partially implemented; remaining items require evidence from integrated schematic review, calculations, or bench measurements.** The inherited `hardware/kicad/Toughening-Hardware.kicad_sch` remains a legacy component-level draft. The rebuild branch now contains two native PLC input sheets for ST01–ST08 and ST09–ST16. KiCad CI on commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` passed the PLC channel map, connector contract, pin-to-net diagnostics, and schematic netlist/ERC/PDF/SVG export workflow. This pass applies to the captured sheets and automated checks only; it does not establish physical bench validation, a complete hierarchical root, PCB DRC, or fabrication readiness. The older legacy-sheet result below is historical and must not be conflated with the rebuilt PLC capture.
+
+**Latest legacy-sheet CI verification (KiCad 9.0.8, 2026-12-10):** commit `3eab976f94b4362ecd0002cb0b2a52e5580130b7` exports the existing one-page A3 portrait draft to PDF, SVG and KiCad netlist. Full ERC reports **0 errors and 0 warnings**. The four PC817 address stages also pass the dedicated pin-to-net checker. This result validates only the inherited power/address draft; it does **not** validate the not-yet-captured 16-station hierarchical design, ADC front end, PLC input bank, connectors or temperature sheet. The new canonical station map is separately checked by CI. Do not interpret legacy-sheet ERC success as fabrication approval.
+
+## A. Resolve before schematic freeze
+1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
+2. **MUX supply:** use +5 V as the design target for all three mux modules, after verifying module VCC range and actual board connections.
+3. **Address interface:** implement the four PC817 channels as emitter followers: collector to +5V_SYS, emitter to MUX S0–S3, 10 kΩ emitter pull-downs to GND_LOGIC, and active-low PC817 LEDs driven from +3V3_LOGIC through 300 Ω series resistors into ESP32 GPIOs. Verify PC817 SMD pin numbering.
+4. **Address HIGH-level acceptance:** measure the address HIGH at every mux S pin. It must exceed the exact selected IC's guaranteed VIH at the maximum measured +5V_SYS, with margin, across all four address patterns and worst-case conditions. For TI CD74HC4067 HC inputs, VIH(min) is 0.7 × VCC (3.15 V at VCC=4.5 V; 3.5 V at 5.0 V; 3.675 V at 5.25 V). Thus the former fixed 3.5 V criterion is not sufficient if +5V_SYS can reach 5.25 V. Use the actual module IC marking and measured rail maximum; do not use HCT thresholds unless the IC is confirmed CD74HCT4067. The PC817 datasheet CTR test point does not itself guarantee emitter-follower voltage; verify the actual circuit on the selected part and load before connecting the MUX. Do not silently substitute a different topology.
+5. **Firmware polarity:** retain TM_MUX_OPTO_INVERTED=true only with the specified active-low LED wiring. Verify channel 0–15 is selected correctly in a logic-analyzer/bench test.
+6. **Pressure divider:** select fixed precision resistor values and tolerances; measure actual ratio. Do not use the two 10 kΩ trimmers as the production divider without a compelling test requirement.
+7. **BAT54S protection:** verify exact pinout/topology. Select a valid clamp arrangement supported by the datasheet; do not assume BAT54S is BAT54C.
+8. **PLC input circuit — topology captured; physical validation open:** preserve the user-confirmed series path PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, with PC817 pin 2 returning to PLC 0 V. On the output side, PC817 pin 4 goes to the corresponding MUX-S channel, pin 3 goes to GND_LOGIC, and one external 4.7 kΩ pull-up from +3V3_LOGIC is installed at the MUX-S common output / GPIO27. GPIO27 is configured as INPUT; do not rely on the internal pull-up. Do not connect the collector to +3V3 and do not add a per-channel pull-down. Active PLC turns the optocoupler on and pulls the selected signal LOW; inactive PLC leaves it HIGH. This matches firmware's active-LOW station interpretation. The tested 4.7 kΩ series value is retained with a 1206 field resistor, minimum 0.25 W rating; confirm the exact part's working-voltage limit and power derating from its datasheet. At an estimated 21 V drop, dissipation is about 0.094 W. Add one external 4.7 kΩ 0805 pull-up from +3V3_LOGIC to SIG-S at the MUX-S common output / GPIO27. Configure GPIO27 as `INPUT` (not dependent on its internal pull-up); do not add per-channel pull-downs or a 5 V pull-up. Verify PC817 sink voltage and SIG-S settling with the real MUX and cable.
+9. **Power budget:** measure or obtain maximum current for ESP32 Wi-Fi peak, 32 pressure sensors, three mux modules, optocouplers, LEDs and DS18B20 probes. Confirm LM2596 module thermal capacity at 24 V input.
+10. **External 3.3 V injection:** define DevKit 3V3 pin connection and USB programming/service procedure to avoid regulator contention or back-feed.
+11. **Ground topology:** the two LM2596 modules are non-isolated; explicitly join their 0 V references for +5V_SYS, GND_LOGIC and ESP32 operation. Define the intentional single-point GND_SENSOR-to-ESP32 ADC ground bond. Keep PLC_RETURN_0V isolated through PC817; review cable shield/chassis separately.
+12. **Connector architecture (user-selected and recorded; physical pinout/footprints open):** replace the former 6P6C station harness with 16 right-angle RJ11 6P4C jacks carrying upper pressure, lower pressure, +5V_SYS and GND_SENSOR only. Use two further RJ11 6P4C jacks for the upper/lower DS18B20 probes (3V3, GND, OneWire, NC) and two spare RJ11 6P4C jacks for I²C (3V3, GND, SDA, SCL): 20 RJ11 jacks total. Use two RJ45 connectors for PLC_ST01…16 active signals (eight per connector), with PLC_RETURN_0V on a separate KF300-2Pin screw-terminal arrangement. Exact KF300 quantity remains TBD. Verify exact contact numbering, footprints, cable ratings and voltage/current limits. Mark RJ45 ports **PLC 24 V — NOT ETHERNET**. Keep PLC_RETURN_0V isolated from GND_SENSOR and GND_LOGIC.
+13. **Fuse ratings:** choose main and rail fuse ratings from load current, wire gauge, inrush and module limits; do not assign nominal values by guess.
+14. **PCB creepage/clearance:** determine based on actual installation environment, pollution degree, overvoltage category and required isolation rating. PC817 presence alone does not establish a certified isolation barrier.
+
+## B. Verify against firmware
+Current KiCad power/address sheet uses these corresponding nets:
+- J1 pin 1: +24V_IN; J1 pin 2: GND_LOGIC;
+- U1 LM2596 module: +24V_TO_BUCK_5V input, +5V_SYS output, GND_LOGIC return;
+- U2 LM2596 module: +24V_TO_BUCK_3V3 input, +3V3_LOGIC output, GND_LOGIC return;
+- four PC817C channels: ESP32_GPIO16..19, +3V3_LOGIC LED supply, +5V_SYS collector supply, MUX_S0..S3 emitters and 10 kΩ pull-downs to GND_LOGIC.
+
+Current firmware file firmware/src/sensor_acquisition.h proposes:
+- address GPIOs: 16, 17, 18, 19;
+- upper pressure ADC: GPIO34;
+- lower pressure ADC: GPIO35;
+- station status input: GPIO27 (`TM_STATION_STATUS_GPIO`) configured as INPUT, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output; selected active station reads LOW through its PC817 open-collector output;
+- DS18B20 data: GPIO25;
+- TM_MUX_OPTO_INVERTED=true;
+- pressure voltage reconstruction based on nominal 5.0/3.3 ratio.
+
+The four MUX-address optocouplers use active-low LED drive and emitter-follower outputs; this is separate from the 16 PLC-status optocouplers. The user-confirmed PLC-status output topology is conventional open-collector: PC817 collector to MUX-S channel, emitter to GND_LOGIC, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output and GPIO27 configured as INPUT. Active PLC pulls the selected channel LOW, matching firmware's active-LOW station-active interpretation. No firmware polarity change is required.
+
+## E. Architecture consistency findings from firmware review
+
+1. The acquisition code selects one station address and reads two analog mux outputs (GPIO34/GPIO35) plus a third shared station-status mux output (GPIO27). Therefore the physical architecture requires **three 16-channel mux devices/modules**: upper pressure, lower pressure, and station-active status. The phrase “two 16-channel muxes” applies only to pressure measurement; it must not be interpreted as the total mux count.
+2. The analog muxes are targeted at +5V_SYS, while the ESP32 ADC pins must remain within their safe input range. The exact divider topology and ratio are not yet established. Do not copy the firmware's nominal 5.0/3.3 reconstruction constant into the schematic as proof of a valid divider. Select the ratio from worst-case sensor output, 5V rail tolerance, resistor tolerance, mux transients and ESP32 ADC limits; then make firmware scaling/calibration match the measured divider.
+3. The current firmware reconstructs voltage using a fixed 5.0/3.3 multiplier. That is only correct for a divider whose ratio is exactly 3.3/5.0; any practical safety margin changes the ratio and must be reflected in firmware/calibration. Track this as a hardware/software interface item.
+4. TM_MUX_SETTLE_US=500 and four ADC samples are firmware assumptions, not validated settling guarantees. Bench-test the actual mux, divider, source impedance, ADC attenuation and channel-to-channel step response. Increase acquisition settling/discard the first conversion if measurements require it.
+5. GPIO27 is a digital status input and is now named `TM_STATION_STATUS_GPIO`; retain this naming in future wiring and firmware documents.
+
+## C. Bench validation sequence (before machine installation)
+1. Power the board from a current-limited bench supply; verify no short and correct polarity.
+2. Test each LM2596 module independently without ESP32 attached; adjust and measure output, ripple, startup and thermal rise.
+3. Verify 3.3 V and 5 V rail behavior under representative load.
+4. Verify all four PC817 address stages: LED current, emitter output voltage, off-state LOW, rise/fall time, and a HIGH level exceeding the exact selected HC/HCT part's guaranteed VIH at maximum +5V_SYS, with margin, at each S input.
+5. Test all 16 address combinations and confirm channel 0–15 mapping on all three muxes.
+6. Apply known safe voltages to each pressure channel; confirm no MUX or ADC pin exceeds its permitted range.
+7. Verify analog readings at 0.5, 2.5 and 4.5 V per channel and across all 32 paths; check settling after channel switching.
+8. Test each PLC input in its already-validated 0 V / +24 V states; verify active PLC produces LOW and inactive PLC produces HIGH at GPIO27 through the selected MUX-S channel, verify the 4.7 kΩ external pull-up produces a stable HIGH with all inactive channels and the real harness connected, and verify field-to-logic isolation.
+9. Verify DS18B20 ROM mapping, CRC handling, disconnection behavior and shared-bus operation.
+10. Run full 16-station scan with Wi-Fi active; confirm no ADC2 dependency and no missed channels.
+11. Record measured divider ratios, ADC error, channel-to-channel crosstalk, noise and temperature.
+
+## D. Release gate
+Do not label the KiCad project fabrication-ready until:
+- all items in section A are closed or explicitly accepted with evidence;
+- schematic ERC has no unexplained errors;
+- PCB DRC has no unexplained errors;
+- connector pinout and polarity are reviewed;
+- BOM footprints and package pinouts match stocked parts;
+- generated Gerbers/drill files are inspected;
+- a prototype has passed the bench validation sequence.
+
+
+## F. Current implementation status (2026-12-12)
+
+### Implemented and CI-checked
+- Two native PLC input schematic pages exist: ST01–ST08 in `hardware/kicad/PLC-Inputs.kicad_sch`, ST09–ST16 in `hardware/kicad/PLC-Inputs-09-16.kicad_sch`.
+- Latest observed successful KiCad workflow at commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` ran the canonical station-map validator, connector-contract validator, resistor/optocoupler connectivity diagnostics, and KiCad netlist/ERC/PDF/SVG export.
+- The dedicated PLC netlist checker asserts all 16 series paths, the single shared SIG-S pull-up, and that PLC_RETURN_0V contains only the sixteen PC817 input cathodes and is not joined to GND_LOGIC or GND_SENSOR.
+- The selected connector architecture and product references are documented in `hardware/design/CONNECTORS_SHEET_SPEC.md`, the BOM and architecture baseline.
+
+### Not yet implemented / not yet physically verified
+- The complete hierarchical root and all functional sheets are not yet integrated. PLC sheets remain standalone.
+- CONNECTORS sheet symbols and exact footprints are pending physical connector inspection.
+- POWER, ESP32, MUX, PRESSURE_INPUTS and TEMPERATURE sheets require capture/integration and end-to-end netlist review.
+- No claim is made that the full rebuilt design has zero ERC warnings/errors; the workflow export step and the dedicated PLC checks must be interpreted only within their documented scope.
+- No PCB DRC, prototype test, field wiring test, Gerber review or fabrication approval has been completed for the rebuilt architecture.
+
+For binding decisions and superseded choices, see `hardware/design/ARCHITECTURE_DECISIONS.md`. That file is the decision register; update it whenever a user-approved architecture choice changes.
