@@ -61,7 +61,10 @@ Reference: Texas Instruments, CD74HC4067/CD74HCT4067 datasheet, pin configuratio
 - U_MUX_UPPER COM must connect to the upper divider/protection network on PRESSURE_INPUTS, then to ESP32 GPIO34.
 - U_MUX_LOWER COM must connect to the lower divider/protection network on PRESSURE_INPUTS, then to ESP32 GPIO35.
 - Never connect either 5 V MUX COM output directly to an ESP32 ADC pin.
-- U_MUX_STATUS COM connects to ESP32 GPIO27, which is a digital input. One external 4.7 kΩ pull-up to +3V3_LOGIC is required on the common output. The selected PC817 collector pulls the status signal LOW when the corresponding station is active.
+- U_MUX_STATUS COM is a MUX-side signal only; it must not connect directly to ESP32 GPIO27.
+- U3 COM is pulled up to +3V3_LOGIC by the single 4.7 kΩ MUX-side pull-up, then feeds the input of the proposed 5 V SN74HCT14 Schmitt inverter. Its output drives an NPN low-side LED driver for the 21st PC817 output optocoupler. The PC817 transistor side alone drives the ESP32 GPIO27 net with a separate 4.7 kΩ pull-up to +3V3_LOGIC.
+- Required polarity: selected station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
+- The proposed values and exact topology are specified in `STATUS_OUTPUT_INTERFACE.md`; they remain subject to schematic capture, datasheet qualification and bench verification.
 - The pressure divider candidate remains 12.0 kΩ upper / 10.0 kΩ lower, 1%, on each pressure COM output. It is not a fabrication release until sensor, rail, MUX, ADC and protection limits are measured.
 - GND_SENSOR must be referenced to GND_LOGIC/ESP32 ADC ground at exactly one documented point. PLC_RETURN_0V remains galvanically isolated and must not connect to either ground.
 
@@ -88,3 +91,8 @@ The four PC817 output stages are retained on POWER_MUX_ADDRESS. Do not assume a 
 7. Add local decoupling at each physical MUX IC/module after the actual package/module layout is selected.
 8. Verify analog settling, crosstalk and full 32-pressure-channel scan with Wi-Fi active.
 9. Do not release PCB footprints, Gerbers or drill files until the physical implementation is confirmed.
+
+
+## Status output interface — blocking schematic correction
+
+The current KiCad draft still has a direct `STATION_STATUS_SIG` connection from U3 COM to GPIO27 and is therefore not compliant with the confirmed user requirement. Do not treat the current MUX/PLC/ESP32 schematic pages as fabrication-ready until the output buffer, NPN driver and 21st PC817 are inserted and the root netlist proves that U3 COM and GPIO27 are distinct nets. See [STATUS_OUTPUT_INTERFACE.md](STATUS_OUTPUT_INTERFACE.md).
