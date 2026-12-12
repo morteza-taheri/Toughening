@@ -10,9 +10,9 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | Sheet | Owns | Does not own |
 |---|---|---|
 | ROOT | Project title, hierarchy, top-level sheet instances and global notes | Functional circuitry |
-| POWER | 24 V input, protection/fuses, two non-isolated buck modules, rails, ground domains, single GND_SENSOR reference bond, test points | ESP32 module and field connectors |
+| POWER_MUX_ADDRESS | Re-parented legacy 24 V input, buck modules, fusing and four PC817 MUX-address stages; audit and complete the power-domain design | Full ESP32 module and external field connectors |
 | ESP32 | DevKit V1 module symbol, GPIO allocation, 3V3 injection/service interface, local decoupling and test points | MUX circuits and external sensor connectors |
-| MUX | Three 16:1 MUX devices, four agreed PC817 address emitter-follower stages, EN policy, decoupling | 32 pressure connector symbols and 16 PLC optocoupler input loops |
+| MUX | Three 16:1 MUX devices, EN policy, decoupling and channel map; address stages currently sit on POWER_MUX_ADDRESS pending review | 32 pressure connector symbols and 16 PLC optocoupler input loops |
 | PRESSURE_INPUTS | Two common-output divider/protection candidates, ADC test points, 32 pressure signal names and their bank/channel assignment | Physical RJ11 connector symbols; these are owned by CONNECTORS |
 | PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
 | PLC_INPUTS_B | Existing PC817 input channels ST09–ST16 | RJ45 physical connector and power input |
@@ -110,7 +110,8 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - [x] Create a new ROOT schematic; retain the inherited A3 draft unchanged as legacy.
 - [x] Add initial child sheet instances for PLC_INPUTS_A and PLC_INPUTS_B with stable UUIDs and unique page numbers.
 - [x] Integrate the two existing PLC pages as child sheets without copying their circuits.
-- [ ] Add POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS child pages.
+- [x] Add POWER_MUX_ADDRESS child page by re-parenting a copy of the legacy power/address draft; legacy original remains unchanged.
+- [ ] Audit POWER_MUX_ADDRESS electrical connectivity and complete ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
 - [ ] Add actual hierarchical pins/global labels so every cross-sheet interface has one intended source and destination.
 - [ ] Add physical connector symbols only after pin numbering and footprint are verified.
 - [ ] Export the complete root netlist and assert all 32 pressure channels, 16 PLC channels, two temperature probes and power/ground domains.
