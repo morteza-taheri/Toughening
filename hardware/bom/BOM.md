@@ -24,7 +24,7 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
 | 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
 | 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Design addition; not confirmed in stock; package/footprint TBD |
-| 21 | SN74HCT14, SOIC-14 candidate | 1 | 5 V Schmitt inverter between STATUS_MUX_COM and NPN driver | Captured symbol includes all 14 pins; verify exact manufacturer, package, unused gate handling and footprint |
+| 21 | Texas Instruments SN74HCT14D, SOIC-14 | 1 | 5 V Schmitt inverter between STATUS_MUX_COM and NPN driver | Captured symbol includes all 14 pins; verify exact manufacturer, package, unused gate handling and footprint |
 | 22 | onsemi MMBT3904LT1G, SOT-23 | 1 | Low-side PC817 #21 LED driver | Pin map 1=B, 2=E, 3=C per onsemi datasheet; not confirmed in stock |
 | 23 | 2.2 kΩ SMD 0805 resistor | 1 | HCT14 output to NPN base, R_STATUS_BASE | Candidate; not confirmed in stock |
 | 24 | 100 kΩ SMD 0805 resistor | 1 | NPN base-emitter default-OFF bias, R_STATUS_BE | Candidate; not confirmed in stock |
