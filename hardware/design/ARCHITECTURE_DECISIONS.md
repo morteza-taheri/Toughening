@@ -83,7 +83,7 @@ Three distinct net names are mandatory:
 - GND_SENSOR: pressure sensor return / analog reference.
 - PLC_RETURN_0V: isolated PLC field-side return.
 
-The two LM2596 modules are non-isolated; their 0 V references share the logic reference. GND_SENSOR is intended to bond to the ESP32 ADC reference at one explicit, documented point. PLC_RETURN_0V must remain isolated through the PC817 input barriers and must not be bonded to GND_LOGIC or GND_SENSOR, including through connector contacts or cable shields. Chassis/shield treatment is a separate engineering decision and remains open.
+The two LM2596 modules are non-isolated; their 0 V references share the logic reference. GND_SENSOR is connected to GND_LOGIC/ESP32 ADC reference through exactly one explicit 0 Ω link, R_GND_SENSOR_BOND, on POWER_MUX_ADDRESS. Do not add a second sensor/logic bond. PLC_RETURN_0V must remain isolated through the PC817 input barriers and must not be bonded to GND_LOGIC or GND_SENSOR, including through connector contacts or cable shields. Chassis/shield treatment is a separate engineering decision and remains open.
 
 ## 4. PLC station-active input circuit — frozen topology
 
@@ -195,3 +195,8 @@ No Gerber/drill or PCB fabrication release is approved until all release gates i
 - `hardware/bom/BOM.md`: stock and component planning list.
 
 When a decision changes, update this register and all affected detailed specs/BOM/schematic in the same work sequence. Preserve superseded decisions in the table rather than silently deleting design history.
+
+
+## 8. Hierarchical capture and validation status (2026-12-12)
+
+The current root project includes POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 I/O, both PLC input banks and four logical connector pages. The integrated KiCad CI run reports 0 ERC errors and 0 warnings. A root-netlist contract validates all 48 MUX inputs, the 16-station channel map, pressure dividers, DS18B20 pull-up, ESP32 GPIO allocation, single 0 Ω ground-reference link and all abstract connector contacts. This is schematic-level validation only; physical pin numbering, footprints, ratings, bench measurements and PCB DRC remain mandatory before release.
