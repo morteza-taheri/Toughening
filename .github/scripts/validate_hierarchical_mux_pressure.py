@@ -28,7 +28,7 @@ def expect(ref: str, pin: int | str, net: str) -> None:
         failures.append(f"{ref}.{pin}: expected {net}, got {actual or 'UNCONNECTED'}")
 
 required = {
-    "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS",
+    "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS", "U_ESP32",
     "R_PRESS_UPPER_TOP", "R_PRESS_UPPER_BOTTOM",
     "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP",
 }
@@ -58,6 +58,15 @@ expect("U_MUX_UPPER", 1, "MUX_UPPER_OUT")
 expect("U_MUX_LOWER", 1, "MUX_LOWER_OUT")
 expect("U_MUX_STATUS", 1, "STATION_STATUS_SIG")
 
+# Logical ESP32 interface pins; numbers 1..10 are schematic-only, not
+# physical 30-pin DevKit header numbers.
+for pin, net in ((1, "ESP32_GPIO16"), (2, "ESP32_GPIO17"),
+                 (3, "ESP32_GPIO18"), (4, "ESP32_GPIO19"),
+                 (5, "DS18B20_DATA"), (6, "STATION_STATUS_SIG"),
+                 (7, "PRESSURE_UPPER_ADC"), (8, "PRESSURE_LOWER_ADC"),
+                 (9, "+3V3_LOGIC"), (10, "GND_LOGIC")):
+    expect("U_ESP32", pin, net)
+
 # Both divider chains: MUX COM -> 12k -> ADC node -> 10k -> GND_SENSOR.
 for ref, pin, net in (
     ("R_PRESS_UPPER_TOP", 1, "MUX_UPPER_OUT"),
@@ -81,4 +90,4 @@ if failures:
         print(f"- {failure}", file=sys.stderr)
     raise SystemExit(1)
 
-print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers and the single OneWire pull-up match the interface map.")
+print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers, the single OneWire pull-up and all ESP32 logical GPIO nets match the interface map.")
