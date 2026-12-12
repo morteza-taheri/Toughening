@@ -73,18 +73,21 @@ def main() -> None:
     name = sys.argv[3] if len(sys.argv) > 3 else "TestPoint"
     official = extract_symbol(official_path.read_text(encoding="utf-8"), name)
     project = extract_symbol(project_path.read_text(encoding="utf-8"), name)
-    # Project libraries may carry local metadata (description, keywords, property
-    # placement and KiCad-version formatting). Compare the electrical/graphic
-    # definition instead: the nested unit expressions contain the pin numbers,
-    # electrical types, coordinates and drawing primitives.
+
     def units(expression: str, symbol_name: str) -> list[str]:
-        pattern = re.compile(r'\\(symbol\\s+"' + re.escape(symbol_name) + r'_[0-9]+_[0-9]+"')
+        # Match nested unit symbols such as TestPoint_0_1 and TestPoint_1_1.
+        pattern = re.compile(r'\(symbol\s+"' + re.escape(symbol_name) + r'_[0-9]+_[0-9]+"')
         found: list[str] = []
         for match in pattern.finditer(expression):
-            found.append(canonical(extract_symbol(expression[match.start():], match.group(0).split('"')[1])))
+            nested_name = match.group(0).split('"')[1]
+            found.append(canonical(extract_symbol(expression[match.start():], nested_name)))
         return found
 
-    if units(official, name) != units(project, name):
+    official_units = units(official, name)
+    project_units = units(project, name)
+    if not official_units or not project_units:
+        raise SystemExit(f"Could not locate nested unit definitions for {name!r}")
+    if official_units != project_units:
         raise SystemExit(
             f"Project symbol {name!r} pin/graphics definition differs from official KiCad symbol"
         )
@@ -92,7 +95,7 @@ def main() -> None:
         raise SystemExit(f"Project symbol {name!r} must be in BOM and on board")
     if '(number "1"' not in canonical(project) or '(pin passive' not in canonical(project):
         raise SystemExit(f"Project symbol {name!r} must expose one passive pin numbered 1")
-    print(f"PASS: {name} in {project_path} matches official KiCad symbol exactly (formatting ignored)")
+    print(f"PASS: {name} pin/graphics definition matches official KiCad symbol (formatting ignored)")
 
 
 if __name__ == "__main__":
