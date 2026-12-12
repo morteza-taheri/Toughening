@@ -37,7 +37,7 @@ Use one gate of a 5 V SN74HCT14D Schmitt-trigger inverter followed by an NPN low
 8. STATION_STATUS_GPIO / GPIO27 → R_STATUS_GPIO_PU 4.7 kΩ pull-up → +3V3_LOGIC. R_STATUS_MUX_PU is a separate 4.7 kΩ component on STATUS_MUX_COM.
 9. The 100 kΩ base-emitter resistor holds the NPN OFF by default. All unused SN74HCT14D inputs (pins 3, 5, 9, 11, 13) are tied to GND_LOGIC; unused outputs (pins 4, 6, 8, 10, 12) are left unconnected.
 
-The inverter restores the active-low polarity: U3 LOW produces HCT14 HIGH, which turns on the NPN and the PC817 LED. U3 HIGH produces HCT14 LOW, turning the LED off.
+The inverter restores the active-low polarity: U3 LOW produces HCT14 HIGH, which turns on the NPN and the PC817 LED. U3 HIGH produces HCT14 LOW, turning the LED off. With R_STATUS_BASE = 2.2 kΩ, a first-order base-current estimate is roughly 1.3–2.0 mA across plausible logic/output and VBE values; at a 7.4 mA LED current this gives a forced beta around 3.7–5.7. This is ample NPN saturation drive in principle, but confirm the HCT14 output voltage and collector-emitter saturation voltage on the bench.
 
 The SN74HCT14D is selected as a candidate because TI specifies a 4.5–5.5 V supply range and TTL-compatible Schmitt inputs. Its positive-going threshold maximum is 1.9 V at VCC=4.5 V and 2.1 V at VCC=5.5 V; its negative-going threshold maximum is 1.2 V and 1.4 V respectively. A 3.0 V minimum pull-up level and a verified low below 0.4 V provide useful input margin. Confirm exact operating limits and thresholds against the chosen manufacturer and grade before release.
 
@@ -49,7 +49,7 @@ These are starting values for schematic capture and bench verification, not rele
 |---|---|---|
 | U_STATUS_BUF | SN74HCT14D, one gate | TTL-compatible input accepts the 3.3 V U3 COM HIGH; powered from 5 V |
 | Q_STATUS_LED | onsemi MMBT3904LT1G, SOT-23 | Low-side LED current switch; pin 1=B, 2=E, 3=C |
-| R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
+| R_BASE | 2.2 kΩ | Approx. 1.3–2.0 mA first-order base-drive estimate (using VBE around 0.65–0.95 V and HCT14 HIGH around 3.8–5.0 V); verify the actual output voltage at this load and rail/temperature corners. This is well below TI's ±4 mA output-drive test point. |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
 | R_OPTO_LED | 560 Ω, 1% | Preliminary PC817 LED current target about 5.6–7.5 mA over the stated rail range and assumed LED/driver drops |
 | U_STATUS_OPTO | PC817C SMD candidate; manufacturer/order code not yet frozen | ECA item 2101009006 describes PC817C SMD SOIC-4 and names Sharp, but omits a complete MPN and dimensioned land pattern. Do not claim a Sharp CTR bin or apply a Sharp package drawing to this stock without identity proof. See `PC817_SMD_IDENTIFICATION.md`. |
@@ -85,7 +85,7 @@ If the requirement is optical signal transfer only, this topology meets that fun
 
 The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in the root hierarchy. The root netlist validator checks the required component pins and two distinct nets. The following release tasks remain:
 
-- Verify the captured schematic visually in KiCad and confirm exact package/footprint mapping for the selected manufacturer parts. PC817C footprint remains intentionally blank until the actual SMD part is identified; do not assign a generic SOP-4 footprint by name alone.
+- Verify the captured schematic visually in KiCad and confirm exact package/footprint mapping for the selected manufacturer parts. PC817C footprint remains intentionally blank until the actual SMD part is identified; do not assign a generic SOP-4 footprint by name alone. The PC817 symbol's datasheet field must remain unassigned or point to a clearly labelled family reference only; it must not imply Sharp is the confirmed manufacturer of the ECA stock.
 - Verify both 4.7 kΩ pull-ups are separate parts on their intended nets.
 - Confirm there is no direct copper continuity between `STATUS_MUX_COM` and `STATION_STATUS_GPIO` in the exported root netlist.
 - Keep the hierarchy interface matrix, architecture decisions and BOM synchronized with the captured circuit.
