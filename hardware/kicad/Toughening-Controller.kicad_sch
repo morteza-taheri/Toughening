@@ -13,7 +13,7 @@
  )
  (lib_symbols)
  (text "TOUGHENING CONTROLLER — HIERARCHICAL SCHEMATIC" (at 35 25 0) (effects (font (size 2.2 2.2) bold) (justify left bottom)) (uuid "d2000000-0000-4000-8000-000000000010"))
- (text "This root currently integrates POWER_MUX_ADDRESS, three MUX banks, both PLC input pages and the two pressure ADC divider paths. The logical connector pages are integrated; physical connector contact mapping/footprints and DevKit header mapping remain to be verified." (at 35 35 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "d2000000-0000-4000-8000-000000000011"))
+ (text "This root currently integrates POWER_MUX_ADDRESS, three MUX banks, both PLC input pages and the two pressure ADC divider paths. The logical connector pages and STATUS_OUTPUT chain are integrated; physical connector contact mapping/footprints and DevKit header mapping remain to be verified." (at 35 35 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "d2000000-0000-4000-8000-000000000011"))
  (text "PLC FIELD WIRING: +24 V signals only. RJ45 ports are NOT Ethernet. PLC_RETURN_0V remains isolated from GND_LOGIC and GND_SENSOR." (at 35 45 0) (effects (font (size 1.2 1.2) bold) (justify left bottom)) (uuid "d2000000-0000-4000-8000-000000000012"))
  (sheet
   (at 45 75)
