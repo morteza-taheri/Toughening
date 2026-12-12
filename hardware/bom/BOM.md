@@ -6,7 +6,7 @@ This is the user's supplied inventory for the first hardware-design pass. All li
 |---|---|---:|---|---|
 | 1 | LM2596 adjustable DC-DC buck module | 2 | 24 V to 5 V and 24 V to 3.3 V | Verify actual module topology, current and thermal rating |
 | 2 | CD74HC4067 16-channel mux module | 3 | Upper pressure, lower pressure, station status; all designed for 5 V VCC | Verify IC marking, VCC and board pin labels |
-| 3 | 6P6C right-angle female jack | 16 | One per station | Verify pin numbering and footprint |
+| 3 | RJ11 6P4C right-angle PCB female jack | 20 | 16 pressure stations + 2 DS18B20 + 2 I²C spare | Verify exact part drawing, pin numbering and footprint |
 | 4 | 2-way Phoenix-style screw terminal | 1 | 24 V input | Verify pitch/current rating |
 | 5 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
 | 6 | BAT54S Schottky diode | 32 | Proposed analog input protection | Pinout/topology verification required |
@@ -16,14 +16,14 @@ This is the user's supplied inventory for the first hardware-design pass. All li
 | 10 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
 | 11 | 300 Ω series resistors | 4 | PC817 address LED current limiting from +3V3_LOGIC | Previously selected address-drive value; confirm stock/footprint |
 | 12 | 10 kΩ trimmer potentiometer | 2 | Initially proposed ADC divider adjustment | Not recommended for fixed production divider; reserve pending review |
-| 13 | XH 3-pin connector | 2 | Upper/lower DS18B20 probes | Pinout and cable orientation TBD |
+| 13 | RJ11 6P4C right-angle PCB female jack | Included in item 3 | Upper/lower DS18B20 probes | +3V3, GND, OneWire, NC; pinout TBD |
 | 14 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One bus normally needs one pull-up; second may be spare |
-| 15 | XH 4-pin connector | 1 | I2C expansion / service | Reserve; pinout TBD |
-| 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
+| 15 | RJ11 6P4C right-angle PCB female jack | Included in item 3 | Two spare I²C expansion ports | +3V3, GND, SDA, SCL; pinout TBD |
+| 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |\n| 17 | Plastic RJ45 connector | 2 | Sixteen isolated PLC active inputs, eight per connector | Verify exact voltage/current ratings and insulation; mark NOT ETHERNET |\n| 18 | KF300-2Pin screw terminal | TBD | Shared PLC_RETURN_0V field return | Quantity, pitch and wire range TBD pending field-wiring plan |
 
 | 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX-S common output / ESP32 GPIO27 | New requirement; GPIO27 configured as INPUT; verify signal settling |
 
-## PC817 allocation
+## Connector architecture\n\nRJ11 pressure, temperature and I²C ports are separate from the PLC input system. PLC_ST01–ST08 and PLC_ST09–ST16 use two RJ45 connectors; the common PLC_RETURN_0V uses separate KF300 screw terminal(s). Do not connect PLC_RETURN_0V to GND_SENSOR or GND_LOGIC.\n\n## PC817 allocation
 
 The stated 24-piece allocation is:
 - 16 channels for the station PNP-active signals;
