@@ -31,8 +31,10 @@ required = {
     "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS", "U_ESP32",
     "R_PRESS_UPPER_TOP", "R_PRESS_UPPER_BOTTOM",
     "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP", "R_GND_SENSOR_BOND",
+    "J_TEMP_UPPER", "J_TEMP_LOWER", "J_I2C_A", "J_I2C_B", "J_PLC_RETURN", "J_PLC_A", "J_PLC_B",
 }
 missing = sorted(required - components)
+required.update(f"J_ST{station:02d}" for station in range(1, 17))
 if missing:
     failures.append(f"Missing hierarchical components: {missing}")
 
@@ -85,6 +87,36 @@ expect("R_DS18B20_PULLUP", 1, "+3V3_LOGIC")
 expect("R_DS18B20_PULLUP", 2, "DS18B20_DATA")
 expect("R_GND_SENSOR_BOND", 1, "GND_SENSOR")
 expect("R_GND_SENSOR_BOND", 2, "GND_LOGIC")
+
+# Abstract connector contact IDs (A-H) intentionally do not claim physical
+# RJ11/RJ45 contact numbering. These pins are logical-only until the delivered
+# connector orientation and footprint are verified.
+for station in range(1, 17):
+    ref = f"J_ST{station:02d}"
+    suffix = f"{station:02d}"
+    expect(ref, "A", f"PRESSURE_UPPER_ST{suffix}")
+    expect(ref, "B", f"PRESSURE_LOWER_ST{suffix}")
+    expect(ref, "C", "+5V_SYS")
+    expect(ref, "D", "GND_SENSOR")
+
+for idx, ref in enumerate(("J_PLC_A", "J_PLC_B")):
+    first_station = idx * 8 + 1
+    for offset, pin_name in enumerate("ABCDEFGH"):
+        station = first_station + offset
+        expect(ref, pin_name, f"PLC_ST{station:02d}_ACTIVE")
+
+for ref in ("J_TEMP_UPPER", "J_TEMP_LOWER"):
+    expect(ref, "A", "+3V3_LOGIC")
+    expect(ref, "B", "GND_LOGIC")
+    expect(ref, "C", "DS18B20_DATA")
+
+for ref in ("J_I2C_A", "J_I2C_B"):
+    expect(ref, "A", "+3V3_LOGIC")
+    expect(ref, "B", "GND_LOGIC")
+    expect(ref, "C", "I2C_SDA")
+    expect(ref, "D", "I2C_SCL")
+
+expect("J_PLC_RETURN", "A", "PLC_RETURN_0V")
 
 if failures:
     print("HIERARCHICAL MUX / PRESSURE / TEMPERATURE NETLIST VALIDATION FAILED:", file=sys.stderr)
