@@ -93,12 +93,16 @@ For each of 16 stations, preserve the user-tested series path:
 - PC817C pin 4 (collector) → MUX_S_CHxx.
 - PC817C pin 3 (emitter) → GND_LOGIC.
 
-Status MUX common output:
-- SIG-S → ESP32 GPIO27.
-- One external 4.7 kΩ 0805 pull-up from SIG-S to +3V3_LOGIC.
-- GPIO27 is configured as INPUT.
-- No per-channel pull-downs and no 5 V pull-up.
-- Active PLC energizes the PC817 and reads LOW; inactive PLC reads HIGH. Firmware meaning remains LOW = station active.
+Status MUX common output — revised 2026-12-12:
+- U_MUX_STATUS COM is the MUX-side net STATUS_MUX_COM, pulled up to +3V3_LOGIC by R_STATUS_MUX_PU = 4.7 kΩ.
+- STATUS_MUX_COM → SN74HCT14 gate 1 input; HCT14 runs from +5V_SYS with local 100 nF bypass.
+- HCT14 output → R_STATUS_BASE 2.2 kΩ → MMBT3904LT1G base (pin 1); R_STATUS_BE 100 kΩ from base to emitter.
+- MMBT3904LT1G emitter pin 2 → GND_LOGIC; collector pin 3 → PC817C #21 LED cathode.
+- +5V_SYS → R_STATUS_LED 560 Ω → PC817C #21 LED anode.
+- PC817C #21 transistor emitter pin 3 → GND_LOGIC; collector pin 4 → STATION_STATUS_GPIO.
+- STATION_STATUS_GPIO → R_STATUS_GPIO_PU 4.7 kΩ → +3V3_LOGIC; ESP32 GPIO27 remains INPUT.
+- Active PLC station → U3 COM LOW → HCT14 HIGH → NPN ON → PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
+- No direct U3 COM-to-GPIO27 copper connection and no +5 V pull-up on GPIO27.
 
 Series resistor value remains 4.7 kΩ. Package/rating is not frozen: prefer a part rated at least 0.5 W at the actual operating temperature. A 0.25 W 1206 is acceptable only if its exact datasheet, board thermal conditions and measured temperature prove adequate derated margin. For an illustrative 30 V input, 2.6 V combined red-LED + PC817-LED drop and −5% resistor (4.465 kΩ), current is about 6.14 mA and resistor dissipation about 0.168 W per channel (about 2.69 W for 16 channels). This is not a guaranteed worst case until actual LED drops and maximum PLC voltage are measured; also check resistor working-voltage rating. Verify PC817 CTR/current, red LED rating and thermal margin before release.
 
@@ -208,12 +212,12 @@ The status MUX common output must not connect directly to ESP32 GPIO27. The user
 
 The current candidate signal chain is:
 
-`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14 Schmitt inverter → MMBT3904 NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
+`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14 Schmitt inverter → MMBT3904LT1G NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
 
 Required polarity: selected PLC station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
 
 Candidate values: 4.7 kΩ MUX-COM pull-up to +3V3_LOGIC; SN74HCT14 powered from +5V_SYS with 100 nF bypass; 2.2 kΩ NPN base resistor; 100 kΩ base-emitter default-OFF resistor; 560 Ω output PC817 LED resistor; output PC817 transistor collector to GPIO27, emitter to GND_LOGIC; separate 4.7 kΩ GPIO27 pull-up to +3V3_LOGIC. Values and exact parts remain provisional pending datasheet, schematic and bench checks. The previous PNP high-side driver idea is withdrawn because U3 COM HIGH is only the 3.3 V pull-up level and cannot reliably turn off a PNP with a +5 V emitter.
 
-The output optocoupler provides optical signal transfer but not a galvanic barrier in the present shared-GND_LOGIC architecture. True galvanic isolation would require a separate isolated supply/return on the ESP32 side and no conductive bridge.
+The onsemi MMBT3904LT1G SOT-23 pin map is 1=BASE, 2=EMITTER, 3=COLLECTOR (datasheet: https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf). The output optocoupler provides optical signal transfer but not a galvanic barrier in the present shared-GND_LOGIC architecture. True galvanic isolation would require a separate isolated supply/return on the ESP32 side and no conductive bridge.
 
-The current KiCad hierarchy still contains the superseded direct U3 COM-to-GPIO27 net. It is a known schematic blocker; do not release PCB files until the two distinct nets `STATUS_MUX_COM` and `STATION_STATUS_GPIO` are captured, and netlist assertions prove no direct continuity. Detailed design: `STATUS_OUTPUT_INTERFACE.md`.
+The hierarchy now includes the `STATUS_OUTPUT` sheet. The root netlist contract checks the complete HCT14/NPN/PC817 #21 chain, distinct `STATUS_MUX_COM` and `STATION_STATUS_GPIO` nets, the two independent pull-ups, and unused HCT14 gates. This is still a draft capture: exact procurement grade, PCB footprint, visual review, bench behavior and electrical margin remain open. Detailed design: `STATUS_OUTPUT_INTERFACE.md`.
