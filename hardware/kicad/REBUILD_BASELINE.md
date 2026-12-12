@@ -14,12 +14,12 @@ The rebuilt root schematic will contain these child sheets:
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, two pressure MUX banks, ADC outputs and the selected conditioning/protection topology (still TBD; common-output versus per-channel networks must be decided by calculation and bench evidence).
 5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27.
 6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface. Capture details: `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
-7. `CONNECTORS` — motherboard 6P6C station connectors and field/power/service interfaces.
+7. `CONNECTORS` — 20 RJ11 6P4C jacks (16 pressure, 2 temperature, 2 I²C), two RJ45 PLC-signal jacks, and separate KF300 PLC-return terminal(s).
 
 ## Frozen design facts
 
 - 16 stations; each station has upper and lower pressure channels (32 total).
-- Station harness uses all six contacts of the 6-position socket: (1) upper pressure analog, (2) lower pressure analog, (3) +5 V sensor supply, (4) sensor 0 V / GND_SENSOR, (5) PLC station-active +24 V input, and (6) dedicated PLC_RETURN_0V. The sixth conductor is the isolated PLC return; it is not an unused/reserved contact.
+- Each station pressure harness uses a four-contact RJ11 6P4C connection: upper pressure analog, lower pressure analog, +5 V sensor supply, and GND_SENSOR. PLC station-active signals are routed separately through two RJ45 connectors (eight inputs each); the common isolated PLC return is routed through KF300 screw terminal(s). The sixth conductor is the isolated PLC return; it is not an unused/reserved contact.
 - Pressure sensor: 5 V supply, nominal 0.5–4.5 V output for 0–4 bar. The ESP32 ADC must never be exposed to 5 V; divider/clamp implementation and tolerances remain an engineering calculation/review item.
 - Two shared DS18B20 temperature sensors, upper and lower.
 - ESP32 DevKit V1 30-pin; internal ADC inputs GPIO34/GPIO35 receive the two mux outputs. Address GPIOs GPIO16..GPIO19; station status GPIO27; OneWire GPIO25 (verify against the actual DevKit variant before release).
@@ -41,7 +41,7 @@ The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire 
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
 - Pressure divider resistor values/tolerance/power and BAT54S pinout/clamp topology.
 - Sensor analog return bonding point and cable shield/chassis strategy.
-- 6P6C jack pin numbering/orientation and cable-view convention (electrical roles are now confirmed; physical pin numbers still require connector drawing/harness continuity check).
+- RJ11 6P4C, RJ45 and KF300 pin numbering/orientation and cable-view convention (electrical roles are confirmed; physical pin numbers still require exact connector drawings and harness continuity checks).
 - Fuse ratings, converter current/thermal margins, transient protection.
 - Exact PC817C SMD package/footprint and isolation/creepage requirements.
 - All connector footprints and mechanical dimensions.
@@ -61,17 +61,19 @@ Do not infer values for these from a generic module photograph or assign arbitra
 
 The former `Toughening-Hardware.kicad_sch` is a known-incomplete single-sheet draft. It is preserved on the source branch and in Git history. The rebuild branch will replace it only after the new root and its hierarchy are internally consistent and can be opened/exported by KiCad CLI.
 
-## Confirmed six-wire station interface
+## Confirmed separated station / PLC interfaces
 
-The user has confirmed that all six contacts of the 6-position station socket are used. The six electrical roles are:
+The selected station pressure connector is RJ11 6P4C, not 6P6C. Its four contacts carry only:
 
 1. `PRESSURE_UPPER` — upper nozzle pressure analog output.
 2. `PRESSURE_LOWER` — lower nozzle pressure analog output.
-3. `+5V_SYS` — sensor supply.
+3. `+5V_SYS` — pressure-sensor supply.
 4. `GND_SENSOR` — pressure-sensor return.
-5. `PLC_STATION_ACTIVE_24V` — switched +24 V PLC signal.
-6. `PLC_RETURN_0V` — dedicated PLC field-side return.
 
-`PLC_RETURN_0V` is a separate conductor from `GND_SENSOR` and `GND_LOGIC`. It must terminate only on the isolated input side of the station's PC817 circuit. Do not join these nets on the motherboard or in the cable connector. This resolves the previously noted ambiguity about the PLC return conductor.
+The 16 PLC station-active signals are separate from the pressure harness: ST01–ST08 use the first RJ45 connector and ST09–ST16 use the second RJ45 connector. The shared isolated field return `PLC_RETURN_0V` is brought to KF300-2Pin screw terminal(s), with exact terminal quantity pending the field-wiring plan.
 
-The physical 6P6C pin numbering, plug/socket viewing orientation, and cable continuity still need to be documented from the actual connector and harness before assigning pin numbers in the schematic. The electrical functions above are confirmed; do not treat the sixth contact as spare.
+`PLC_RETURN_0V` remains isolated from `GND_SENSOR` and `GND_LOGIC`; it connects only to the field side of the PC817 input circuits. Do not join these nets on the motherboard, through cable shields, or through connector contacts.
+
+Two additional RJ11 6P4C jacks serve the upper/lower DS18B20 probes (3V3, GND, OneWire, NC), and two are reserved for I²C (3V3, GND, SDA, SCL). The total RJ11 6P4C count is 20.
+
+Physical contact numbering, connector orientation, mating-face/PCB-side view and cable continuity must be documented from the actual delivered parts before assigning pin numbers or footprints in the schematic.
