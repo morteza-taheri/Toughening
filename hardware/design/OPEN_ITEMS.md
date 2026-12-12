@@ -525,3 +525,11 @@ The PCB work continues in the meantime with the current 75-part native KiCad pla
 - It contains 75 placed footprint instances and their hierarchical net assignments, including the 21 provisional Sharp PC817 SMT-gullwing footprints.
 - The CI workflow now refreshes this file on successful pushes to `hardware/complete-hierarchical-design`; it does not write to `main`.
 - **This is a genuine native KiCad PCB document, but still a placement-only prototype.** It deliberately has no Edge.Cuts board outline, mounting holes, connector/module footprints for the 33 held components, copper zones, tracks, or manufacturing outputs. It has not passed full PCB DRC and is not for fabrication.
+
+
+### H42. Placement-board automation made race-safe — 2026-12-12
+
+- Added a per-branch KiCad workflow concurrency group with cancellation of superseded runs.
+- Board auto-commit now runs only when the pushed commit changes a schematic, symbol, project footprint library/table, or the footprint-readiness/placement generator. Documentation-only pushes no longer regenerate the PCB.
+- The workflow fetches the parent commit for reliable path filtering and rebases on the current remote branch before pushing a generated board, avoiding blind non-fast-forward updates.
+- Verified workflow run `49011305435` completed successfully and correctly skipped board regeneration for a workflow-only change. The committed board remained unchanged.
