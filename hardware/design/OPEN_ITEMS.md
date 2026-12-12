@@ -191,9 +191,18 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 
 ### H11. Layered +5V_SYS overvoltage protection architecture — 2026-12-12
 
-- Selected the architecture for the next schematic-design stage: LM2596 5 V output → TPS25940-Q1 eFuse source-side disconnect → protected +5V_SYS, with a precision active shunt directly across the protected rail.
-- TPS25940-Q1 is selected as an architecture candidate because TI specifies 2.7–18 V operation, adjustable OVP/current limit and reverse-current blocking. It is not suitable on the 24 V bus. Confirm exact variant, package, threshold equations, current limit, thermal design and recovery mode from the datasheet before schematic/BOM approval.
+- Selected the architecture for the next schematic-design stage: LM2596 5 V output → TPS25940L-Q1 latch-off eFuse source-side disconnect → protected +5V_SYS, with a precision active shunt directly across the protected rail.
+- TPS25940-Q1 is selected as an architecture candidate because TI specifies 2.7–18 V operation, adjustable OVP/current limit and reverse-current blocking. It is not suitable on the 24 V bus. The TI Rev. E datasheet audit confirms TPS25940L-Q1 is the latch-off variant (TPS25940-Q1 is auto-retry), in a 20-pin 3×4 mm WQFN. The OVP/UVLO equations, current-limit relation and dVdT behavior are documented in 5V_RAIL_OVERVOLTAGE_PROTECTION.md. Exact divider/ILIM/dVdT values and PCB thermal implementation remain blocked on measured LM2596 rail envelope, peak load/inrush, and downstream safe maximum.
 - The active shunt is separately required because pressure-input BAT54S clamps inject current downstream of the eFuse. It must sink the verified simultaneous-channel fault current; the current first-order 32-channel envelope is about 168 mA at the assumed 5.3 V clamp, approximately 0.89 W at the protected rail.
 - The eFuse does not absorb downstream injection; the shunt does not replace source-side OVP disconnect. Both layers are required if the BAT54S-to-rail concept remains.
 - Exact OVP setpoint, current limit, shunt threshold, MOSFET, fuse and resistor values remain TBD. No KiCad/BOM/fabrication approval yet.
 - See `5V_RAIL_OVERVOLTAGE_PROTECTION.md` for architecture, sizing, coordination and qualification steps.
+
+
+### H12. TPS25940L-Q1 datasheet-level refinement — 2026-12-12
+
+- Narrowed the eFuse choice to TPS25940L-Q1 (latch-off) rather than the family shorthand TPS25940-Q1. This avoids automatic restart cycling during a persistent converter fault; fault recovery is intended to require deliberate service/reset.
+- Verified TI Rev. E: 2.7–18 V operating input, 20 V absolute maximum; 0.5–5.3 A adjustable current limit with ±8% accuracy; 0.99 V typical OVP/UVLO rising thresholds; 42 mΩ typical / 64 mΩ maximum switch resistance; 20-pin 3×4 mm WQFN with exposed thermal pad.
+- Documented the TI equations for OVP/UVLO divider, ILIM resistor and dVdT capacitor in 5V_RAIL_OVERVOLTAGE_PROTECTION.md.
+- No component values are approved. OVP threshold cannot be safely calculated until actual LM2596 normal/startup/shutdown envelope and the strictest downstream safe rail maximum are measured. ILIM and dVdT likewise require peak load, inrush and output capacitance.
+- WQFN assembly/thermal-via capability is now an explicit implementation gate; evaluate an easier-to-assemble alternative if this package cannot be reliably assembled and inspected.
