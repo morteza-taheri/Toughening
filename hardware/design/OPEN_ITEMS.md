@@ -262,3 +262,10 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Require all actual sensor connector voltages to remain within the supplied 4.75–5.25V sensor operating range at full load and worst intended input/temperature. Exact pressure-accuracy budget is not yet specified, so no arbitrary millivolt drop limit is assigned.
 - Do not raise regulator output to mask remote cable drop; that may overvoltage nearby sensors. If the spread is material, redesign distribution (star branches/heavier trunk/remote sense/per-zone sensing) before firmware ratiometric compensation.
 - No measured results exist yet. This is a required bench test, not a claim that the current wiring passes.
+
+
+## Regulator candidate conflict — added 2026-12-12
+
+- MP1584EN was considered as a later 24 V-to-5 V converter candidate, but it is **not approved for direct J1 input**: the identified SITOP PSE202U-derived normal planning envelope is 23.5–28.3 V, while MPS specifies 4.5–28 V recommended operation and 30 V absolute maximum. The 28.3 V planning high end is outside recommended operation; the absolute maximum is not a design target or transient allowance. MPS also marks MP1584 as not recommended for new designs.
+- Keep the two ECA LM2596 modules as the current documented candidate baseline only. Verify complete module component ratings, measured J1 transients, output behavior and thermal performance. Seller-advertised 5–35 V input does not prove transient immunity.
+- Follow `REGULATOR_INPUT_COMPATIBILITY_AUDIT.md`. Do not change the schematic/BOM to MP1584 unless an upstream stage demonstrably guarantees the converter's operating range with transient margin and the complete module is qualified.
