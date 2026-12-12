@@ -404,3 +404,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - F1/F2/F3 require separate DC voltage and interrupt ratings, time-current curves, inrush compatibility, available fault current, wiring/connector/copper limits and TVS fault-energy coordination. Lower branch fuse nominal ratings do not alone guarantee selectivity.
 - Added `24V_INPUT_PROTECTION_SELECTIVITY_AND_SURGE_COORDINATION_AUDIT.md` with topology review, fuse/TVS fault paths, inrush and power-down cases, layout constraints and a controlled qualification sequence.
 - **Hold:** no 24 V protection component, fuse value, capacitor, schematic/BOM change or fabrication approval. Required evidence includes exact upstream PSU model, J1 startup/load/switchover measurements, defined surge waveform/source impedance, both LM2596 module component markings, branch load/inrush/efficiency, connector/wire ratings and fuse coordination.
+
+
+### H30. Traceable field-measurement record for power and protection closure — 2026-12-12
+
+- Added `HARDWARE_FIELD_MEASUREMENT_RECORD.md` as the controlled worksheet for collecting the missing installation and bench evidence. It separates manufacturer limits, catalogue claims, calculated planning values and actual measurements; blank fields remain explicitly TBD.
+- The worksheet captures exact upstream PSU/redundancy identification, instrument calibration and measurement uncertainty, J1 startup/steady/load-step/switchover envelope, both LM2596 module component markings, simultaneous input/output power measurements, converter efficiency/loss, startup/inrush, ripple, load-step response and thermal equilibrium.
+- Added station-by-station +5 V and local sensor-ground offset recording for all 16 stations. This prevents board-level rail readings from being mistaken for proof of remote sensor-terminal voltage or a common analog reference.
+- Added explicit evidence gates for TVS stand-off/clamp compatibility, surge waveform/source impedance, reverse-polarity fault behavior, available DC fault current, fuse interrupt rating, time-current/I²t coordination and power-down fault paths.
+- The worksheet intentionally selects no component and assigns no fuse/protection threshold. It does not convert the derived 23.5–28.3 V planning envelope into a measured limit and does not treat the ECA 35 V catalogue claim as a verified module withstand rating.
+- **Disposition: HOLD.** The next design decision must be made from completed records and exact component datasheets; no schematic, BOM, footprint or PCB change is authorized by this item.
