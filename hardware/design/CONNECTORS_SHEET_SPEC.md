@@ -1,47 +1,98 @@
 # CONNECTORS Sheet Capture Specification
 
-Status: **electrical interface roles confirmed; physical pin numbering and footprints remain TBD**.
+Status: **connector family and quantities selected by user; exact manufacturer drawings, footprints, contact orientation and field validation remain open**.
 
-This specification defines the station cable interface for the 16-station Toughening controller. It intentionally does not assign physical 6P6C contact numbers until the exact jack/plug drawing, viewing convention and a continuity-checked harness are available.
+## Selected connector inventory
 
-## Station connectors
+| Connector | Quantity | Purpose |
+|---|---:|---|
+| Right-angle PCB-mount RJ11 6P4C female jack | 20 | 16 station pressure-sensor harnesses; 2 shared temperature probes; 2 spare I²C bus ports |
+| Plastic RJ45 plug/connector | 2 | 16 isolated PLC station-active inputs, eight per connector |
+| KF300-2Pin screw terminal, blue | TBD | PLC common field return / other explicitly documented two-wire screw-terminal interfaces |
 
-Use one 6-position connector per station (J_ST01 through J_ST16). All six contacts are electrically used.
+The user-selected product references are:
+- RJ11 6P4C right-angle PCB jack: https://jahan-electronic.ir/product/سوکت-تلفنی-روبوردی-6p4c-رایت
+- Plastic RJ45 connector: https://eshop.eca.ir/کانکتور-فیش-شبکه-و-تلفن/994-کانکتور-شبکه-rj45-پلاستیکی.html
+- KF300-2Pin terminal: https://eshop.eca.ir/ترمینال-پیچی-و-کشویی/380-ترمینال-پیچی-مدل-kf300-2pin-رنگ-آبی.html
 
-| Electrical role | Net for station xx | Direction at motherboard | Notes |
-|---|---|---|---|
-| Upper nozzle pressure | PRESSURE_UPPER_STxx | Input | 0.5–4.5 V nominal sensor output; route to upper-bank analog conditioning |
-| Lower nozzle pressure | PRESSURE_LOWER_STxx | Input | 0.5–4.5 V nominal sensor output; route to lower-bank analog conditioning |
-| Sensor supply | +5V_SYS | Output | 5 V supply to both station pressure sensors |
-| Sensor return | GND_SENSOR | Return | Pressure sensor 0 V; connect to ADC reference at the explicitly selected single-point bond |
-| PLC station active | PLC_STxx_ACTIVE | Input | Switched +24 V when station is active; feeds only the isolated PC817 field-side series circuit |
-| PLC field return | PLC_RETURN_0V | Return | Dedicated isolated field-side return; must not be bonded to GND_SENSOR or GND_LOGIC |
+Treat these as selected product classes, not verified manufacturer part numbers or footprint drawings. Confirm dimensions, contact numbering, solder-tail pattern, current/voltage ratings and availability from the delivered parts before PCB footprint release.
 
-## Isolation and grounding constraints
+## 1. Sixteen station pressure connectors — RJ11 6P4C
 
-- PLC_STxx_ACTIVE and PLC_RETURN_0V form the field-side loop for that station's PC817 input LED and series indicator path.
-- PLC_RETURN_0V remains isolated from GND_LOGIC by the PC817 barrier.
-- Do not connect PLC_RETURN_0V to GND_SENSOR at the station connector, motherboard, or elsewhere in the schematic.
-- GND_SENSOR is the analog sensor return. Its intentional single-point bond to the ESP32 ADC reference must be shown explicitly on the POWER/ANALOG grounding design, not hidden in a connector symbol.
-- +5V_SYS and GND_SENSOR serve the two pressure sensors; do not imply that the PLC loop uses either conductor as its return.
-- Keep pressure analog traces away from switching nodes and high-current power paths; use a deliberate analog return strategy.
+Use J_ST01…J_ST16, one right-angle PCB-mount 6P4C jack per station. Four electrical contacts are used:
 
-## Capture rules
+| Electrical role | Net | Direction |
+|---|---|---|
+| Upper pressure output | PRESSURE_UPPER_STxx | Input |
+| Lower pressure output | PRESSURE_LOWER_STxx | Input |
+| Sensor supply | +5V_SYS | Output |
+| Sensor return | GND_SENSOR | Return |
 
-1. Use a consistent connector reference scheme J_ST01…J_ST16.
-2. Give each connector six pins and six named net connections. No contact is marked NC/reserved.
-3. Use generic 6-position connector symbols until the exact jack manufacturer/part number and footprint are selected.
-4. Leave physical pin numbering unresolved in the documentation until the connector's mating-face and solder-side views are reconciled.
-5. Once verified, record the pin-1 marker, viewing direction, contact numbering, cable color map and end-to-end continuity results in this file.
-6. Cross-reference the station's PLC input channel STxx to the matching isolated PC817 channel and MUX-S input.
-7. Verify connector current rating for +5V_SYS, contact resistance, cable conductor gauge, voltage rating and strain relief before release.
+These four contacts serve the two pressure sensors at each station. The separate PLC active signal and PLC field return are **not** carried in this RJ11 cable; they use the two RJ45 connectors and KF300 common-return terminal arrangement below.
 
-## Release blockers
+Do not assign physical contact numbers until the exact jack drawing and mating-face/PCB-side views are checked. Record pin-1 marker, viewing convention, cable conductor colors and continuity results after receiving the actual jack and harness.
 
-- Exact 6P6C jack part number and footprint.
-- Confirmed mating-face and PCB-side pin numbering.
-- Verified cable wiring/continuity for all six conductors.
-- Pressure sensor current per station and aggregate +5V_SYS connector/rail current.
-- Environmental suitability, retention and cable strain relief.
+Verify that the +5V_SYS contact and cable conductor can safely carry the combined current of both pressure sensors at one station, including startup/fault margin. Verify analog signal conductor resistance, noise pickup, cable length and connector retention.
 
-No fabrication-ready claim is permitted while these items remain open.
+## 2. Shared temperature probe connectors — RJ11 6P4C
+
+Use J_TEMP_UPPER and J_TEMP_LOWER, two 6P4C jacks, one per DS18B20 probe.
+
+The DS18B20 interface is a three-wire powered bus:
+- +3V3_LOGIC — probe supply;
+- GND_LOGIC — probe return;
+- DS18B20_DATA — shared OneWire data bus, pulled up to +3V3_LOGIC on the controller;
+- fourth contact — reserved / NC; do not connect it to +5 V or another signal without a documented redesign.
+
+Do **not** pull the OneWire data line up to +5 V. Verify the actual DS18B20 probe pinout and cable colors by datasheet or continuity measurement; never infer pinout from wire color. The two probes share GPIO25 / DS18B20_DATA logically, but each has its own physical connector. Firmware ROM identity maps upper and lower probes.
+
+## 3. Spare I²C connectors — RJ11 6P4C
+
+Use J_I2C_A and J_I2C_B, two spare 6P4C jacks for future I²C expansion. Four contacts are logically allocated:
+- +3V3_LOGIC;
+- GND_LOGIC;
+- I2C_SDA;
+- I2C_SCL.
+
+These ports are reserved expansion interfaces, not currently populated functional peripherals. Define one bus, its pull-up strategy and allowed cable length before use. Do not fit duplicate pull-ups blindly; calculate the combined parallel pull-up resistance when both ports or multiple devices are connected. Keep I²C voltage at 3.3 V unless a level-shifting design is added.
+
+## 4. PLC station-active connectors — two RJ45 connectors
+
+Use J_PLC_A and J_PLC_B, two 8-contact RJ45 connectors. Allocate eight station-active signals to each connector:
+- J_PLC_A: PLC_ST01_ACTIVE through PLC_ST08_ACTIVE;
+- J_PLC_B: PLC_ST09_ACTIVE through PLC_ST16_ACTIVE.
+
+The PLC field return is a separate common conductor connected through the KF300-2Pin screw-terminal interface, not through the RJ45 signal contacts. The exact terminal quantity and which terminal position is used for PLC 0 V versus field return must be fixed in the schematic once the field wiring arrangement is confirmed. Do not connect this return to GND_SENSOR or GND_LOGIC.
+
+Each RJ45 contact carries one PLC PNP station signal (nominal +24 V active, potentially up to the previously reported 28–30 V). Check the exact plastic RJ45 connector's contact voltage/current ratings, spacing, cable suitability, insulation and risk of accidental connection to Ethernet equipment. Mark these ports prominently **PLC 24 V — NOT ETHERNET** on silkscreen and in documentation. Do not connect them to an Ethernet switch, PC or network device.
+
+The two RJ45 connectors carry only the 16 active signals. The isolated PC817 input loops use the separate PLC_RETURN_0V terminal arrangement. Maintain the optocoupler isolation barrier.
+
+## 5. KF300-2Pin screw terminal
+
+Use the selected blue KF300-2Pin terminal for the documented common PLC field-return interface and any other two-wire screw-terminal function only when explicitly assigned in the schematic. The current intended role is a shared PLC 0 V / PLC_RETURN_0V connection for the 16 field-side optocoupler input loops.
+
+Do not use this terminal to bond PLC_RETURN_0V to GND_SENSOR or GND_LOGIC. Confirm whether one or more terminal blocks are needed from the physical field wiring plan; quantity remains TBD rather than guessed. Confirm wire range, current rating, pitch, pin numbering and footprint from the actual part.
+
+## Net naming and cross-sheet rules
+
+- Pressure jacks: PRESSURE_UPPER_STxx, PRESSURE_LOWER_STxx, +5V_SYS, GND_SENSOR.
+- Temperature jacks: +3V3_LOGIC, GND_LOGIC, DS18B20_DATA, fourth contact NC.
+- I²C jacks: +3V3_LOGIC, GND_LOGIC, I2C_SDA, I2C_SCL.
+- PLC RJ45: PLC_ST01_ACTIVE…PLC_ST16_ACTIVE, eight signals per jack.
+- PLC terminal: PLC_RETURN_0V only on isolated field side.
+
+## Capture / release checklist
+
+1. Create 16 RJ11 6P4C station jack instances, two temperature jack instances, and two spare I²C jack instances (20 total).
+2. Create two RJ45 instances and map exactly eight PLC active inputs to each.
+3. Add KF300-2Pin terminal symbol(s) for PLC_RETURN_0V; leave quantity explicitly TBD until wiring plan is finalized.
+4. Verify every physical jack contact numbering and footprint against the exact delivered parts; do not assume generic RJ11/RJ45 symbol numbering equals the PCB footprint numbering.
+5. Verify pressure sensor current and RJ11 contact/cable current capacity.
+6. Verify PLC RJ45 contact voltage/current ratings, cable insulation and safety marking; label **PLC 24 V — NOT ETHERNET**.
+7. Verify the PLC return remains isolated from GND_SENSOR and GND_LOGIC in the netlist.
+8. Verify OneWire data is pulled up only to +3V3_LOGIC and DS18B20 ROM-to-port mapping is documented.
+9. Verify I²C pull-up aggregation and bus capacitance before using the spare ports.
+10. Export schematic/netlist/ERC and inspect the generated pages before PCB release.
+
+No fabrication-ready claim is permitted until exact footprints, contact mapping, electrical ratings and harness tests are complete.
