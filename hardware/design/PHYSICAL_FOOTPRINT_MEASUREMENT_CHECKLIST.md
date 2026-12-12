@@ -57,3 +57,10 @@ The current ESP32 symbol is a logical interface only. Its pin numbers 1–10 are
 ## Measurement record
 
 For each delivered part, record: manufacturer/marking, seller SKU, measured dimensions, contact-to-tail continuity map, pin-1 orientation, photographs (front/top/side/underside with caliper), date and person who measured it. Only then create and validate the KiCad footprint and connector-to-harness pin map.
+
+
+### Additional RJ45 listing detail found 2026-12-12
+
+The live ECA product page for item 2171013002 now exposes a support reply giving the body dimensions as **15 × 12.8 × 17.7 mm**. The same listing confirms 8P8C, 0.1 inch (2.54 mm) pin pitch and seller-listed electrical limits. This is useful envelope information, but the dimensions are not accompanied by a fully dimensioned pin/peg coordinate drawing, and the page does not identify the exact manufacturer MPN. Therefore it does not yet support a production footprint.
+
+Before creating the footprint, still measure/confirm the eight solder-tail centre coordinates and row arrangement, locating peg coordinates/diameters, tail diameter, pin-1/contact numbering and body datum on the delivered part. Keep the 15 × 12.8 × 17.7 mm envelope as a seller-provided reference only, not a verified mechanical drawing.
