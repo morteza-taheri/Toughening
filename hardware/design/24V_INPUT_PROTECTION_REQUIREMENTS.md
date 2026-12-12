@@ -20,6 +20,8 @@ The board input at J1 is downstream of this module. Confirm actual minimum/maxim
 
 The selected ECA LM2596 CV/CC module listing (item 3011015038) specifies 5–35 V DC input, 1.25–30 V adjustable output, 3 A maximum output, 150 kHz, and CV/CC adjustment. The derived 23.5–28.3 V normal input envelope is inside the advertised 5–35 V module input range, with 6.7 V between the derived high end and the advertised 35 V ceiling. This does not establish transient immunity or module safety margin; verify the actual board components and input surge envelope. TI's LM2596 IC itself is specified for 4.5–40 V, but the complete ECA module is the limiting assembly until all onboard component ratings are verified.
 
+TI LM2596 datasheet distinction: recommended operating input is 4.5–40 V; absolute-maximum input is 45 V. The 45 V absolute maximum is a stress limit, not an operating target and must not be used as TVS clamp design headroom. For this design, the seller's complete-module 35 V input limit is the tighter published limit. At the derived 28.3 V normal high end, nominal headroom to that advertised module ceiling is 6.7 V; this is not a guaranteed transient allowance. The exact board's input capacitor voltage rating, catch diode reverse rating, inductor, controller authenticity and thermal performance must be checked before deciding whether the module can remain.
+
 Still record the transient amplitude/polarity/duration/source impedance/repetition, cable length and routing, available fault current, and ambient/enclosure conditions. Do not infer surge immunity from the redundancy module's industrial EMC claims.
 
 Do not assume a nominal 24 V bus never exceeds 24 V. Battery and industrial buses can have different continuous maxima and transient environments.
