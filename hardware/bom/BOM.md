@@ -1,6 +1,6 @@
 # Initial Bill of Materials
 
-This BOM separates the user's supplied inventory (items 1–17) from later design additions/candidates (items 18–20), which are NOT confirmed in stock. Quantities are planning quantities; passive values, footprints, ratings and exact module variants still require schematic-level verification.
+This BOM separates the user's supplied inventory (items 1–16) from later design additions/candidates (items 17–20), which are NOT confirmed in stock. The 4.7 kΩ MUX-status pull-up in item 17 is separate from the two DS18B20 pull-up resistors in the supplied inventory. Quantities are planning quantities; passive values, footprints, ratings and exact module variants still require schematic-level verification.
 
 | Item | Part / description | Qty | Intended use | Design status |
 |---|---|---:|---|---|
