@@ -190,16 +190,18 @@ Because the pressure output is ratiometric, the ideal output scales with sensor 
 
 ### Divider concept — calculation only, not a released circuit
 
-The 5 V rail must never be connected directly to an ESP32 ADC pin. A resistor divider is required. An initial candidate is 10 kΩ from +5V_SYS to the ADC node and 12 kΩ from the ADC node to GND_LOGIC:
+The 5 V rail must never be connected directly to an ESP32 ADC pin. A resistor divider is required. The earlier 10 kΩ upper / 12 kΩ lower proposal is superseded: although its nominal node voltage is below 3.3 V, it places the classic ESP32 ADC input above the approximately 2.45 V upper end of the older Espressif-recommended accuracy range for 11 dB attenuation. Use a **12 kΩ upper resistor from +5V_SYS and 10 kΩ lower resistor from the ADC node to GND_LOGIC** as the revised study candidate:
 
 ```text
-V_ADC = V_5V × 12k / (10k + 12k) = 0.54545 × V_5V
-At 4.75 V: V_ADC = 2.591 V
-At 5.00 V: V_ADC = 2.727 V
-At 5.25 V: V_ADC = 2.864 V
+V_ADC = V_5V × 10k / (12k + 10k) = 0.454545 × V_5V
+At 4.75 V: V_ADC = 2.159 V
+At 5.00 V: V_ADC = 2.273 V
+At 5.25 V: V_ADC = 2.386 V
 ```
 
-This keeps the nominal divided voltage below 3.3 V across the sensor's stated 4.75–5.25 V supply range, but final design must include resistor tolerance, rail overshoot, ESP32 ADC input limits, attenuation setting and any series/protection elements. Do not use this candidate if the measured +5V_SYS transient can exceed the verified ADC-safe input envelope. A small capacitor at the ADC node may be evaluated to reduce switching noise; select its value only after checking startup/settling time and ADC sampling strategy.
+This places the nominal 4.75–5.25 V operating span inside the classic ESP32 11 dB suggested accuracy window of approximately 0.15–2.45 V documented in Espressif's older ESP-IDF guidance. The current ESP-IDF documentation names the corresponding highest attenuation 12 dB; Arduino-ESP32 3.x commonly exposes the legacy-compatible `ADC_11db` symbol. The repository firmware currently uses `ADC_11db` on GPIO34/35 and `analogReadMilliVolts()`; the rail channel should use the same verified framework convention, but must be independently calibrated. Confirm actual core/IDF version and consult the matching datasheet/API before schematic release.
+
+The divider's Thevenin resistance remains 12k || 10k = 5.455 kΩ, and its load is approximately 0.227 mA at 5.00 V. A 100 nF capacitor at the ADC node remains a test candidate (τ≈0.545 ms, fc≈292 Hz), not a released BOM value. Include resistor tolerance, measured rail overshoot and ESP32 input absolute maximum in the final safety calculation; the 2.386 V figure is not an overvoltage-protection guarantee.
 
 ### Measurement and calibration policy
 
@@ -237,3 +239,15 @@ pressure = normalized_pressure × confirmed_full_scale_pressure
 ```
 
 Clamp only small numerical noise after validating the sensor's valid electrical window; out-of-window voltage, ADC saturation, missing rail measurement or invalid supply must raise a sensor fault, not be coerced into a plausible pressure. The 0.10–0.90 endpoints and full-scale pressure are provisional until the exact sensor model/datasheet is identified. Do not apply this equation to the firmware until its existing ADC/MUX scaling and calibration pipeline have been inspected and reconciled.
+
+### Firmware compatibility audit — existing implementation
+
+The current PlatformIO configuration pins `espressif32@6.12.0`, Arduino framework, and the sensor acquisition code sets 12-bit resolution, `ADC_11db` attenuation on GPIO34/GPIO35, and reads calibrated millivolts through `analogReadMilliVolts()` with four samples. This is useful existing precedent, but it is not proof that the ADC calibration and accuracy are sufficient for a precision rail measurement. GPIO32 is not yet configured or sampled. Any future rail-sense implementation must:
+- configure GPIO32 as ADC1 with the same API generation's attenuation symbol;
+- use `analogReadMilliVolts(GPIO32)`, not raw ADC counts, as the starting point;
+- apply a separately measured divider calibration (and preserve the ESP-IDF calibration behavior already used by the Arduino core);
+- keep its samples and filtering independent of the two pressure-MUX ADC channels;
+- reject out-of-range or stale rail readings and expose a diagnostic status;
+- not change pressure reconstruction until a separate end-to-end validation proves the existing MUX divider factor and the new measured supply reference are consistent.
+
+The existing pressure acquisition code reconstructs MUX voltage using the constant `TM_MUX_FULL_SCALE_VOLTS / TM_ADC_FULL_SCALE_VOLTS` (5.0/3.3). Do not silently replace that constant with V5 measurement: the analog MUX-to-ADC divider and the sensor ratiometric supply are different electrical quantities. The eventual algorithm must first reconstruct sensor output voltage using the measured pressure-channel divider, then normalize it against the measured sensor supply voltage, with the same ground reference and confirmed sensor transfer function.
