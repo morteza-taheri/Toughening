@@ -34,7 +34,7 @@
  (pin passive line (at 15.24 -17.78 180) (length 5.08) (name "I14" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
  (pin passive line (at 15.24 -20.32 180) (length 5.08) (name "I15" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))
  (pin power_in line (at 0 27.94 270) (length 5.08) (name "VCC" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27)))))
- (pin power_in line (at 0 -27.94 90) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))))
+ (pin passive line (at 0 -27.94 90) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))))
 ))
  (text "THREE SHARED-ADDRESS CD74HC4067 BANKS — CHANNEL 0 = STATION 01" (at 35 35 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000447"))
  (text "All devices: VCC = +5V_SYS, GND = GND_LOGIC, /E = GND_LOGIC (enabled). Address pins S0..S3 are common." (at 35 44 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000448"))
