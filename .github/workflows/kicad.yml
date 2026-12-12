@@ -22,6 +22,7 @@ on:
       - "hardware/design/**"
       - "hardware/bom/**"
       - ".github/scripts/extract_kicad_testpoint_symbol.py"
+      - ".github/scripts/validate_official_testpoint_symbol.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
@@ -30,6 +31,7 @@ on:
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_hierarchical_mux_pressure.py"
       - ".github/scripts/extract_kicad_testpoint_symbol.py"
+      - ".github/scripts/validate_official_testpoint_symbol.py"
       - "hardware/design/**"
       - "hardware/bom/**"
   workflow_dispatch:
@@ -60,6 +62,9 @@ jobs:
       - name: Extract official KiCad 9 TestPoint symbol for review
         run: |
           python3 .github/scripts/extract_kicad_testpoint_symbol.py /usr/share/kicad/symbols/Connector.kicad_sym output/kicad/official-symbols/Connector-TestPoint.kicad_sym
+
+      - name: Verify project TestPoint matches official KiCad symbol
+        run: python3 .github/scripts/validate_official_testpoint_symbol.py output/kicad/official-symbols/Connector-TestPoint.kicad_sym hardware/kicad/Toughening.kicad_sym
 
       - name: Prepare output directory
         run: mkdir -p output/kicad
