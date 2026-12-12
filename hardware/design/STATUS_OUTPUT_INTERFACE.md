@@ -1,6 +1,6 @@
 # Station-status MUX output interface — design note
 
-Status: **proposed circuit for schematic capture; not approved for fabrication**.
+Status: **captured in the hierarchical KiCad draft and covered by root-netlist assertions; not approved for fabrication**.
 
 ## 1. Required signal behavior
 
@@ -21,21 +21,21 @@ GPIO27 remains a digital input. Use the external 4.7 kΩ pull-up on the ESP32 si
 
 U_MUX_STATUS is a CD74HC4067 analog switch. Its COM pin is a signal node, not a specified LED-current output. Do not connect a PC817 LED directly to COM. The ±25 mA absolute-maximum output-current rating in the CD74HC4067 datasheet is not a permissible operating-current target.
 
-The existing status MUX signal is pulled up to +3V3_LOGIC through one 4.7 kΩ resistor. Therefore its HIGH level is approximately the 3.3 V rail, not +5 V. This level is suitable for the proposed HCT input, but it is not suitable for turning a PNP high-side switch off when that PNP emitter is at +5 V. **The earlier PNP high-side proposal is withdrawn.**
+The captured MUX-side net STATUS_MUX_COM is pulled up to +3V3_LOGIC through R_STATUS_MUX_PU = 4.7 kΩ. The ESP32-side STATION_STATUS_GPIO has its own separate R_STATUS_GPIO_PU = 4.7 kΩ. Therefore its HIGH level is approximately the 3.3 V rail, not +5 V. This level is suitable for the proposed HCT input, but it is not suitable for turning a PNP high-side switch off when that PNP emitter is at +5 V. **The earlier PNP high-side proposal is withdrawn.**
 
 ## 3. Candidate interface topology
 
 Use one gate of a 5 V SN74HCT14 Schmitt-trigger inverter followed by an NPN low-side LED driver:
 
-1. U3 COM / STATION_STATUS_SIG → one SN74HCT14 input.
+1. U3 COM / STATUS_MUX_COM → SN74HCT14 gate 1 input (pin 1).
 2. SN74HCT14 VCC → +5V_SYS; GND → GND_LOGIC. Add a local 100 nF ceramic bypass capacitor at the IC supply pins.
-3. HCT14 output → 2.2 kΩ base resistor → NPN base.
-4. NPN emitter → GND_LOGIC.
-5. NPN collector → PC817 output optocoupler LED cathode.
-6. +5V_SYS → 560 Ω LED series resistor → PC817 LED anode.
+3. HCT14 gate 1 output (pin 2) → R_STATUS_BASE 2.2 kΩ → MMBT3904LT1G base (pin 1).
+4. MMBT3904LT1G emitter (pin 2) → GND_LOGIC; R_STATUS_BE 100 kΩ from base to emitter.
+5. MMBT3904LT1G collector (pin 3) → PC817C #21 LED cathode.
+6. +5V_SYS → R_STATUS_LED 560 Ω → PC817C #21 LED anode.
 7. PC817 output transistor emitter → GND_LOGIC; collector → GPIO27.
-8. GPIO27 → 4.7 kΩ pull-up → +3V3_LOGIC.
-9. Add 100 kΩ from NPN base to emitter as a default-OFF bias. Tie all unused HCT14 inputs to a defined logic level; leave unused outputs unconnected.
+8. STATION_STATUS_GPIO / GPIO27 → R_STATUS_GPIO_PU 4.7 kΩ pull-up → +3V3_LOGIC. R_STATUS_MUX_PU is a separate 4.7 kΩ component on STATUS_MUX_COM.
+9. The 100 kΩ base-emitter resistor holds the NPN OFF by default. All unused SN74HCT14 inputs (pins 3, 5, 9, 11, 13) are tied to GND_LOGIC; unused outputs (pins 4, 6, 8, 10, 12) are left unconnected.
 
 The inverter restores the active-low polarity: U3 LOW produces HCT14 HIGH, which turns on the NPN and the PC817 LED. U3 HIGH produces HCT14 LOW, turning the LED off.
 
@@ -48,7 +48,7 @@ These are starting values for schematic capture and bench verification, not rele
 | Ref / function | Candidate | Reason / check |
 |---|---|---|
 | U_STATUS_BUF | SN74HCT14, one gate | TTL-compatible input accepts the 3.3 V U3 COM HIGH; powered from 5 V |
-| Q_STATUS_LED | MMBT3904 NPN | Low-side LED current switch |
+| Q_STATUS_LED | onsemi MMBT3904LT1G, SOT-23 | Low-side LED current switch; pin 1=B, 2=E, 3=C |
 | R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
 | R_OPTO_LED | 560 Ω, 1% | Preliminary PC817 LED current target about 5.6–7.5 mA over the stated rail range and assumed LED/driver drops |
@@ -83,14 +83,14 @@ If the requirement is optical signal transfer only, this topology meets that fun
 
 ## 6. Schematic corrections required
 
-The current KiCad draft is **not yet compliant** with the user's confirmed requirement. It still documents/connects U_MUX_STATUS COM / STATION_STATUS_SIG directly to GPIO27 and shows the 4.7 kΩ pull-up at the MUX common output. Before the schematic can be considered updated:
+The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in the root hierarchy. The root netlist validator checks the required component pins and two distinct nets. The following release tasks remain:
 
-- Insert the HCT14 + NPN + output-PC817 chain between U3 COM and GPIO27.
-- Keep the 4.7 kΩ pull-up only on the ESP32-side GPIO27 net.
-- Rename the U3-side net (for example `STATUS_MUX_COM`) and the ESP32-side net (for example `STATION_STATUS_GPIO`) so they cannot be accidentally shorted.
-- Update the ESP32 sheet, MUX sheet, PLC input sheet, hierarchy interface matrix, netlist contract and BOM.
-- Add explicit HCT14 unused-input handling, local bypass, NPN default-OFF bias, test points and power-rail loads.
-- Verify the exported hierarchical netlist has no direct net continuity from U3 COM to GPIO27.
+- Verify the captured schematic visually in KiCad and confirm exact package/footprint mapping for the selected manufacturer parts.
+- Verify both 4.7 kΩ pull-ups are separate parts on their intended nets.
+- Confirm there is no direct copper continuity between `STATUS_MUX_COM` and `STATION_STATUS_GPIO` in the exported root netlist.
+- Keep the hierarchy interface matrix, architecture decisions and BOM synchronized with the captured circuit.
+- Add test points in the next schematic/layout revision and include the HCT14/LED current in the final power budget.
+- Run full ERC, root netlist validation, visual PDF/SVG review and the 16-station bench sequence.
 
 ## 7. Bench acceptance
 
@@ -104,6 +104,8 @@ The current KiCad draft is **not yet compliant** with the user's confirmed requi
 8. Re-run KiCad ERC and the custom netlist assertions after actual circuit capture.
 
 ## References
+
+- onsemi MMBT3904LT1G datasheet (SOT-23 Style 6: pin 1 base, pin 2 emitter, pin 3 collector): https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf
 
 - TI SN74HCT14 product page and datasheet: https://www.ti.com/product/SN74HCT14 and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 - TI CD74HC4067 datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
