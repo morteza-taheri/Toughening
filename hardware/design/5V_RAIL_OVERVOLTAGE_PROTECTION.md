@@ -142,3 +142,62 @@ The RVC package is a fine-pitch 20-pin WQFN with exposed thermal pad. Before com
 - consider a commercially available evaluation module or a more hand-assemblable alternative if prototype assembly cannot reliably handle this package.
 
 No hand-wired or adapter-board substitution is assumed safe without its own thermal, parasitic and layout review.
+
+
+## 10. Active-shunt control candidate and current-limit interaction — 2026-12-12
+
+### 10.1 Comparator/reference candidate
+
+The control-stage candidate is **TI TLV3012B-Q1** (not yet an approved BOM item):
+- Supply range: 1.65–5.5 V.
+- Integrated reference: 1.242 V nominal; initial accuracy 1.5%.
+- Push-pull comparator output.
+- Built-in hysteresis: 6 mV typical.
+- Power-on-reset and fail-safe inputs.
+- 2 µs response time (B version).
+- SOT-23-6 or SC-70-6 package options.
+
+The reference's 1.5% initial accuracy is significant: it contributes about ±1.5% threshold uncertainty before divider tolerance, comparator offset, temperature and PCB leakage are included. A 6 mV typical hysteresis at the comparator input is not automatically sufficient hysteresis at the 5 V rail; convert it through the divider and check the resulting rail hysteresis. If this is insufficient to prevent chatter, add controlled positive feedback or use a different supervisor/comparator with specified hysteresis.
+
+TI datasheet: https://www.ti.com/lit/ds/symlink/tlv3012-q1.pdf
+
+### 10.2 Candidate functional topology (not schematic-approved)
+
+- Power TLV3012B-Q1 from the protected +5V_SYS rail, with local decoupling.
+- Compare a precision divided sample of +5V_SYS against the internal 1.242 V reference.
+- Use comparator polarity so the external N-channel shunt MOSFET is held OFF below the threshold and commanded ON only when the rail exceeds the qualified threshold.
+- Include a gate series resistor, a gate-to-source default-OFF resistor, and gate-source voltage protection if required by the selected MOSFET.
+- Put a dedicated power resistor in series with the MOSFET shunt path. This is essential: a direct low-side MOSFET crowbar can draw current from the eFuse/source as well as the injected clamp current, potentially triggering the eFuse's minimum 0.5 A current-limit setting or causing repeated latch-off events.
+- The series resistor must be selected from the maximum clamp-injection current, minimum threshold voltage, resistor tolerance, pulse/continuous power, and temperature rise. It is not a fuse and must not be described as one.
+- The MOSFET is a switching shunt element in this concept; verify its linear transition/SOA during comparator response and rail transients, and ensure its fully-on dissipation and resistor dissipation are within ratings.
+
+### 10.3 First-order current-limiting resistor estimate (illustrative only)
+
+Using the existing simplified 32-channel fault estimate:
+- Aggregate clamp injection: 168 mA.
+- Assumed clamp/rail level: 5.3 V.
+- A series shunt resistor around 30–33 Ω would limit a fully-on shunt branch to roughly 160–177 mA at 5.3 V, before MOSFET drop and resistor tolerance.
+- At 168 mA, a 30 Ω resistor dissipates about 0.85 W; a 33 Ω resistor about 0.93 W. A practical part would need a suitably derated continuous-power rating and thermal spacing; a nominal 1 W part may not provide sufficient enclosure/ambient margin.
+- These values do not yet guarantee capture of the full 168 mA: the minimum clamp current/rail threshold, actual BAT54S forward voltage, source resistance, and resistor tolerance determine the worst-case sink current. The shunt must be validated at the lowest possible clamp voltage and highest resistor value.
+- A resistor in the shunt branch also reduces the available current for clamping if chosen too large. This is a tradeoff to quantify, not a value to copy.
+
+### 10.4 eFuse interaction and operating modes
+
+The shunt branch is downstream of the eFuse. A direct crowbar may cause the eFuse to supply the shunt current and trip its current limit. The series-limited shunt reduces this risk but does not remove the need for a full current budget.
+
+The eFuse minimum programmable current limit is 0.5 A (family datasheet table); the normal 5 V load plus any source-fed shunt current must remain below the guaranteed minimum current-limit trip after tolerance. Do not set ILIM from the 3 A marketing rating of the LM2596 module.
+
+The shunt is intended to handle **downstream pressure-clamp injection only**. It is not presently sized or claimed as a backup crowbar for a failed/bypassed eFuse or a sustained LM2596 overvoltage. Source-side overvoltage protection remains the eFuse's job. A separate catastrophic-failure analysis is required if single-fault tolerance against eFuse short failure is a project requirement.
+
+### 10.5 Required next calculations and tests
+
+1. Build the complete +5V load budget, including 32 sensor supply currents, ESP32/logic, all three MUXes and status interfaces.
+2. Measure the actual +5V source envelope and define the strict downstream maximum before choosing the shunt threshold.
+3. Calculate TLV3012B-Q1 reference/divider worst-case threshold over temperature and resistor tolerances; calculate rail-referred hysteresis.
+4. Calculate shunt resistor current and power at both extremes of BAT54S clamp voltage, 32-channel fault count and resistor tolerance.
+5. Verify the eFuse guaranteed minimum current-limit behavior against normal load plus maximum source-fed shunt current.
+6. Check MOSFET VDS/VGS ratings, transient SOA during turn-on, gate drive, off-state leakage and thermal rise.
+7. Test single-channel and 32-channel equivalent current injection at low/high rail, powered-off, brownout and recovery conditions.
+8. Confirm the active shunt does not oscillate, overheat, or force the eFuse into nuisance latch-off.
+
+**Hold:** TLV3012B-Q1, any threshold divider, shunt resistor and MOSFET remain evaluation candidates only. Do not capture them as approved components or release PCB/BOM until the measured load and rail envelopes are available.
