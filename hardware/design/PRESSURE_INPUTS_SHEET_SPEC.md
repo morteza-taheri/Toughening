@@ -41,6 +41,14 @@ Two possible approaches must be compared before schematic capture:
 
 Do not mix the two approaches or duplicate dividers unintentionally. The selected topology must be reflected in both schematic and firmware scaling.
 
+## ADC range and divider design gate
+
+The firmware uses the classic ESP32 DevKit ADC1 pins GPIO34/GPIO35 with `ADC_11db`. Espressif's Arduino-ESP32 documentation lists a measurable range of approximately 150 mV to 3.1 V for the classic ESP32 at 11 dB attenuation; this is a measurement range, not a guarantee of best linearity at the endpoints. Design the divider against the actual ESP32 silicon/board revision and keep the worst-case ADC voltage below the chosen accuracy target with margin. Do not design for 3.3 V merely because the logic rail is 3.3 V.
+
+For preliminary comparison only, a divider ratio near 0.45 would map a 5.25 V fault/high-side case to about 2.36 V at the ADC, leaving headroom below the documented 3.1 V measurement ceiling. This is **not a released resistor selection**: calculate with the measured maximum +5V_SYS, sensor output fault cases, resistor tolerance/tempco, mux leakage/on-resistance, clamp leakage, ADC sampling behavior and required pressure accuracy. A 12 kΩ series / 10 kΩ lower-leg pair is only an illustrative ratio example (10/22 ≈ 0.455), not an approved BOM value.
+
+The current firmware reconstruction constant `5.0/3.3` is incompatible with any divider other than exactly 0.66. The actual transfer function must be represented explicitly as `V_MUX = V_ADC / divider_ratio` and calibrated per assembled channel/bank. Do not update the firmware multiplier until the final measured divider ratio and calibration method are approved.
+
 ## Protection
 
 - Clamp design must be based on the selected diode's exact datasheet and pinout; BAT54S and BAT54C are not interchangeable pin-for-pin assumptions.
