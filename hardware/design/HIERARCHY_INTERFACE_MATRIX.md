@@ -19,7 +19,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CLI root export, netlist mapping and ERC pass with no severity-Error violations; physical connector mapping and full electrical review remain open.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CLI root export, hierarchical netlist mapping and ERC pass with 0 errors and 0 warnings; physical connector mapping and full electrical review remain open.
 
 ## 2. Cross-sheet signal ownership
 
@@ -32,7 +32,7 @@ Do not duplicate connector symbols between CONNECTORS and functional sheets. The
 | 5 V rail | +5V_SYS | Shared by pressure sensors and all three MUX devices |
 | 3.3 V rail | +3V3_LOGIC | ESP32 logic, OneWire pull-up and logic-side optocoupler LEDs |
 | Logic return | GND_LOGIC | ESP32 and non-isolated converter return |
-| Sensor return | GND_SENSOR | Bonds to GND_LOGIC at exactly one intentional ADC-reference point |
+| Sensor return | GND_SENSOR | Connects to GND_LOGIC only through the single 0 Ω link R_GND_SENSOR_BOND on POWER_MUX_ADDRESS |
 | PLC return | PLC_RETURN_0V | Must remain isolated from both logic and sensor ground |
 
 ### ESP32
@@ -46,7 +46,7 @@ The ESP32 child sheet currently uses a logical-only symbol. Pin numbers 1–10 a
 | 18 | ESP32_GPIO18 | PC817 address LED drive for MUX_ADDR_S2 |
 | 19 | ESP32_GPIO19 | PC817 address LED drive for MUX_ADDR_S3 |
 | 25 | DS18B20_DATA | Shared upper/lower OneWire bus |
-| 27 | STATION_STATUS_SIG | SIG-S from station-status MUX common output; active LOW |
+| 27 | STATION_STATUS_SIG | Station-status MUX common output; active LOW |
 | 34 | PRESSURE_UPPER_ADC | Conditioned upper pressure MUX output |
 | 35 | PRESSURE_LOWER_ADC | Conditioned lower pressure MUX output |
 
@@ -58,7 +58,7 @@ GPIO34/35 must never be connected directly to a 5 V MUX output. GPIO27 is a digi
 |---|---|---|
 | U_MUX_UPPER | PRESSURE_UPPER_ST01…ST16, channels 0…15 | MUX_UPPER_OUT |
 | U_MUX_LOWER | PRESSURE_LOWER_ST01…ST16, channels 0…15 | MUX_LOWER_OUT |
-| U_MUX_STATUS | MUX_S_CH01…MUX_S_CH16, channels 0…15 | SIG-S |
+| U_MUX_STATUS | MUX_S_CH01…MUX_S_CH16, channels 0…15 | STATION_STATUS_SIG |
 
 Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station address. The four PC817 address stages retain the approved emitter-follower topology; do not replace it with the PLC-status open-collector topology.
 
@@ -77,7 +77,7 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - PLC_RETURN_0V enters from the separate KF300 terminal and feeds only PC817 input cathodes.
 - MUX_S_CH01…MUX_S_CH16 leave the PC817 collectors and connect to U_MUX_STATUS channels.
 - PC817 emitters connect to GND_LOGIC.
-- SIG-S is the MUX status common output, with one external 4.7 kΩ pull-up to +3V3_LOGIC, and connects to ESP32 GPIO27.
+- STATION_STATUS_SIG is the MUX status common output, with one external 4.7 kΩ pull-up to +3V3_LOGIC, and connects to ESP32 GPIO27.
 - No PLC field-return net may cross to GND_LOGIC or GND_SENSOR.
 
 ### TEMPERATURE
