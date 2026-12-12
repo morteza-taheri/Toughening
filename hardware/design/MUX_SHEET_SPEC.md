@@ -1,6 +1,6 @@
 # MUX Sheet — Three CD74HC4067 Banks
 
-Status: **initial schematic capture complete; electrical, symbol, footprint and bench validation remain open**.
+Status: **hierarchical capture and channel-map validation complete; exact module marking, address-level margin, electrical limits, footprint and bench validation remain open**.
 
 ## Architecture
 
@@ -67,7 +67,15 @@ Reference: Texas Instruments, CD74HC4067/CD74HCT4067 datasheet, pin configuratio
 
 ## Address-drive acceptance gate
 
-The four PC817 emitter-follower stages are retained on POWER_MUX_ADDRESS. Do not assume a valid HIGH level from the optocoupler CTR alone. Confirm the guaranteed VIH of the exact MUX device at its actual VCC and temperature range. Measure all 16 address patterns at the MUX pins, at minimum +5V_SYS, with all three MUXes connected. Verify LOW level, rise/fall time and address settling as well.
+The four PC817 output stages are retained on POWER_MUX_ADDRESS. Do not assume a valid HIGH level from the optocoupler CTR alone.
+
+**TI datasheet reference (Rev. D, Dec 2024):**
+- CD74HC4067 (HC) has VIH(min) = 3.15 V at VCC = 4.5 V and 4.2 V at VCC = 6 V; VIL(max) = 1.35 V at 4.5 V. This is a CMOS-threshold part. At a nominal 5.0 V rail, the implied 0.7×VCC HIGH threshold is about 3.5 V.
+- CD74HCT4067 is a different input-threshold variant: VIH(min) = 2.0 V and VIL(max) = 0.8 V at VCC = 4.5 V. Do not assume the module uses HCT unless the chip marking confirms it.
+- For CD74HC4067, TI lists 70 Ω typical and 200 Ω maximum switch on-resistance at VCC = 4.5 V over −40 to +85 °C. Module clones and breakout-board layouts may differ.
+- TI lists the HC device operating supply range as 2 V to 6 V; the HCT variant is 4.5 V to 5.5 V.
+
+**Acceptance test:** identify the exact IC marking first. With the actual MUX VCC at its minimum permitted value, all three devices connected and the 10 kΩ address pull-downs installed, measure all 16 address patterns directly at S0–S3. Require a stable HIGH above the applicable datasheet VIH with at least 0.4 V measured margin, and a LOW below VIL with margin. Verify all 16 patterns, rise/fall time and address settling over the operating temperature range. At VCC = 4.5 V, a CD74HC4067 requires at least 3.15 V HIGH; the bench target is therefore at least 3.55 V. The 10 kΩ pull-down draws about 0.45 mA at 4.5 V, which the PC817 output stage must source.
 
 ## Physical and electrical items still open
 
