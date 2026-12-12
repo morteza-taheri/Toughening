@@ -129,8 +129,8 @@ for ref, pin, net in (
     ("R_STATUS_BE", 1, "STATUS_NPN_BASE"),
     ("R_STATUS_BE", 2, "GND_LOGIC"),
     ("Q_STATUS_LED", 1, "STATUS_NPN_BASE"),      # NPN base
-    ("Q_STATUS_LED", 2, "STATUS_OPTO_K"),        # NPN collector
-    ("Q_STATUS_LED", 3, "GND_LOGIC"),            # NPN emitter
+    ("Q_STATUS_LED", 2, "GND_LOGIC"),            # MMBT3904LT1G emitter
+    ("Q_STATUS_LED", 3, "STATUS_OPTO_K"),        # MMBT3904LT1G collector
     ("R_STATUS_LED", 1, "+5V_SYS"),
     ("R_STATUS_LED", 2, "STATUS_OPTO_A"),
     ("U_STATUS_OPTO", 1, "STATUS_OPTO_A"),       # PC817 LED anode
