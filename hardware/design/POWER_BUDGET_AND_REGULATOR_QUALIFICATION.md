@@ -13,6 +13,8 @@ Status: **open engineering gate — no fuse, regulator module, connector current
 
 The 16 station PC817 input loops are not loads on +3V3_LOGIC or +5V_SYS. The four address PC817 LED inputs are supplied from +3V3_LOGIC; their transistor outputs are pulled toward +5V_SYS.
 
+A **21st PC817 is required as the isolated output stage after the third/status MUX (U3)**. Its LED-side drive is taken from U3 COM through a calculated series resistor and its transistor side drives GPIO27 through a 3.3 V-side pull-up. The final LED current is supplied by the MUX-side rail; the ESP32-side pull-up is supplied by +3V3_LOGIC. Include both loads in the respective measured rail budgets. Do not connect U3 COM directly to GPIO27. The exact polarity and resistor values must be designed to retain active-low firmware semantics and verified against the selected PC817 CTR grade and CD74HC4067 sink/source limits.
+
 ## 2. Load equations — populate from exact datasheets and measurements
 
 Let the variables be:
