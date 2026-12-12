@@ -84,16 +84,16 @@ Do not use this terminal to bond PLC_RETURN_0V to GND_SENSOR or GND_LOGIC. Confi
 
 ## Capture / release checklist
 
-1. Create 16 RJ11 6P4C station jack instances, two temperature jack instances, and two spare I²C jack instances (20 total).
-2. Create two RJ45 instances and map exactly eight PLC active inputs to each.
-3. Add KF300-2Pin terminal symbol(s) for PLC_RETURN_0V; leave quantity explicitly TBD until wiring plan is finalized.
+1. [x] Capture 16 pressure, two temperature and two spare I²C RJ11 logical jack instances (20 total). Physical contact mapping and footprints remain open.
+2. [x] Capture two RJ45 logical instances and map exactly eight PLC active inputs to each; physical contact numbering remains open.
+3. [x] Capture one logical KF300-2Pin return terminal: contact A = PLC_RETURN_0V, contact B = NC/reserved. Physical quantity remains TBD until wiring plan is finalized.
 4. Verify every physical jack contact numbering and footprint against the exact delivered parts; do not assume generic RJ11/RJ45 symbol numbering equals the PCB footprint numbering.
 5. Verify pressure sensor current and RJ11 contact/cable current capacity.
 6. Verify PLC RJ45 contact voltage/current ratings, cable insulation and safety marking; label **PLC 24 V — NOT ETHERNET**.
 7. Verify the PLC return remains isolated from GND_SENSOR and GND_LOGIC in the netlist.
 8. Verify OneWire data is pulled up only to +3V3_LOGIC and DS18B20 ROM-to-port mapping is documented.
 9. Verify I²C pull-up aggregation and bus capacitance before using the spare ports.
-10. Export schematic/netlist/ERC and inspect the generated pages before PCB release.
+10. [x] Export the integrated root schematic/netlist/ERC; latest confirmed run reports 0 ERC errors and 0 warnings. Physical-page inspection and PCB release checks remain open.
 
 No fabrication-ready claim is permitted until exact footprints, contact mapping, electrical ratings and harness tests are complete.
 
