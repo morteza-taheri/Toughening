@@ -472,3 +472,16 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - ECA item 2171013002 product page provides a support-reply body envelope of 15 × 12.8 × 17.7 mm and lists 2.54 mm pin pitch, 8P8C and seller electrical ratings. It still lacks a complete pin-tail/peg coordinate drawing and exact manufacturer MPN. Keep its PCB footprint blocked until the sample's complete hole pattern and contact mapping are verified.
 - KEFA's manufacturer-family datasheet lists KF300-5.0 / KF300R-5.0 at 5.0 mm pitch and M3 screw variant; ECA seller Q&A for item 2171012002 reports 4.4 mm. This family evidence narrows but does not resolve the exact delivered item. Keep the KF300 footprint blocked.
 - ECA RJ11/Jahan listing remains inaccessible to the web reader and no exact mechanical drawing has been obtained; do not substitute unrelated 6P4C footprints.
+
+
+### H37. Explicit breakdown of the 54 physical footprint holds
+
+The generated placement report's 54 unplaced components are fully accounted for:
+- 24 connector interfaces: 20 RJ11, 2 RJ45, 1 KF300 PLC-return terminal and 1 24 V input terminal;
+- 21 PC817C optocouplers: 16 PLC station inputs, 4 MUX-address stages and 1 status output;
+- 3 CD74HC4067 MUX modules;
+- 2 LM2596 converter modules;
+- 3 fuse holders;
+- 1 ESP32 DevKit V1.
+
+No unassigned component is hidden or silently dropped. The exact hold reasons and the physical measurement requirements are recorded in the placement report and the physical-footprint checklist.
