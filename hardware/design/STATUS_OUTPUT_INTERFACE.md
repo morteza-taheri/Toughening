@@ -52,7 +52,7 @@ These are starting values for schematic capture and bench verification, not rele
 | R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
 | R_OPTO_LED | 560 Ω, 1% | Preliminary PC817 LED current target about 5.6–7.5 mA over the stated rail range and assumed LED/driver drops |
-| U_STATUS_OPTO | PC817C only if grade is traceable | Sharp PC817C CTR bin is specified 200–400% at IF=5 mA, VCE=5 V; do not substitute ungraded PC817 |
+| U_STATUS_OPTO | PC817C SMD candidate; manufacturer/order code not yet frozen | Sharp's 200–400% C-rank applies to its C-rank model; for the SMT gullwing option the documented order code is PC817XP3. A generic marking "PC817C" is not proof of Sharp origin, CTR bin, or matching package. Do not substitute ungraded or mixed-rank stock |
 | R_GPIO27_PU | 4.7 kΩ | ESP32-side pull-up to +3V3_LOGIC; asserted sink current about 0.6–0.7 mA |
 | C_STATUS_BUF | 100 nF ceramic | Local HCT14 supply bypass |
 
@@ -85,11 +85,11 @@ If the requirement is optical signal transfer only, this topology meets that fun
 
 The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in the root hierarchy. The root netlist validator checks the required component pins and two distinct nets. The following release tasks remain:
 
-- Verify the captured schematic visually in KiCad and confirm exact package/footprint mapping for the selected manufacturer parts.
+- Verify the captured schematic visually in KiCad and confirm exact package/footprint mapping for the selected manufacturer parts. PC817C footprint remains intentionally blank until the actual SMD part is identified; do not assign a generic SOP-4 footprint by name alone.
 - Verify both 4.7 kΩ pull-ups are separate parts on their intended nets.
 - Confirm there is no direct copper continuity between `STATUS_MUX_COM` and `STATION_STATUS_GPIO` in the exported root netlist.
 - Keep the hierarchy interface matrix, architecture decisions and BOM synchronized with the captured circuit.
-- Add test points in the next schematic/layout revision and include the HCT14/LED current in the final power budget.
+- Add dedicated probe pads/test points for STATUS_MUX_COM, HCT14 pin 2 / STATUS_BUF_OUT, Q_STATUS_LED base, Q_STATUS_LED collector / STATUS_OPTO_K, and STATION_STATUS_GPIO. Prefer accessible pads (e.g. 1.0–1.5 mm exposed copper or a defined test-point footprint), provide nearby GND_LOGIC reference pads, and keep them outside the isolation/creepage geometry of the PLC field side. Add these to the schematic/BOM once exact test-point geometry is selected. Include HCT14/LED current in the final power budget.
 - Run full ERC, root netlist validation, visual PDF/SVG review and the 16-station bench sequence.
 
 ## 7. Bench acceptance
@@ -109,4 +109,4 @@ The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in t
 
 - TI SN74HCT14D product page and datasheet: https://www.ti.com/product/SN74HCT14D and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 - TI CD74HC4067 datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
-- Sharp PC817 series datasheet reference: https://www.sharp-world.com/products/device/lineup/data/pdf/datasheet/pc817x_e.pdf
+- Sharp PC817X Series datasheet: https://media.digikey.com/pdf/Data%20Sheets/Sharp%20PDFs/PC817X%20Series.pdf. Sharp's model lineup identifies PC817XP3 as the SMT gullwing C-rank option (CTR 200–400% at IF=5 mA, VCE=5 V). This is a reference candidate only; it does not identify the user's existing PC817C SMD stock. The actual manufacturer's datasheet and order code must match before using the CTR claim or footprint.
