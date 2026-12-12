@@ -16,7 +16,7 @@ Purpose: close the remaining physical-footprint blockers so the provisional plac
 Applies to ST01–ST16, TEMP_UPPER/LOWER and I2C_A/B if the same physical jack is used.
 
 - Body width, depth and height.
-- Eight? / six? physical contact positions versus populated solder tails; count the actual tails rather than infer from the 6P4C label.
+- Confirm the 6-position / 4-populated-contact arrangement and count every actual PCB solder tail, including any separate mechanical locating pins.
 - Every solder-tail centre X/Y, tail width/thickness and hole diameter.
 - Locating peg count, centre X/Y and peg diameter; identify plated versus non-plated holes.
 - Pin-1 orientation viewed from the mating face and viewed from the PCB underside.
