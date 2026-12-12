@@ -1,6 +1,6 @@
 # Initial Bill of Materials
 
-This is the user's supplied inventory for the first hardware-design pass. All listed items are reported by the user as already supplied and available. Quantities are planning quantities; passive values, footprints, ratings and exact module variants still require schematic-level verification.
+This BOM separates the user's supplied inventory (items 1–17) from later design additions/candidates (items 18–20), which are NOT confirmed in stock. Quantities are planning quantities; passive values, footprints, ratings and exact module variants still require schematic-level verification.
 
 | Item | Part / description | Qty | Intended use | Design status |
 |---|---|---:|---|---|
@@ -20,7 +20,10 @@ This is the user's supplied inventory for the first hardware-design pass. All li
 | 14 | 10 kΩ trimmer potentiometer | 2 | Bench-only adjustment / spare | Not used in the preferred fixed-divider candidate |
 | 15 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One shared bus normally needs one pull-up; second may be spare |
 | 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
-| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX-S common output / ESP32 GPIO27 | GPIO27 configured as INPUT; verify signal settling |\n| 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Proposed only; confirm power, tolerance and actual ratio before release |\n| 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Proposed only; confirm power, tolerance and actual ratio before release |
+| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX status common output / ESP32 GPIO27 | GPIO27 configured as INPUT; verify signal settling |
+| 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
+| 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
+| 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Design addition; not confirmed in stock; package/footprint TBD |
 
 ## Selected connector architecture
 
@@ -54,6 +57,7 @@ The two reserved input/output channels are not included in the current functiona
 - The 16 PLC current-limit resistors remain 4.7 kΩ as already tested; confirm working-voltage limit and power derating for the selected 1206 part. The two 12 kΩ and two 10 kΩ divider resistors are newly listed as a design candidate, not as a frozen or fabrication-approved BOM.
 - The separate 4.7 kΩ 0805 pull-up is one additional component and is not part of the 16-resistor PLC allocation.
 - The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
+- R_GND_SENSOR_BOND is the only intended sensor-ground/logic-ground bond. Do not add a second bond and never connect PLC_RETURN_0V to either ground domain.
 - A module's advertised peak current is not the same as guaranteed continuous current on the finished board.
 
 
