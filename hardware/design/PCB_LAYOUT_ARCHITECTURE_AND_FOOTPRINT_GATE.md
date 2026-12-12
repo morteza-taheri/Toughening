@@ -195,3 +195,21 @@ The 55 physically blocked components remain absent from this prototype and are e
 The generated board intentionally has **no Edge.Cuts outline**, no copper routing, no filled zones and no mounting holes. It is a placement/net-assignment proof artifact only. Its coordinate canvas is not a proposed board dimension. It must not be fabricated or treated as a complete controller PCB.
 
 The generator fails CI if an assigned footprint library item is missing or if any schematic netlist pin cannot be matched to a pad number in the selected footprint. This catches a useful class of schematic-to-footprint errors before physical routing begins.
+
+
+## 14. PC817 SMT gullwing candidate added to placement prototype — 2026-12-12
+
+The project now includes a custom KiCad footprint based on the official SHARP PC817XxNSZ1B SMT gullwing reference land pattern. The manufacturer-recommended geometry is 8.2 mm between pad columns, 2.54 mm between pad rows, and 2.2 × 1.7 mm rectangular pads. The footprint is deliberately not the narrow SOP-4 land pattern.
+
+The candidate is assigned to the 21 optocoupler instances (16 PLC stations, 4 MUX-address stages, 1 status output). The ECA listing identifies Sharp and links a PDF filename matching the SHARP series, but the complete ECA stock MPN and the actual sample's lead/body geometry remain to be confirmed. Therefore, these 21 footprints are valid placement candidates, not fabrication-approved package mappings.
+
+Latest successful CI verification (run `49010296074`, commit `4faa45913a3780847d6894f50db05ccb335775fa`):
+- 108 root-netlist components;
+- 75 placed footprints;
+- 33 components held for unresolved physical interfaces;
+- zero missing library footprints;
+- zero netlist pin-to-pad mismatches;
+- zero cross-footprint pad overlaps;
+- 1.050 mm minimum pad-to-pad gap among placed components.
+
+The 33 remaining holds are the 24 connectors, three MUX modules, two LM2596 modules, three fuse holders and ESP32 DevKit. The placement board still has no Edge.Cuts outline, mounting holes, copper zones, routed tracks or manufacturing output. Full PCB design and DRC remain open.
