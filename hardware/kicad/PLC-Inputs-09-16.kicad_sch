@@ -249,7 +249,7 @@
 (wire (pts (xy 120.65 201.93) (xy 110.49 201.93)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-0000000dbbc5"))
 (wire (pts (xy 120.65 232.41) (xy 110.49 232.41)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-0000000dbbc6"))
 (wire (pts (xy 120.65 262.89) (xy 110.49 262.89)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-0000000dbbc7"))
-(global_label "PLC_RETURN_0V" (shape input) (at 110.49 52.07 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000401"))
+(global_label "PLC_RETURN_0V" (shape input) (at 110.49 52.07 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000417"))
 (global_label "GND_LOGIC" (shape input) (at 135.89 52.07 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000402"))
 (global_label "PLC_RETURN_0V" (shape input) (at 110.49 82.55 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000403"))
 (global_label "GND_LOGIC" (shape input) (at 135.89 82.55 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000404"))
