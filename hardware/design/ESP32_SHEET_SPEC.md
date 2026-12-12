@@ -1,6 +1,6 @@
 # ESP32 Sheet Capture Specification
 
-Status: **pin assignment is a firmware proposal; board-revision and electrical-interface verification remain open**.
+Status: **logical ESP32 signal block is captured in the hierarchy; physical 30-pin header mapping, board-revision and electrical-interface verification remain open**.
 
 ## Controller
 - Controller module: ESP32 DevKit V1, 30-pin variant.
@@ -52,3 +52,8 @@ All GPIO assignments above are copied from the current firmware proposal, not a 
 7. Test Wi-Fi transmit peaks while scanning all sensors; confirm no 3.3 V brownout or ADC instability.
 
 No board footprint or PCB release is approved by this specification.
+
+
+## Current KiCad capture
+
+A logical-only symbol `U_ESP32` is now on the ESP32 child sheet. Its pin numbers 1–10 are schematic interface identifiers only; they are deliberately NOT the physical DevKit header numbers. The symbol has no footprint. It exposes GPIO16–19, GPIO25, GPIO27, GPIO34/35, +3V3_LOGIC and GND_LOGIC. This prevents the existing partial GPIO symbol from being mistaken for a complete physical module pinout.
