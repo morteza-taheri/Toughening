@@ -19,7 +19,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CLI root export, hierarchical netlist mapping and ERC pass with 0 errors and 0 warnings; physical connector mapping and full electrical review remain open.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CI run #318: root export, hierarchical netlist mapping and ERC pass with 0 errors and 0 warnings; physical connector mapping and full electrical review remain open.
 
 ## 2. Cross-sheet signal ownership
 
