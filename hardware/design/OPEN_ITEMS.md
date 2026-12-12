@@ -363,3 +363,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Do not treat a common 5 V rail-sense ADC reading as proof that all station sensor supply voltages or signal reference grounds are equivalent. Measure each connector's +5 V and local GND_SENSOR offset under full load.
 - Required evidence: exact cable length/gauge/material, contact and crimp resistance, connector current/thermal rating, actual sensor current, local sensor ground versus board GND_SENSOR, local-vs-board-referenced analog outputs, transient captures and approved pressure error budget.
 - **Hold:** no wire gauge, connector current rating, 5 V setpoint increase, additional ground bond, harness pin reassignment, schematic or BOM change is approved. Physical harness measurements and pressure-accuracy allocation remain release gates.
+
+### H26. Analog ground reference, MUX return currents and local decoupling — 2026-12-12
+
+- Schematic review confirms the three MUX banks use +5V_SYS/GND_LOGIC; the two pressure divider bottoms use GND_SENSOR; and one 0 Ω R_GND_SENSOR_BOND is the intentional GND_SENSOR-to-GND_LOGIC reference link. PLC_RETURN_0V remains a separate isolated domain.
+- This logical net arrangement does not prove physical star/Kelvin routing, low-impedance return paths, quiet ADC reference, or absence of unintended PCB/USB/instrument ground bonds. No PCB layout exists yet.
+- The MUX schematic does not explicitly show per-device local bypass capacitors. Verify whether exact purchased MUX modules include adequate bypassing; add/qualify local decoupling in PCB design based on the exact IC/module datasheet and placement. Do not assume a generic module contains it.
+- The shared station GND_SENSOR conductor carries both sensors' supply return currents. Its cable/contact drop and PCB return impedance can shift sensor ground relative to MUX GND_LOGIC and ESP32 ADC reference. A board-level 5 V sense reading cannot correct this offset.
+- Added `ANALOG_GROUND_AND_MUX_RETURN_PATH_AUDIT.md` covering the schematic findings, proposed PCB current-return/Kelvin strategy, buck/ESP32 noise separation, instrumentation cautions and static/dynamic bench test matrix.
+- Required evidence: exact module decoupling, four-wire bond resistance, all-station return drop under load, sensor-local-vs-MUX input voltage, ADC reference shift during Wi-Fi/MUX activity, crosstalk, settling and a formally approved pressure-error budget.
+- **Hold:** retain the single intentional bond as the current logical architecture; do not add a second bond, arbitrarily split ground planes, add/change capacitors or release PCB copper geometry until placement/routing and bench evidence are reviewed.
