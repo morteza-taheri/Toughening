@@ -17,7 +17,7 @@ Measure / photograph:
 - Housing width, depth and height; panel-stop geometry; distance from front mating face to PCB datum.
 - Confirm through-hole vs SMT construction and board-entry orientation.
 
-Logical net assignment is already captured as A=upper pressure, B=lower pressure, C=+5V_SYS, D=GND_SENSOR for pressure ports; A=+3V3_LOGIC, B=GND_LOGIC, C=DS18B20_DATA, D=NC for temperature; and A=+3V3_LOGIC, B=GND_LOGIC, C=I2C_SDA, D=I2C_SCL for I²C. These letters are schematic-only identifiers, not physical contact numbers.
+Never connect a telephone line or unknown external voltage to any RJ11 port; these are low-voltage sensor/I/O ports only. The PCB silkscreen must carry a clear warning.\n\nLogical net assignment is already captured as A=upper pressure, B=lower pressure, C=+5V_SYS, D=GND_SENSOR for pressure ports; A=+3V3_LOGIC, B=GND_LOGIC, C=DS18B20_DATA, D=NC for temperature; and A=+3V3_LOGIC, B=GND_LOGIC, C=I2C_SDA, D=I2C_SCL for I²C. These letters are schematic-only identifiers, not physical contact numbers.
 
 ## 2. RJ45 plastic PCB jack — ECA item 2171013002
 
