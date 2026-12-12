@@ -124,7 +124,7 @@
 (symbol (lib_id "Toughening:PC817C") (at 209.55 152.4 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "da000000-0000-4000-8000-000000000060")
  (property "Reference" "U_STATUS_OPTO" (at 209.55 143.51 0) (effects (font (size 1.27 1.27))))
  (property "Value" "PC817C — output #21" (at 209.55 161.29 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 209.55 152.4 0) (effects (font (size 1.27 1.27)) hide))
+ (property "Footprint" "Toughening:PC817_Sharp_SMT_Gullwing_8.2x2.54" (at 209.55 152.4 0) (effects (font (size 1.27 1.27)) hide))
  (property "Datasheet" "~" (at 209.55 152.4 0) (effects (font (size 1.27 1.27)) hide))
  (pin "1" (uuid "dc000000-0000-4000-8000-000000000014"))
  (pin "2" (uuid "dc000000-0000-4000-8000-000000000015"))
