@@ -414,3 +414,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Added explicit evidence gates for TVS stand-off/clamp compatibility, surge waveform/source impedance, reverse-polarity fault behavior, available DC fault current, fuse interrupt rating, time-current/I²t coordination and power-down fault paths.
 - The worksheet intentionally selects no component and assigns no fuse/protection threshold. It does not convert the derived 23.5–28.3 V planning envelope into a measured limit and does not treat the ECA 35 V catalogue claim as a verified module withstand rating.
 - **Disposition: HOLD.** The next design decision must be made from completed records and exact component datasheets; no schematic, BOM, footprint or PCB change is authorized by this item.
+
+
+### H31. PCB layout architecture and verified-footprint gate — 2026-12-12
+
+- Began the physical PCB phase and audited the repository state: the branch contains no `.kicad_pcb`, no verified connector footprint library, no board outline, no routed copper and no Gerber/drill package. The active project configuration files are currently minimal empty JSON objects; schematic ERC success is not PCB DRC.
+- Added `PCB_LAYOUT_ARCHITECTURE_AND_FOOTPRINT_GATE.md` defining functional placement zones, provisional connector-edge strategy, the three ground-domain copper strategy, candidate four-layer stack-up, net-class policy, placement/routing order and future CI acceptance gates.
+- Recorded the physical footprint blockers for 20 RJ11 6P4C jacks, two RJ45 PLC connectors, KF300 terminal(s), ESP32 DevKit V1, three CD74HC4067 modules, two LM2596 modules, PC817C SMD devices and fuse holders. The KF300 pitch conflict (5.0 mm listing headline versus 4.4 mm seller response) must be resolved by measuring the delivered part.
+- The layout plan preserves the single intentional GND_SENSOR–GND_LOGIC bond and isolated PLC_RETURN_0V region; it also keeps converter switching loops away from pressure analog acquisition and the ESP32 antenna region.
+- No board dimensions, connector pin numbers, footprints, copper widths, isolation distances or protection parts were guessed. A first placement-only PCB is deferred until the actual components/enclosure are measured and the exact hierarchical netlist can be mapped to physical pins.
+- **Disposition: PCB layout IN PROGRESS; fabrication HOLD.** This is a physical-design planning milestone, not a claim that a PCB file or manufacturing package has been completed.
