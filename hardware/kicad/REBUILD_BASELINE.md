@@ -19,7 +19,7 @@ The rebuilt root schematic will contain these child sheets:
 ## Frozen design facts
 
 - 16 stations; each station has upper and lower pressure channels (32 total).
-- Each station pressure harness uses a four-contact RJ11 6P4C connection: upper pressure analog, lower pressure analog, +5 V sensor supply, and GND_SENSOR. PLC station-active signals are routed separately through two RJ45 connectors (eight inputs each); the common isolated PLC return is routed through KF300 screw terminal(s). The sixth conductor is the isolated PLC return; it is not an unused/reserved contact.
+- Each station pressure harness uses a four-contact RJ11 6P4C connection: upper pressure analog, lower pressure analog, +5 V sensor supply, and GND_SENSOR. PLC station-active signals are routed separately through two RJ45 connectors (eight inputs each); the common isolated PLC return is routed through KF300 screw terminal(s). The pressure RJ11 cable has four used conductors only; PLC active signals and their common return are routed separately through RJ45 and KF300 interfaces.
 - Pressure sensor: 5 V supply, nominal 0.5–4.5 V output for 0–4 bar. The ESP32 ADC must never be exposed to 5 V; divider/clamp implementation and tolerances remain an engineering calculation/review item.
 - Two shared DS18B20 temperature sensors, upper and lower.
 - ESP32 DevKit V1 30-pin; internal ADC inputs GPIO34/GPIO35 receive the two mux outputs. Address GPIOs GPIO16..GPIO19; station status GPIO27; OneWire GPIO25 (verify against the actual DevKit variant before release).
@@ -74,6 +74,6 @@ The 16 PLC station-active signals are separate from the pressure harness: ST01�
 
 `PLC_RETURN_0V` remains isolated from `GND_SENSOR` and `GND_LOGIC`; it connects only to the field side of the PC817 input circuits. Do not join these nets on the motherboard, through cable shields, or through connector contacts.
 
-Two additional RJ11 6P4C jacks serve the upper/lower DS18B20 probes (3V3, GND, OneWire, NC), and two are reserved for I²C (3V3, GND, SDA, SCL). The total RJ11 6P4C count is 20.
+Two additional RJ11 6P4C jacks serve the upper/lower DS18B20 probes (3V3, GND, OneWire, NC), and two further RJ11 6P4C jacks replace the previously planned I²C terminal connectors (3V3, GND, SDA, SCL). The total RJ11 6P4C count is 20; no separate I²C terminal connectors remain in the selected inventory.
 
 Physical contact numbering, connector orientation, mating-face/PCB-side view and cable continuity must be documented from the actual delivered parts before assigning pin numbers or footprints in the schematic.
