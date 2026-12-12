@@ -12,6 +12,7 @@ MAP = Path("hardware/design/STATION_CHANNEL_MAP.csv")
 SPEC = Path("hardware/design/PLC_INPUTS_SHEET_SPEC.md")
 CONNECTORS = Path("hardware/design/CONNECTORS_SHEET_SPEC.md")
 SCHEDULE = Path("hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md")
+BASELINE = Path("hardware/design/HARDWARE_BASELINE.md")
 
 with MAP.open(newline="", encoding="utf-8") as stream:
     rows = list(csv.DictReader(stream))
@@ -29,6 +30,7 @@ for i, row in enumerate(rows, 1):
 spec = SPEC.read_text(encoding="utf-8")
 connector_spec = CONNECTORS.read_text(encoding="utf-8")
 schedule = SCHEDULE.read_text(encoding="utf-8")
+baseline = BASELINE.read_text(encoding="utf-8")
 
 # Guard the agreed electrical contract against accidental drift.
 for token in ("4.7 kΩ", "1206", "PC817", "GPIO27", "SIG-S",
@@ -40,6 +42,14 @@ for token in ("PRESSURE_UPPER_ST", "PRESSURE_LOWER_ST", "+5V_SYS",
     assert token in connector_spec, f"connector spec missing six-wire role: {token}"
 
 assert "PLC_RETURN_0V" in spec and "GND_LOGIC" in spec
+
+# The baseline must use the same six electrical roles as the canonical connector spec.
+for token in ("PRESSURE_UPPER_STxx", "PRESSURE_LOWER_STxx", "+5V_SYS",
+              "GND_SENSOR", "PLC_STxx_ACTIVE", "PLC_RETURN_0V"):
+    assert token in baseline, f"hardware baseline missing connector role: {token}"
+for legacy in ("+5V_SENSOR", "PLC_ACTIVE_24V", "| 1 |", "| 2 |", "| 3 |", "| 4 |", "| 5 |", "| 6 |"):
+    assert legacy not in baseline, f"legacy/provisional physical pin assignment remains in baseline: {legacy}"
+assert "physical contact numbering is intentionally unresolved" in baseline.lower()
 assert "PLC_ST01_ACTIVE … PLC_ST16_ACTIVE" in spec, "PLC spec must use canonical ACTIVE net names"
 assert "PLC_ST01_OUT" not in spec, "legacy PLC_STxx_OUT naming must not return"
 
