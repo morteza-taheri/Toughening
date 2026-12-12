@@ -220,9 +220,9 @@ A single ADC measurement can correct common-mode supply variation only to the ex
 
 Espressif's classic ESP32 ADC reference is nominally 1.1 V and can vary approximately 1.0–1.2 V between chips; raw ADC counts must therefore not be treated as a precision voltage measurement. Espressif documents ADC calibration support (line-fitting using available eFuse calibration data) and recommends multisampling and, where appropriate, a bypass capacitor to reduce noise. See the official ESP-IDF ADC and ADC calibration documentation: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html and https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_calibration.html.
 
-- For the classic ESP32, use ADC1 channel GPIO32 and configure a high attenuation setting suitable for the expected 2.59–2.86 V ADC-node range (commonly named 11 dB in Arduino-ESP32 / older ESP-IDF APIs, or 12 dB in newer API naming). Confirm the actual framework/core version and its supported voltage range before coding. Do not copy attenuation constants between API generations blindly.
+- For the classic ESP32, use ADC1 channel GPIO32 and configure the highest attenuation suitable for the revised expected 2.16–2.39 V ADC-node range (commonly named 11 dB in Arduino-ESP32 / older ESP-IDF APIs, or 12 dB in newer API naming). Confirm the actual framework/core version and its supported voltage range before coding. Do not copy attenuation constants between API generations blindly.
 - Enable the ESP-IDF ADC calibration path where the firmware framework exposes it. Prefer eFuse two-point/Vref calibration when available; record whether the device falls back to a default Vref. Even calibrated ADC voltage still requires calibration of the external divider ratio against a traceable DMM.
-- First-pass filter candidate: 100 nF ceramic from GPIO32 ADC node to GND_LOGIC, placed close to the ESP32 pin. With 10 kΩ upper and 12 kΩ lower, divider Thevenin resistance is 10k || 12k = 5.455 kΩ; nominal RC time constant is approximately 0.545 ms and pole frequency approximately 292 Hz. This is a study value, not an approved BOM value. Confirm ADC acquisition behavior, rail ripple spectrum and required settling before fitting.
+- First-pass filter candidate: 100 nF ceramic from GPIO32 ADC node to GND_LOGIC, placed close to the ESP32 pin. With 12 kΩ upper and 10 kΩ lower, divider Thevenin resistance is 12k || 10k = 5.455 kΩ; nominal RC time constant is approximately 0.545 ms and pole frequency approximately 292 Hz. This is a study value, not an approved BOM value. Confirm ADC acquisition behavior, rail ripple spectrum and required settling before fitting.
 - Sample the rail with a burst of readings, discard initial conversions after channel/configuration changes if tests show settling artifacts, and use a robust mean/median or trimmed average. Keep the rail-sense channel sampling policy independent of the 32-channel scan so that pressure sampling timing is not unnecessarily delayed.
 - Calibrate the complete rail-sense chain at multiple known rail points spanning at least 4.75, 5.00 and 5.25 V. Store slope/offset (or equivalent calibrated divider coefficient) with versioning and validity checks. Detect implausible rail values and mark pressure data invalid rather than silently applying a bad compensation factor.
 - The ADC divider loads the rail by approximately 5V/(22 kΩ) = 0.227 mA at 5.00 V. Include this small load in the +5V_SYS budget.
@@ -251,3 +251,36 @@ The current PlatformIO configuration pins `espressif32@6.12.0`, Arduino framewor
 - not change pressure reconstruction until a separate end-to-end validation proves the existing MUX divider factor and the new measured supply reference are consistent.
 
 The existing pressure acquisition code reconstructs MUX voltage using the constant `TM_MUX_FULL_SCALE_VOLTS / TM_ADC_FULL_SCALE_VOLTS` (5.0/3.3). Do not silently replace that constant with V5 measurement: the analog MUX-to-ADC divider and the sensor ratiometric supply are different electrical quantities. The eventual algorithm must first reconstruct sensor output voltage using the measured pressure-channel divider, then normalize it against the measured sensor supply voltage, with the same ground reference and confirmed sensor transfer function.
+
+
+### 2.3 Sensor-rail distribution drop and measurement qualification
+
+**Purpose:** determine whether one board-level +5V_SYS measurement can represent the supply actually present at all 32 pressure sensors. No harness length, wire gauge, connector contact resistance or branch topology has yet been verified, so no numerical cable-drop claim is approved.
+
+#### Load envelope
+
+- Supplied preliminary maximum: 15 mA per pressure sensor × 32 = **480 mA** sensor-only.
+- Per station: two sensors × 15 mA = **30 mA** maximum through that station's shared +5V/GND conductors and contacts.
+- Three CD74HC4067 mux ICs add only a small quiescent-current term. TI's HC-device table gives up to 160 µA per device at the most severe listed temperature range; use 0.48 mA for three devices as a conservative preliminary allowance, subject to the exact purchased suffix and operating temperature. This does not include switching/transient current or other board loads. TI datasheet Rev. D: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf.
+- Add the 0.227 mA rail-sense divider load, ESP32/DevKit current, optocoupler LED currents, DS18B20 current, status circuitry, eFuse losses and startup/inrush only after each is measured or guaranteed from its exact datasheet. Do not size the 5V regulator/eFuse from the 480mA sensor load alone.
+
+#### Required measurement setup
+
+1. Use a current-limited, regulated 5.00 V bench supply at the intended board +5V input; do not use an unqualified LM2596 module for the baseline.
+2. Populate or emulate the complete 32-sensor load. Preferred: all actual sensors connected. Alternative: 16 station loads, each drawing 30 mA, using calibrated electronic loads/resistors at the far ends of representative harnesses. Confirm current distribution matches the real wiring.
+3. Measure simultaneously or sequentially with the same calibrated DMM: (a) regulator output, (b) protected +5V_SYS distribution node where GPIO32 Kelvin sense will connect, and (c) +5V at each station connector under load. Measure GND return drop as well: sensor local ground to the board's defined sensor-ground reference.
+4. Record no-load, 8-station, 16-station and full 32-sensor load, plus Wi-Fi idle/active and ESP32 peak activity. Repeat with minimum intended input voltage and hot operating condition once the regulator is qualified.
+5. Capture startup, load-step and Wi-Fi radio bursts with an oscilloscope at both the board distribution node and the electrically worst station connector. Record minimum, maximum, ripple and recovery time; DMM alone will miss fast excursions.
+6. Repeat with realistic cable lengths, actual wire gauge, connectors and contact crimps. Record connector pin resistance/contact rating and temperature rise after thermal soak.
+
+#### Acceptance criteria — proposed engineering gates, not measured results
+
+- At every sensor connector, steady-state supply remains within the sensor's stated 4.75–5.25 V operating range at full load and worst intended input/temperature.
+- The maximum station-to-sense-node difference is measured and stable enough that the pressure error contribution is below the project's agreed pressure accuracy budget. That accuracy budget has not yet been specified; therefore a numeric millivolt drop limit cannot responsibly be declared here.
+- Ground-return offset is measured separately; a low +5V drop alone does not prove accurate ratiometric measurement because sensor output and ADC must share a consistent ground reference.
+- Any connector falling outside 4.75–5.25 V, or showing unstable/transient excursions outside the validated range, blocks firmware compensation release and requires wiring/distribution redesign.
+- If connector spread is material, consider separate remote-sense conductors, star distribution, heavier trunk conductors, branch fusing, or per-zone supply sensing. Do not simply raise the regulator output to compensate for the farthest connector; that can overvoltage nearby sensors.
+
+#### Data sheet / uncertainty caveats
+
+The 15mA-per-sensor maximum and 4.75–5.25V range are user-supplied preliminary specifications, not yet tied to an exact sensor model. The final test must include the actual sensor variant and its production wiring. The LM2596 module is a third-party assembly; its real current capability, thermal behavior, output ripple and transient response must be measured on the actual module. TI's IC datasheet is not a qualification of the assembled module: https://www.ti.com/lit/ds/symlink/lm2596.pdf.
