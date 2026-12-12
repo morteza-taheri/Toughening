@@ -18,7 +18,7 @@
  (symbol (lib_id "Toughening:R") (at 101.6 124.46 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d5000000-0000-4000-8000-000000001400")
   (property "Reference" "R_DS18B20_PULLUP" (at 116.84 121.92 0) (effects (font (size 1.27 1.27))))
   (property "Value" "4.7kΩ 0805" (at 116.84 127.0 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 101.6 124.46 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 101.6 124.46 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 101.6 124.46 0) (effects (font (size 1.27 1.27)) hide))
   (pin "1" (uuid "d5000000-0000-4000-8000-000000001401")) (pin "2" (uuid "d5000000-0000-4000-8000-000000001402"))
   (instances (project "Toughening-Controller" (path "/d2000000-0000-4000-8000-000000000001/d5000000-0000-4000-8000-000000000001/d5000000-0000-4000-8000-000000001400" (reference "R_DS18B20_PULLUP") (unit 1)))))
