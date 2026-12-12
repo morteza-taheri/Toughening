@@ -40,7 +40,7 @@ Each channel retains the approved topology:
 
 `PC817C pin 3 -> GND_LOGIC`
 
-The shared status pull-up remains one 4.7 kΩ resistor from `+3V3_LOGIC` to `SIG-S`; `SIG-S` is the MUX common to ESP32 GPIO27. The field return remains isolated.
+The MUX-side status pull-up is one 4.7 kΩ resistor from `+3V3_LOGIC` to U3 COM. U3 COM must feed the HCT14/NPN/output-PC817 stage; the output PC817 transistor collector alone connects to GPIO27, with a separate 4.7 kΩ pull-up on the ESP32 side. The field return remains isolated.
 
 ## Release gate
 
@@ -50,3 +50,8 @@ A successful workflow means the schematic loaded, netlist/PDF/SVG export complet
 ## Hierarchical integration status
 
 Active continuation branch: `hardware/complete-hierarchical-design`, based on merged main. The PLC pages remain independent schematics until the root sheet and child sheet interfaces are created. The dangling global-label warnings are expected only in this standalone state; they must be resolved by actual parent/child connectivity when integration is implemented.
+
+
+## Status output optocoupler — schematic blocker
+
+The current schematic still connects U3 COM directly to GPIO27 and therefore does not yet implement the user's confirmed output-optocoupler requirement. Root ERC success is only a syntax/electrical-rule check of the old connectivity; it is not acceptance of the new topology. Before the next release candidate, capture the SN74HCT14 + NPN driver + PC817 #21 chain, separate `STATUS_MUX_COM` and `STATION_STATUS_GPIO`, and add a CI netlist assertion that the two nets are not the same. See `../design/STATUS_OUTPUT_INTERFACE.md`.
