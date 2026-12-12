@@ -248,7 +248,7 @@
 (symbol (lib_id "Toughening:R") (at 304.8 203.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d9000000-0000-4000-8000-000000000001")
  (property "Reference" "R_GND_SENSOR_BOND" (at 317.5 200.66 0) (effects (font (size 1.27 1.27))))
  (property "Value" "0Ω LINK — SINGLE POINT" (at 317.5 205.74 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 304.8 203.2 0) (effects (font (size 1.27 1.27)) hide))
+ (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 304.8 203.2 0) (effects (font (size 1.27 1.27)) hide))
  (property "Datasheet" "~" (at 304.8 203.2 0) (effects (font (size 1.27 1.27)) hide))
  (pin "1" (uuid "d9000000-0000-4000-8000-000000000002")) (pin "2" (uuid "d9000000-0000-4000-8000-000000000003"))
  (instances (project "Toughening-Controller" (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000004/d9000000-0000-4000-8000-000000000001" (reference "R_GND_SENSOR_BOND") (unit 1)))))
