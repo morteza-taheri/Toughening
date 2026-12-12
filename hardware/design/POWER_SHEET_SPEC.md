@@ -48,7 +48,7 @@ Provide accessible test points for:
 
 ## Power budget and validation gates
 
-See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. See `24V_INPUT_PROTECTION_REQUIREMENTS.md` for the reverse-polarity, transient-suppression and fuse-coordination gates. The two LM2596 modules remain provisional until that evidence is completed.
+See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. See `24V_INPUT_PROTECTION_REQUIREMENTS.md` for the reverse-polarity, transient-suppression and fuse-coordination gates. The two LM2596 modules remain provisional until that evidence is completed. The 5 V branch must additionally follow `5V_RAIL_OVERVOLTAGE_PROTECTION.md`: LM2596 output → TPS25940-Q1 eFuse source disconnect → protected `+5V_SYS`, with a precision active shunt across the protected rail to absorb downstream pressure-clamp injection. The eFuse is an architecture-level candidate only; its OVP/current-limit settings and the active-shunt circuit remain unselected pending measured rail/load data and datasheet calculations.
 
 Before selecting fuses or approving regulators, calculate and then measure:
 1. ESP32 Wi-Fi peak and average current.
