@@ -52,7 +52,7 @@ These are starting values for schematic capture and bench verification, not rele
 | R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
 | R_OPTO_LED | 560 Ω, 1% | Preliminary PC817 LED current target about 5.6–7.5 mA over the stated rail range and assumed LED/driver drops |
-| U_STATUS_OPTO | PC817C SMD candidate; manufacturer/order code not yet frozen | Sharp's 200–400% C-rank applies to its C-rank model; for the SMT gullwing option the documented order code is PC817XP3. A generic marking "PC817C" is not proof of Sharp origin, CTR bin, or matching package. Do not substitute ungraded or mixed-rank stock |
+| U_STATUS_OPTO | PC817C SMD candidate; manufacturer/order code not yet frozen | ECA item 2101009006 describes PC817C SMD SOIC-4 and names Sharp, but omits a complete MPN and dimensioned land pattern. Do not claim a Sharp CTR bin or apply a Sharp package drawing to this stock without identity proof. See `PC817_SMD_IDENTIFICATION.md`. |
 | R_GPIO27_PU | 4.7 kΩ | ESP32-side pull-up to +3V3_LOGIC; asserted sink current about 0.6–0.7 mA |
 | C_STATUS_BUF | 100 nF ceramic | Local HCT14 supply bypass |
 
@@ -73,7 +73,7 @@ With 4.7 kΩ pull-up:
 - At 3.0 V: approximately (3.0 − 0.2) / 4.7 kΩ = 0.60 mA.
 - At 3.3 V: approximately (3.3 − 0.2) / 4.7 kΩ = 0.66 mA.
 
-A PC817C with a guaranteed CTR minimum of 200% at IF=5 mA has substantial nominal current-transfer margin for this load at the specified test condition. Still verify the actual device grade, temperature, collector voltage, and GPIO LOW voltage. Do not rely on CTR values from an unmarked or mixed-grade part.
+A C-rank PC817 may offer substantial nominal current-transfer margin, but the actual stock's CTR grade and manufacturer are not established by the ECA listing. Do not use the 200% minimum in a guaranteed design calculation until the exact MPN/datasheet is confirmed. Verify temperature, collector voltage, and GPIO LOW voltage on the actual part.
 
 ## 5. Important ground-domain limitation
 
@@ -109,4 +109,4 @@ The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in t
 
 - TI SN74HCT14D product page and datasheet: https://www.ti.com/product/SN74HCT14D and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 - TI CD74HC4067 datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
-- Sharp PC817X Series datasheet: https://media.digikey.com/pdf/Data%20Sheets/Sharp%20PDFs/PC817X%20Series.pdf. Sharp's model lineup identifies PC817XP3 as the SMT gullwing C-rank option (CTR 200–400% at IF=5 mA, VCE=5 V). This is a reference candidate only; it does not identify the user's existing PC817C SMD stock. The actual manufacturer's datasheet and order code must match before using the CTR claim or footprint.
+- ECA listing, item 2101009006: https://eshop.eca.ir/تراشه-اپتوکوپلر-و-اپتوکانتر/1703-تراشه-اپتوکوپلر-pc817-پکیج-smd.html. The linked PDF filename is `PC817XxNSZ1B_07Oct16_Sp.pdf`, but its match to the sold stock has not been independently verified. See `PC817_SMD_IDENTIFICATION.md`; do not apply Sharp CTR or package specifications until the exact MPN is established.
