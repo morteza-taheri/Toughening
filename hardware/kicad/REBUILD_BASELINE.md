@@ -91,6 +91,6 @@ Two additional RJ11 6P4C jacks serve the upper/lower DS18B20 probes (3V3, GND, O
 Physical contact numbering, connector orientation, mating-face/PCB-side view and cable continuity must be documented from the actual delivered parts before assigning pin numbers or footprints in the schematic.
 
 
-## Mandatory status output optocoupler update
+## Status output optocoupler — captured draft, release gate open
 
-The previous direct U3 COM-to-GPIO27 wiring in the current KiCad draft is superseded and must not be used for PCB fabrication. The user requires an additional output optocoupler after the status MUX. The candidate circuit and calculations are recorded in `hardware/design/STATUS_OUTPUT_INTERFACE.md`. The hierarchy, root schematic, separate net names, BOM and automated netlist assertions remain to be updated. This is an explicit open blocker, not a completed capture.
+The hierarchy now contains `STATUS_OUTPUT.kicad_sch`: U3 COM → SN74HCT14 → MMBT3904LT1G → PC817C #21 → GPIO27. The root netlist contract checks the distinct nets `STATUS_MUX_COM` and `STATION_STATUS_GPIO`, every required component pin, two separate 4.7 kΩ pull-ups and the unused HCT14 gate handling. The PLC sheet's obsolete shared pull-up was removed. This capture is not a fabrication release; verify exact delivered parts, footprints, layout, power/thermal margins and bench behavior first.
