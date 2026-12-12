@@ -10,8 +10,9 @@ The POWER sheet distributes the motherboard 24 V input to the external 5 V and 3
 
 - Motherboard input: nominal 24 V DC.
 - Provide a correctly polarized two-pin input connector and a main fuse in the positive lead.
-- Add reverse-polarity and transient protection only after selecting parts against the actual supply environment and available fault current.
-- Split protected 24 V into independently fused branches for the 5 V and 3.3 V converter modules.
+- The current schematic's +24V_PROTECTED label is only the post-F1 node; reverse-polarity and transient protection are not yet implemented. Follow `24V_INPUT_PROTECTION_REQUIREMENTS.md` before selecting parts or calling this rail fully protected.
+- Define the actual continuous input range and transient environment before choosing a TVS, series diode/MOSFET, capacitors or fuse ratings.
+- Split the post-F1 24 V bus into independently fused branches for the 5 V and 3.3 V converter modules.
 - Fuse values, voltage ratings, inrush behavior, wire gauge and thermal derating remain TBD pending a measured load budget.
 - LM2596 modules are non-isolated. Confirm the purchased module's actual terminal order; do not infer it from generic module photos.
 
@@ -46,7 +47,7 @@ Provide accessible test points for:
 
 ## Power budget and validation gates
 
-See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. The two LM2596 modules remain provisional until that evidence is completed.
+See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. See `24V_INPUT_PROTECTION_REQUIREMENTS.md` for the reverse-polarity, transient-suppression and fuse-coordination gates. The two LM2596 modules remain provisional until that evidence is completed.
 
 Before selecting fuses or approving regulators, calculate and then measure:
 1. ESP32 Wi-Fi peak and average current.
