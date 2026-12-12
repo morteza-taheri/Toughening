@@ -1,6 +1,6 @@
 # Hierarchical Schematic — Sheet and Net Interface Matrix
 
-Status: **initial KiCad root created; PLC_INPUTS_A and PLC_INPUTS_B are now child sheets; full hierarchy and electrical integration remain incomplete**.
+Status: **hierarchical root now contains POWER_MUX_ADDRESS, PLC_INPUTS_A/B, MUX, PRESSURE_INPUTS, TEMPERATURE and a logical-only ESP32 interface; CONNECTORS and final physical integration remain open**.
 Active branch: `hardware/complete-hierarchical-design`.
 
 This document defines ownership and cross-sheet interfaces before the root is drawn. It is intended to prevent duplicated connectors, hidden ground bonds, missing nets and dangling labels. The physical connector contact numbers remain TBD until the delivered parts are continuity-tested.
@@ -11,7 +11,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 |---|---|---|
 | ROOT | Project title, hierarchy, top-level sheet instances and global notes | Functional circuitry |
 | POWER_MUX_ADDRESS | Re-parented legacy 24 V input, buck modules, fusing and four PC817 MUX-address stages; audit and complete the power-domain design | Full ESP32 module and external field connectors |
-| ESP32 | DevKit V1 module symbol, GPIO allocation, 3V3 injection/service interface, local decoupling and test points | MUX circuits and external sensor connectors |
+| ESP32 | Logical-only GPIO interface block with GPIO16–19, GPIO25, GPIO27, GPIO34/35 and 3V3/GND; physical 30-pin header mapping/footprint still TBD | MUX circuits and external sensor connectors |
 | MUX | Three 16:1 CD74HC4067 devices, shared S0–S3, /E low, channel mapping and COM outputs; local decoupling/physical package validation open | 32 pressure connector symbols and 16 PLC optocoupler input loops |
 | PRESSURE_INPUTS | Two 12k/10k common-output divider paths, ADC net labels and candidate ratio; clamps/filter/test pads remain open | Physical RJ11 connector symbols; these are owned by CONNECTORS |
 | PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
@@ -19,7 +19,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are now attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. This first integration still requires KiCad CLI validation and visual review.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE and ESP32 are also integrated. KiCad CLI root export and netlist validation pass; physical connector mapping and full electrical review remain open.
 
 ## 2. Cross-sheet signal ownership
 
@@ -36,6 +36,8 @@ Do not duplicate connector symbols between CONNECTORS and functional sheets. The
 | PLC return | PLC_RETURN_0V | Must remain isolated from both logic and sensor ground |
 
 ### ESP32
+
+The ESP32 child sheet currently uses a logical-only symbol. Pin numbers 1–10 are abstract schematic identifiers, not physical DevKit header pins.
 
 | GPIO | Sheet interface net | Destination |
 |---:|---|---|
