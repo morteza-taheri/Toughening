@@ -24,6 +24,7 @@ on:
       - ".github/scripts/extract_kicad_testpoint_symbol.py"
       - ".github/scripts/validate_official_testpoint_symbol.py"
       - ".github/scripts/validate_pcb_footprint_readiness.py"
+      - ".github/scripts/generate_provisional_pcb_placement.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
@@ -53,7 +54,7 @@ jobs:
       - name: Install KiCad CLI
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols python3-pcbnew
           kicad-cli version
           # Load the repository's custom symbol library in the headless CI environment.
           mkdir -p "$HOME/.config/kicad/9.0"
@@ -124,6 +125,7 @@ jobs:
             python3 .github/scripts/validate_hierarchical_mux_pressure.py output/kicad/Toughening-Controller.net || failed=1
             python3 .github/scripts/validate_24v_power_path.py output/kicad/Toughening-Controller.net || failed=1
             python3 .github/scripts/validate_pcb_footprint_readiness.py output/kicad/Toughening-Controller.net --report output/kicad/pcb-footprint-readiness.md || failed=1
+            /usr/bin/python3 .github/scripts/generate_provisional_pcb_placement.py output/kicad/Toughening-Controller.net --output output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb --report output/kicad/provisional-placement/placement-report.md || failed=1
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
             failed=1
