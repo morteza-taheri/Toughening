@@ -14,14 +14,16 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 The two PLC pages contain the 16 repeated field-input circuits. The GitHub Actions workflow exports netlists, ERC reports, PDFs and SVGs for all schematic files and runs a netlist contract validator across both PLC pages.
 
-The latest observed KiCad workflow on this branch (commit `b5b337b60405c86975a83cc88b6a52a64f1d4045`, run `48939999330`) completed successfully, including:
+The latest observed KiCad workflow on this branch (commit `d9210fee86b46b956f1b5b2ca835f57282851283`, run `48940519620`) completed successfully. Its job steps confirm:
 - canonical 16-station channel-map validation;
 - separated RJ11 pressure / RJ45 PLC / KF300 return contract validation;
 - resistor/optocoupler connectivity diagnostics;
-- KiCad netlist, ERC, PDF and SVG export;
-- aggregate validation of all 16 PLC optocoupler channels and the isolated PLC return.
+- KiCad netlist, ERC, PDF and SVG export for all three current schematic files;
+- upload of the generated reports.
 
-This is a successful automated capture/export and contract-validation run. It does **not** establish fabrication readiness, exact connector pin numbering, validated footprints, electrical margin, PCB DRC, or physical bench validation. Consult `README-ERC.md` and `../design/OPEN_ITEMS.md` for remaining limits.
+The archived reports show **0 ERC errors** on all three files. The two standalone PLC sheets each retain expected dangling-global-label warnings (18 on ST01–ST08 and 16 on ST09–ST16), because their PLC and MUX destination labels are not yet integrated into the full hierarchy. The legacy root draft reports 0 ERC warnings, but it is not the new complete design. The connectivity report independently confirms all four approved PC817 MUX-address emitter-follower stages and their 10 kΩ pull-down nets.
+
+This is successful automated capture/export and limited connectivity validation, not a complete-system ERC closure. It does **not** establish fabrication readiness, exact connector pin numbering, validated footprints, electrical margin, PCB DRC, or physical bench validation. Consult `README-ERC.md` and `../design/OPEN_ITEMS.md` for remaining limits.
 
 ## Connector architecture — selected, physical mapping pending
 
