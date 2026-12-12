@@ -100,7 +100,7 @@ Status MUX common output:
 - No per-channel pull-downs and no 5 V pull-up.
 - Active PLC energizes the PC817 and reads LOW; inactive PLC reads HIGH. Firmware meaning remains LOW = station active.
 
-Series resistor package target is 1206, minimum nominal rating 0.25 W, but this is provisional pending the exact manufacturer's working-voltage rating and ambient/PCB derating. Conservative resistor-only dissipation bounds (ignoring LED drops): 0.123 W at 24 V, 0.167 W at 28 V, 0.191 W at 30 V. Verify CTR/current, resistor thermal margin and maximum field voltage. Do not increase the 30 V design envelope without recalculation.
+Series resistor value remains 4.7 kΩ. Package/rating is not frozen: prefer a part rated at least 0.5 W at the actual operating temperature. A 0.25 W 1206 is acceptable only if its exact datasheet, board thermal conditions and measured temperature prove adequate derated margin. For an illustrative 30 V input, 2.6 V combined red-LED + PC817-LED drop and −5% resistor (4.465 kΩ), current is about 6.14 mA and resistor dissipation about 0.168 W per channel (about 2.69 W for 16 channels). This is not a guaranteed worst case until actual LED drops and maximum PLC voltage are measured; also check resistor working-voltage rating. Verify PC817 CTR/current, red LED rating and thermal margin before release.
 
 The 16 PLC channels are distinct from the four MUX address optocoupler stages.
 
