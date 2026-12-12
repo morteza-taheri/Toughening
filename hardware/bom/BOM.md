@@ -11,16 +11,16 @@ This is the user's supplied inventory for the first hardware-design pass. All li
 | 5 | KF300-2Pin screw terminal, blue | TBD | Separate shared PLC_RETURN_0V field return | Quantity, pitch and wire range TBD pending field-wiring plan |
 | 6 | 2-way Phoenix-style screw terminal | 1 | 24 V input | Verify pitch/current rating |
 | 7 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
-| 8 | BAT54S Schottky diode | 32 | Proposed analog input protection | Pinout/topology verification required |
+| 8 | BAT54S Schottky diode | 32 in user-supplied stock | Unallocated stock for possible analog protection / spares | Do not assume one per pressure channel; final clamp topology and quantity TBD |
 | 9 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 2 reserved outputs, 2 reserved inputs | Verify exact CTR grade, pinout and footprint |
 | 10 | 4.7 kΩ SMD 1206 resistor, ≥0.25 W | 16 | Existing/tested PLC input current limiting arrangement | Confirm exact part working-voltage rating and derating |
 | 11 | Red SMD LED 0805 | 16 | Station-active indication, in series with PC817 input LED | Preserve tested circuit and confirm current limit / forward voltage |
 | 12 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
 | 13 | 300 Ω series resistors | 4 | PC817 address LED current limiting from +3V3_LOGIC | Confirm stock/footprint |
-| 14 | 10 kΩ trimmer potentiometer | 2 | Initially proposed ADC divider adjustment | Not recommended for fixed production divider; reserve pending review |
+| 14 | 10 kΩ trimmer potentiometer | 2 | Bench-only adjustment / spare | Not used in the preferred fixed-divider candidate |
 | 15 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One shared bus normally needs one pull-up; second may be spare |
 | 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
-| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX-S common output / ESP32 GPIO27 | GPIO27 configured as INPUT; verify signal settling |
+| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX-S common output / ESP32 GPIO27 | GPIO27 configured as INPUT; verify signal settling |\n| 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Proposed only; confirm power, tolerance and actual ratio before release |\n| 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Proposed only; confirm power, tolerance and actual ratio before release |
 
 ## Selected connector architecture
 
@@ -51,7 +51,7 @@ The two reserved input/output channels are not included in the current functiona
 ## Notes
 
 - No unlisted component is silently assumed to be in stock.
-- The 16 PLC current-limit resistors remain 4.7 kΩ as already tested; confirm working-voltage limit and power derating for the selected 1206 part.
+- The 16 PLC current-limit resistors remain 4.7 kΩ as already tested; confirm working-voltage limit and power derating for the selected 1206 part. The two 12 kΩ and two 10 kΩ divider resistors are newly listed as a design candidate, not as a frozen or fabrication-approved BOM.
 - The separate 4.7 kΩ 0805 pull-up is one additional component and is not part of the 16-resistor PLC allocation.
 - The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
 - A module's advertised peak current is not the same as guaranteed continuous current on the finished board.
