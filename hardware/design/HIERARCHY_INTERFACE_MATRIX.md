@@ -1,6 +1,6 @@
 # Hierarchical Schematic — Sheet and Net Interface Matrix
 
-Status: **hierarchical root now contains POWER_MUX_ADDRESS, PLC_INPUTS_A/B, MUX, PRESSURE_INPUTS, TEMPERATURE and a logical-only ESP32 interface; CONNECTORS and final physical integration remain open**.
+Status: **hierarchical root now contains POWER_MUX_ADDRESS, PLC_INPUTS_A/B, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 and four logical connector pages; physical footprints/contact mapping and final integration remain open**.
 Active branch: `hardware/complete-hierarchical-design`.
 
 This document defines ownership and cross-sheet interfaces before the root is drawn. It is intended to prevent duplicated connectors, hidden ground bonds, missing nets and dangling labels. The physical connector contact numbers remain TBD until the delivered parts are continuity-tested.
@@ -19,7 +19,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE and ESP32 are also integrated. KiCad CLI root export and netlist validation pass; physical connector mapping and full electrical review remain open.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CLI root export, netlist mapping and ERC pass with no severity-Error violations; physical connector mapping and full electrical review remain open.
 
 ## 2. Cross-sheet signal ownership
 
