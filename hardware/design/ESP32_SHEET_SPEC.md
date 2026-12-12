@@ -31,8 +31,8 @@ All GPIO assignments above are copied from the current firmware proposal, not a 
 
 ## Interface requirements
 - Address interface: four optocoupler stages, one per address bit. Confirm output polarity and voltage at the MUX pins; firmware currently declares `TM_MUX_OPTO_INVERTED=true`. Address GPIOs must have defined reset states so no mux address input floats during boot.
-- Pressure ADC: use ADC1 pins GPIO34/35 to avoid Wi-Fi/ADC2 contention. The analog front-end ratio, clamp and ADC attenuation must be measured and reflected in firmware; the current nominal 5.0/3.3 reconstruction factor is not proof of the actual divider ratio.
-- Station status: GPIO27 is digital, despite the legacy constant name `TM_STATION_STATUS_ADC_GPIO`. Rename it to `TM_STATION_STATUS_GPIO` in a coordinated firmware commit; do not label it as an ADC input in the schematic.
+- Pressure ADC: use ADC1 pins GPIO34/35 to avoid Wi-Fi/ADC2 contention. The preferred hardware candidate is a 12.0 kΩ / 10.0 kΩ divider (ratio 0.4545) on each MUX common output; this is not released until measured. The current firmware 5.0/3.3 reconstruction factor is incompatible with that candidate and must be updated after the actual divider/ADC transfer is characterized.
+- Station status: GPIO27 is a digital input and the current firmware constant is `TM_STATION_STATUS_GPIO`; do not label it as an ADC input in the schematic.
 - OneWire: GPIO25 connects to the shared upper/lower DS18B20 bus. Add the pull-up to +3V3_LOGIC at the bus root; select its value after cable length, topology and probe capacitance are known. Avoid star wiring and long unshielded stubs where possible.
 
 ## Required schematic labels and test points
