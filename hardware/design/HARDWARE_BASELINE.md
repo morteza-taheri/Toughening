@@ -19,25 +19,51 @@
 2. Read one shared upper temperature and one shared lower temperature using DS18B20.
 3. Read the active state of each station from the PLC.
 4. Send acquired data through the ESP32 firmware/network interface already present in the repository.
-5. Provide 16 six-contact station connectors.
+5. Provide 20 RJ11 6P4C connectors for pressure, temperature and I²C; use separate RJ45/KF300 interfaces for PLC.
 6. Accept nominal 24 V DC at a two-way screw terminal.
 7. Generate separate 5 V and 3.3 V rails using two LM2596 buck modules.
 8. Provide serviceable protection and clear test points.
 
-## 2. Station connector — 6P6C
+## 2. Connector architecture — selected parts
 
-Each station uses one six-contact connector (J_ST01…J_ST16). The six electrical roles are fixed, but **physical contact numbering is intentionally unresolved** until the exact jack part, mating-face/PCB-side drawings and harness continuity are verified.
+The user-selected connector inventory is:
 
-| Electrical role | Net for station xx | Direction at motherboard | Notes |
-|---|---|---|---|
-| Upper nozzle pressure | PRESSURE_UPPER_STxx | Input | 0.5–4.5 V nominal sensor output |
-| Lower nozzle pressure | PRESSURE_LOWER_STxx | Input | 0.5–4.5 V nominal sensor output |
-| Sensor supply | +5V_SYS | Output | Supplies both pressure sensors |
-| Sensor return | GND_SENSOR | Return | Pressure sensor 0 V; intentional single-point bond to ESP32 ADC reference must be shown in the analog/power design |
-| PLC station active | PLC_STxx_ACTIVE | Input | PNP sourcing output: approximately +24 V active and approximately 0 V inactive; feeds only the isolated PC817 field-side circuit |
-| PLC field return | PLC_RETURN_0V | Return | Dedicated PLC-loop return; isolated from GND_SENSOR and GND_LOGIC |
+| Connector | Quantity | Purpose |
+|---|---:|---|
+| Right-angle PCB-mount RJ11 6P4C female jack | 20 | 16 pressure stations, 2 DS18B20 probes, 2 spare I²C ports |
+| Plastic RJ45 connector | 2 | Sixteen PLC active signals, eight per connector |
+| KF300-2Pin screw terminal | TBD | Shared isolated PLC field return; quantity follows field-wiring plan |
 
-Do not treat any proposed contact-number table as a released pinout. Do not infer pin 1 from a front-view photograph. Before harness production, record the exact connector manufacturer/part number, mating-face and solder-side views, pin-1 marker, viewing convention, cable color map and end-to-end continuity results in CONNECTORS_SHEET_SPEC.md.
+### Station pressure jacks — J_ST01…J_ST16
+
+Each RJ11 6P4C connector carries exactly four pressure-sensor conductors:
+
+| Role | Net | Direction |
+|---|---|---|
+| Upper pressure analog | PRESSURE_UPPER_STxx | Input |
+| Lower pressure analog | PRESSURE_LOWER_STxx | Input |
+| Pressure sensor supply | +5V_SYS | Output |
+| Pressure sensor return | GND_SENSOR | Return |
+
+PLC signals and PLC return are not carried by these RJ11 connectors.
+
+### Shared temperature jacks — J_TEMP_UPPER / J_TEMP_LOWER
+
+Two RJ11 6P4C jacks, one for each DS18B20 probe. Use +3V3_LOGIC, GND_LOGIC, DS18B20_DATA, and one NC/reserved contact. OneWire pull-up is to 3.3 V only, never 5 V.
+
+### Spare I²C jacks — J_I2C_A / J_I2C_B
+
+Two RJ11 6P4C jacks reserved for +3V3_LOGIC, GND_LOGIC, I2C_SDA and I2C_SCL. Pull-up aggregation and cable capacitance must be reviewed before use.
+
+### PLC signal jacks — J_PLC_A / J_PLC_B
+
+Two RJ45 connectors carry PLC_ST01_ACTIVE…PLC_ST08_ACTIVE and PLC_ST09_ACTIVE…PLC_ST16_ACTIVE respectively. The connectors carry industrial PLC signals (nominal +24 V active, potentially 28–30 V), not Ethernet. Mark both ports **PLC 24 V — NOT ETHERNET**. Verify the exact connector voltage/current ratings, insulation and cable suitability before use.
+
+### PLC common return — KF300-2Pin
+
+The common isolated PLC return PLC_RETURN_0V uses a separate KF300-2Pin screw-terminal arrangement. Exact terminal quantity remains TBD until the field wiring plan is finalized. Keep PLC_RETURN_0V isolated from GND_SENSOR and GND_LOGIC; it must connect only to the PC817 input side.
+
+Physical contact numbering, jack orientation, mating-face/PCB-side views, cable color map, exact footprints and harness continuity remain unresolved until the actual parts are inspected and tested. Do not assign physical pin numbers from generic RJ11/RJ45 conventions.
 
 ## 3. Pressure sensor interface
 - Sensor supply: +5 V.
