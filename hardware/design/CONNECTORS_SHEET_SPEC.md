@@ -15,7 +15,7 @@ The user-selected product references are:
 - Plastic RJ45 connector: https://eshop.eca.ir/کانکتور-فیش-شبکه-و-تلفن/994-کانکتور-شبکه-rj45-پلاستیکی.html
 - KF300-2Pin terminal: https://eshop.eca.ir/ترمینال-پیچی-و-کشویی/380-ترمینال-پیچی-مدل-kf300-2pin-رنگ-آبی.html
 
-Treat these as selected product classes, not verified manufacturer part numbers or footprint drawings. Confirm dimensions, contact numbering, solder-tail pattern, current/voltage ratings and availability from the delivered parts before PCB footprint release.
+Treat these as selected product classes, not verified manufacturer part numbers or complete footprint drawings. The ECA product pages currently advertise the plastic RJ45 as 8P8C, 0.1-inch pin pitch, maximum 125 V AC/DC and 1.5 A per contact, operating temperature −40 to +85 °C; these are vendor-listed values, not a substitute for a manufacturer datasheet or confirmation that the delivered part matches the listing. The KF300-2Pin page advertises 5.0 mm pitch, 300 V AC, 16 A, AWG 14–22, −30 to +120 °C and PBT UL94V-0; the seller separately notes that the 16 A rating has not been practically tested. Confirm dimensions, contact numbering, solder-tail pattern, ratings and availability from the delivered parts before PCB footprint release.
 
 ## 1. Sixteen station pressure connectors — RJ11 6P4C
 
@@ -64,7 +64,7 @@ Use J_PLC_A and J_PLC_B, two 8-contact RJ45 connectors. Allocate eight station-a
 
 The PLC field return is a separate common conductor connected through the KF300-2Pin screw-terminal interface, not through the RJ45 signal contacts. The exact terminal quantity and which terminal position is used for PLC 0 V versus field return must be fixed in the schematic once the field wiring arrangement is confirmed. Do not connect this return to GND_SENSOR or GND_LOGIC.
 
-Each RJ45 contact carries one PLC PNP station signal (nominal +24 V active, potentially up to the previously reported 28–30 V). Check the exact plastic RJ45 connector's contact voltage/current ratings, spacing, cable suitability, insulation and risk of accidental connection to Ethernet equipment. Mark these ports prominently **PLC 24 V — NOT ETHERNET** on silkscreen and in documentation. Do not connect them to an Ethernet switch, PC or network device.
+Each RJ45 contact carries one PLC PNP station signal (nominal +24 V active, potentially up to the previously reported 28–30 V). The linked ECA listing advertises 125 V AC/DC maximum and 1.5 A per contact for its 8P8C connector, with 0.1-inch pin pitch and −40 to +85 °C operating temperature. Treat these as seller-listed ratings only; verify the actual delivered part, PCB solder-tail dimensions, cable suitability, insulation and risk of accidental connection to Ethernet equipment. The planned 24–30 V PLC input and optocoupler LED current are below those advertised electrical maxima, but this alone does not establish creepage, surge immunity or suitability for the installation environment. Mark these ports prominently **PLC 24 V — NOT ETHERNET** on silkscreen and in documentation. Do not connect them to an Ethernet switch, PC or network device.
 
 The two RJ45 connectors carry only the 16 active signals. The isolated PC817 input loops use the separate PLC_RETURN_0V terminal arrangement. Maintain the optocoupler isolation barrier.
 
@@ -72,7 +72,7 @@ The two RJ45 connectors carry only the 16 active signals. The isolated PC817 inp
 
 Use the selected blue KF300-2Pin terminal for the documented common PLC field-return interface and any other two-wire screw-terminal function only when explicitly assigned in the schematic. The current intended role is a shared PLC 0 V / PLC_RETURN_0V connection for the 16 field-side optocoupler input loops.
 
-Do not use this terminal to bond PLC_RETURN_0V to GND_SENSOR or GND_LOGIC. Confirm whether one or more terminal blocks are needed from the physical field wiring plan; quantity remains TBD rather than guessed. Confirm wire range, current rating, pitch, pin numbering and footprint from the actual part.
+Do not use this terminal to bond PLC_RETURN_0V to GND_SENSOR or GND_LOGIC. Confirm whether one or more terminal blocks are needed from the physical field wiring plan; quantity remains TBD rather than guessed. The linked ECA listing advertises 5.0 mm pitch, 300 V AC, 16 A, AWG 14–22 and −30 to +120 °C. The seller states that the 16 A rating is nominal and has not been practically tested. Confirm actual wire range, current rating, pitch, pin numbering and footprint from the delivered part; do not design the PLC return around the headline 16 A value.
 
 ## Net naming and cross-sheet rules
 
