@@ -1,25 +1,29 @@
-# PLC input capture implementation — next KiCad page
+# PLC input capture implementation — completion and verification record
 
-Status: capture-ready electrical contract; reusable native KiCad LED symbol is now available; 16-channel sheet placement and ERC remain pending.
+Status: **Native two-page PLC capture is implemented; automated CI checks passed on commit b5b337b6. This schedule is now the traceable capture/verification record, not a statement that the sheet is still pending.**
 
-This file turns the frozen PLC input design into a deterministic, reviewable capture schedule. It is deliberately not a substitute for a native schematic or ERC report.
+Native sheets:
+- `hardware/kicad/PLC-Inputs.kicad_sch`: ST01–ST08.
+- `hardware/kicad/PLC-Inputs-09-16.kicad_sch`: ST09–ST16.
 
-## Repeated channel block
+The KiCad workflow on `b5b337b60405c86975a83cc88b6a52a64f1d4045` completed successfully. Its steps included the canonical station map, separated RJ11/RJ45/KF300 connector contract, resistor/optocoupler connectivity diagnostics, netlist export, ERC/export workflow, PDF and SVG generation. The dedicated netlist validator checks all sixteen resistor/LED/PC817 paths, the single shared status pull-up, and that PLC_RETURN_0V contains only the sixteen PC817 input cathodes. This does not replace physical bench validation, package verification, PCB DRC or final root-sheet integration.
 
-For each station ST01…ST16, place:
-- R_STxx: 4.7 kΩ, 1206, minimum nominal rating 0.25 W; validate working-voltage rating and derating against the purchased part.
-- D_STxx: red indicator LED, 0805. Anode faces the PLC-active side; LED is in series with R_STxx and the PC817C input LED.
-- U_STxx: PC817C, SMD package/footprint pending exact purchased-part confirmation.
-- PLC-side series path: PLC_STxx_ACTIVE → R_STxx → D_STxx → U_STxx pin 1; U_STxx pin 2 → PLC_RETURN_0V.
-- Logic-side path: U_STxx pin 4 → MUX_S_CHxx; U_STxx pin 3 → GND_LOGIC.
+## Fixed repeated-channel circuit
 
-The field-side return PLC_RETURN_0V is isolated. It must not be connected to GND_LOGIC or GND_SENSOR.
+For each station ST01…ST16:
+- R_STxx: 4.7 kΩ, 1206, minimum nominal rating 0.25 W (provisional; verify derating and working voltage).
+- D_STxx: red indicator LED, 0805, in series with the PC817 input LED.
+- U_STxx: PC817C.
+- PLC-side: PLC_STxx_ACTIVE → R_STxx → D_STxx → U_STxx pin 1; U_STxx pin 2 → PLC_RETURN_0V.
+- Logic-side: U_STxx pin 4 → MUX_S_CHxx; U_STxx pin 3 → GND_LOGIC.
 
-## Common logic node (one instance only)
+PLC_RETURN_0V is isolated and must not connect to GND_LOGIC or GND_SENSOR.
 
-- MUX-S common terminal Z is SIG-S.
+## One shared logic node
+
+- MUX-S common terminal Z = SIG-S.
 - SIG-S → ESP32 GPIO27, configured INPUT.
-- R_PULL_STATUS = 4.7 kΩ, 0805, from SIG-S to +3V3_LOGIC.
+- Exactly one R_PULL_STATUS = 4.7 kΩ, 0805, from SIG-S to +3V3_LOGIC.
 - No per-channel pull-down and no 5 V pull-up.
 - Firmware interpretation: LOW means station active.
 
@@ -47,7 +51,7 @@ The field-side return PLC_RETURN_0V is isolated. It must not be connected to GND
 
 ## Conservative PLC input electrical envelope
 
-The following bounds deliberately ignore the forward-voltage drops of both the indicator LED and the PC817 input LED, so they overestimate resistor current and dissipation:
+The bounds deliberately ignore the forward-voltage drops of the indicator LED and PC817 input LED:
 
 | PLC input | Upper-bound current (V / 4.7 kΩ) | Upper-bound resistor power (V² / 4.7 kΩ) |
 |---:|---:|---:|
@@ -55,27 +59,15 @@ The following bounds deliberately ignore the forward-voltage drops of both the i
 | 28 V | 5.96 mA | 0.167 W |
 | 30 V | 6.38 mA | 0.191 W |
 
-At 30 V, the 0.25 W nominal resistor rating has only 0.059 W margin before ambient-temperature derating and PCB thermal effects. Therefore 1206 / 0.25 W is a provisional minimum, not an unconditional approval: select a specific resistor whose rated power at the actual ambient temperature and PCB conditions exceeds the calculated dissipation, and whose continuous working-voltage rating is adequate. Also verify PC817C input current and CTR at the actual worst-case temperature and selected LED forward voltage. Do not increase the PLC voltage limit beyond 30 V without recalculation.
+At 30 V, 1206 / 0.25 W is not unconditional approval: confirm the exact part's derated power and continuous working-voltage limits at the actual ambient and PCB conditions. Verify PC817C input current and CTR at worst-case temperature. Recalculate above 30 V.
 
-## KiCad symbol preparation
+## Remaining verification gates
 
-The shared symbol library now includes `Toughening:LED_INDICATOR`, with anode pin 1, cathode pin 2, and a provisional 0805 LED footprint. The footprint must be checked against the selected LED manufacturer's package drawing before PCB use. The symbol is a capture aid only; it does not imply that the 16-channel native schematic page has been completed.
-
-## KiCad capture checks
-
-1. Every channel must have unique R/D/U references and exactly the nets shown above.
-2. Verify PC817 pin numbering against the exact selected package drawing before footprint assignment.
-3. The series LED is a visual indicator, not an isolated return path; keep the entire LED/resistor/input-LED chain on the PLC field side.
-4. Never join PLC_RETURN_0V to either logic or sensor ground.
-5. Place a visible isolation boundary between field-side and logic-side copper.
-6. Run netlist export and ERC on the newly captured page; archive both outputs.
-7. Bench test all 16 channels: inactive PLC → SIG-S HIGH; active PLC → SIG-S LOW.
-
-## Release blockers
-
-- Exact PC817C SMD manufacturer/package and matching footprint.
-- Exact red LED part and forward-current verification.
-- Resistor working-voltage/derating confirmation at the actual maximum PLC voltage.
-- Native KiCad capture, netlist inspection, ERC, and bench validation.
+1. Match PC817C pinout and footprint to the exact purchased package.
+2. Verify LED part, polarity, Vf and operating current.
+3. Verify resistor working-voltage limit, derating and temperature rise.
+4. Integrate both sheets into the final hierarchical root and connector sheet.
+5. Run and archive integrated ERC/netlist/PDF/SVG after root integration.
+6. Bench-test all 16 channels and isolation with the actual MUX, harness and PLC states.
 
 No PCB fabrication release is implied by this schedule.
