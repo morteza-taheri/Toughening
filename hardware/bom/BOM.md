@@ -73,3 +73,8 @@ The two reserved input/output channels are not included in the current functiona
 ## Architecture decision authority
 
 The connector inventory and electrical architecture in this BOM follow `hardware/design/ARCHITECTURE_DECISIONS.md`. If an older inventory note conflicts with that register, use the current selected architecture there and update this BOM in the same change. Selected connector product references are not substitutes for verified physical drawings, ratings or footprints.
+
+
+## Regulator selection hold — 2026-12-12
+
+Item 1 (two LM2596 modules) remains the current BOM baseline candidate, not a fabrication-approved part. MP1584EN was evaluated as a later proposal but is not approved for direct connection to the board's J1 supply: the derived SITOP PSE202U output planning envelope is 23.5–28.3 V, while MPS specifies MP1584 operating VIN up to 28 V (30 V absolute maximum). See `../design/REGULATOR_INPUT_COMPATIBILITY_AUDIT.md`. Do not substitute MP1584EN in the schematic or BOM without a separately qualified upstream voltage-limiting stage and transient margin. The exact LM2596 module variants and their component ratings/thermal capability also remain to be verified.
