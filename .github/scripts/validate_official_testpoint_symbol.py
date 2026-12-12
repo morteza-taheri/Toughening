@@ -78,7 +78,7 @@ def main() -> None:
     # definition instead: the nested unit expressions contain the pin numbers,
     # electrical types, coordinates and drawing primitives.
     def units(expression: str, symbol_name: str) -> list[str]:
-        pattern = re.compile(r'\\(symbol\\s+"' + re.escape(symbol_name) + r'_[0-9]+_[0-9]+"(?:\\s|\\()')
+        pattern = re.compile(r'\\(symbol\\s+"' + re.escape(symbol_name) + r'_[0-9]+_[0-9]+"')
         found: list[str] = []
         for match in pattern.finditer(expression):
             found.append(canonical(extract_symbol(expression[match.start():], match.group(0).split('"')[1])))
