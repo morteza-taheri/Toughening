@@ -9,7 +9,8 @@ from pathlib import Path
 path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output/kicad/Toughening-Controller.net")
 root = ET.parse(path).getroot()
 pin_to_net: dict[tuple[str, str], str] = {}
-components = {c.get("ref", "") for c in root.findall(".//components/comp")}
+component_nodes = {c.get("ref", ""): c for c in root.findall(".//components/comp")}
+components = set(component_nodes)
 
 for net in root.findall(".//nets/net"):
     name = net.get("name", "").lstrip("/")
@@ -27,6 +28,19 @@ def require_components(refs: set[str], label: str) -> None:
     missing = sorted(refs - components)
     if missing:
         failures.append(f"Missing {label} components: {missing}")
+
+def expect_component(ref: str, value: str, footprint: str | None = None) -> None:
+    node = component_nodes.get(ref)
+    if node is None:
+        failures.append(f"{ref}: component missing while checking value/footprint")
+        return
+    actual_value = node.findtext("value", default="")
+    if actual_value != value:
+        failures.append(f"{ref}: expected value {value!r}, got {actual_value!r}")
+    if footprint is not None:
+        actual_footprint = node.findtext("footprint", default="")
+        if actual_footprint != footprint:
+            failures.append(f"{ref}: expected footprint {footprint!r}, got {actual_footprint!r}")
 
 required = {
     "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS", "U_ESP32",
@@ -119,6 +133,18 @@ status_refs = {
     "R_STATUS_GPIO_PU", "R_STATUS_MUX_PU", "C_STATUS_BUF",
 }
 require_components(status_refs, "station-status output stage")
+for ref, value, footprint in (
+    ("U_STATUS_BUF", "SN74HCT14D", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"),
+    ("Q_STATUS_LED", "MMBT3904LT1G", "Package_TO_SOT_SMD:SOT-23"),
+    ("R_STATUS_BASE", "2.2k", "Resistor_SMD:R_0805_2012Metric"),
+    ("R_STATUS_BE", "100k", "Resistor_SMD:R_0805_2012Metric"),
+    ("R_STATUS_LED", "560R", "Resistor_SMD:R_0805_2012Metric"),
+    ("R_STATUS_GPIO_PU", "4.7k", "Resistor_SMD:R_0805_2012Metric"),
+    ("R_STATUS_MUX_PU", "4.7k", "Resistor_SMD:R_0805_2012Metric"),
+    ("C_STATUS_BUF", "100nF", "Capacitor_SMD:C_0805_2012Metric"),
+):
+    expect_component(ref, value, footprint)
+expect_component("U_STATUS_OPTO", "PC817C — output #21")
 for ref, pin, net in (
     ("U_STATUS_BUF", 1, "STATUS_MUX_COM"),       # HCT14 input
     ("U_STATUS_BUF", 2, "STATUS_BUF_OUT"),       # HCT14 output
