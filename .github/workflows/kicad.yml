@@ -15,6 +15,7 @@ on:
       - ".github/scripts/validate_station_channel_map.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_plc_inputs_netlist.py"
+      - ".github/scripts/validate_pressure_frontend.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
       - "hardware/design/**"
       - "hardware/bom/**"
@@ -59,6 +60,9 @@ jobs:
 
       - name: Validate PLC input and separated RJ11/RJ45/KF300 connector contract
         run: python3 .github/scripts/validate_plc_inputs_contract.py
+
+      - name: Validate pressure divider candidate and sensor-only RJ11 interface
+        run: python3 .github/scripts/validate_pressure_frontend.py
 
       - name: Diagnose resistor and optocoupler net connectivity
         run: |
