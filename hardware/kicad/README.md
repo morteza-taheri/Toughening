@@ -58,3 +58,8 @@ The PLC input circuits are captured as two standalone sheets at present; they st
 - Complete the documented bench sequence in `../design/OPEN_ITEMS.md`.
 
 No Gerber or drill output is approved for manufacture until the release gate is closed with evidence.
+
+
+## Controlled decisions
+
+Before changing connector assignments, power/ground domains, MUX topology or PLC polarity, consult `../design/ARCHITECTURE_DECISIONS.md`. This is the binding decision register; update it and all affected specifications/BOM whenever an approved decision changes.
