@@ -54,8 +54,9 @@ Candidate for each pressure MUX common output:
 - Lower resistor: 10.0 kΩ, 1%, from divider node to GND_SENSOR/ADC reference (confirm the exact grounding point in the POWER sheet).
 - Nominal divider ratio: 10 / (12 + 10) = **0.4545**.
 - Nominal sensor full-scale 4.5 V maps to approximately **2.045 V** at the divider node.
-- A conservative 5.25 V MUX-output case maps to approximately **2.386 V** before clamp/series effects.
-- Divider Thevenin resistance is approximately 5.45 kΩ before any added series resistor.
+- A conservative 5.25 V MUX-output case maps to approximately **2.386 V nominal** before clamp/series effects.
+- With independent 1% resistor tolerances, the divider ratio ranges approximately 0.4496–0.4595; the 5.25 V high-side case therefore reaches approximately **2.412 V worst case** before clamp/series effects.
+- Divider Thevenin resistance is approximately 5.45 kΩ nominal before any added series resistor.
 
 This ratio gives more ADC headroom than the old assumed 5.0/3.3 (0.66) reconstruction. The old 5.0/3.3 multiplier is **not compatible** with this candidate and must not be retained if this divider is adopted. The final firmware conversion must use the measured ratio, calibrated ADC transfer function and sensor calibration data.
 
