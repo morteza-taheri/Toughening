@@ -85,16 +85,16 @@ The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separ
 
 The latest completed KiCad workflow is run `48988328216`, validating commit `3f7ee4316f1dbc8510758102e10692439b53d900` on `hardware/complete-hierarchical-design`. All 12 workflow steps completed successfully, including the KiCad 9 TestPoint comparison, canonical station-map validation, connector contract validation, pressure-divider/sensor interface checks, resistor/opto net diagnostics, schematic exports and report upload. Both root projects (`Toughening-Controller` and `Toughening-Hardware`) passed the configured ERC/netlist validation. The `kicad-reports` artifact (54 report/export files, approximately 3.54 MB) is available until 2026-12-26. The subsequent commit `6edb9ef8a494182c66a28f19539e214ab6b72c36` only updates documentation.
 
-This is not PCB validation: the branch contains no `.kicad_pcb` file. Physical footprints, connector pin numbering, component ratings, electrical margins and bench tests remain open; no Gerbers or fabrication package are approved.
+This is not PCB completion: the branch now contains a placement-only `.kicad_pcb` file, but physical connector/module footprints, pin numbering, board outline, routing, component ratings, electrical margins and bench tests remain open; no Gerbers or fabrication package are approved.
 
 
 ## PCB layout phase — started 2026-12-12
 
 The next physical-design contract is documented in `../design/PCB_LAYOUT_ARCHITECTURE_AND_FOOTPRINT_GATE.md`. It defines the placement zones, ground-domain strategy, candidate stack-up, net classes, connector-edge strategy, footprint evidence register and placement/routing sequence.
 
-**Important repository status:** no `.kicad_pcb` board file, verified physical connector footprints, board outline, routed copper, Gerber or drill package exists yet. The current schematic ERC workflow does not run PCB DRC. Do not interpret schematic CI success as PCB completion.
+**Important repository status:** `Toughening-Controller.kicad_pcb` is now committed as a placement-only prototype containing 75 candidate footprints. It has no Edge.Cuts outline, mounting holes, connector/module footprints for the 33 held parts, copper zones, routed tracks, Gerber or drill package. The current CI checks schematic ERC and validates the partial board's net/pad mappings; it does not yet run full PCB DRC. Do not interpret this prototype as a fabrication-ready board.
 
-The first placement-only board is gated on measuring the exact delivered RJ11/RJ45/KF300 connectors, ESP32 DevKit, MUX modules, LM2596 modules, fuse holders and PC817C SMD package. The KF300 pitch discrepancy must be resolved on the physical part. Do not create generic footprints from product titles or assume RJ contact numbering.
+The complete connector/module placement and final board outline are gated on measuring the exact delivered RJ11/RJ45/KF300 connectors, ESP32 DevKit, MUX modules, LM2596 modules and fuse holders. The PC817C positions use a provisional Sharp SMT-gullwing land pattern; exact stock fit remains to be confirmed. The KF300 pitch discrepancy must be resolved on the physical part. Do not create generic footprints from product titles or assume RJ contact numbering.
 
 PCB layout is now an active engineering phase; fabrication remains HOLD until physical footprints, electrical power/protection calculations, isolation/clearance, board DRC, prototype bench tests and manufacturing outputs have all been reviewed.
 
@@ -103,7 +103,7 @@ PCB layout is now an active engineering phase; fabrication remains HOLD until ph
 
 The KiCad CI workflow now builds a native placement-only PCB from the authoritative `Toughening-Controller` hierarchical netlist using `.github/scripts/generate_provisional_pcb_placement.py`. The generator loads standard KiCad footprints plus the project-specific `Toughening.pretty` library, binds netlist pins to physical footprint pads, places candidate passive/indicator/status/PC817 components in functional groups, and writes a placement report. CI also asks KiCad CLI to export an SVG of the placement board, proving that the generated board file can be parsed and rendered by KiCad.
 
-Download the latest `kicad-reports` artifact from the branch's [KiCad Actions runs](https://github.com/morteza-taheri/Toughening/actions/workflows/kicad.yml). The generated board is named `provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb`; the placement report and SVG are in the same directory.
+Download the latest `kicad-reports` artifact from the branch's [KiCad Actions runs](https://github.com/morteza-taheri/Toughening/actions/workflows/kicad.yml). The generated board is named `provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb` in the CI artifact; the placement report and SVG are in the same directory. A copy of the validated board is also committed as `hardware/kicad/Toughening-Controller.kicad_pcb` on the hardware branch.
 
 **This is not the final controller PCB.** It intentionally has no Edge.Cuts outline, board dimensions, mounting holes, connector/module footprints, copper zones, routed tracks or fabrication outputs. Any component with unresolved physical identity/land pattern is explicitly held out. Do not manufacture this placement artifact. The next release gate is exact connector and module qualification followed by board outline, placement refinement, copper/routing, PCB DRC and 1:1 physical fit review.
 
