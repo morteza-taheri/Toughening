@@ -8,7 +8,7 @@ Status: open until evidenced by schematic review, calculations, or bench measure
 1. **Exact MUX IC marking:** confirm the physical module IC marking and board pin labels. ECA advertises CD74HC4067 / HP4067; do not substitute HCT assumptions.
 2. **MUX supply:** use +5 V as the design target for all three mux modules, after verifying module VCC range and actual board connections.
 3. **Address interface:** implement the four PC817 channels as emitter followers: collector to +5V_SYS, emitter to MUX S0–S3, 10 kΩ emitter pull-downs to GND_LOGIC, and active-low PC817 LEDs driven from +3V3_LOGIC through 300 Ω series resistors into ESP32 GPIOs. Verify PC817 SMD pin numbering.
-4. **Address HIGH-level acceptance:** measure the address HIGH at every mux S pin. It must be at least 3.5 V and also exceed the exact selected IC's guaranteed VIH at maximum +5V_SYS, with margin, across all four address patterns and worst-case conditions. The PC817 datasheet CTR test point does not itself guarantee emitter-follower voltage; verify the actual circuit on the selected part and load before connecting the MUX. Do not silently substitute a different topology.
+4. **Address HIGH-level acceptance:** measure the address HIGH at every mux S pin. It must exceed the exact selected IC's guaranteed VIH at the maximum measured +5V_SYS, with margin, across all four address patterns and worst-case conditions. For TI CD74HC4067 HC inputs, VIH(min) is 0.7 × VCC (3.15 V at VCC=4.5 V; 3.5 V at 5.0 V; 3.675 V at 5.25 V). Thus the former fixed 3.5 V criterion is not sufficient if +5V_SYS can reach 5.25 V. Use the actual module IC marking and measured rail maximum; do not use HCT thresholds unless the IC is confirmed CD74HCT4067. The PC817 datasheet CTR test point does not itself guarantee emitter-follower voltage; verify the actual circuit on the selected part and load before connecting the MUX. Do not silently substitute a different topology.
 5. **Firmware polarity:** retain TM_MUX_OPTO_INVERTED=true only with the specified active-low LED wiring. Verify channel 0–15 is selected correctly in a logic-analyzer/bench test.
 6. **Pressure divider:** select fixed precision resistor values and tolerances; measure actual ratio. Do not use the two 10 kΩ trimmers as the production divider without a compelling test requirement.
 7. **BAT54S protection:** verify exact pinout/topology. Select a valid clamp arrangement supported by the datasheet; do not assume BAT54S is BAT54C.
@@ -31,7 +31,7 @@ Current firmware file firmware/src/sensor_acquisition.h proposes:
 - address GPIOs: 16, 17, 18, 19;
 - upper pressure ADC: GPIO34;
 - lower pressure ADC: GPIO35;
-- station status input: GPIO27 configured as INPUT, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output; selected active station reads LOW through its PC817 open-collector output;
+- station status input: GPIO27 (`TM_STATION_STATUS_GPIO`) configured as INPUT, with one external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX-S common output; selected active station reads LOW through its PC817 open-collector output;
 - DS18B20 data: GPIO25;
 - TM_MUX_OPTO_INVERTED=true;
 - pressure voltage reconstruction based on nominal 5.0/3.3 ratio.
@@ -44,7 +44,7 @@ The four MUX-address optocouplers use active-low LED drive and emitter-follower 
 2. The analog muxes are targeted at +5V_SYS, while the ESP32 ADC pins must remain within their safe input range. The exact divider topology and ratio are not yet established. Do not copy the firmware's nominal 5.0/3.3 reconstruction constant into the schematic as proof of a valid divider. Select the ratio from worst-case sensor output, 5V rail tolerance, resistor tolerance, mux transients and ESP32 ADC limits; then make firmware scaling/calibration match the measured divider.
 3. The current firmware reconstructs voltage using a fixed 5.0/3.3 multiplier. That is only correct for a divider whose ratio is exactly 3.3/5.0; any practical safety margin changes the ratio and must be reflected in firmware/calibration. Track this as a hardware/software interface item.
 4. TM_MUX_SETTLE_US=500 and four ADC samples are firmware assumptions, not validated settling guarantees. Bench-test the actual mux, divider, source impedance, ADC attenuation and channel-to-channel step response. Increase acquisition settling/discard the first conversion if measurements require it.
-5. GPIO27 is a digital status input despite its legacy ADC suffix in the variable name. Rename the constant to TM_STATION_STATUS_GPIO in a coordinated firmware change before release to avoid confusing analog and digital wiring.
+5. GPIO27 is a digital status input and is now named `TM_STATION_STATUS_GPIO`; retain this naming in future wiring and firmware documents.
 
 ## C. Bench validation sequence (before machine installation)
 1. Power the board from a current-limited bench supply; verify no short and correct polarity.
