@@ -40,14 +40,14 @@ def place_xy(ref):
         "R_PRESS_LOWER_BOTTOM": (195, 53),
         "R_DS18B20_PULLUP": (185, 78),
         "R_GND_SENSOR_BOND": (185, 145),
-        "U_STATUS_BUF": (225, 115),
-        "Q_STATUS_LED": (210, 115),
-        "R_STATUS_BASE": (205, 130),
-        "R_STATUS_BE": (215, 130),
-        "R_STATUS_LED": (225, 130),
-        "R_STATUS_GPIO_PU": (235, 130),
-        "R_STATUS_MUX_PU": (245, 130),
-        "C_STATUS_BUF": (235, 115),
+        "U_STATUS_BUF": (235, 118),
+        "Q_STATUS_LED": (215, 118),
+        "R_STATUS_BASE": (205, 145),
+        "R_STATUS_BE": (225, 145),
+        "R_STATUS_LED": (245, 145),
+        "R_STATUS_GPIO_PU": (265, 145),
+        "R_STATUS_MUX_PU": (285, 145),
+        "C_STATUS_BUF": (255, 118),
     }
     return fixed.get(ref, (265, 165))
 
@@ -109,6 +109,8 @@ def main():
         fp.SetReference(ref)
         fp.SetValue(value)
         fp.Reference().SetVisible(True)
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+        fp.Reference().SetTextThickness(mm(0.15))
         fp.Value().SetVisible(False)
         x, y = place_xy(ref)
         position(fp, x, y)
@@ -131,13 +133,13 @@ def main():
 
     # A review canvas only: deliberately no Edge.Cuts outline or board dimensions.
     labels = [
-        ("PROVISIONAL PLACEMENT ONLY — NO BOARD OUTLINE / NOT FOR FABRICATION", 32, 18, 2.0),
-        ("PLC INPUT INDICATORS + SERIES RESISTORS / ST01-ST16", 32, 25, 1.5),
-        ("MUX ADDRESS PASSIVES — PC817 / MUX MODULES NOT PLACED", 35, 105, 1.3),
-        ("PRESSURE ADC DIVIDERS", 185, 28, 1.4),
-        ("DS18B20 PULL-UP", 185, 70, 1.2),
-        ("SINGLE GND_SENSOR BOND — NO SECOND BOND", 185, 137, 1.2),
-        ("STATUS OUTPUT — OPTO / MUX / ESP32 INTERFACES BLOCKED", 205, 105, 1.2),
+        ("PLACEMENT ONLY — NO OUTLINE / NO FAB", 32, 18, 1.5),
+        ("PLC BANK ST01-ST08", 32, 25, 1.2),
+        ("MUX ADDRESS PASSIVES", 35, 105, 1.2),
+        ("PRESSURE DIVIDERS", 185, 28, 1.2),
+        ("ONEWIRE PULL-UP", 185, 70, 1.1),
+        ("SINGLE SENSOR-GROUND BOND", 185, 137, 1.1),
+        ("STATUS OUTPUT — PARTIAL", 205, 105, 1.2),
     ]
     for label, x, y, size in labels:
         text = pcbnew.PCB_TEXT(board)
