@@ -59,13 +59,13 @@ The 10 kΩ emitter pull-down requires 0.35 mA at the minimum desired 3.5 V HIGH 
 
 **Therefore 3.5 V at each MUX address input is a bench acceptance requirement, not an assumed datasheet guarantee.** Measure all four channels at worst-case 3.0 V logic supply and across all four address combinations. If any channel fails to reach 3.5 V with margin, do not connect it to the HC4067; revise the interface rather than lowering the HC input threshold assumption.
 
-**Reference requirement:** the LM2596 modules are non-isolated buck converters. Their output 0 V references must be intentionally common: +5V_SYS return, GND_LOGIC and the ESP32 ground must share a defined 0 V reference for the emitter-follower address stages to work. GND_SENSOR must also have a deliberate single-point reference to the ESP32 ADC ground because the pressure outputs are single-ended. PLC_RETURN_0V remains isolated and must not be bonded to this common logic/sensor 0 V.
+**Reference / grounding requirement:** the LM2596 modules are non-isolated buck converters. The +5V_SYS return and GND_LOGIC must share the defined logic 0 V reference used by the ESP32 and PC817 MUX address emitter-follower stages. The pressure sensors return on GND_SENSOR; because their outputs are single-ended, GND_SENSOR must connect to GND_LOGIC at exactly one intentional star/reference bond on the POWER sheet. Do not silently rename GND_SENSOR to GND_LOGIC or create additional bonds through connectors, shields, mounting hardware, USB, or test equipment. The MUX analog signal reference and return-current path must be checked against the actual selected MUX module schematic before PCB release. PLC_RETURN_0V remains galvanically isolated and must not be bonded to either logic or sensor ground.
 
 Verify PC817 SMD pin numbering against the exact package datasheet and PCB footprint.
 
 ## Pressure analog conditioning
 
-The pressure sensors produce nominally 0.5–4.5 V. The common +5V_SYS rail powers the pressure sensors and all three MUX devices., with each mux common output attenuated and protected before the ESP32 ADC input.
+The pressure sensors produce nominally 0.5–4.5 V. The common +5V_SYS rail powers the pressure sensors and all three MUX devices, with each mux common output attenuated and protected before the ESP32 ADC input.
 
 Firmware currently assumes a nominal 5.0 V full-scale MUX signal is scaled to a nominal 3.3 V ADC full scale and reconstructs voltage by multiplying ADC volts by 5/3.3. The two post-MUX resistor dividers need fixed, known values and a tolerance budget. The previously discussed 5.6 kΩ / 10 kΩ example is preliminary and is not a released value.
 
@@ -110,7 +110,7 @@ Use explicit net names:
 - +5V_SYS, GND_SENSOR — common 5 V rail for pressure sensors and all three MUX modules;
 - +3V3_LOGIC, GND_LOGIC — ESP32 and OneWire side.
 
-The analog pressure output requires a defined reference path between sensor return and ADC ground. GND_SENSOR and GND_LOGIC are intentionally bonded at exactly one documented star/reference point on the POWER sheet; do not leave this as an unresolved choice. Show the net-tie/bond explicitly and add test points on both sides for continuity verification. PLC_RETURN_0V must remain isolated from GND_LOGIC through the PC817 field-input barriers. Avoid unintended joins through USB, shield, mounting hardware, or test equipment.
+The analog pressure output requires a defined reference path between sensor return and ADC ground. GND_SENSOR and GND_LOGIC are intentionally bonded at exactly one documented star/reference point on the POWER sheet; do not leave this as an unresolved choice. Show the net-tie/bond explicitly and add test points on both sides for continuity verification. The MUX analog ground/reference connection must be explicitly captured and reviewed so that the selected mux can measure the sensor signal without creating an unintended second bond. PLC_RETURN_0V must remain isolated from both GND_SENSOR and GND_LOGIC through the PC817 field-input barriers. Avoid unintended joins through USB, shield, mounting hardware, or test equipment.
 
 ## PCB partitioning
 
