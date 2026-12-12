@@ -183,9 +183,14 @@ if "STATION_STATUS_SIG" in {n.get("name", "").lstrip("/") for n in root.findall(
 if "R_PULL_STATUS" in components:
     failures.append("Legacy R_PULL_STATUS on the PLC input sheet must be removed; status pull-ups belong on STATUS_OUTPUT.")
 
-    for unused_output in ("4", "6", "8", "10", "12"):
-        if ( "U_STATUS_BUF", unused_output) in pin_to_net:
-            failures.append(f"U_STATUS_BUF.{unused_output}: unused HCT14 output must remain unconnected")
+# All unused HCT14 inputs are tied low to prevent floating CMOS/TTL inputs.
+for unused_input in ("3", "5", "9", "11", "13"):
+    expect("U_STATUS_BUF", unused_input, "GND_LOGIC")
+
+# Unused HCT14 outputs must have explicit no-connect markers, not hidden nets.
+for unused_output in ("4", "6", "8", "10", "12"):
+    if ("U_STATUS_BUF", unused_output) in pin_to_net:
+        failures.append(f"U_STATUS_BUF.{unused_output}: unused HCT14 output must remain unconnected")
 
 if failures:
     print("HIERARCHICAL MUX / PRESSURE / STATUS OUTPUT VALIDATION FAILED:", file=sys.stderr)
