@@ -97,3 +97,40 @@ Do not label the KiCad project fabrication-ready until:
 - The logical ESP32 symbol deliberately does not assign physical 30-pin header numbers or a footprint. Connector symbols use abstract A–H identifiers only; physical contact mapping and footprints remain open.
 - The single 0 Ω R_GND_SENSOR_BOND is the only intended GND_SENSOR-to-GND_LOGIC reference link. PLC_RETURN_0V remains isolated.
 - No PCB placement/routing, Gerber/drill output or fabrication approval is granted by schematic ERC/netlist success.
+
+
+## H. Focused electrical interface audit — 2026-12-12
+
+This audit cross-checked the current root hierarchy, pressure-protection analysis, power-sheet specification and firmware acquisition implementation.
+
+### H1. Confirmed software/hardware mismatch — release blocker
+
+- `firmware/src/sensor_acquisition.cpp::reconstructMuxVoltage()` currently reconstructs sensor voltage as ADC voltage × (5.0 / 3.3), then clamps the result to 5.0 V.
+- The preferred hardware candidate is a 12.0 kΩ / 10.0 kΩ divider **after each MUX common output**, with nominal ratio 10/(12+10) = 0.454545.
+- Those are different transfer functions. If the 12k/10k divider is populated while the current firmware remains unchanged, reconstructed pressure voltage will be materially wrong. Do not populate/release this analog front end or deploy its firmware until the measured divider transfer and firmware scale are made consistent.
+- Required future implementation: use a measured/calibrated divider ratio (not a nominal 5.0/3.3 constant), preserve ADC millivolt calibration, document the valid ADC range, and add tests for the transfer function including clipping/invalid values. Update calibration compatibility deliberately; do not silently reinterpret existing stored calibration.
+- The divider is downstream of the 16:1 MUX and therefore **does not protect the MUX input pins**. Any sensor-port fault protection must be considered at the connector/MUX-input side or explicitly accepted as an unprotected fault mode.
+
+### H2. Pressure input protection is intentionally unallocated
+
+The 32 BAT54S parts remain stock, not approved BOM allocations. The proposed BAT54S rail clamp injects positive fault current into +5V_SYS and does not by itself limit sustained fault current. Before schematic capture, decide the actual fault envelope (sensor miswire only, ESD/transient, accidental DC voltage, or telephone-line connection), then calculate a coordinated series impedance/clamp/rail-energy path. Do not add 32 BAT54S symbols merely to make the schematic appear protected. Keep pressure RJ11 ports explicitly marked SENSOR ONLY / NO TELEPHONE LINE.
+
+### H3. Three-MUX address interface is not electrically proven
+
+The PC817 emitter-follower outputs and 10 kΩ pull-downs must be checked against the guaranteed VIH of the exact installed HC/HCT MUX at the measured maximum +5V_SYS. The firmware inversion is consistent with the documented intended polarity, but that does not prove logic-high margin or channel selection. Capture oscilloscope/DMM evidence at every S input and verify all 16 address codes with all three MUX devices connected before approval.
+
+### H4. ESP32 power path remains deliberately open
+
+The POWER sheet's external +3V3_LOGIC injection into the DevKit 3V3 pin is not approved until the exact DevKit revision, regulator path and USB back-feed behavior are established. Do not connect USB and external 3.3 V simultaneously unless the specific board power path is proven safe. This must be settled before assigning a physical ESP32 footprint/header pinout.
+
+### H5. Next engineering order
+
+1. Record exact pressure sensor model/datasheet and define credible connector fault cases.
+2. Inspect/photograph exact MUX modules and both LM2596 modules; record IC and component markings and terminal order.
+3. Measure cabinet/J1 min/max and transient behavior; measure 5 V/3.3 V rail loads and ESP32 Wi-Fi peak current.
+4. Bench-test the MUX address optocoupler interface at maximum 5 V rail and verify all 16 channels.
+5. Select and bench-qualify the analog protection topology and divider transfer; only then update firmware scaling and tests.
+6. Identify the exact ESP32 DevKit revision and resolve external 3.3 V / USB service strategy.
+7. Only after the above evidence: assign footprints, perform PCB DRC, review Gerbers/drills and run the complete bench validation.
+
+No physical part, protection rating, connector contact numbering, fuse rating or fabrication release is approved by this audit.
