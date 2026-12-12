@@ -169,3 +169,12 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The BAT54S upper clamp can inject fault current into +5V_SYS; at 32 simultaneous 1 kΩ-limited faults the illustrative aggregate is approximately 0.79 A. The LM2596 is not assumed to sink reverse current. Define rail energy absorption/shunt behavior and powered-off/phantom-power handling before approval.
 - Keep the 32 BAT54S and 32 series resistors unallocated and the protection network unapproved until exact pressure sensor output impedance/fault behavior, credible connector fault cases, exact MUX ratings, resistor/fuse curves, rail clamp energy path, and scan settling are verified.
 - Full calculations and provisional design direction are in PRESSURE_INPUT_PROTECTION_ANALYSIS.md.
+
+
+### H9. Refined 32-channel pressure protection candidate — 2026-12-12
+
+- TI CD74HC4067 Rev. D recommends analog switch I/O from 0 V to VCC; the ±20 mA input-diode current is an absolute-maximum stress rating, not a normal operating target. A BAT54S clamp to +5V_SYS sits approximately one Schottky Vf above the rail during conduction, so it is a transient clamp concept, not proof that sustained overvoltage is within recommended operation. Confirm exact MUX marking and measure clamp voltage/current under fault.
+- New evaluation candidate: 4.7 kΩ per channel, 0.5 W flameproof resistor, BAT54S rail clamp per channel, and common divider upper leg re-evaluated near 7.32 kΩ with 10.0 kΩ lower leg. First-order sensor-to-ADC ratio is 10k/(4.7k+7.32k+10k)=0.45413, close to existing 10k/(12k+10k)=0.45455; include MUX R_ON, sensor source impedance, resistor tolerances and ADC acquisition effects in final calculation. This candidate is not approved for fabrication.
+- At +30 V fault and assumed 5.3 V clamp, 4.7 kΩ gives approximately 5.26 mA and 0.13 W per resistor; 32 simultaneous faults could inject approximately 168 mA into +5V_SYS. The buck is not assumed to sink current. A properly engineered +5V_SYS shunt/energy path and powered-off/phantom-power test remain mandatory.
+- A 0.5 W flameproof resistor is an evaluation choice for thermal margin, not a fuse. If an intentional open-circuit trip is required, evaluate a specified fuse or manufacturer-qualified fusible resistor with documented time-current and overload curves.
+- Full TI limits, calculations, gain preservation and design gates are in PRESSURE_INPUT_PROTECTION_ANALYSIS.md. No schematic or firmware change is authorized until the rail-energy path and analog settling tests are closed.
