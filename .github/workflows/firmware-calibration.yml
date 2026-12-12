@@ -1,0 +1,30 @@
+name: Firmware Calibration Core Tests
+
+on:
+  push:
+    branches:
+      - hardware/complete-hierarchical-design
+    paths:
+      - "firmware/src/**"
+      - "firmware/tests/calibration_core_test.cpp"
+      - ".github/workflows/firmware-calibration.yml"
+  pull_request:
+    paths:
+      - "firmware/src/**"
+      - "firmware/tests/calibration_core_test.cpp"
+      - ".github/workflows/firmware-calibration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-calibration:
+    name: Portable calibration core (C++11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native tests
+        run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic firmware/tests/calibration_core_test.cpp -o /tmp/calibration_core_test
+      - name: Run native tests
+        run: /tmp/calibration_core_test
