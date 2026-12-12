@@ -18,11 +18,11 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 12 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
 | 13 | 300 Ω series resistors | 4 | PC817 address LED current limiting from +3V3_LOGIC | Confirm stock/footprint |
 | 14 | 10 kΩ trimmer potentiometer | 2 | Bench-only adjustment / spare | Not used in the preferred fixed-divider candidate |
-| 15 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One shared bus normally needs one pull-up; second may be spare |
+| 15 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One shared bus normally needs one pull-up; second may be spare; R_DS18B20_PULLUP has provisional 0805 footprint assigned |
 | 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
 | 17 | 4.7 kΩ SMD 0805 resistor | 2 | Separate pull-ups: R_STATUS_MUX_PU on STATUS_MUX_COM and R_STATUS_GPIO_PU on STATION_STATUS_GPIO | Two distinct components/nets; GPIO27 configured as INPUT |
-| 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
-| 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
+| 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Provisional footprint: 0805; low calculated divider dissipation; exact purchased part and tolerance/power rating still to verify |
+| 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Provisional footprint: 0805; low calculated divider dissipation; exact purchased part and tolerance/power rating still to verify |
 | 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Design addition; not confirmed in stock; package/footprint TBD |
 | 21 | Texas Instruments SN74HCT14D, SOIC-14 | 1 | 5 V Schmitt inverter between STATUS_MUX_COM and NPN driver | Captured symbol includes all 14 pins; verify exact manufacturer, package, unused gate handling and footprint |
 | 22 | onsemi MMBT3904LT1G, SOT-23 | 1 | Low-side PC817 #21 LED driver | Pin map 1=B, 2=E, 3=C per onsemi datasheet; not confirmed in stock |
@@ -78,3 +78,8 @@ The connector inventory and electrical architecture in this BOM follow `hardware
 ## Regulator selection hold — 2026-12-12
 
 Item 1 (two LM2596 modules) remains the current BOM baseline candidate, not a fabrication-approved part. MP1584EN was evaluated as a later proposal but is not approved for direct connection to the board's J1 supply: the derived SITOP PSE202U output planning envelope is 23.5–28.3 V, while MPS specifies MP1584 operating VIN up to 28 V (30 V absolute maximum). See `../design/REGULATOR_INPUT_COMPATIBILITY_AUDIT.md`. Do not substitute MP1584EN in the schematic or BOM without a separately qualified upstream voltage-limiting stage and transient margin. The exact LM2596 module variants and their component ratings/thermal capability also remain to be verified.
+
+
+## Provisional footprint assignments — PCB preparation
+
+The current hierarchical schematic assigns `Resistor_SMD:R_0805_2012Metric` to the four pressure-divider resistors (`R_PRESS_UPPER_TOP`, `R_PRESS_UPPER_BOTTOM`, `R_PRESS_LOWER_TOP`, `R_PRESS_LOWER_BOTTOM`) and the shared DS18B20 pull-up (`R_DS18B20_PULLUP`). The pressure-divider assignment is a layout candidate supported by the very low divider dissipation at the nominal 5 V MUX output; confirm actual part voltage rating, tolerance, power derating, stock and solder process before release. The DS18B20 pull-up follows the already inventoried 0805 stock. These assignments do not resolve the larger blockers: connector/module outlines, PC817C SMD package, fuse holders, input terminal and ESP32 DevKit power path. They are not a fabrication approval.
