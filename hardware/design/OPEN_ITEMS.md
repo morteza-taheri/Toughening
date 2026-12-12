@@ -19,6 +19,8 @@ Status: **logical hierarchical schematic is integrated and passes the latest KiC
 14. **Fuse ratings:** choose main and rail fuse ratings from measured load current, wire gauge, inrush, available fault current and module limits; do not assign nominal values by guess.
 15. **PCB creepage/clearance:** determine based on actual installation environment, pollution degree, overvoltage category and required isolation rating. PC817 presence alone does not establish a certified isolation barrier.
 
+16. **ADC reconstruction is currently inconsistent with the captured divider candidate (confirmed source review):** `firmware/src/sensor_acquisition.cpp::reconstructMuxVoltage()` multiplies ADC pin voltage by `TM_MUX_FULL_SCALE_VOLTS / TM_ADC_FULL_SCALE_VOLTS = 5.0/3.3 ≈ 1.515`. The proposed hardware divider is 12 kΩ over 10 kΩ, so its ideal inverse ratio is `(12k + 10k)/10k = 2.2`, not 1.515. At a 4.5 V sensor output the divider produces about 2.045 V at the ADC; current firmware reconstructs only about 3.10 V, an error of roughly −31% relative to 4.5 V (before ADC calibration, tolerances and MUX effects). At 5.0 V, it reconstructs about 3.44 V rather than 5.0 V. **Do not deploy/calibrate this firmware with the 12k/10k divider as if the scaling were correct.** Before release, either approve a different analog front-end ratio or update firmware reconstruction using measured divider ratio and ESP32 ADC calibration, then add unit tests and bench points at multiple known voltages. Do not change the production firmware or user-approved design ratio implicitly as part of this hardware documentation task.
+
 ## B. Verify against firmware
 Current KiCad power/address sheet uses these corresponding nets:
 - J1 pin 1: +24V_IN; J1 pin 2: GND_LOGIC;
