@@ -32,9 +32,9 @@ Status: the 12-page logical schematic passes integrated KiCad ERC (0 errors, 0 w
 
 TI CD74HC4067 Rev. D specifies HC VIH(min)=3.15 V at VCC=4.5 V and VIL(max)=1.35 V at VCC=4.5 V. The HCT variant has different TTL thresholds (VIH=2.0 V, VIL=0.8 V at 4.5 V); do not assume HCT unless the actual marking confirms it.
 
-- Test at the minimum permitted +5V_SYS and with all three MUXes connected.
+- Test at both the minimum and maximum permitted +5V_SYS rails, with all three MUXes connected.
 - Measure S0–S3 HIGH and LOW directly at every MUX pin, not only at the PC817 output.
-- Acceptance target for a confirmed HC part: HIGH ≥3.55 V at VCC=4.5 V; LOW ≤0.95 V. Confirm margin over the applicable datasheet limits.
+- For confirmed HC parts, VIH(min)=0.7×VCC and VIL(max)=0.3×VCC. At VCC=4.5 V, require HIGH ≥3.55 V and LOW ≤0.95 V (0.4 V margin). At VCC=5.25 V, require HIGH ≥4.075 V and LOW ≤1.175 V (same 0.4 V margin). Recalculate thresholds from the actual measured rail extremes and the exact datasheet; do not assume the supply maximum is 5.25 V unless the regulator tolerance allows it.
 - Exercise all 16 binary address combinations and confirm the three devices select the same station index.
 - Check address rise/fall time, settling, bounce and crosstalk during channel changes.
 - The existing 10 kΩ pull-down draws about 0.45 mA at 4.5 V; verify the PC817 output stage can source this current with margin at temperature and minimum LED current.
