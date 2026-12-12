@@ -445,3 +445,15 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The prototype deliberately has no Edge.Cuts outline, no copper routing, no board stack-up, no mounting holes and no manufacturing approval. It is a placement/net-binding review artifact only; the provisional coordinates are not board dimensions.
 - CI now also exports SVG from the generated PCB so that the placement can be visually reviewed. This export step is being added in commit `e53bf650fecc54ce0bd4f8adc08c3c2a3533f64c`.
 - Next: validate KiCad's PCB parser/render on the generated artifact; refine placement after exact connector/module geometry is available; only then define board outline, mechanical holes, copper classes, planes, route and run PCB DRC.
+
+
+### H34. PCB placement prototype validated by KiCad CLI — 2026-12-12
+
+- Successful full workflow run: `49009482984`, commit `a352db62ff2f4632664fa99f60aa918e96627943`.
+- KiCad 9.0.8 successfully generated a native `.kicad_pcb` from the authoritative root netlist and then parsed/rendered it to SVG using `kicad-cli pcb export svg`.
+- Prototype inventory: **108 schematic components; 54 placed; 54 held; 0 missing library footprints; 0 netlist pin-to-pad mismatches.**
+- The additional placed component is `R_GND_SENSOR_BOND`, using a provisional 0805 link footprint. It is still one intentional single bond only; the package and assembly option remain to be verified.
+- The artifact contains the board, KiCad project settings, placement report and rendered SVG. It is available from workflow run `49009482984` under artifact `kicad-reports`.
+- The SVG is a placement inspection drawing, not a board outline. KiCad parser/render success does not equal DRC pass. The prototype still has no Edge.Cuts, mounting holes, connector/module footprints, routed copper, zones, or Gerbers.
+- Follow-up commits `e974431a` and `d80e8c46` improve the provisional coordinate grouping, label readability and station-bank labelling; their own CI rerun is pending at the time of this entry.
+- KF300 evidence update: a KEFA manufacturer-family datasheet explicitly lists KF300-5.0 / KF300R-5.0 as 5.0 mm pitch, but it does not identify the delivered ECA item. Keep the terminal footprint blocked until the actual sample resolves the seller's 4.4 mm statement.
