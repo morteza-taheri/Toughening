@@ -54,8 +54,8 @@ TI CD74HC4067 Rev. D specifies HC VIH(min)=3.15 V at VCC=4.5 V and VIL(max)=1.35
 
 - Use a current-limited isolated 24 V source; test at 24 V, 28 V and 30 V.
 - Verify active-LOW logic at each station, optocoupler CTR margin, off-state leakage and noise immunity.
-- Measure the 4.7 kΩ 1206 resistor dissipation. With approximately 3 V total LED drop, 30 V input gives about 5.7 mA and 0.155 W in the resistor; verify actual LED forward drops, resistor working-voltage rating and thermal derating before accepting this condition.
-- Test all 16 channels active simultaneously; estimate field-return current from measurements (nominally about 16 × 5.7 mA at the 30 V condition).
+- The captured field-side chain is PLC_ACTIVE → 4.7 kΩ 1206 → red indicator LED → PC817 input LED → PLC_RETURN_0V (all series). Measure both LED forward drops and the actual resistor value. As an example, with 2.6 V combined LED drop and a 4.7 kΩ resistor at −5% tolerance, 30 V gives about 6.14 mA and 0.168 W per resistor; 16 simultaneously active channels would dissipate about 2.69 W across the 16 resistors. A nominal 0.25 W 1206 would be at about 67% of its room-temperature rating before thermal derating. Confirm the exact resistor power/working-voltage rating and board ambient/derating; if margin is inadequate, redesign the resistor network rather than assuming 30 V is harmless.
+- Test all 16 channels active simultaneously; estimate field-return current from measurements (about 98 mA in the illustrative 6.14 mA/channel case at 30 V).
 - Verify PLC_RETURN_0V remains isolated from GND_SENSOR and GND_LOGIC; no cable shield or connector contact may create a second bond.
 - No debounce capacitors are added in this design; verify noise behavior using the actual PLC signal and cable as requested.
 
