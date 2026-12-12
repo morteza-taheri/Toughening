@@ -212,11 +212,11 @@ The status MUX common output must not connect directly to ESP32 GPIO27. The user
 
 The current candidate signal chain is:
 
-`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14 Schmitt inverter → MMBT3904LT1G NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
+`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14D Schmitt inverter → MMBT3904LT1G NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
 
 Required polarity: selected PLC station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
 
-Candidate values: 4.7 kΩ MUX-COM pull-up to +3V3_LOGIC; SN74HCT14 powered from +5V_SYS with 100 nF bypass; 2.2 kΩ NPN base resistor; 100 kΩ base-emitter default-OFF resistor; 560 Ω output PC817 LED resistor; output PC817 transistor collector to GPIO27, emitter to GND_LOGIC; separate 4.7 kΩ GPIO27 pull-up to +3V3_LOGIC. Values and exact parts remain provisional pending datasheet, schematic and bench checks. The previous PNP high-side driver idea is withdrawn because U3 COM HIGH is only the 3.3 V pull-up level and cannot reliably turn off a PNP with a +5 V emitter.
+Candidate values: 4.7 kΩ MUX-COM pull-up to +3V3_LOGIC; SN74HCT14D powered from +5V_SYS with 100 nF bypass; 2.2 kΩ NPN base resistor; 100 kΩ base-emitter default-OFF resistor; 560 Ω output PC817 LED resistor; output PC817 transistor collector to GPIO27, emitter to GND_LOGIC; separate 4.7 kΩ GPIO27 pull-up to +3V3_LOGIC. Values and exact parts remain provisional pending datasheet, schematic and bench checks. The previous PNP high-side driver idea is withdrawn because U3 COM HIGH is only the 3.3 V pull-up level and cannot reliably turn off a PNP with a +5 V emitter.
 
 The onsemi MMBT3904LT1G SOT-23 pin map is 1=BASE, 2=EMITTER, 3=COLLECTOR (datasheet: https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf). The output optocoupler provides optical signal transfer but not a galvanic barrier in the present shared-GND_LOGIC architecture. True galvanic isolation would require a separate isolated supply/return on the ESP32 side and no conductive bridge.
 
