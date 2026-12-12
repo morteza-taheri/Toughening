@@ -45,8 +45,8 @@ Do not mix the two approaches or duplicate dividers unintentionally. The selecte
 
 - Clamp design must be based on the selected diode's exact datasheet and pinout; BAT54S and BAT54C are not interchangeable pin-for-pin assumptions.
 - Place series impedance and clamps so fault current is limited into the actual protection rails without back-powering an unpowered ESP32.
-- Verify the selected mux's powered-off behavior and whether sensor voltage can inject current into an unpowered +5V_MUX rail.
-- Keep analog return current paths controlled; show the intentional GND_SENSOR-to-ADC reference bond at one defined point.
+- Verify the selected mux's powered-off behavior and whether sensor voltage can inject current into an unpowered +5V_SYS rail.
+- Keep analog return current paths controlled; show the intentional single-point GND_SENSOR-to-GND_LOGIC/ESP32 ADC reference bond explicitly on the POWER sheet. PLC_RETURN_0V must remain isolated from both.
 - Avoid routing pressure analog signals adjacent to ESP32 Wi-Fi antenna, buck converter switch nodes, or high-current LED/PLC paths.
 
 ## Capture checklist
@@ -61,7 +61,7 @@ Do not mix the two approaches or duplicate dividers unintentionally. The selecte
 
 ## Required calculations and bench evidence
 
-- Divider ratio worst-case using sensor output max, +5V_MUX tolerance, resistor tolerances and ADC safe limit.
+- Divider ratio worst-case using sensor output max, +5V_SYS tolerance, resistor tolerances and ADC safe limit.
 - Sensor loading from any input-side divider.
 - Clamp current for normal and credible fault cases.
 - Mux on-resistance, leakage, charge injection and output settling.
