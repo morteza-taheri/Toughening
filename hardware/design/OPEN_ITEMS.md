@@ -307,3 +307,15 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Required architecture: portable calibration core + native tests; fault-injectable Preferences adapter; strict HTTP request tests; HIL reboot/power-interruption tests. Define an old-or-new complete-state invariant before introducing a two-slot/journal scheme or schema-versioned blob.
 - Full analysis and staged plan: `FIRMWARE_CALIBRATION_TEST_GAP_ANALYSIS.md`.
 - **Hold:** no NVS format or save-order modification until migration behavior, power-loss semantics and rollback strategy are covered by tests. No claim of actual flash corruption is made; these are confirmed code paths with unverified hardware failure outcomes.
+
+
+### H21. Per-channel pressure MUX input protection boundary — 2026-12-12
+
+- Direct review of `hardware/kicad/PRESSURE_INPUTS.kicad_sch` confirms the two 12 kΩ / 10 kΩ dividers are located after the upper/lower MUX common outputs. The current sheet contains no per-channel series impedance or clamp at the 32 sensor-to-MUX input paths.
+- Therefore the common-output dividers scale the selected signal for GPIO34/35 but do not protect the MUX channel pins against a connector/sensor overvoltage, miswire, ESD or powered-off fault.
+- Keep three boundaries separate: field connector-to-MUX input protection; MUX COM-to-ESP32 ADC scaling/protection; and clamp-current absorption/rail protection on +5V_SYS.
+- BAT54S-to-+5V_SYS remains an unapproved candidate: it can inject aggregate fault current into the 5 V rail and may phantom-power the board when rails are off. Do not allocate the 32 stock parts or release a rail clamp/shunt until exact part data, credible fault envelope, eFuse/shunt energy path and power-off tests are complete.
+- Evaluate per-channel series impedance plus a datasheet-qualified clamp, dedicated clamp rail, or a justified no-clamp design. Calculate normal signal error, resistor pulse/continuous power, clamp current, simultaneous faults, MUX recommended/absolute limits, leakage, capacitance, settling and all power-sequencing states.
+- A 4.7 kΩ / 0.5 W per-channel resistor with a revised common divider has appeared as a candidate only. It is not an approved value or BOM item; verify sensor source impedance, exact MUX, resistor derating, clamp behavior and complete transfer function before capture.
+- Full boundary analysis and bench matrix: `PRESSURE_INPUT_PROTECTION_BOUNDARY_AUDIT.md`.
+- **Hold:** no PCB release until the 32-channel field-input protection decision and the +5V_SYS injected-energy/powered-off behavior are resolved and measured.
