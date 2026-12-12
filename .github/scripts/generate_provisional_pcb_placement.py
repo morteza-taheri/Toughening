@@ -38,8 +38,8 @@ def place_xy(ref):
         "R_PRESS_UPPER_BOTTOM": (195, 38),
         "R_PRESS_LOWER_TOP": (185, 53),
         "R_PRESS_LOWER_BOTTOM": (195, 53),
-        "R_DS18B20_PULLUP": (185, 78),
-        "R_GND_SENSOR_BOND": (185, 145),
+        "R_DS18B20_PULLUP": (185, 92),
+        "R_GND_SENSOR_BOND": (210, 53),
         "U_STATUS_BUF": (235, 118),
         "Q_STATUS_LED": (215, 118),
         "R_STATUS_BASE": (205, 145),
@@ -138,8 +138,8 @@ def main():
         ("PLC BANK ST09-ST16", 32, 67, 1.2),
         ("MUX ADDRESS PASSIVES", 35, 105, 1.2),
         ("PRESSURE DIVIDERS", 185, 28, 1.2),
-        ("ONEWIRE PULL-UP", 185, 70, 1.1),
-        ("SINGLE SENSOR-GROUND BOND", 185, 137, 1.1),
+        ("ONEWIRE PULL-UP", 185, 84, 1.1),
+        ("SINGLE SENSOR-GROUND BOND", 205, 65, 1.1),
         ("STATUS OUTPUT — PARTIAL", 205, 105, 1.2),
     ]
     for label, x, y, size in labels:
