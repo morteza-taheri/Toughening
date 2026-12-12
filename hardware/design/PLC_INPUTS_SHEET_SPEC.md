@@ -1,8 +1,12 @@
 # PLC_INPUTS Sheet Capture Specification
 
-Status: **electrical topology frozen for schematic capture; KiCad sheet and ERC still pending**
+Status: **16-channel native capture exists on two KiCad pages; automated netlist/contract validation passed on commit b5b337b6; physical bench validation and final package checks remain open.**
 
-This document is the authoritative capture specification for the 16 isolated station-active inputs. It does not claim that a native KiCad sheet has already been created or electrically validated. The PLC status harness is separate from the RJ11 pressure-sensor harness: sixteen PLC active signals arrive through two RJ45 connectors (eight per connector), and the shared field-side return arrives through KF300 screw terminal(s).
+This is the authoritative electrical contract for the 16 isolated station-active inputs. Native pages:
+- `hardware/kicad/PLC-Inputs.kicad_sch`: ST01–ST08.
+- `hardware/kicad/PLC-Inputs-09-16.kicad_sch`: ST09–ST16.
+
+The pages are standalone capture sheets pending integration into the final hierarchical root. The latest observed KiCad CI on commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` passed the channel-map check, connector-contract check, resistor/optocoupler connectivity diagnostics, and schematic netlist/ERC/PDF/SVG export workflow. Do not interpret that automated pass as field bench validation or fabrication approval.
 
 ## Per-channel circuit (repeat for stations 01–16)
 
@@ -11,7 +15,7 @@ This document is the authoritative capture specification for the 16 isolated sta
 ```
 PLC_STxx_ACTIVE (+24 V when active)
     |
-R_STxx 4.7 kΩ, 1206, >=0.25 W
+R_STxx 4.7 kΩ, 1206, >=0.25 W (provisional minimum)
     |
 D_STxx red indicator LED, 0805
     |
@@ -22,9 +26,9 @@ PLC_RETURN_0V
 ```
 
 - The resistor, indicator LED, and PC817 input LED are in series, matching the user's tested arrangement.
-- Keep PLC_RETURN_0V on the isolated field side; do not connect it to GND_LOGIC.
-- R_STxx remains 4.7 kΩ. Only its package changes from 0805 to 1206.
-- Select the exact resistor only after checking continuous power, working-voltage rating, and derating. For a conservative upper-bound check that ignores the LED and optocoupler LED forward-voltage drops, a 4.7 kΩ resistor dissipates approximately 0.123 W at 24 V, 0.167 W at 28 V, and 0.191 W at 30 V. Therefore a 1206 / 0.25 W part is only a provisional minimum, not an automatic approval: verify its actual power derating at the maximum enclosure ambient, working-voltage rating, pulse/surge rating, and temperature rise. Recalculate if PLC voltage can exceed 30 V. The actual LED string will reduce resistor dissipation, but do not use that reduction as the sole design margin.
+- Keep PLC_RETURN_0V on the isolated field side; do not connect it to GND_LOGIC or GND_SENSOR.
+- R_STxx remains 4.7 kΩ. Package target is 1206; 0.25 W is a provisional minimum only.
+- Conservative resistor dissipation upper bounds ignoring LED drops: 0.123 W at 24 V, 0.167 W at 28 V, and 0.191 W at 30 V. Verify selected part's working-voltage rating, ambient/PCB power derating, surge rating and temperature rise. Recalculate if field voltage can exceed 30 V.
 
 ### Logic / MUX side
 
@@ -38,53 +42,43 @@ SIG-S ---> R_PULL_STATUS 4.7 kΩ 0805 ---> +3V3_LOGIC
 
 - No per-channel pull-down resistor.
 - No 5 V pull-up on SIG-S.
-- GPIO27 is configured as `INPUT`; the external resistor establishes the idle HIGH state.
+- GPIO27 is configured as `INPUT`; the external resistor establishes idle HIGH.
 - Active PLC output turns the PC817 on and pulls the selected MUX channel LOW.
-- Inactive PLC output turns the PC817 off and the common-node pull-up makes SIG-S HIGH.
+- Inactive PLC output leaves the selected channel HIGH through the common-node pull-up.
 - Firmware interpretation remains `LOW = station active`.
 
-## PLC connector interface (two RJ45 signal ports plus KF300 return)
+## PLC connector interface
 
-The PLC active signals do not use the station pressure RJ11 connectors. Use two RJ45 connectors:
+| Connector | Allocation |
+|---|---|
+| J_PLC_A | PLC_ST01_ACTIVE … PLC_ST08_ACTIVE |
+| J_PLC_B | PLC_ST09_ACTIVE … PLC_ST16_ACTIVE |
+| KF300-2Pin terminal(s) | Shared isolated PLC_RETURN_0V; quantity TBD |
 
-| Connector | Contacts/signals | Nets |
-|---|---|---|
-| J_PLC_A | 8 active signal contacts | PLC_ST01_ACTIVE … PLC_ST08_ACTIVE |
-| J_PLC_B | 8 active signal contacts | PLC_ST09_ACTIVE … PLC_ST16_ACTIVE |
-
-The common field-side return is connected through KF300-2Pin screw terminal(s) and named `PLC_RETURN_0V`. Exact terminal quantity is TBD until the cabinet/field wiring plan is finalized. The PLC return remains isolated from `GND_SENSOR` and `GND_LOGIC`; do not route it through RJ11 pressure connectors or bond it to sensor ground.
-
-Do not assign RJ45 physical contact numbers until the exact connector drawing and cable convention are verified. Mark both RJ45 ports **PLC 24 V — NOT ETHERNET**. They carry industrial PLC signals, not Ethernet; accidental connection to network equipment can damage equipment and create a hazardous fault.
+PLC active signals do not use station pressure RJ11 harnesses. Do not assign RJ45 physical contact numbers until the exact connector drawing and cable convention are verified. Mark both RJ45 ports **PLC 24 V — NOT ETHERNET**. They carry industrial PLC signals, not Ethernet.
 
 ## Net naming
 
 | Signal | Meaning |
 |---|---|
-| PLC_ST01_ACTIVE … PLC_ST16_ACTIVE | Individual PNP PLC active outputs (+24 V when active) |
+| PLC_ST01_ACTIVE … PLC_ST16_ACTIVE | Individual PNP PLC active outputs |
 | PLC_RETURN_0V | Isolated PLC-side common return |
 | +3V3_LOGIC | ESP32 logic supply |
 | GND_LOGIC | PC817 output-side / ESP32 ground |
 | MUX_S_CH01 … MUX_S_CH16 | Individual PC817 collector outputs to MUX-S channels |
 | SIG-S | MUX-S common output to GPIO27 |
 
-## BOM delta
+## Capture and verification state
 
-| Ref range | Part | Qty | Package / rating |
-|---|---|---:|---|
-| R_ST01–R_ST16 | 4.7 kΩ | 16 | 1206, >=0.25 W; verify working voltage and derating |
-| D_ST01–D_ST16 | Red indicator LED | 16 | 0805; verify Vf/current |
-| U_ST01–U_ST16 | PC817C | 16 | SMD package/footprint must match purchased part |
-| R_PULL_STATUS | 4.7 kΩ | 1 | 0805, +3V3_LOGIC to SIG-S |
+- [x] Two native KiCad sheets created for ST01–ST08 and ST09–ST16.
+- [x] Unique R/D/U references and station-specific nets captured.
+- [x] Automated netlist checker validates all 16 input loops, shared pull-up, and PLC_RETURN_0V membership/isolation.
+- [x] Latest observed KiCad workflow passed the connector contract, netlist diagnostics, and schematic export/ERC workflow.
+- [ ] Verify PC817 pin numbering against the exact purchased SMD package and assign matching footprint.
+- [ ] Verify LED polarity/forward current and exact LED package.
+- [ ] Verify resistor working-voltage rating and derating at maximum field voltage and enclosure ambient.
+- [ ] Integrate both PLC pages into the final hierarchical root and actual RJ45/KF300 connector sheet.
+- [ ] Bench-test all 16 channels: PLC inactive = HIGH; active = LOW.
+- [ ] Test cable length, MUX leakage, pull-up level, settling and field-to-logic isolation.
 
-## Capture / review checklist
-
-1. Draw all 16 identical channels, with unique references and explicit channel net names.
-2. Draw the single common SIG-S pull-up exactly once, after the MUX-S common output.
-3. Show the isolation boundary graphically; do not join PLC_RETURN_0V and GND_LOGIC.
-4. Verify PC817 pin numbering against the exact purchased SMD part and its footprint.
-5. Verify the LED polarity and exact series path.
-6. Run KiCad ERC and inspect the generated schematic in the target KiCad version.
-7. Bench-test all 16 channels: PLC inactive must read HIGH; active must read LOW.
-8. Test worst-case cable length, MUX leakage, pull-up voltage, and SIG-S settling before connecting the field harness.
-
-No fabrication release is permitted until these checks and the remaining hardware release gates are complete.
+No fabrication release is permitted until the open checks and global release gates are closed.
