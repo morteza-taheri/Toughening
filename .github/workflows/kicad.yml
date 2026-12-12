@@ -54,7 +54,7 @@ jobs:
       - name: Validate canonical 16-station channel map
         run: python3 .github/scripts/validate_station_channel_map.py
 
-      - name: Validate PLC input and six-wire connector contract
+      - name: Validate PLC input and separated RJ11/RJ45/KF300 connector contract
         run: python3 .github/scripts/validate_plc_inputs_contract.py
 
       - name: Diagnose resistor and optocoupler net connectivity
