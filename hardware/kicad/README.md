@@ -4,7 +4,7 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 ## Project files
 
-- `Toughening-Controller.kicad_pro` / `Toughening-Controller.kicad_sch` — new independent hierarchical project and root. The root currently contains POWER_MUX_ADDRESS, three MUX banks, two PLC input pages, PRESSURE_INPUTS, TEMPERATURE, a logical-only ESP32 interface and four logical connector pages.
+- `Toughening-Controller.kicad_pro` / `Toughening-Controller.kicad_sch` — new independent hierarchical project and root. The root contains POWER_MUX_ADDRESS, three MUX banks, two PLC input pages, PRESSURE_INPUTS, TEMPERATURE, the logical ESP32 interface, four logical connector pages and STATUS_OUTPUT.
 - `Toughening-Hardware.kicad_pro` / `Toughening-Hardware.kicad_sch` — inherited legacy project and A3 draft for 24 V input, converter interfaces, fusing and four PC817 MUX-address channels. Preserved unchanged as a reference; it is not the new hierarchy.
 - `PLC-Inputs.kicad_sch` — native KiCad capture for station-active channels ST01–ST08.
 - `PLC-Inputs-09-16.kicad_sch` — native KiCad capture for station-active channels ST09–ST16.
@@ -31,7 +31,7 @@ The selected connector product links and detailed logical interfaces are recorde
 
 ## Remaining engineering and release work
 
-The logical hierarchical schematic is captured and passes root ERC/netlist checks. The remaining work is physical/electrical validation before PCB release:
+The logical hierarchical schematic, including the optocoupled station-status output, is captured and passes the root netlist contract on the validated CI baseline. The remaining work is physical/electrical validation before PCB release:
 
 - Confirm exact CD74HC4067/HC-vs-HCT module markings, VCC range and decoupling; test address levels at both rail extremes. For HC, VIH(min)=0.7×VCC: with 0.4 V margin the target is ≥3.55 V at 4.5 V and ≥4.075 V at 5.25 V. Measure all 16 patterns at every MUX.
 - Confirm pressure sensor full-scale/fault output and MUX limits; bench-measure the 12k/10k divider ratio, ESP32 ADC transfer, settling, crosstalk and Wi-Fi scan stability.
@@ -72,10 +72,10 @@ No Gerber or drill output is approved for manufacture until the release gate is 
 Before changing connector assignments, power/ground domains, MUX topology or PLC polarity, consult `../design/ARCHITECTURE_DECISIONS.md`. This is the binding decision register; update it and all affected specifications/BOM whenever an approved decision changes.
 
 
-## Mandatory status-output correction — not yet captured in KiCad
+## Status-output stage — captured draft, fabrication gate remains open
 
-The current hierarchical KiCad drawing still shows the superseded direct `U_MUX_STATUS COM → GPIO27` connection. This does **not** satisfy the user's confirmed requirement for an additional output optocoupler. The design specification now requires:
+The `STATUS_OUTPUT.kicad_sch` page is now integrated into the root hierarchy. The captured design implements the confirmed requirement:
 
 `U3 COM → SN74HCT14 → NPN driver → PC817 #21 LED → PC817 #21 transistor → GPIO27`.
 
-The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separate nets with separate 4.7 kΩ pull-ups. See `../design/STATUS_OUTPUT_INTERFACE.md`. Until the schematic, hierarchy, netlist validator and BOM are updated and CI passes, the existing root ERC success must not be interpreted as validation of this revised status-output requirement.
+The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separate nets with separate 4.7 kΩ pull-ups. See `../design/STATUS_OUTPUT_INTERFACE.md`. Root-netlist validation checks the distinct status nets and the complete HCT14/NPN/PC817 #21 pin path. CI success does not replace package/footprint verification, visual review, bench validation or PCB DRC. This interface is not released for fabrication.
