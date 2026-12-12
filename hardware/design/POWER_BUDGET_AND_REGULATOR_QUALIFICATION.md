@@ -213,3 +213,27 @@ This keeps the nominal divided voltage below 3.3 V across the sensor's stated 4.
 ### Important limitations
 
 A single ADC measurement can correct common-mode supply variation only to the extent that the measured voltage represents the supply actually present at each sensor. It cannot correct individual sensor tolerance, pressure transfer-function variation, ground-return drop, ADC gain/offset error, MUX settling/crosstalk or sensor-specific faults. The divider itself adds a small load to +5V_SYS and its tolerance must be included in calibration. No pressure firmware scale change is authorized until the divider is captured, calibrated against a DMM and verified across supply/load conditions.
+
+### ESP32 ADC implementation notes and first-pass RC study
+
+Espressif's classic ESP32 ADC reference is nominally 1.1 V and can vary approximately 1.0–1.2 V between chips; raw ADC counts must therefore not be treated as a precision voltage measurement. Espressif documents ADC calibration support (line-fitting using available eFuse calibration data) and recommends multisampling and, where appropriate, a bypass capacitor to reduce noise. See the official ESP-IDF ADC and ADC calibration documentation: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html and https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_calibration.html.
+
+- For the classic ESP32, use ADC1 channel GPIO32 and configure a high attenuation setting suitable for the expected 2.59–2.86 V ADC-node range (commonly named 11 dB in Arduino-ESP32 / older ESP-IDF APIs, or 12 dB in newer API naming). Confirm the actual framework/core version and its supported voltage range before coding. Do not copy attenuation constants between API generations blindly.
+- Enable the ESP-IDF ADC calibration path where the firmware framework exposes it. Prefer eFuse two-point/Vref calibration when available; record whether the device falls back to a default Vref. Even calibrated ADC voltage still requires calibration of the external divider ratio against a traceable DMM.
+- First-pass filter candidate: 100 nF ceramic from GPIO32 ADC node to GND_LOGIC, placed close to the ESP32 pin. With 10 kΩ upper and 12 kΩ lower, divider Thevenin resistance is 10k || 12k = 5.455 kΩ; nominal RC time constant is approximately 0.545 ms and pole frequency approximately 292 Hz. This is a study value, not an approved BOM value. Confirm ADC acquisition behavior, rail ripple spectrum and required settling before fitting.
+- Sample the rail with a burst of readings, discard initial conversions after channel/configuration changes if tests show settling artifacts, and use a robust mean/median or trimmed average. Keep the rail-sense channel sampling policy independent of the 32-channel scan so that pressure sampling timing is not unnecessarily delayed.
+- Calibrate the complete rail-sense chain at multiple known rail points spanning at least 4.75, 5.00 and 5.25 V. Store slope/offset (or equivalent calibrated divider coefficient) with versioning and validity checks. Detect implausible rail values and mark pressure data invalid rather than silently applying a bad compensation factor.
+- The ADC divider loads the rail by approximately 5V/(22 kΩ) = 0.227 mA at 5.00 V. Include this small load in the +5V_SYS budget.
+- This pin measures the board's sensor-distribution rail only. If measured connector voltage differs across stations, the single reading cannot fully compensate remote sensor supply variation. Check the worst-case connector voltage and ground offset under all 32 sensors loaded.
+
+### Ratiometric conversion equation — provisional
+
+If the sensor is confirmed to provide 10–90% of its actual supply over its specified full-scale pressure span, calculate the normalized output ratio using the sensor voltage referred to the same ground:
+
+```text
+ratio = V_sensor_output / V_sensor_supply
+normalized_pressure = (ratio - 0.10) / (0.90 - 0.10)
+pressure = normalized_pressure × confirmed_full_scale_pressure
+```
+
+Clamp only small numerical noise after validating the sensor's valid electrical window; out-of-window voltage, ADC saturation, missing rail measurement or invalid supply must raise a sensor fault, not be coerced into a plausible pressure. The 0.10–0.90 endpoints and full-scale pressure are provisional until the exact sensor model/datasheet is identified. Do not apply this equation to the firmware until its existing ADC/MUX scaling and calibration pipeline have been inspected and reconciled.
