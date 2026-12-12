@@ -40,7 +40,7 @@
  (text "All devices: VCC = +5V_SYS, GND = GND_LOGIC, /E = GND_LOGIC (enabled). Address pins S0..S3 are common." (at 35 44 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000848"))
  (text "The two pressure COM outputs must pass through their separate 12k/10k candidate dividers before ESP32 GPIO34/35. Never connect COM directly to ESP32." (at 35 53 0) (effects (font (size 1.15 1.15) bold) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000849"))
  (text "U_MUX_STATUS COM -> GPIO27 (digital). One 4.7k pull-up to +3V3_LOGIC is required at the common output. PLC_RETURN_0V stays isolated." (at 35 62 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000850"))
- (text "HARD GATE: TI CD74HC4067 VIH(min)=3.15V at VCC=4.5V (HCT=2.0V; do not assume HCT). Measure PC817 HIGH >=3.55V at min rail, all 16 patterns." (at 35 72 0) (effects (font (size 1.1 1.1) bold) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000851"))
+ (text "HARD GATE: TI CD74HC4067 HC VIH(min)=0.7×VCC (HCT=2.0V at 4.5V; do not assume HCT). With 0.4V margin: HIGH >=3.55V at VCC=4.5V and >=4.075V at 5.25V; LOW <=0.95V / 1.175V respectively. Test both rail extremes, all 16 patterns, at every MUX pin." (at 35 72 0) (effects (font (size 1.1 1.1) bold) (justify left bottom)) (uuid "d3000000-0000-4000-8000-000000000851"))
  (symbol (lib_id "Toughening:CD74HC4067") (at 76.2 139.7 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d3000000-0000-4000-8000-000000000700")
  (property "Reference" "U_MUX_UPPER" (at 76.2 101.6 0) (effects (font (size 1.27 1.27))))
  (property "Value" "CD74HC4067 — UPPER PRESSURE" (at 76.2 177.79999999999998 0) (effects (font (size 1.27 1.27))))
