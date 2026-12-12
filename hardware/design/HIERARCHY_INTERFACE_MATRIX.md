@@ -13,7 +13,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | POWER_MUX_ADDRESS | Re-parented legacy 24 V input, buck modules, fusing and four PC817 MUX-address stages; audit and complete the power-domain design | Full ESP32 module and external field connectors |
 | ESP32 | DevKit V1 module symbol, GPIO allocation, 3V3 injection/service interface, local decoupling and test points | MUX circuits and external sensor connectors |
 | MUX | Three 16:1 MUX devices, EN policy, decoupling and channel map; address stages currently sit on POWER_MUX_ADDRESS pending review | 32 pressure connector symbols and 16 PLC optocoupler input loops |
-| PRESSURE_INPUTS | Two common-output divider/protection candidates, ADC test points, 32 pressure signal names and their bank/channel assignment | Physical RJ11 connector symbols; these are owned by CONNECTORS |
+| PRESSURE_INPUTS | Two 12k/10k common-output divider paths, ADC net labels and candidate ratio; clamps/filter/test pads remain open | Physical RJ11 connector symbols; these are owned by CONNECTORS |
 | PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
 | PLC_INPUTS_B | Existing PC817 input channels ST09–ST16 | RJ45 physical connector and power input |
 | TEMPERATURE | Shared OneWire bus, one 3.3 V pull-up, upper/lower logical probe mapping and test point | Physical RJ11 probe connectors |
@@ -111,7 +111,8 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - [x] Add initial child sheet instances for PLC_INPUTS_A and PLC_INPUTS_B with stable UUIDs and unique page numbers.
 - [x] Integrate the two existing PLC pages as child sheets without copying their circuits.
 - [x] Add POWER_MUX_ADDRESS child page by re-parenting a copy of the legacy power/address draft; legacy original remains unchanged.
-- [ ] Audit POWER_MUX_ADDRESS electrical connectivity and complete ESP32, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
+- [ ] Audit POWER_MUX_ADDRESS electrical connectivity and complete ESP32, TEMPERATURE and CONNECTORS pages.
+- [x] Capture both pressure MUX common-output divider paths; protection/filter parts remain TBD.
 - [x] Capture three shared-address 16:1 MUX banks and the complete channel 0–15 to station 01–16 map.
 - [ ] Add actual hierarchical pins/global labels so every cross-sheet interface has one intended source and destination.
 - [ ] Add physical connector symbols only after pin numbering and footprint are verified.
