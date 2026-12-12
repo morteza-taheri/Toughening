@@ -61,6 +61,10 @@ Do not infer values for these from a generic module photograph or assign arbitra
 
 The two PLC pages are native KiCad sheets. The latest observed KiCad CI on commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` passed canonical station mapping, the separated RJ11/RJ45/KF300 connector contract, resistor/optocoupler pin-to-net diagnostics, and the workflow that exports netlists, ERC reports, PDF and SVG for each schematic. This is not evidence of physical bench validation, completed root integration, complete-system ERC closure, PCB DRC or fabrication readiness. Detailed status is in `hardware/design/OPEN_ITEMS.md` and `hardware/design/PLC_INPUTS_SHEET_SPEC.md`.
 
+## Hierarchical interface matrix
+
+`hardware/design/HIERARCHY_INTERFACE_MATRIX.md` defines sheet ownership, cross-sheet nets, GPIO destinations, connector separation and integration acceptance criteria. Use it as the root-sheet implementation contract.
+
 ## Architecture decision register
 
 `hardware/design/ARCHITECTURE_DECISIONS.md` is the authoritative decision log for selected connector families and quantities, pressure/temperature/I²C harness separation, PLC isolation and signal polarity, power/ground domains, MUX architecture, superseded choices and unresolved physical verification. Update it whenever a decision changes.
