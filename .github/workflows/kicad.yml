@@ -91,7 +91,7 @@ jobs:
             # Toughening-Controller.kicad_sch so cross-sheet nets and power sources
             # are evaluated in their real parent-project context.
             case "${name}" in
-              MUX|ESP32|POWER-MUX-Address|PRESSURE_INPUTS|TEMPERATURE)
+              MUX|ESP32|POWER-MUX-Address|PRESSURE_INPUTS|TEMPERATURE|STATUS_OUTPUT)
                 echo "Skipping standalone child export for ${name}; included in Toughening-Controller root export/netlist/ERC."
                 continue
                 ;;
