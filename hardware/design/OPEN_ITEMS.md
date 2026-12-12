@@ -319,3 +319,15 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - A 4.7 kΩ / 0.5 W per-channel resistor with a revised common divider has appeared as a candidate only. It is not an approved value or BOM item; verify sensor source impedance, exact MUX, resistor derating, clamp behavior and complete transfer function before capture.
 - Full boundary analysis and bench matrix: `PRESSURE_INPUT_PROTECTION_BOUNDARY_AUDIT.md`.
 - **Hold:** no PCB release until the 32-channel field-input protection decision and the +5V_SYS injected-energy/powered-off behavior are resolved and measured.
+
+
+### H22. ESP32 DevKit external 3.3 V source interaction — 2026-12-12
+
+- POWER_MUX_ADDRESS currently shows U2 as a generic LM2596 module generating +3V3_LOGIC and intends to feed the ESP32 DevKit V1 3V3 header directly.
+- The exact DevKit manufacturer/revision, onboard 3.3 V regulator, USB VBUS path, USB-UART power path and reverse-current behavior are not identified. “DevKit V1” alone is not an adequate power-interface specification.
+- Simultaneous USB and external 3.3 V can cause source contention or back-feed depending on the exact carrier implementation. Do not assume the 3V3 header is reverse-current safe.
+- Identify the exact board and characterize USB-only, 5V-header-only and external-3V3 states with a current-limited supply. Measure regulator output current, VBUS back-feed, ESP32 rail droop and Wi-Fi peak load.
+- Select one controlled arrangement: onboard 5 V regulation, mutually exclusive source jumper plus verified USB path, reverse-blocking power mux/load switch, or a defined custom ESP32 carrier.
+- The LM2596 modules are non-isolated; +5V_SYS and +3V3_LOGIC share the common ground domain. Do not describe these rails as galvanically isolated.
+- Full audit and test matrix: `ESP32_DEVKIT_EXTERNAL_3V3_POWER_INTERFACE_AUDIT.md`.
+- **Hold:** no external +3V3_LOGIC connection to the DevKit 3V3 pin in the released BOM/PCB until the exact board and power path are verified.
