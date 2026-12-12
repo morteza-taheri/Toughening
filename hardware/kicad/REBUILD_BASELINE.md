@@ -12,7 +12,7 @@ The rebuilt root schematic will contain these child sheets:
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping. Capture details: `hardware/design/ESP32_SHEET_SPEC.md`.
 3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, two pressure MUX banks, ADC outputs and the selected conditioning/protection topology (still TBD; common-output versus per-channel networks must be decided by calculation and bench evidence).
-5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27.
+5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27. **Captured as two standalone native sheets** (`PLC-Inputs.kicad_sch` for ST01–ST08 and `PLC-Inputs-09-16.kicad_sch` for ST09–ST16); not yet integrated into the hierarchical root.
 6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface. Capture details: `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 7. `CONNECTORS` — 20 RJ11 6P4C jacks (16 pressure, 2 temperature, 2 I²C), two RJ45 PLC-signal jacks, and separate KF300 PLC-return terminal(s).
 
@@ -57,9 +57,17 @@ Do not infer values for these from a generic module photograph or assign arbitra
 5. Add PCB only after schematic topology, connector pinout, exact footprints and electrical calculations are reviewed.
 6. No Gerber/fabrication release until the bench-validation and release checklist in `hardware/design/OPEN_ITEMS.md` is closed.
 
+## Current PLC capture evidence
+
+The two PLC pages are native KiCad sheets. The latest observed KiCad CI on commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` passed canonical station mapping, the separated RJ11/RJ45/KF300 connector contract, resistor/optocoupler pin-to-net diagnostics, and the workflow that exports netlists, ERC reports, PDF and SVG for each schematic. This is not evidence of physical bench validation, completed root integration, complete-system ERC closure, PCB DRC or fabrication readiness. Detailed status is in `hardware/design/OPEN_ITEMS.md` and `hardware/design/PLC_INPUTS_SHEET_SPEC.md`.
+
+## Architecture decision register
+
+`hardware/design/ARCHITECTURE_DECISIONS.md` is the authoritative decision log for selected connector families and quantities, pressure/temperature/I²C harness separation, PLC isolation and signal polarity, power/ground domains, MUX architecture, superseded choices and unresolved physical verification. Update it whenever a decision changes.
+
 ## Legacy schematic
 
-The former `Toughening-Hardware.kicad_sch` is a known-incomplete single-sheet draft. It is preserved on the source branch and in Git history. The rebuild branch will replace it only after the new root and its hierarchy are internally consistent and can be opened/exported by KiCad CLI.
+The former `Toughening-Hardware.kicad_sch` is a known-incomplete single-sheet draft. It is preserved on the source branch and in Git history. The legacy draft remains preserved. The rebuild branch will supersede it only after the new root and hierarchy are internally consistent, integrated ERC/netlist checks pass, and the exported design is reviewed.
 
 ## Confirmed separated station / PLC interfaces
 
