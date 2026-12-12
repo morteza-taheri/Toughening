@@ -153,7 +153,10 @@ jobs:
               echo "Diagnostic placement-only DRC report generated; findings require classification against the explicitly incomplete board scope."
             fi
             if [[ -s output/kicad/provisional-placement/drc/placement-only-drc.rpt ]]; then
-              python3 .github/scripts/validate_placement_drc.py output/kicad/provisional-placement/drc/placement-only-drc.rpt
+              python3 .github/scripts/validate_placement_drc.py output/kicad/provisional-placement/drc/placement-only-drc.rpt || failed=1
+            else
+              echo "Native placement-only DRC report is missing." >&2
+              failed=1
             fi
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
