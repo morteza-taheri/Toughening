@@ -14,7 +14,9 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 PR #10 (hardware rebuild) has been merged into `main`. On merge commit `bd7b95bbc1626f48ecdda3507fe1572579fa1a60`, the PC software tests, KiCad export/ERC workflow and ESP32 firmware workflow all completed successfully. The firmware workflow built the production firmware, production SPIFFS image and development firmware and uploaded the production artifact.
 
-The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root instantiates POWER_MUX_ADDRESS (page 4) and both PLC pages (ST01–ST08 page 2; ST09–ST16 page 3). The POWER_MUX_ADDRESS page is a re-parented copy of the legacy power/address schematic; the legacy file itself remains unchanged. The new root, POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE and PLC child sheets are being validated through KiCad CLI export/ERC. The three MUX banks use shared address lines and station 01–16 mapping; PRESSURE_INPUTS contains two candidate 12k/10k dividers; TEMPERATURE contains one 4.7kΩ OneWire pull-up. Connector pages use abstract A–H contact IDs only and have no physical footprints; delivered-part pin numbering remains unverified. The ESP32 page intentionally has no physical DevKit footprint or header pin numbers. Root ERC and hierarchical netlist checks are run on the integrated project; warnings, if any, are reviewed against the still-open physical harness/connector release gates. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
+The integrated KiCad CI run (run #304, commit `91f5a6d001f714f43b9f6a5c4144089f37b508ed`) exported the 12-page `Toughening-Controller` hierarchy, and the root ERC report recorded **0 errors and 0 warnings**. The hierarchical netlist validator checks the 48 MUX inputs, shared address/enable lines, two pressure divider paths, OneWire pull-up, ESP32 logical GPIO map, the single `R_GND_SENSOR_BOND` link and every logical connector contact. The POWER_MUX_ADDRESS page is a re-parented copy of the legacy power/address schematic; the legacy file itself remains preserved as a reference.
+
+The MUX page contains three shared-address 16:1 devices; PRESSURE_INPUTS contains two candidate 12k/10k dividers; TEMPERATURE contains one 4.7kΩ OneWire pull-up; ESP32 is a logical-only signal block; and four connector pages map all pressure, PLC, temperature, I²C and field-return interfaces. Connector contacts A–H are abstract schematic IDs, not physical pin numbers. No connector or ESP32 physical footprint has been assigned. ERC/netlist success proves schematic connectivity only; it does not establish PCB DRC, electrical margin, correct physical pin mapping, component ratings, bench validation or fabrication readiness.
 
 ## Connector architecture — selected, physical mapping pending
 
@@ -27,18 +29,21 @@ The KiCad reports on the merged baseline show zero ERC errors on the three curre
 
 The selected connector product links and detailed logical interfaces are recorded in `../design/CONNECTORS_SHEET_SPEC.md`. Exact physical contact numbering, mating-face orientation, footprint, solder-tail geometry, current/voltage ratings and cable-color mapping remain unverified. Do not infer pin numbering from generic RJ11/RJ45 conventions.
 
-## Remaining schematic capture
+## Remaining engineering and release work
 
-The new project is a partial hierarchical schematic, not a complete design. Functional pages to capture and integrate:
-- POWER — 24 V input, protection/fusing, two non-isolated converter modules, rails, explicit ground-reference bond and test points.
-- ESP32 — controller, programming/USB interface, GPIO mapping and test points.
-- MUX — three 16:1 devices, address interface, enable handling and decoupling.
-- PRESSURE_INPUTS — the two 12k/10k ADC divider paths are now captured. The 32 sensor nets feed the MUX bank; protection, optional filtering and physical test pads remain open.
-- PLC_INPUTS_A / PLC_INPUTS_B — already integrated as child sheets; validate the root export and cross-sheet connectivity.
-- TEMPERATURE — shared DS18B20_DATA bus and one 4.7kΩ pull-up are now captured. Probe RJ11 jacks, ROM-ID mapping and harness validation remain open.
-- CONNECTORS — all 20 RJ11 jacks, two RJ45 ports and KF300 return terminal(s), after physical pinout verification.
+The logical hierarchical schematic is captured and passes root ERC/netlist checks. The remaining work is physical/electrical validation before PCB release:
 
-Do not suppress dangling labels as a substitute for real hierarchical connectivity.
+- Confirm exact CD74HC4067 module markings, VCC range, decoupling and guaranteed VIH; measure all four PC817 address outputs under worst-case rail/load.
+- Confirm pressure sensor full-scale/fault output and MUX limits; bench-measure the 12k/10k divider ratio, ESP32 ADC transfer, settling, crosstalk and Wi-Fi scan stability.
+- Select a verified protection/clamp topology and confirm whether any optional ADC filter capacitor is required; BAT54S/BAT54C pinouts must not be interchanged.
+- Confirm LM2596 continuous current/thermal margin, fuse values, reverse-polarity/transient protection and external 3.3 V / USB back-feed procedure.
+- Verify the single 0 Ω `R_GND_SENSOR_BOND` is the only GND_SENSOR-to-GND_LOGIC bond; keep PLC_RETURN_0V isolated.
+- Inspect the delivered RJ11/RJ45/KF300 parts and probe harnesses; map physical pin numbers, mating-face orientation, solder-tail geometry and footprints. Abstract A–H identifiers are not physical numbering.
+- Confirm the exact ESP32 DevKit V1 board revision, 30-pin header mapping, footprint and USB power path.
+- Add local decoupling and test pads based on the selected physical MUX/module and layout.
+- Run PCB DRC, full bench tests and review Gerbers/drill files before any fabrication release.
+
+Do not suppress ERC warnings or infer connector pin numbering as a substitute for real physical verification.
 
 ## Electrical and release constraints
 
