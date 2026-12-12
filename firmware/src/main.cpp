@@ -41,6 +41,7 @@
 #include <memory>
 #include <new>
 #include "sensor_acquisition.h"
+#include "calibration_core.h"
 
 // ===========================================================================
 // DEVELOPMENT FLAG
@@ -153,18 +154,8 @@ static const int ALLOWED_LED_PINS[] = {
     2, 4, 13, 14, 23, 26, 32, 33
 };
 
-struct CalibrationPoint {
-    float voltage;
-    float value;
-};
-
-struct CalibrationChannel {
-    uint8_t mode;
-    uint8_t pointCount;
-    CalibrationPoint points[5];
-    float windowMin;
-    float windowMax;
-};
+using CalibrationPoint = tm_calibration::Point;
+using CalibrationChannel = tm_calibration::Channel;
 
 struct AppSettings {
     String wifiSsid;
@@ -310,22 +301,18 @@ static bool constantTimeEquals(const String &left, const String &right) {
 //   1..32  = pressure, station-major, upper nozzle then lower nozzle
 //   33     = one shared upper-nozzle temperature sensor
 //   34     = one shared lower-nozzle temperature sensor
+// Keep firmware call sites explicit while sharing the tested mapping rules.
 static uint8_t pressureChannelId(uint8_t stationId, uint8_t nozzleId) {
-    if (stationId < 1 || stationId > STATION_COUNT
-        || nozzleId < 1 || nozzleId > NOZZLES_PER_STATION) {
-        return 0;
-    }
-    return static_cast<uint8_t>((stationId - 1) * NOZZLES_PER_STATION + nozzleId);
+    return tm_calibration::pressureChannelId(stationId, nozzleId);
 }
 
 static uint8_t sharedTemperatureChannelId(bool upper) {
-    return static_cast<uint8_t>(PRESSURE_CHANNEL_COUNT + (upper ? 1 : 2));
+    return tm_calibration::sharedTemperatureChannelId(upper);
 }
 
-// Previous 64-channel calibration layout: P1,T1,P2,T2 for every station.
-// Used only to migrate the 32 pressure calibrations out of legacy NVS.
+// Previous 64-channel layout: P1,T1,P2,T2 per station.
 static uint8_t legacyPressureChannelId(uint8_t stationId, uint8_t nozzleId) {
-    return static_cast<uint8_t>((stationId - 1) * 4 + (nozzleId - 1) * 2 + 1);
+    return tm_calibration::legacyPressureChannelId(stationId, nozzleId);
 }
 
 // Create an unconfigured calibration record with the default 0..5 V window.
@@ -338,29 +325,7 @@ static CalibrationChannel emptyCalibration() {
 
 // Return true when a calibration record read from NVS is self-consistent.
 static bool calibrationIsSane(const CalibrationChannel &calibration) {
-    if (calibration.mode > 2) {
-        return false;
-    }
-    uint8_t expected = calibration.mode == 0 ? 0 : (calibration.mode == 1 ? 2 : 5);
-    if (calibration.pointCount != expected) {
-        return false;
-    }
-    if (!isfinite(calibration.windowMin) || !isfinite(calibration.windowMax)
-        || calibration.windowMin < 0.0f || calibration.windowMax > 5.0f
-        || calibration.windowMin >= calibration.windowMax) {
-        return false;
-    }
-    for (uint8_t index = 0; index < expected; ++index) {
-        const CalibrationPoint &point = calibration.points[index];
-        if (!isfinite(point.voltage) || !isfinite(point.value)
-            || point.voltage < 0.0f || point.voltage > 5.0f) {
-            return false;
-        }
-        if (index > 0 && point.voltage <= calibration.points[index - 1].voltage) {
-            return false;
-        }
-    }
-    return true;
+    return tm_calibration::isSane(calibration);
 }
 
 // Check the API-approved LED GPIO set.
@@ -1182,30 +1147,13 @@ static bool calibratedPressure(uint8_t channelNumber, float voltage,
         }
         calibration = settings.calibration[channelNumber - 1];
     }
-    if (calibration.mode == 0 || calibration.pointCount < 2) {
+    const tm_calibration::Result result =
+        tm_calibration::convert(calibration, voltage, converted);
+    if (result == tm_calibration::Result::unconfigured) {
         state = "unconfigured";
         return false;
     }
-    if (!isfinite(voltage) || voltage < calibration.windowMin
-        || voltage > calibration.windowMax) {
-        state = "out_of_range";
-        return false;
-    }
-    uint8_t segment = 0;
-    while (segment + 1 < calibration.pointCount - 1
-           && voltage > calibration.points[segment + 1].voltage) {
-        ++segment;
-    }
-    const CalibrationPoint &left = calibration.points[segment];
-    const CalibrationPoint &right = calibration.points[segment + 1];
-    const float span = right.voltage - left.voltage;
-    if (!isfinite(span) || span <= 0.0f) {
-        state = "unconfigured";
-        return false;
-    }
-    const float fraction = (voltage - left.voltage) / span;
-    converted = left.value + fraction * (right.value - left.value);
-    if (!isfinite(converted)) {
+    if (result == tm_calibration::Result::out_of_range) {
         state = "out_of_range";
         return false;
     }
