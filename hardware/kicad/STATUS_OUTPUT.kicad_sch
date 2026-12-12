@@ -226,8 +226,6 @@
  (wire (pts (xy 121.92 152.4) (xy 132.08 152.4)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000050"))
  (wire (pts (xy 129.54 144.78) (xy 139.7 144.78)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000051"))
  (wire (pts (xy 139.7 160.02) (xy 149.86 160.02)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000052"))
- (wire (pts (xy 191.77 149.86) (xy 201.93 149.86)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000053"))
- (wire (pts (xy 171.45 154.94) (xy 201.93 154.94)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000054"))
  (wire (pts (xy 217.17 154.94) (xy 227.33 154.94)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000055"))
  (sheet_instances (path "/d2000000-0000-4000-8000-000000000001/da000000-0000-4000-8000-000000000001" (page "13")))
  (embedded_fonts no)
