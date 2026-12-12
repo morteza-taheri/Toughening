@@ -12,11 +12,11 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | ROOT | Project title, hierarchy, top-level sheet instances and global notes | Functional circuitry |
 | POWER_MUX_ADDRESS | Re-parented legacy 24 V input, buck modules, fusing and four PC817 MUX-address stages; audit and complete the power-domain design | Full ESP32 module and external field connectors |
 | ESP32 | DevKit V1 module symbol, GPIO allocation, 3V3 injection/service interface, local decoupling and test points | MUX circuits and external sensor connectors |
-| MUX | Three 16:1 MUX devices, EN policy, decoupling and channel map; address stages currently sit on POWER_MUX_ADDRESS pending review | 32 pressure connector symbols and 16 PLC optocoupler input loops |
+| MUX | Three 16:1 CD74HC4067 devices, shared S0–S3, /E low, channel mapping and COM outputs; local decoupling/physical package validation open | 32 pressure connector symbols and 16 PLC optocoupler input loops |
 | PRESSURE_INPUTS | Two 12k/10k common-output divider paths, ADC net labels and candidate ratio; clamps/filter/test pads remain open | Physical RJ11 connector symbols; these are owned by CONNECTORS |
 | PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
 | PLC_INPUTS_B | Existing PC817 input channels ST09–ST16 | RJ45 physical connector and power input |
-| TEMPERATURE | Shared OneWire bus, one 3.3 V pull-up, upper/lower logical probe mapping and test point | Physical RJ11 probe connectors |
+| TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
 Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are now attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. This first integration still requires KiCad CLI validation and visual review.
