@@ -5,7 +5,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HOLD = [
- r"^F[1-3]$",
  r"^J1$", r"^U[12]$", r"^U_MUX_(LOWER|STATUS|UPPER)$", r"^U_ESP32$",
  r"^J_ST\d{2}$", r"^J_(PLC_A|PLC_B)$", r"^J_(I2C_A|I2C_B)$",
  r"^J_PLC_RETURN$", r"^J_TEMP_(LOWER|UPPER)$"
