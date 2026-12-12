@@ -283,3 +283,15 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Add end-to-end tests for ADC millivolts → ADC pin volts → reconstructed sensor volts → per-channel conversion, plus NVS persistence and PC/ESP32 agreement. Validate all 32 channels at five or more traceable points and independent intermediate points.
 - Full source-path evidence, terminology table and test plan: `PRESSURE_CALIBRATION_VOLTAGE_DOMAIN_AUDIT.md`.
 - **Hold:** do not change calibration NVS layout, protocol v1.2.0, firmware scaling or schematic until the voltage-domain meaning and final measured analog transfer function are agreed.
+
+
+### H19. Calibration channel validation and NVS durability — 2026-12-12
+
+- Audited the 34-channel browser settings model, pressure channel mapping, legacy 64-record NVS migration, HTTP validation, interpolation and persistence path.
+- Confirmed IDs 1–32 are station-major upper/lower pressure channels; IDs 33/34 are shared upper/lower DS18B20 channels and are not voltage-calibrated. Legacy migration maps only the old pressure slots (P1/P2) for all 16 stations and intentionally drops legacy per-station temperature calibration.
+- Confirmed browser and firmware both use 2-point/5-point piecewise-linear conversion with first/last-segment extrapolation inside the valid window. Calibration values are only constrained to finite numbers; no approved pressure output unit/range exists yet.
+- Additional hardening gaps: valid_window accepts extra array elements; duplicate channel IDs are last-write-wins; missing/non-array channels can yield a successful no-op; NVS marker is sizeof(CalibrationChannel), not an explicit schema version; save writes multiple keys sequentially and publishes candidate settings to RAM before persistence succeeds.
+- PC protocol test T-P08 is explicitly skipped because remote config_set is deferred; firmware currently rejects remote config_set. Do not claim PC-to-ESP32 remote calibration is implemented.
+- Required tests: all 32 ID boundaries; 2/5-point knots/interpolation/extrapolation parity; malformed JSON and duplicate IDs; unique-value legacy NVS migration mapping; current-layout reboot persistence; injected NVS write/read failure behavior; PC/ESP32 agreement after H18 voltage-domain decision.
+- Full evidence and release test plan: `CALIBRATION_NVS_AND_CHANNEL_MAPPING_AUDIT.md`.
+- **Hold:** no NVS schema, protocol, calibration value limits or voltage-coordinate changes until approved engineering units/pressure range and H18 sensor-side-versus-ADC-pin voltage semantics are resolved.
