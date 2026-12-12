@@ -39,7 +39,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   kicad:
@@ -142,6 +142,27 @@ jobs:
             failed=1
           fi
           exit "${failed}"
+
+      - name: Commit placement-only PCB prototype to hardware branch
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/hardware/complete-hierarchical-design'
+        shell: bash
+        run: |
+          source_board="output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb"
+          target_board="hardware/kicad/Toughening-Controller.kicad_pcb"
+          if [[ ! -s "$source_board" ]]; then
+            echo "Generated placement-only PCB is missing; refusing to commit." >&2
+            exit 1
+          fi
+          install -D "$source_board" "$target_board"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$target_board"
+          if git diff --cached --quiet; then
+            echo "Placement-only PCB is unchanged."
+          else
+            git commit -m "pcb: update placement-only controller board [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload KiCad reports
         if: always()
