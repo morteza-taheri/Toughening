@@ -82,6 +82,13 @@ int main() {
     invalid.points[0].value = std::numeric_limits<float>::infinity();
     assert(!tm_calibration::isSane(invalid));
 
+    // Finite calibration knots can still overflow during interpolation;
+    // conversion must reject a non-finite result rather than publish it.
+    Channel overflow = linear();
+    overflow.points[0].value = std::numeric_limits<float>::max();
+    overflow.points[1].value = -std::numeric_limits<float>::max();
+    assert(tm_calibration::convert(overflow, 2.5f, value) == Result::out_of_range);
+
     Channel empty = {};
     empty.windowMin = 0.0f;
     empty.windowMax = 5.0f;
