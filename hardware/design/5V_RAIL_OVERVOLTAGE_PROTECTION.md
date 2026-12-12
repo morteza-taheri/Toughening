@@ -201,3 +201,21 @@ The shunt is intended to handle **downstream pressure-clamp injection only**. It
 8. Confirm the active shunt does not oscillate, overheat, or force the eFuse into nuisance latch-off.
 
 **Hold:** TLV3012B-Q1, any threshold divider, shunt resistor and MOSFET remain evaluation candidates only. Do not capture them as approved components or release PCB/BOM until the measured load and rail envelopes are available.
+
+
+### 10.6 Kirchhoff current-balance correction — do not misinterpret eFuse loading
+
+The statement that the shunt necessarily adds its full branch current to eFuse current is incomplete. For the protected rail, use the node-current balance:
+
+```text
+I_eFuse + I_injected = I_normal_load + I_shunt
+I_eFuse = I_normal_load + I_shunt - I_injected
+```
+
+Here I_injected is current delivered by the external pressure-input fault through the BAT54S clamps; it does not originate at the eFuse. During the intended clamp-injection event, a shunt that sinks approximately the injected current does not automatically add that entire current to the eFuse load. If the shunt current is lower than injection, the rail rises; if it is higher, the eFuse supplies the difference in addition to the normal load. Therefore evaluate the worst-case positive difference, not simply I_normal_load + I_shunt in every fault mode.
+
+Conversely, if the shunt turns on without external injection (for example because of a bad threshold, startup overshoot, or a separate overvoltage), then I_injected=0 and the eFuse supplies the full shunt current plus normal load. That condition can cause current-limit operation and latch-off. The architecture deliberately assigns sustained source-originated overvoltage to the eFuse OVP disconnect; the shunt must not be treated as a backup crowbar for that case.
+
+Revised design requirement: calculate and test at least these separate cases: (a) normal rail, shunt OFF; (b) maximum downstream injection with the shunt regulating; (c) injection below/above shunt capacity; (d) shunt falsely ON with zero injection; and (e) eFuse disconnected while downstream injection remains. Include current-limit tolerance and transient response. Do not claim that a 30–33 Ω branch is adequate from the 168 mA nominal estimate alone. Its worst-case current at the minimum rail threshold, resistor maximum tolerance, MOSFET drop and temperature must exceed the minimum credible injected current sufficiently to hold the rail below the strict downstream limit, while its zero-injection current must not create an unsafe sustained condition.
+
+This correction does not approve the active-shunt topology or values. The exact BAT54S forward I–V curve, pressure-source fault current, sensor output impedance, actual rail limits and downstream MUX safe voltage remain unmeasured. The 32-channel load worksheet is still entirely unpopulated; no numeric regulator/eFuse current setting can be selected yet.
