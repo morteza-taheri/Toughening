@@ -8,7 +8,8 @@ The POWER sheet distributes the motherboard 24 V input to the external 5 V and 3
 
 ## Input and protection
 
-- Motherboard input: nominal 24 V DC.
+- Motherboard input: nominal 24 V DC. User-identified upstream device is Siemens SITOP PSE202U redundancy module 6EP1961-3BA21. Its data sheet specifies 24–28.8 V input and output approximately Vin − 0.5 V, giving a preliminary calculated output/J1 planning envelope of approximately 23.5–28.3 V DC. This must be confirmed by measurement at J1; it is not a surge/transient specification.
+- Selected ECA LM2596 CV/CC module listing (item 3011015038) advertises 5–35 V input, 1.25–30 V output and 3 A maximum. The calculated 23.5–28.3 V normal input envelope is inside the advertised range, but transient headroom and the actual module component ratings remain open.
 - Provide a correctly polarized two-pin input connector and a main fuse in the positive lead.
 - The current schematic's +24V_PROTECTED label is only the post-F1 node; reverse-polarity and transient protection are not yet implemented. Follow `24V_INPUT_PROTECTION_REQUIREMENTS.md` before selecting parts or calling this rail fully protected.
 - Define the actual continuous input range and transient environment before choosing a TVS, series diode/MOSFET, capacitors or fuse ratings.
