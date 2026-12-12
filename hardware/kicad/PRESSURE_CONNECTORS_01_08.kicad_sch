@@ -15,6 +15,7 @@
 ))
  (text "RJ11 6P4C PRESSURE PORTS — LOGICAL CONTACT IDS ONLY" (at 35 35 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "d9100000-0000-4000-8000-000000000082"))
  (text "A=upper pressure, B=lower pressure, C=+5V_SYS, D=GND_SENSOR. A-D are abstract identifiers, NOT physical RJ11 contact numbers." (at 35 48 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d9100000-0000-4000-8000-000000000083"))
+ (text "WARNING: PRESSURE SENSOR ONLY — NEVER CONNECT A TELEPHONE LINE OR UNKNOWN EXTERNAL VOLTAGE." (at 35 68 0) (effects (font (size 1.2 1.2) bold) (justify left bottom)) (uuid "d9500000-0000-4000-8000-000000000001"))
  (text "Exact jack pin-1 orientation, mating-face numbering, PCB footprint and harness conductor mapping remain unverified. Do not fabricate from this logical sheet." (at 35 58 0) (effects (font (size 1.1 1.1) bold) (justify left bottom)) (uuid "d9100000-0000-4000-8000-000000000084"))
  (symbol (lib_id "Toughening:RJ11_6P4C_LOGICAL") (at 127 95.25 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d9100000-0000-4000-8000-000000000010")
    (property "Reference" "J_ST01" (at 139.7 92.71 0) (effects (font (size 1.27 1.27))))
