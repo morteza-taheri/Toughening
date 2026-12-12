@@ -52,7 +52,7 @@ for i in range(1, 17):
     expect(u, "4", f"MUX_S_CH{n}")
     expect(u, "3", "GND_LOGIC")
 
-expect_either("R_PULL_STATUS", ("1", "2"), ("+3V3_LOGIC", "SIG-S"), "shared status pull-up")
+expect_either("R_PULL_STATUS", ("1", "2"), ("+3V3_LOGIC", "STATION_STATUS_SIG"), "shared status pull-up")
 
 # The field return must contain only the sixteen PC817 input cathodes and no logic/sensor ground.
 return_nodes = net_nodes.get("PLC_RETURN_0V", set())
