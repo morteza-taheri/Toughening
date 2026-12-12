@@ -30,7 +30,7 @@ def expect(ref: str, pin: int | str, net: str) -> None:
 required = {
     "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS", "U_ESP32",
     "R_PRESS_UPPER_TOP", "R_PRESS_UPPER_BOTTOM",
-    "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP",
+    "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP", "R_GND_SENSOR_BOND",
 }
 missing = sorted(required - components)
 if missing:
@@ -83,6 +83,8 @@ for ref, pin, net in (
 # The two off-board probes share one controller-end 4.7k pull-up.
 expect("R_DS18B20_PULLUP", 1, "+3V3_LOGIC")
 expect("R_DS18B20_PULLUP", 2, "DS18B20_DATA")
+expect("R_GND_SENSOR_BOND", 1, "GND_SENSOR")
+expect("R_GND_SENSOR_BOND", 2, "GND_LOGIC")
 
 if failures:
     print("HIERARCHICAL MUX / PRESSURE / TEMPERATURE NETLIST VALIDATION FAILED:", file=sys.stderr)
@@ -90,4 +92,4 @@ if failures:
         print(f"- {failure}", file=sys.stderr)
     raise SystemExit(1)
 
-print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers, the single OneWire pull-up and all ESP32 logical GPIO nets match the interface map.")
+print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers, the single OneWire pull-up and all ESP32 logical GPIO nets plus the single sensor/logic ground bond match the interface map.")
