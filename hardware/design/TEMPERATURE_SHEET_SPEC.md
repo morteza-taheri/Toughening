@@ -1,6 +1,6 @@
 # TEMPERATURE Sheet Capture Specification
 
-Status: **two shared DS18B20 channels are implemented in firmware; physical probe wiring and ROM identities are not yet commissioned**.
+Status: **two shared DS18B20 channels are implemented in firmware; selected RJ11 6P4C probe connectors; physical probe wiring and ROM identities are not yet commissioned**.
 
 ## Functional architecture
 - Two temperature probes total for the machine:
@@ -10,11 +10,24 @@ Status: **two shared DS18B20 channels are implemented in firmware; physical prob
 - Firmware currently defines one shared OneWire data bus on GPIO25 and two explicit 8-byte ROM arrays: `TM_DS18B20_UPPER_ROM` and `TM_DS18B20_LOWER_ROM`.
 - Both ROM arrays are currently all-zero placeholders. Upper/lower identity is therefore not configured until the physical probes are discovered and their ROMs are entered.
 
+## Selected probe connectors
+Use two right-angle PCB-mount RJ11 6P4C female jacks:
+- J_TEMP_UPPER — upper DS18B20 probe.
+- J_TEMP_LOWER — lower DS18B20 probe.
+
+Each jack has four contacts, with the following logical assignments (physical contact numbers remain TBD pending the exact jack drawing):
+1. +3V3_LOGIC — DS18B20 supply;
+2. GND_LOGIC — probe return;
+3. DS18B20_DATA — shared OneWire data bus;
+4. NC / reserved — leave unconnected unless a future documented revision assigns it.
+
+The OneWire pull-up is from DS18B20_DATA to +3V3_LOGIC only. Do not pull the data line to +5 V. Confirm the actual probe's three-wire pinout and cable colors from its datasheet or continuity test; never rely on wire color alone.
+
 ## Electrical capture
 - Use a single shared OneWire data net `DS18B20_DATA` from GPIO25 to both probes, subject to confirmation that the actual cable topology and length are suitable.
-- Provide a pull-up from `DS18B20_DATA` to +3V3_LOGIC. Do not pull the data line to 5 V.
-- Each probe requires its specified supply and common reference. Capture the actual three-wire connection only after confirming probe cable colors/pinout from its datasheet or continuity measurement; never rely on wire color alone.
-- The probes share GND_LOGIC reference. Keep the sensor bus return out of the isolated PLC_RETURN_0V domain.
+- Provide one appropriately sized pull-up from `DS18B20_DATA` to +3V3_LOGIC at the controller/bus source. Do not add an independent pull-up at each connector unless the total parallel resistance is recalculated.
+- Both probes share GND_LOGIC reference. Keep the sensor bus return out of the isolated PLC_RETURN_0V domain.
+- The fourth RJ11 contact remains NC; do not repurpose it as +5 V.
 - Place local decoupling only if required by the selected probe/cable design; avoid adding unsupported capacitors to the OneWire data line.
 
 ## Firmware behavior and timing
@@ -31,5 +44,6 @@ Status: **two shared DS18B20 channels are implemented in firmware; physical prob
 5. Verify bus rise time and signal integrity with both probes connected at final cable length.
 6. Confirm temperature readings against a traceable reference at representative operating points.
 7. Verify the shared bus remains reliable during simultaneous mux scanning and Wi-Fi transmission.
+8. Confirm the RJ11 pinout and continuity for each probe connector before plugging in probes.
 
 Do not release the temperature sheet as electrically validated until both ROM IDs are programmed and the physical upper/lower mapping test passes.
