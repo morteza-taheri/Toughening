@@ -99,10 +99,24 @@ For each module, record:
 
 ## H. Three fuse holders — 3 positions
 
-- Exact holder manufacturer/MPN and supported fuse size.
-- Footprint drawing, pin count, pin centres, pin diameter and drill size.
-- Fuse insertion/removal clearance and maximum height.
-- Fuse voltage/current rating and interrupt rating for the 24 V DC supply.
+**New seller evidence supplied by the user:** ECA product 2190001265, MF563, page:
+https://eshop.eca.ir/جا-فیوزی-/21492-جافیوز-بدون-درب-5x20-مشکی-مدل-mf563.html
+
+- Holder type: PCB-soldered, black, open/no-cover, for 5 × 20 mm glass or ceramic fuses.
+- ECA specifies **22 mm lead spacing** (pin centre-to-centre mounting distance).
+- ECA advertises 10 A current and 110/220 V AC; these seller ratings are not, by themselves, proof of a suitable **24 V DC** fuse interruption rating or safe DC use.
+- The page does **not** state the overall body dimensions, lead diameter, lead cross-section, exact lead geometry, or a full dimensioned footprint drawing.
+- Seller item code: **2190001265**; model marking: **MF563**.
+
+Still required before footprint release:
+- Measure/obtain the exact pin centre coordinates and confirm whether the two leads are collinear; 22 mm is the only published mounting dimension.
+- Pin diameter/width, lead thickness, recommended drill size and pad dimensions.
+- Body length/width/height, body-to-lead offsets and maximum height above PCB.
+- Fuse insertion/removal clearance and orientation.
+- Exact fuse voltage rating, current rating and DC breaking/interrupt rating appropriate to the 24 V supply fault current.
+- Confirm all three purchased holders are the same MF563 revision.
+
+**Hold:** record 22 mm as a verified nominal lead spacing only. Do not generate a final footprint from that single dimension or treat the advertised AC rating as a DC interrupt rating.
 
 ## Release rule
 
