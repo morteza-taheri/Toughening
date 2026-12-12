@@ -177,3 +177,21 @@ The 53 assigned footprints are primarily the 16 station LEDs, 16 1206 PLC curren
 The 55 blocked components are not a CI failure: they are the explicit physical blockers listed in the footprint-readiness artifact. No actual PCB file exists yet, so no board DRC or copper-connectivity result is available. The CI report is a schematic-to-footprint readiness audit only.
 
 **Next physical-design gate:** close the connector and module footprint measurements, then import the complete hierarchical netlist into a new PCB document, place the edge connectors and modules, and only then freeze board outline, mounting holes and routing constraints.
+
+
+## 13. First executable PCB placement prototype — 2026-12-12
+
+A KiCad Python generator was added at `.github/scripts/generate_provisional_pcb_placement.py`. It consumes the exported hierarchical root netlist, loads the actual KiCad library footprints for every component that has a footprint field, assigns nets to pads by schematic reference/pin number, and creates a native `.kicad_pcb` review artifact.
+
+The first placement grouping is intentionally limited to the 53 currently assigned components:
+- 16 station indicator LEDs and 16 PLC input series resistors in two station banks;
+- 8 MUX-address resistors;
+- 4 pressure-divider resistors;
+- DS18B20 pull-up;
+- status-output passives, NPN and HCT14.
+
+The 55 physically blocked components remain absent from this prototype and are explicitly listed in the generated report. In particular, no RJ11/RJ45/KF300 connector, ESP32 DevKit, MUX module, LM2596 module or PC817 package is represented by an invented footprint.
+
+The generated board intentionally has **no Edge.Cuts outline**, no copper routing, no filled zones and no mounting holes. It is a placement/net-assignment proof artifact only. Its coordinate canvas is not a proposed board dimension. It must not be fabricated or treated as a complete controller PCB.
+
+The generator fails CI if an assigned footprint library item is missing or if any schematic netlist pin cannot be matched to a pad number in the selected footprint. This catches a useful class of schematic-to-footprint errors before physical routing begins.
