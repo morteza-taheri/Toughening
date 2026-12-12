@@ -187,3 +187,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The 4.7 kΩ / 0.5 W + BAT54S candidate could inject about 168 mA into +5V_SYS for 32 simultaneous +30 V faults under the simplified 5.3 V clamp assumption. With +5V_SYS unpowered, the same BAT54S topology can phantom-power the rail and downstream devices.
 - Required next evidence: exact pressure-sensor model/output impedance/fault behavior; exact MUX marking; measured +5V_SYS startup/ripple/shutdown envelope; controlled single- and multi-channel fault tests; powered-off/brownout tests; analog settling and crosstalk measurements.
 - **Hold:** no protection-network schematic finalization, firmware scale change, BOM approval or fabrication release until the energy path and power-off behavior are demonstrated safe.
+
+
+### H11. Layered +5V_SYS overvoltage protection architecture — 2026-12-12
+
+- Selected the architecture for the next schematic-design stage: LM2596 5 V output → TPS25940-Q1 eFuse source-side disconnect → protected +5V_SYS, with a precision active shunt directly across the protected rail.
+- TPS25940-Q1 is selected as an architecture candidate because TI specifies 2.7–18 V operation, adjustable OVP/current limit and reverse-current blocking. It is not suitable on the 24 V bus. Confirm exact variant, package, threshold equations, current limit, thermal design and recovery mode from the datasheet before schematic/BOM approval.
+- The active shunt is separately required because pressure-input BAT54S clamps inject current downstream of the eFuse. It must sink the verified simultaneous-channel fault current; the current first-order 32-channel envelope is about 168 mA at the assumed 5.3 V clamp, approximately 0.89 W at the protected rail.
+- The eFuse does not absorb downstream injection; the shunt does not replace source-side OVP disconnect. Both layers are required if the BAT54S-to-rail concept remains.
+- Exact OVP setpoint, current limit, shunt threshold, MOSFET, fuse and resistor values remain TBD. No KiCad/BOM/fabrication approval yet.
+- See `5V_RAIL_OVERVOLTAGE_PROTECTION.md` for architecture, sizing, coordination and qualification steps.
