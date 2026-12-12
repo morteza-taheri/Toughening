@@ -11,7 +11,7 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 5 | KF300-2Pin screw terminal, blue, ECA code 2171012002 | TBD | Separate shared PLC_RETURN_0V field return | Listing says 5.0 mm pitch, 300 VAC, 16 A nominal, AWG14–22, −30…+120 °C; seller Q&A says 4.4 mm pin spacing. Verify actual part; do not assign footprint yet |
 | 6 | 2-way Phoenix-style screw terminal | 1 | 24 V input | Verify pitch/current rating |
 | 7 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
-| 8 | BAT54S Schottky diode | 32 in user-supplied stock | Unallocated stock for possible analog protection / spares | Do not assume one per pressure channel; final clamp topology and quantity TBD |
+| 8 | BAT54S SOT-23 dual-series Schottky diode | 32 in user-supplied stock | Unallocated; possible one-per-pressure-channel rail-clamp candidate | Pin 1=A1, pin 3=K1/A2 junction, pin 2=K2; not interchangeable with BAT54A/C. Do not allocate until series-current limiting, +5V rail back-feed and fault cases are resolved; see PRESSURE_INPUT_PROTECTION_ANALYSIS.md |
 | 9 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 2 reserved outputs, 2 reserved inputs | Verify exact CTR grade, pinout and footprint |
 | 10 | 4.7 kΩ SMD 1206 resistor, ≥0.25 W | 16 | Existing/tested PLC input current limiting arrangement | Confirm exact part working-voltage rating and derating |
 | 11 | Red SMD LED 0805 | 16 | Station-active indication, in series with PC817 input LED | Preserve tested circuit and confirm current limit / forward voltage |
