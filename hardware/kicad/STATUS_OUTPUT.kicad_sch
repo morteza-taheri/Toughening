@@ -211,6 +211,7 @@
  (wire (pts (xy 234.95 149.86) (xy 234.95 105.41)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000020"))
  (wire (pts (xy 234.95 105.41) (xy 265.43 105.41)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000021"))
  (junction (at 157.48 152.4) (diameter 0) (color 0 0 0 0) (uuid "df000000-0000-4000-8000-000000000001"))
+(text "Unused HCT14 inputs 3, 5, 9, 11, 13 are tied LOW; outputs 4, 6, 8, 10, 12 are NC. Both PC817 sides share GND_LOGIC: optical transfer only, not galvanic isolation." (at 35 66 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid "da000000-0000-4000-8000-000000000006"))
  (sheet_instances (path "/d2000000-0000-4000-8000-000000000001/da000000-0000-4000-8000-000000000001" (page "13")))
  (embedded_fonts no)
 )
