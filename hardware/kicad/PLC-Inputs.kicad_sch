@@ -226,12 +226,9 @@
 (global_label "MUX_S_CH08" (shape input) (at 142.24 257.81 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000162"))
 (text "PLC FIELD INPUTS — ST01–ST08" (at 20.32 15.24 0) (effects (font (size 2.8 2.8) bold) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000002"))
 (text "PLC_RETURN_0V is isolated from GND_LOGIC and GND_SENSOR. Contact numbering and footprints remain TBD." (at 20.32 22.86 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000003"))
-(text "COMMON MUX-S PULL-UP — ONE INSTANCE ONLY" (at 219.71 260.35 0) (effects (font (size 1.2 1.2) bold) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000324"))
-(symbol (lib_id "Toughening:R") (at 224.79 278.13 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "e12a0000-0000-4000-8000-000000000325") (property "Reference" "R_PULL_STATUS" (at 224.79 270.51 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7kΩ / 0805" (at 224.79 285.75 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 224.79 278.13 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 224.79 278.13 0) (effects (font (size 1.27 1.27)) hide))
-(pin "1" (uuid "e12a0000-0000-4000-8000-000000000326"))
-(pin "2" (uuid "e12a0000-0000-4000-8000-000000000327"))
-(instances (project "Toughening-Controller" (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000002/e12a0000-0000-4000-8000-000000000325" (reference "R_PULL_STATUS") (unit 1)))))
-(text "SIG-S -> MUX-S common -> ESP32 GPIO27 (INPUT); LOW = station active." (at 245.11 278.13 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000330"))
+
+
+
 (wire (pts (xy 36.83 53.34) (xy 31.75 53.34)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900000"))
 (wire (pts (xy 137.16 46.99) (xy 142.24 46.99)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900001"))
 (wire (pts (xy 36.83 83.82) (xy 31.75 83.82)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900002"))
@@ -248,8 +245,8 @@
 (wire (pts (xy 137.16 227.33) (xy 142.24 227.33)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900013"))
 (wire (pts (xy 36.83 264.16) (xy 31.75 264.16)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900014"))
 (wire (pts (xy 137.16 257.81) (xy 142.24 257.81)) (stroke (width 0) (type default)) (uuid "e12a0000-0000-4000-8000-000000900015"))
-(global_label "+3V3_LOGIC" (shape input) (at 224.79 281.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000328"))
-(global_label "STATION_STATUS_SIG" (shape input) (at 224.79 274.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000329"))
+
+
 (global_label "PLC_RETURN_0V" (shape input) (at 121.92 52.07 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000021"))
 (global_label "GND_LOGIC" (shape input) (at 137.16 52.07 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000023"))
 (global_label "PLC_RETURN_0V" (shape input) (at 121.92 82.55 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000041"))
@@ -266,6 +263,7 @@
 (global_label "GND_LOGIC" (shape input) (at 137.16 232.41 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000143"))
 (global_label "PLC_RETURN_0V" (shape input) (at 121.92 262.89 0) (effects (font (size 0.80 0.80)) (justify right bottom)) (uuid "e12a0000-0000-4000-8000-000000000161"))
 (global_label "GND_LOGIC" (shape input) (at 137.16 262.89 0) (effects (font (size 0.80 0.80)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000163"))
-(sheet_instances (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000002" (page "2")))
+(text "Station-status output stage is on STATUS_OUTPUT; no GPIO27 pull-up or U3 COM connection is placed on this PLC input page." (at 219.71 260.35 0) (effects (font (size 1.2 1.2)) (justify left bottom)) (uuid "e12a0000-0000-4000-8000-000000000331"))
+ (sheet_instances (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000002" (page "2")))
 (embedded_fonts no)
 )
