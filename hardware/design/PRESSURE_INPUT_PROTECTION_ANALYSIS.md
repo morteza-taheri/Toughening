@@ -107,3 +107,62 @@ Before approving the rail clamp, provide a defined energy path for injected curr
 - If a 1 kΩ-class resistor is selected, redesign the common divider top leg to include its series resistance (13 kΩ is only the ideal first-order compensation for 1 kΩ plus the existing 12 kΩ; re-calculate with sensor impedance, MUX R_ON and tolerances).
 - Treat a real fusible resistor or separate fuse as an independent component choice, not as an automatic property of a low-wattage resistor.
 - Keep all 32 BAT54S devices and 32 series resistors **unallocated / not approved for fabrication** until the rail-energy and power-off cases are closed.
+
+
+## 6. TI CD74HC4067 limits checked against the protection concept
+
+The current TI CD74HC4067/CD74HCT4067 Rev. D datasheet (revised December 2024) gives these relevant limits:
+
+- Recommended analog switch I/O voltage: 0 V to VCC (not VCC + a Schottky drop).
+- HC recommended VCC: 2 V to 6 V.
+- Absolute-maximum input clamp-diode current for a pin outside the -0.5 V to VCC + 0.5 V range: ±20 mA. This is a stress limit, not a target operating condition.
+- HC on-resistance at VCC=4.5 V: 70 Ω typical, 200 Ω maximum over -40°C to +85°C, 240 Ω maximum over -55°C to +125°C (see exact test conditions in the datasheet).
+- TI product page lists maximum input/output continuous current of 25 mA; this does not relax the separate ±20 mA input-diode absolute maximum.
+
+Sources:
+- TI datasheet Rev. D: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
+- TI product page: https://www.ti.com/product/CD74HC4067
+
+**Implication:** the BAT54S rail clamp is useful as an external transient clamp, but a signal sitting above VCC during a sustained fault is still outside the recommended analog I/O range. Do not describe the clamp as making sustained overvoltage a normal operating condition. Its voltage at the MUX pin must be measured under worst-case rail, diode current and temperature. The external clamp should conduct before the MUX's internal protection structures, with margin.
+
+## 7. Better-balanced series-resistor candidate (calculation only)
+
+A 4.7 kΩ resistor per channel limits a +30 V DC fault to approximately 5.3 mA if the BAT54S clamp node is about 5.3 V:
+- Current: (30 - 5.3) / 4.7k ≈ 5.26 mA.
+- Resistor power: I²R ≈ 0.130 W.
+- At +24 V: current ≈ 3.98 mA and resistor power ≈ 0.074 W.
+
+This is below the TI ±20 mA input-diode absolute-maximum current if the external clamp fails to take the full current, but the ±20 mA rating remains a stress limit, not a design target. A nominal 0.25 W resistor would have limited thermal margin at 0.13 W in a hot enclosure and should not be selected merely because its calculated power is below the nameplate. A flameproof 0.5 W part is a more reasonable *evaluation candidate* for sustained 30 V fault, subject to its working-voltage, pulse-overload and temperature-derating curves. It is not a fuse.
+
+### 7.1 Preserve the nominal analog gain without ignoring the resistor
+
+The existing 12 kΩ / 10 kΩ common-output divider has a 22 kΩ total path and a ratio of 10/22 = 0.454545. If a 4.7 kΩ resistor is installed at each channel before the MUX, one first-order way to preserve both the 22 kΩ total series path and the same divider ratio is:
+
+- Per-channel series resistor: 4.7 kΩ.
+- Common-output divider upper resistor: 7.32 kΩ (E96 value; 7.5 kΩ is a possible standard value but changes gain and needs calibration).
+- Common-output divider lower resistor: 10.0 kΩ.
+
+With 4.7 kΩ + 7.32 kΩ + 10.0 kΩ = 22.02 kΩ, the ideal ratio is 10/17.32 = 0.57737 from MUX COM to ADC, but the sensor-to-ADC ratio includes the 4.7 kΩ channel resistor and is 10/(4.7+7.32+10) = 0.45413. This is close to the current 0.45455 baseline (about -0.09%), before sensor output impedance, MUX R_ON, tolerances and ADC loading. Important: firmware reconstructs sensor-side voltage, so use the full sensor-to-ADC ratio, not the COM-to-ADC divider ratio, when deriving scale.
+
+The exact ratio should be recalculated with measured sensor source impedance and the selected MUX R_ON. This candidate changes the ADC's Thevenin impedance and must pass ADC acquisition/settling tests. The pressure sensor output impedance and cable capacitance are still unknown.
+
+### 7.2 Rail injection remains an unresolved safety gate
+
+At 4.7 kΩ, 32 simultaneous +30 V faults could inject approximately 32 × 5.26 mA = 168 mA into +5V_SYS. This is substantially less than the 1 kΩ case but still cannot be assumed safe. The LM2596 module is not assumed to sink current. The design must:
+- Define a rail clamp/shunt that holds +5V_SYS below the maximum allowed for the MUX and other connected devices, including tolerance and thermal derating.
+- Demonstrate it can absorb the maximum credible injected current for the required fault duration, including the powered-off case.
+- Verify no damaging phantom-power path into ESP32, MUXes, sensors or the 3.3 V rail.
+- Verify the shunt does not conduct materially during normal +5V_SYS tolerance and startup, and that the buck can support normal loads plus shunt tolerance.
+
+No particular zener/TVS value is selected yet. A generic “5 V TVS” is not automatically suitable: its standoff and clamping voltage may be too high to protect a 5 V MUX rail. Choose a shunt only after checking its full I-V curve, tolerance, dynamic resistance, thermal behavior and interaction with the buck.
+
+### 7.3 Current recommendation
+
+For the next schematic iteration, evaluate **4.7 kΩ per pressure input, 0.5 W flameproof resistor**, BAT54S external rail clamp, and a recalculated common divider upper leg near 7.32 kΩ / 10 kΩ. This is a candidate for simulation and bench validation, not a fabrication release. Keep the 32 resistors and 32 BAT54S devices marked DNP/TBD until:
+1. exact sensor output impedance, maximum output and fault behavior are known;
+2. the +5V_SYS shunt and powered-off injection path are designed and tested;
+3. the exact MUX IC marking is confirmed;
+4. settling, accuracy and all-channel crosstalk are measured;
+5. the resistor's continuous/pulse/working-voltage and flameproof ratings are verified.
+
+Do not rely on resistor failure as the disconnect mechanism. If disconnect-on-fault is required, add a properly rated fuse or qualified fusible resistor with a documented time-current curve.
