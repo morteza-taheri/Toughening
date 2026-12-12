@@ -474,17 +474,18 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - ECA RJ11/Jahan listing remains inaccessible to the web reader and no exact mechanical drawing has been obtained; do not substitute unrelated 6P4C footprints.
 
 
-### H37. Explicit breakdown of the 54 physical footprint holds
+### H37. Historical physical-footprint hold count — superseded
 
-The generated placement report's 54 unplaced components are fully accounted for:
+The original 54-item hold list was recorded before the 21 PC817C instances received their provisional Sharp SMT-gullwing footprint candidate. It is historical and must not be presented as the current placement count.
+
+The current generated placement report holds **33** components:
 - 24 connector interfaces: 20 RJ11, 2 RJ45, 1 KF300 PLC-return terminal and 1 24 V input terminal;
-- 21 PC817C optocouplers: 16 PLC station inputs, 4 MUX-address stages and 1 status output;
 - 3 CD74HC4067 MUX modules;
 - 2 LM2596 converter modules;
 - 3 fuse holders;
 - 1 ESP32 DevKit V1.
 
-No unassigned component is hidden or silently dropped. The exact hold reasons and the physical measurement requirements are recorded in the placement report and the physical-footprint checklist.
+The 21 PC817C devices are included among the 75 provisional placements, but their exact stocked MPN and 1:1 physical fit remain a separate manufacturing qualification hold. No unassigned component is hidden or silently dropped.
 
 
 ### H38. Sharp PC817 SMT gullwing land pattern qualified as provisional candidate — 2026-12-12
@@ -545,3 +546,21 @@ The PCB work continues in the meantime with the current 75-part native KiCad pla
 - Artifact `kicad-reports` from run 639 contains the native DRC report, placement report, footprint readiness audit, schematic ERC reports, netlists and exports.
 
 **Interpretation:** the text-overlap issue is resolved in the review artifact. The next physical PCB milestone is not merely suppressing DRC findings: obtain the exact 33 held part geometries and pin maps, then produce a dimensioned outline, complete copper/track connectivity and run full DRC. The 108 unconnected pads remain a hard indicator that the current board is not routed and is not suitable for fabrication.
+
+## Latest KiCad validation — 2026-12-12 (workflow run 642)
+
+- Validated branch HEAD: `5dcfd43956ab4a77db913d03dd7cbf0a0301cd84`.
+- Workflow `KiCad Export & ERC`: **PASS**, all job steps completed successfully, including the placement-only DRC regression gate.
+- Hierarchical controller ERC: **0 errors, 0 warnings**.
+- Native KiCad placement-only DRC categories: exactly **1 `invalid_outline`** and **108 `unconnected_items`**; no other DRC categories were found. The outline and unconnected pads are expected because the artifact intentionally has no Edge.Cuts or copper routing. This is not fabrication DRC approval.
+- Placement report: 108 netlist components; **75 placed, 33 held**, 0 missing footprint libraries, 0 pin/pad mismatches, 0 PC817 geometry errors, 0 cross-footprint copper-pad overlaps, minimum placed pad gap 1.050 mm.
+- The 33 current holds are 24 connector interfaces, 3 MUX modules, 2 LM2596 modules, 3 fuse holders and 1 ESP32 DevKit. The 21 PC817C instances are already provisionally placed; exact stock MPN/sample fit remains to be confirmed.
+- Artifact `kicad-reports` from run 642 contains the native board, placement report, footprint readiness audit, DRC report, ERC reports, netlists and exports.
+
+**Interpretation:** CI now prevents regression in the known placement DRC categories and verifies that the DRC report exists. The 108 unconnected pads remain a deliberate hard hold until actual routing and copper zones are designed. Do not describe the placement-only DRC gate as a routed-board or fabrication DRC pass.
+
+## Electrical design hold — pressure ADC transfer function
+
+The candidate 12 kΩ / 10 kΩ divider has an ideal transfer ratio of 0.454545 (ADC pin voltage = 0.454545 × MUX output voltage), while the firmware audit records a reconstruction multiplier of 5.0/3.3 = 1.51515. The inverse divider gain is 2.2, so the firmware multiplier does not reconstruct the sensor-side voltage from this divider. For example, a 4.5 V MUX input produces approximately 2.045 V at the ADC pin; multiplying by 5/3.3 yields approximately 3.10 V, not 4.5 V. The exact firmware source symbol/path must be revalidated at the next firmware/hardware integration pass, but this arithmetic mismatch is already sufficient to block release of the divider/calibration interface.
+
+No resistor values or firmware constants are changed here. The final design must choose and document one measured transfer function, then update the schematic/BOM, ADC reconstruction, calibration labels and telemetry contract together. A nominal divider ratio alone does not qualify the MUX protection, ADC acquisition settling, sensor-source impedance or fault behavior.
