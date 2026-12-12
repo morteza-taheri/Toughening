@@ -23,6 +23,7 @@ on:
       - "hardware/bom/**"
       - ".github/scripts/extract_kicad_testpoint_symbol.py"
       - ".github/scripts/validate_official_testpoint_symbol.py"
+      - ".github/scripts/validate_pcb_footprint_readiness.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
@@ -122,6 +123,7 @@ jobs:
           if [[ -f output/kicad/Toughening-Controller.net ]]; then
             python3 .github/scripts/validate_hierarchical_mux_pressure.py output/kicad/Toughening-Controller.net || failed=1
             python3 .github/scripts/validate_24v_power_path.py output/kicad/Toughening-Controller.net || failed=1
+            python3 .github/scripts/validate_pcb_footprint_readiness.py output/kicad/Toughening-Controller.net --report output/kicad/pcb-footprint-readiness.md || failed=1
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
             failed=1
