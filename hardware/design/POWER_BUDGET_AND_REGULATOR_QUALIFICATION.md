@@ -295,3 +295,8 @@ The 15mA-per-sensor maximum and 4.75–5.25V range are user-supplied preliminary
 ## Status-output driver power notes
 
 The status-output interface candidate is specified in `STATUS_OUTPUT_INTERFACE.md`. Its 560 Ω PC817 LED resistor gives a preliminary LED current of roughly 5.6–7.4 mA over the assumed 4.75–5.25 V rail and LED/driver drops. This is an estimate only; confirm the actual PC817 vendor's forward-voltage limits and measure the current. The MUX-side 4.7 kΩ pull-up draws approximately 0.6–0.7 mA when the selected station is active. The ESP32-side 4.7 kΩ pull-up draws approximately 0.6–0.7 mA when the output PC817 is on. The HCT14 and NPN stage add their own current and must be measured. Do not omit any of these terms from regulator qualification.
+
+
+## MP1584EN alternative evaluated — not approved for direct J1 input (2026-12-12)
+
+The later MP1584EN proposal was compared against the identified SITOP-derived 23.5–28.3 V normal planning envelope. MPS specifies 4.5–28 V recommended operating VIN and 30 V absolute maximum; the 28.3 V planning high end is outside recommended operation. The 30 V absolute maximum is not a valid continuous operating point or transient allowance. MPS additionally marks MP1584 as not recommended for new designs. Therefore, do not connect an MP1584EN module directly to J1 under the current supply assumptions. The existing ECA LM2596 module remains the current candidate baseline, subject to full module inspection and qualification described above. See `REGULATOR_INPUT_COMPATIBILITY_AUDIT.md` for the decision and required measurements.
