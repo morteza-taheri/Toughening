@@ -1,12 +1,12 @@
 # KiCad Rebuild — Capture Baseline
 
-Status: **rebuild branch initialized; capture in progress; not for fabrication**.
+Status: **hierarchical completion branch initialized from merged main; capture in progress; not for fabrication**.
 
 This document is the controlled baseline for replacing the fragile single-sheet draft with a hierarchical KiCad design. The previous schematic is retained in Git history and remains available on `hardware/kicad-design` / PR #9. Do not delete or overwrite that branch.
 
 ## Sheet hierarchy
 
-The rebuilt root schematic will contain these child sheets:
+The completed root schematic is planned to contain these child sheets:
 
 1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, a shared +5 V system rail and external +3.3 V rail, explicit logic/sensor return strategy. Capture details: `hardware/design/POWER_SHEET_SPEC.md`.
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping. Capture details: `hardware/design/ESP32_SHEET_SPEC.md`.
@@ -31,7 +31,7 @@ The rebuilt root schematic will contain these child sheets:
 
 ## Firmware-to-hardware consistency finding
 
-The acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md`, `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`, and `hardware/design/ESP32_SHEET_SPEC.md`.
+The acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The preferred pressure ADC conditioning candidate is a 0.4545 divider ratio (12.0 kΩ / 10.0 kΩ) on each MUX common output. It is not yet released; the firmware's current 5.0/3.3 reconstruction factor is incompatible with this candidate and must be reconciled only after the hardware ratio is verified. See `hardware/design/MUX_SHEET_SPEC.md`, `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`, and `hardware/design/ESP32_SHEET_SPEC.md`.
 
 The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire bus and upper/lower identity must be commissioned using the actual probes; see `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 
@@ -39,7 +39,7 @@ The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire 
 
 - Exact ESP32 DevKit V1 board/vendor revision and connector footprint.
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
-- Pressure divider resistor values/tolerance/power and BAT54S pinout/clamp topology.
+- Pressure divider candidate: two common-output networks, each 12.0 kΩ / 10.0 kΩ, 1% (ratio 0.4545), pending electrical review and bench validation; protection values and BAT54S pinout/clamp topology remain TBD.
 - Sensor analog return bonding point and cable shield/chassis strategy.
 - RJ11 6P4C, RJ45 and KF300 pin numbering/orientation and cable-view convention (electrical roles are confirmed; physical pin numbers still require exact connector drawings and harness continuity checks).
 - Fuse ratings, converter current/thermal margins, transient protection.
