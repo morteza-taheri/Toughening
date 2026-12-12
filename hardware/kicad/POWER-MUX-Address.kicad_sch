@@ -44,7 +44,7 @@
 (pin input line (at -10.16 -2.54 0) (length 2.54) (name "GPIO18" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
 (pin input line (at -10.16 -5.08 0) (length 2.54) (name "GPIO19" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))))))
 (text "POWER INPUT AND TWO INDEPENDENT BUCK MODULES" (at 35.56 27.94 0) (effects (font (size 2 2) bold) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000002"))
-(text "J1 / 24 VDC input -> F1 main fuse -> protected 24 V bus" (at 35.56 35.56 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000003"))
+(text "J1 / 24 VDC -> F1 -> post-fuse bus; reverse-polarity + TVS protection NOT YET IMPLEMENTED" (at 35.56 35.56 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000003"))
 (text "F2 protects the 5 V branch; F3 protects the 3.3 V branch. Fuse ratings TBD after load calculation." (at 35.56 41.91 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000004"))
 (text "LM2596 modules are NON-ISOLATED. Their 0 V terminals share the intended logic reference." (at 35.56 48.26 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000005"))
 (text "Do not bond PLC_RETURN_0V to GND_LOGIC. Sensor analog return needs a defined single-point ADC reference." (at 35.56 54.61 0) (effects (font (size 1.15 1.15)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000006"))
