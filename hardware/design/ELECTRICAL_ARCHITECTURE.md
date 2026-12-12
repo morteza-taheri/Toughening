@@ -16,7 +16,7 @@
                                    |
     16 upper pressure outputs --> MUX-U --> analog conditioning --> ADC1 GPIO34
     16 lower pressure outputs --> MUX-L --> analog conditioning --> ADC1 GPIO35
-    16 PLC PNP +24 V signals --> 16 × PC817 --> MUX-S --> GPIO27
+    16 PLC PNP +24 V signals --> 16 × PC817 --> MUX-S --> HCT14 --> NPN driver --> PC817 #21 --> GPIO27
                                    |
     2 × DS18B20 (shared OneWire bus) --------------------> GPIO25
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | MUX-U | 16 upper pressure outputs | SIG-U | ESP32 ADC1 input GPIO34 (firmware proposal) |
 | MUX-L | 16 lower pressure outputs | SIG-L | ESP32 ADC1 input GPIO35 (firmware proposal) |
-| MUX-S | 16 optocoupler status outputs | SIG-S | ESP32 digital input GPIO27 (firmware proposal) |
+| MUX-S | 16 optocoupler status outputs | STATUS_MUX_COM | HCT14/NPN/PC817 output stage, then ESP32 GPIO27 |
 
 All three multiplexers share four address bits S0–S3. The present firmware pin map proposes GPIO16–GPIO19. All three MUX modules are designed for +5 V VCC, subject to confirming exact module pin labels and board revision.
 
@@ -96,10 +96,12 @@ The user has corrected and confirmed the intended output-side topology. Preserve
 **PC817 output side (per station):**
 - PC817 pin 4 (collector) → corresponding MUX-S channel signal.
 - PC817 pin 3 (emitter) → GND_LOGIC.
-- Add one external 4.7 kΩ 0805 pull-up from +3V3_LOGIC to SIG-S at the MUX-S common output / ESP32 GPIO27. Do not add per-channel pull-downs or a 5 V pull-up. Configure GPIO27 as a normal input (`INPUT`); the external resistor establishes the idle HIGH level.
-- The 16 PC817 collector outputs feed the 16 MUX-S channels. The selected channel is read at GPIO27.
+- The 16 PC817 collector outputs feed the 16 MUX-S channels.
+- The MUX-side common net `STATUS_MUX_COM` has one 4.7 kΩ pull-up to +3V3_LOGIC and feeds a 5 V SN74HCT14 input. The HCT14 output drives an NPN low-side driver, which sinks current through the LED of the 21st PC817.
+- The output PC817 transistor side is a separate ESP32-side net `STATION_STATUS_GPIO`; its collector connects to GPIO27 and its emitter to GND_LOGIC. A separate 4.7 kΩ pull-up connects GPIO27 to +3V3_LOGIC. Configure GPIO27 as `INPUT`.
+- Never connect `STATUS_MUX_COM` directly to GPIO27.
 
-**Confirmed polarity:** PLC active (+24 V) illuminates the PC817 input LED; its output transistor conducts and pulls the selected MUX-S signal LOW. PLC inactive (approximately 0 V) turns the optocoupler off; the external 4.7 kΩ pull-up to +3V3_LOGIC makes the selected signal HIGH. Thus `LOW = station active`, matching the firmware's `digitalRead(GPIO27) == LOW` interpretation. Configure GPIO27 as `INPUT` because the external 4.7 kΩ pull-up provides the idle HIGH level; do not rely on the ESP32 internal pull-up.
+**Confirmed polarity:** PLC active (+24 V) illuminates the selected station PC817 input LED; its output transistor pulls the selected MUX-S channel LOW. U3 COM therefore goes LOW, the HCT14 output goes HIGH, the NPN turns on, and the 21st PC817 LED illuminates. Its transistor pulls GPIO27 LOW. Inactive station yields GPIO27 HIGH. Thus `LOW = station active`, matching firmware. Configure GPIO27 as `INPUT`; use the external ESP32-side pull-up, not the internal pull-up.
 
 **Electrical checks still required:** calculate the actual series current from the measured LED forward voltages and PLC high voltage; verify the selected 1206 resistor's continuous power, working-voltage rating, and derating; the previous 0805 package is no longer specified for these 16 field resistors. The tested 4.7 kΩ series value is retained, but the field resistor package is upgraded to 1206. Specify a part rated at least 0.25 W with a working-voltage rating comfortably above the measured resistor drop; verify its derating curve and actual PLC voltage / LED forward voltages against the selected manufacturer datasheet. At an estimated 21 V resistor drop, dissipation is about 0.094 W. Confirm PC817 LED current and CTR at the actual series current. The MUX-S common node uses one external 4.7 kΩ 0805 pull-up to +3V3_LOGIC instead of relying on ESP32's internal pull-up. With the selected PC817 on, the pull-up current is approximately 0.70 mA; verify the optocoupler sink voltage and MUX signal settling on the assembled hardware. Do not add a 5 V pull-up to SIG-S.
 
@@ -122,3 +124,8 @@ The analog pressure output requires a defined reference path between sensor retu
 - Place the four address optocouplers between the 3.3 V MCU domain and 5 V MUX address domain; maintain clear net labels and test points on both sides.
 - Place OneWire pull-up near the MCU connector/bus source and provide labeled probe connectors.
 - Provide test points for 24 V, 5 V, 3.3 V, GND, SIG-U, SIG-L, SIG-S, S0–S3 and all four optocoupler emitter outputs.
+
+
+## Status MUX output interface — mandatory correction
+
+The prior direct `MUX-S → GPIO27` drawing is obsolete and must not be used for PCB fabrication. The required chain is `U3 COM / STATUS_MUX_COM → SN74HCT14 inverter → NPN LED driver → PC817 #21 LED → PC817 transistor → STATION_STATUS_GPIO / GPIO27`. The HCT14 + NPN stage is required because the CD74HC4067 COM is not an LED-current driver and its HIGH level is only the 3.3 V pull-up. The output optocoupler provides optical signal transfer; it is not a true galvanic barrier while both sides share GND_LOGIC. See `STATUS_OUTPUT_INTERFACE.md` for candidate values and tests.
