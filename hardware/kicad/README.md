@@ -101,8 +101,13 @@ PCB layout is now an active engineering phase; fabrication remains HOLD until ph
 
 ## Provisional PCB placement artifact
 
-The KiCad CI workflow now builds a native placement-only PCB from the authoritative `Toughening-Controller` hierarchical netlist using `.github/scripts/generate_provisional_pcb_placement.py`. The generator loads standard KiCad footprints, binds netlist pins to physical footprint pads, places the currently qualified passive/indicator/status components in functional groups, and writes a placement report. CI also asks KiCad CLI to export an SVG of the placement board, proving that the generated board file can be parsed and rendered by KiCad.
+The KiCad CI workflow now builds a native placement-only PCB from the authoritative `Toughening-Controller` hierarchical netlist using `.github/scripts/generate_provisional_pcb_placement.py`. The generator loads standard KiCad footprints plus the project-specific `Toughening.pretty` library, binds netlist pins to physical footprint pads, places candidate passive/indicator/status/PC817 components in functional groups, and writes a placement report. CI also asks KiCad CLI to export an SVG of the placement board, proving that the generated board file can be parsed and rendered by KiCad.
 
 Download the latest `kicad-reports` artifact from the branch's [KiCad Actions runs](https://github.com/morteza-taheri/Toughening/actions/workflows/kicad.yml). The generated board is named `provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb`; the placement report and SVG are in the same directory.
 
 **This is not the final controller PCB.** It intentionally has no Edge.Cuts outline, board dimensions, mounting holes, connector/module footprints, copper zones, routed tracks or fabrication outputs. Any component with unresolved physical identity/land pattern is explicitly held out. Do not manufacture this placement artifact. The next release gate is exact connector and module qualification followed by board outline, placement refinement, copper/routing, PCB DRC and 1:1 physical fit review.
+
+
+### Project-specific footprint library
+
+The project footprint library is registered in `fp-lib-table` and stored at `hardware/kicad/footprints/Toughening.pretty`. It currently contains the provisional Sharp PC817 SMT gullwing reference land pattern `PC817_Sharp_SMT_Gullwing_8.2x2.54`, based on the SHARP PC817XxNSZ1B datasheet's recommended 8.2 mm × 2.54 mm pad arrangement. The exact ECA stock MPN and sample geometry remain a manufacturing hold; the custom footprint is a placement candidate only.
