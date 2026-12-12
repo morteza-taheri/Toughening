@@ -871,56 +871,57 @@ static bool validateCalibration(JsonObjectConst source,
     uint8_t mode = 0;
     if (!source["mode"].isNull()) {
         String modeText = source["mode"] | "";
-        if (modeText == "linear") {
-            mode = 1;
-        } else if (modeText == "nonlinear") {
-            mode = 2;
-        } else {
+        if (modeText == "linear") mode = 1;
+        else if (modeText == "nonlinear") mode = 2;
+        else {
             addValidationError(details, field + ".mode", "invalid_enum");
             return false;
         }
     }
+
     JsonArrayConst points = source["points"].as<JsonArrayConst>();
-    uint8_t expected = mode == 0 ? 0 : (mode == 1 ? 2 : 5);
+    CalibrationChannel candidate = emptyCalibration();
+    candidate.mode = mode;
+    candidate.pointCount = static_cast<uint8_t>(points.size());
+    for (uint8_t index = 0; index < candidate.pointCount && index < 5; ++index) {
+        candidate.points[index].voltage = points[index]["voltage"] | NAN;
+        candidate.points[index].value = points[index]["value"] | NAN;
+    }
+    JsonArrayConst window = source["valid_window"].as<JsonArrayConst>();
+    candidate.windowMin = window.size() > 0 ? (window[0] | NAN) : NAN;
+    candidate.windowMax = window.size() > 1 ? (window[1] | NAN) : NAN;
+
+    // Keep the established API validation order and error codes.
+    const uint8_t expected = mode == 0 ? 0 : (mode == 1 ? 2 : 5);
     if (points.size() != expected) {
         addValidationError(details, field + ".points", "point_count");
         return false;
     }
-    CalibrationChannel candidate = emptyCalibration();
-    candidate.mode = mode;
-    candidate.pointCount = expected;
-    float previousVoltage = -1.0f;
-    for (uint8_t index = 0; index < expected; ++index) {
-        float voltage = points[index]["voltage"] | NAN;
-        float value = points[index]["value"] | NAN;
-        if (!isfinite(voltage) || !isfinite(value)) {
+    const tm_calibration::ValidationIssue issue = tm_calibration::validate(candidate);
+    switch (issue) {
+        case tm_calibration::ValidationIssue::none:
+            destination = candidate;
+            return true;
+        case tm_calibration::ValidationIssue::not_finite:
             addValidationError(details, field + ".points", "not_finite");
-            return false;
-        }
-        if (voltage < 0.0f || voltage > 5.0f) {
+            break;
+        case tm_calibration::ValidationIssue::voltage_range:
             addValidationError(details, field + ".points.voltage", "voltage_range");
-            return false;
-        }
-        if (index > 0 && voltage <= previousVoltage) {
+            break;
+        case tm_calibration::ValidationIssue::not_ascending:
             addValidationError(details, field + ".points.voltage", "not_ascending");
-            return false;
-        }
-        candidate.points[index].voltage = voltage;
-        candidate.points[index].value = value;
-        previousVoltage = voltage;
+            break;
+        case tm_calibration::ValidationIssue::window_invalid:
+            addValidationError(details, field + ".valid_window", "window_invalid");
+            break;
+        case tm_calibration::ValidationIssue::invalid_mode:
+            addValidationError(details, field + ".mode", "invalid_enum");
+            break;
+        case tm_calibration::ValidationIssue::point_count:
+            addValidationError(details, field + ".points", "point_count");
+            break;
     }
-    JsonArrayConst window = source["valid_window"].as<JsonArrayConst>();
-    float minimum = window.size() > 0 ? (window[0] | NAN) : NAN;
-    float maximum = window.size() > 1 ? (window[1] | NAN) : NAN;
-    if (!isfinite(minimum) || !isfinite(maximum) || minimum < 0.0f
-        || maximum > 5.0f || minimum >= maximum) {
-        addValidationError(details, field + ".valid_window", "window_invalid");
-        return false;
-    }
-    candidate.windowMin = minimum;
-    candidate.windowMax = maximum;
-    destination = candidate;
-    return true;
+    return false;
 }
 
 // Validate a partial settings document without mutating live settings.
