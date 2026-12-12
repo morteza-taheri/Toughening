@@ -2,12 +2,12 @@
 
 Date: 2026-12-12  
 Branch: `hardware/complete-hierarchical-design`  
-Status: **PCB layout planning started; no fabrication-ready board file exists.**  
+Status: **PCB layout in progress; a native placement-only board is now committed, but no fabrication-ready board exists.**  
 Scope: transition from the validated logical KiCad hierarchy to a physically placeable and routable motherboard.
 
 ## 1. Current repository state — verified
 
-The active KiCad workspace contains the hierarchical schematic and two project files, but **contains no `.kicad_pcb` file, no footprint library for the selected field connectors, no board outline, no routed copper and no Gerber/drill output**. Both `.kicad_pro` files currently contain only an empty JSON object. The active hierarchy has passed schematic export/ERC and netlist contract checks; these do not validate physical layout.
+The active KiCad workspace contains the hierarchical schematic and a generated `Toughening-Controller.kicad_pcb` placement prototype with 75 footprints. It still has **no qualified connector/module footprints for the remaining 33 components, no Edge.Cuts board outline, no mounting holes, no routed copper and no Gerber/drill output**. Both `.kicad_pro` files currently contain only an empty JSON object. The placement-only board is committed in `hardware/kicad/Toughening-Controller.kicad_pcb` (commit `ea539476`) and is explicitly not for fabrication. The active hierarchy has passed schematic export/ERC and netlist contract checks; these do not validate physical layout.
 
 The root schematic's logical ESP32 block, RJ11/RJ45/KF300 connector symbols and the three MUX modules are not yet mapped to verified physical footprints. The current schematic capture intentionally leaves those footprint fields blank. The physical connector checklist records several unresolved product drawing conflicts, including the KF300 terminal listing's 5.0 mm headline pitch versus 4.4 mm seller response.
 
@@ -151,7 +151,7 @@ The next actionable tasks, in priority order:
 6. Resolve PC817C exact SMD package and footprint; this is both a layout and isolation-spacing blocker.
 7. Confirm enclosure outline, mounting holes, cable routing and board access.
 8. Complete power branch current, protection and thermal evidence before net-class width and fuse decisions.
-9. Generate a first placement-only PCB with verified footprints; run DRC and review 3D/edge access.
+9. Complete the remaining physical footprints, refine the committed placement-only PCB, establish the board outline and run full PCB DRC.
 10. Route in controlled functional zones and validate the finished board.
 
 ## 11. Release decision
