@@ -159,3 +159,21 @@ The next actionable tasks, in priority order:
 **PCB design phase: IN PROGRESS. Fabrication: HOLD.**
 
 No board outline, connector footprint, power trace width, fuse value, surge device, isolation spacing or Gerber output is released by this planning document. The next physical PCB artifact must be built from verified footprints and the exact hierarchical netlist, not from guessed dimensions or arbitrary placeholder geometry.
+
+
+## 12. Latest automated footprint readiness result — 2026-12-12
+
+The new CI footprint-readiness validator ran against the authoritative hierarchical root netlist at commit `759c249b62541945d2e56e75c28ca98b03577534` (GitHub Actions run `49008491928`).
+
+- Root-netlist components: **108**
+- Components with an assigned candidate/verified KiCad footprint: **53**
+- Components intentionally unassigned with explicit physical blockers: **55**
+- Unexpected unassigned components: **0**
+- Root hierarchical ERC: **0 errors, 0 warnings**
+- Station map, PLC connector contract, pressure front-end and power-path validators: passed.
+
+The 53 assigned footprints are primarily the 16 station LEDs, 16 1206 PLC current-limit resistors, 8 MUX-address resistors, 4 pressure-divider resistors, DS18B20 pull-up, status-stage passives, status transistor and SN74HCT14. These remain candidate mappings until exact parts and assembly drawings are confirmed.
+
+The 55 blocked components are not a CI failure: they are the explicit physical blockers listed in the footprint-readiness artifact. No actual PCB file exists yet, so no board DRC or copper-connectivity result is available. The CI report is a schematic-to-footprint readiness audit only.
+
+**Next physical-design gate:** close the connector and module footprint measurements, then import the complete hierarchical netlist into a new PCB document, place the edge connectors and modules, and only then freeze board outline, mounting holes and routing constraints.
