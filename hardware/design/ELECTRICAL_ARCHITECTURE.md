@@ -65,7 +65,7 @@ Verify PC817 SMD pin numbering against the exact package datasheet and PCB footp
 
 ## Pressure analog conditioning
 
-The pressure sensors produce nominally 0.5–4.5 V. A 5 V MUX supply is the selected starting point, with each mux common output attenuated and protected before the ESP32 ADC input.
+The pressure sensors produce nominally 0.5–4.5 V. The common +5V_SYS rail powers the pressure sensors and all three MUX devices., with each mux common output attenuated and protected before the ESP32 ADC input.
 
 Firmware currently assumes a nominal 5.0 V full-scale MUX signal is scaled to a nominal 3.3 V ADC full scale and reconstructs voltage by multiplying ADC volts by 5/3.3. The two post-MUX resistor dividers need fixed, known values and a tolerance budget. The previously discussed 5.6 kΩ / 10 kΩ example is preliminary and is not a released value.
 
@@ -110,7 +110,7 @@ Use explicit net names:
 - +5V_SYS, GND_SENSOR — common 5 V rail for pressure sensors and all three MUX modules;
 - +3V3_LOGIC, GND_LOGIC — ESP32 and OneWire side.
 
-The analog pressure output requires a defined reference path between sensor return and ADC ground. Document whether GND_SENSOR and GND_LOGIC are intentionally bonded at one point. PLC_RETURN_0V must remain isolated from GND_LOGIC through the PC817 field-input barriers. Avoid unintended joins through USB, shield, mounting hardware, or test equipment.
+The analog pressure output requires a defined reference path between sensor return and ADC ground. GND_SENSOR and GND_LOGIC are intentionally bonded at exactly one documented star/reference point on the POWER sheet; do not leave this as an unresolved choice. Show the net-tie/bond explicitly and add test points on both sides for continuity verification. PLC_RETURN_0V must remain isolated from GND_LOGIC through the PC817 field-input barriers. Avoid unintended joins through USB, shield, mounting hardware, or test equipment.
 
 ## PCB partitioning
 
