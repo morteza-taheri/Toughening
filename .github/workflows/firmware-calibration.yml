@@ -28,3 +28,7 @@ jobs:
         run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic firmware/tests/calibration_core_test.cpp -o /tmp/calibration_core_test
       - name: Run native tests
         run: /tmp/calibration_core_test
+      - name: Set up PlatformIO
+        run: python3 -m pip install --user platformio
+      - name: Build production ESP32 firmware
+        run: ~/.local/bin/pio run -d firmware -e esp32dev
