@@ -15,24 +15,30 @@ The 16 station PC817 input loops are not loads on +3V3_LOGIC or +5V_SYS. The fou
 
 ## 2. Load equations — populate from exact datasheets and measurements
 
-Let:
-- (I_{P,max}) = maximum current of one pressure sensor at +5V, including startup/fault state.
-- (I_{M,max}) = maximum supply current of one exact MUX module at +5V.
-- (I_{ESP,peak}) = measured ESP32 DevKit peak current at +3V3 during Wi-Fi transmission and sensor scanning.
-- (I_{ADDR}) = measured current of one address PC817 LED branch.
-- (I_{TEMP,max}) = maximum current of one DS18B20 at the selected conversion mode.
-- (I_{other,5}), (I_{other,3.3}) = any additional measured rail loads.
+Let the variables be:
+- IP,max: maximum current of one pressure sensor at +5 V, including startup/fault state.
+- IM,max: maximum supply current of one exact MUX module at +5 V.
+- IESP,peak: measured ESP32 DevKit peak current at +3V3 during Wi-Fi transmission and sensor scanning.
+- IADDR: measured current of one address PC817 LED branch.
+- ITEMP,max: maximum current of one DS18B20 at the selected conversion mode.
+- Iother,5 and Iother,3.3: any additional measured rail loads.
 
-Then:
-- (I_{5V,steady,max} = 32 I_{P,max} + 3 I_{M,max} + I_{other,5})
-- (I_{3V3,steady,max} = I_{ESP,peak} + 4 I_{ADDR} + 2 I_{TEMP,max} + I_{other,3.3})
+Use these equations (all currents in amperes):
+
+```text
+I_5V,max   = 32 × IP,max + 3 × IM,max + Iother,5
+I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + Iother,3.3
+```
 
 Do not assume that all 32 pressure sensors draw identical current; use the maximum sensor specification and confirm the aggregate on the actual harness. Add margin for startup, tolerance, enclosure temperature and future expansion only after peak and thermal measurements are known.
 
-For a buck converter with output (V_o), output current (I_o), input (V_{in}=24V) and measured efficiency (eta):
-- (P_o = V_o I_o)
-- (I_{in} approx P_o/(24eta))
-- (P_{loss} = P_o(1/eta - 1))
+For a buck converter with output voltage Vo, output current Io, input Vin = 24 V and measured efficiency η:
+
+```text
+Po    = Vo × Io
+Iin   ≈ Po / (24 × η)
+Ploss = Po × (1/η − 1)
+```
 
 Calculate the two converter input branch currents separately, then size the 24 V input, wiring and fuses using the selected module's documented input limits, startup/inrush behavior and fault protection. The 3.3 V branch current at 24 V input can be much lower than its output current; do not size the input fuse from output current alone.
 
