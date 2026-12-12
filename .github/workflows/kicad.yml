@@ -17,6 +17,7 @@ on:
       - ".github/scripts/validate_plc_inputs_netlist.py"
       - ".github/scripts/validate_pressure_frontend.py"
       - ".github/scripts/validate_hierarchical_mux_pressure.py"
+      - ".github/scripts/validate_24v_power_path.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
       - "hardware/design/**"
       - "hardware/bom/**"
@@ -109,6 +110,7 @@ jobs:
           done
           if [[ -f output/kicad/Toughening-Controller.net ]]; then
             python3 .github/scripts/validate_hierarchical_mux_pressure.py output/kicad/Toughening-Controller.net || failed=1
+            python3 .github/scripts/validate_24v_power_path.py output/kicad/Toughening-Controller.net || failed=1
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
             failed=1
