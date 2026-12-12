@@ -178,6 +178,7 @@
 (global_label "+3V3_LOGIC" (shape input) (at 25.4 97.79 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000020"))
 (global_label "STATUS_MUX_COM" (shape bidirectional) (at 25.4 105.41 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000021"))
 (global_label "+5V_SYS" (shape input) (at 66.04 137.16 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000022"))
+ (wire (pts (xy 35.56 105.41) (xy 25.4 105.41)) (stroke (width 0) (type default)) (uuid "de000000-0000-4000-8000-000000000070"))
 (global_label "GND_LOGIC" (shape input) (at 66.04 144.78 0) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000023"))
 (global_label "STATUS_MUX_COM" (shape bidirectional) (at 25.4 105.41 180) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000022"))
  (global_label "GND_LOGIC" (shape input) (at 50.8 99.06 180) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "db000000-0000-4000-8000-000000000024"))
