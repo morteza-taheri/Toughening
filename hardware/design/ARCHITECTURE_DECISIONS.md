@@ -203,7 +203,7 @@ When a decision changes, update this register and all affected detailed specs/BO
 
 ## 8. Hierarchical capture and validation status (2026-12-12)
 
-The current root project includes POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 I/O, both PLC input banks and four logical connector pages. The integrated KiCad CI run #358 reports 0 ERC errors and 0 warnings. A root-netlist contract validates all 48 MUX inputs, the 16-station channel map, pressure dividers, DS18B20 pull-up, ESP32 GPIO allocation, single 0 Ω ground-reference link and all abstract connector contacts. This is schematic-level validation only; physical pin numbering, footprints, ratings, bench measurements and PCB DRC remain mandatory before release.
+The current root project includes POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 I/O, both PLC input banks and four logical connector pages. The integrated KiCad root now also includes the STATUS_OUTPUT sheet. The current root-netlist contract validates all 48 MUX inputs, the 16-station channel map, pressure dividers, DS18B20 pull-up, ESP32 GPIO allocation, single 0 Ω ground-reference link, all abstract connector contacts and the HCT14D/NPN/PC817 #21 status path. This is schematic-level validation only; physical pin numbering, footprints, ratings, bench measurements and PCB DRC remain mandatory before release.
 
 
 ## Status MUX output stage — user-confirmed requirement (2026-12-12)
