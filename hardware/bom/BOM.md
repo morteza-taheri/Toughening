@@ -13,7 +13,7 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 7 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
 | 8 | BAT54S SOT-23 dual-series Schottky diode | 32 in user-supplied stock | Unallocated; possible one-per-pressure-channel rail-clamp candidate | Pin 1=A1, pin 3=K1/A2 junction, pin 2=K2; not interchangeable with BAT54A/C. Do not allocate until series-current limiting, +5V rail back-feed and fault cases are resolved; see PRESSURE_INPUT_PROTECTION_ANALYSIS.md |
 | 9 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 2 reserved outputs, 2 reserved inputs | Verify exact CTR grade, pinout and footprint |
-| 10 | 4.7 kΩ SMD 1206 resistor, ≥0.25 W | 16 | Existing/tested PLC input current limiting arrangement | Confirm exact part working-voltage rating and derating |
+| 10 | 4.7 kΩ SMD 1206 resistor | 16 | Series current limiting for PLC red LED + PC817 input LED | Actual power rating unconfirmed; require ≥0.25 W and verify working-voltage rating/thermal derating at 30 V (illustrative worst case ~0.168 W each) |
 | 11 | Red SMD LED 0805 | 16 | Station-active indication, in series with PC817 input LED | Preserve tested circuit and confirm current limit / forward voltage |
 | 12 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
 | 13 | 300 Ω series resistors | 4 | PC817 address LED current limiting from +3V3_LOGIC | Confirm stock/footprint |
