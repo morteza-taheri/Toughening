@@ -79,3 +79,10 @@ The `STATUS_OUTPUT.kicad_sch` page is now integrated into the root hierarchy. Th
 `U3 COM → SN74HCT14 → NPN driver → PC817 #21 LED → PC817 #21 transistor → GPIO27`.
 
 The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separate nets with separate 4.7 kΩ pull-ups. See `../design/STATUS_OUTPUT_INTERFACE.md`. Root-netlist validation checks the distinct status nets and the complete HCT14/NPN/PC817 #21 pin path. CI success does not replace package/footprint verification, visual review, bench validation or PCB DRC. This interface is not released for fabrication.
+
+
+## Latest hierarchical CI verification — 2026-12-12
+
+The latest completed KiCad workflow is run `48988328216`, validating commit `3f7ee4316f1dbc8510758102e10692439b53d900` on `hardware/complete-hierarchical-design`. All 12 workflow steps completed successfully, including the KiCad 9 TestPoint comparison, canonical station-map validation, connector contract validation, pressure-divider/sensor interface checks, resistor/opto net diagnostics, schematic exports and report upload. Both root projects (`Toughening-Controller` and `Toughening-Hardware`) passed the configured ERC/netlist validation. The `kicad-reports` artifact (54 report/export files, approximately 3.54 MB) is available until 2026-12-26. The subsequent commit `6edb9ef8a494182c66a28f19539e214ab6b72c36` only updates documentation.
+
+This is not PCB validation: the branch contains no `.kicad_pcb` file. Physical footprints, connector pin numbering, component ratings, electrical margins and bench tests remain open; no Gerbers or fabrication package are approved.
