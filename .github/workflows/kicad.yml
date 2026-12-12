@@ -137,6 +137,17 @@ jobs:
               mkdir -p output/kicad/provisional-placement/svg
               kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Dwgs.User -o output/kicad/provisional-placement/svg/placement.svg output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
             fi
+            # Run native PCB DRC on the provisional placement artifact now.
+            # This is diagnostic only: the artifact intentionally has no outline,
+            # no copper and omits physically unverified components. Do not treat
+            # its DRC report as fabrication approval or suppress findings.
+            if [[ -s output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
+              mkdir -p output/kicad/provisional-placement/drc
+              kicad-cli pcb drc --severity-all \
+                -o output/kicad/provisional-placement/drc/placement-only-drc.rpt \
+                output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || true
+              echo "Diagnostic placement-only DRC report generated; findings require classification against the explicitly incomplete board scope."
+            fi
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
             failed=1
