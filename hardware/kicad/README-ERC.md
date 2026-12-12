@@ -2,12 +2,12 @@
 
 ## Current verified baseline
 
-The headless KiCad 9 CI run on branch `hardware/kicad-rebuild` (2026-12-11, workflow run 48866273703, commit `62eb06e5e776f6fdb932ff84ba10be7c1ff37119`) completed successfully.
+The headless KiCad 9 CI run on the merged baseline (workflow run `48940519620`, commit `0debb2fa98aeaa9a0bd47f326ebf466e41db63d8`) completed successfully. It exported the legacy root and both standalone PLC pages.
 
 - `Toughening-Hardware.kicad_sch`: 0 ERC errors, 0 warnings.
 - `PLC-Inputs.kicad_sch`: 0 ERC errors, 34 warnings.
 - All 34 PLC warnings are `global_label_dangling`. The 17 `lib_symbol_mismatch` warnings have been eliminated by synchronizing the embedded `Toughening:R` symbol with the library definition.
-- The CI netlist/contract checks passed for all 16 PLC input channels and the isolated PLC return.
+- The CI netlist/contract checks passed for all 16 PLC input channels and the isolated PLC return. This remains standalone-page validation; full hierarchical ERC is still pending.
 
 ## Why the PLC page still has warnings
 
@@ -46,3 +46,7 @@ The shared status pull-up remains one 4.7 kΩ resistor from `+3V3_LOGIC` to `SIG
 
 A successful workflow means the schematic loaded, netlist/PDF/SVG export completed, the contract validator passed, and ERC found no errors. It does **not** mean the PLC page is production-ready: global interfaces still need integration, the PLC page still needs a readability/layout redesign and integration with actual destinations; connector pin numbering/footprints remain TBD, and physical/electrical validation is still required.
 \n\n## Latest visual review\n\nThe run 142 A3 PDF was inspected. The page is still too crowded: signal labels around the LED and PC817 symbols overlap at normal viewing scale. Do not use this PDF as a manufacturing release. The next schematic revision should provide more space per channel (preferably a two-page 8-channel layout or a larger sheet) and be rechecked visually after export.\n
+
+## Hierarchical integration status
+
+Active continuation branch: `hardware/complete-hierarchical-design`, based on merged main. The PLC pages remain independent schematics until the root sheet and child sheet interfaces are created. The dangling global-label warnings are expected only in this standalone state; they must be resolved by actual parent/child connectivity when integration is implemented.
