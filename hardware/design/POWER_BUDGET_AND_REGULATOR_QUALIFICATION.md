@@ -176,3 +176,40 @@ The two NTC pins on each sensor are left individually open. Do not connect eithe
 Because the pressure output is ratiometric, the ideal output scales with sensor supply voltage. At nominal 5.00 V the stated endpoints are 0.50 V and 4.50 V. A first-order normalized ratio is Vout/Vsupply = 0.1…0.9; use the exact sensor transfer function and exact pressure range for calibration. If firmware continues to reconstruct sensor voltage from the ADC path, document whether it measures or assumes sensor supply voltage. Supply drop along the harness, shared-ground voltage drop and sensor-to-ADC reference offsets can otherwise appear as pressure error.
 
 **Evidence limitation:** these values are user-supplied specifications, not yet tied to a confirmed manufacturer/model/part number or a manufacturer datasheet. Keep the 15 mA maximum as a conservative project input for preliminary budgeting, but retain exact model verification as a release gate.
+
+## 2.2 Proposed ESP32 ADC1 measurement of the +5V pressure-sensor rail
+
+**Decision status: approved for design evaluation; not yet captured in KiCad or firmware.** Reserve one spare ESP32 ADC1-capable input to measure the actual +5V_SYS rail and provide a measured supply parameter for ratiometric pressure conversion/calibration.
+
+### Candidate pin
+
+- GPIO34 and GPIO35 are already assigned to the upper/lower pressure-MUX ADC outputs.
+- GPIO32 and GPIO33 are shown as ADC1-capable on the ESP32 DevKit V1 pinout and are not assigned in the currently documented logical mapping. Candidate: **GPIO32** for +5V_SYS sense; keep GPIO33 as a spare unless later pin-map evidence shows a conflict.
+- ADC1 is mandatory because Wi-Fi is active; do not use an ADC2 pin for this measurement.
+- Confirm the exact purchased DevKit V1 revision, exposed header pin and full firmware pin map before schematic capture. GPIO32 is input-capable and ADC1_CH4 on the ESP32; this remains a proposed assignment pending physical verification.
+
+### Divider concept — calculation only, not a released circuit
+
+The 5 V rail must never be connected directly to an ESP32 ADC pin. A resistor divider is required. An initial candidate is 10 kΩ from +5V_SYS to the ADC node and 15 kΩ from the ADC node to GND_LOGIC:
+
+```text
+V_ADC = V_5V × 15k / (10k + 15k) = 0.6 × V_5V
+At 4.75 V: V_ADC = 2.85 V
+At 5.00 V: V_ADC = 3.00 V
+At 5.25 V: V_ADC = 3.15 V
+```
+
+This keeps the nominal divided voltage below 3.3 V across the sensor's stated 4.75–5.25 V supply range, but final design must include resistor tolerance, rail overshoot, ESP32 ADC input limits, attenuation setting and any series/protection elements. Do not use this candidate if the measured +5V_SYS transient can exceed the verified ADC-safe input envelope. A small capacitor at the ADC node may be evaluated to reduce switching noise; select its value only after checking startup/settling time and ADC sampling strategy.
+
+### Measurement and calibration policy
+
+- Measure the rail at the sensor-distribution point, preferably near the outgoing pressure-sensor harness feed. A measurement only at the LM2596 output will not capture voltage drop in the protection path, PCB traces or distribution wiring.
+- If practical, route a Kelvin sense from the sensor +5 V distribution node. The ADC divider lower leg must return to the intended analog reference (GND_LOGIC near the ADC); document the single GND_SENSOR/GND_LOGIC bond and avoid creating a second ground path.
+- Use ADC1 and characterize attenuation, nonlinearity, noise, Wi-Fi interference, temperature drift and repeatability against a calibrated DMM over the full 4.75–5.25 V range. Apply ESP32 ADC calibration support where available; do not assume the raw ADC code is an accurate voltmeter.
+- Firmware should convert the ADC reading through the measured divider ratio and calibration coefficients to obtain V_5V_measured. Then use the measured supply as the ratiometric reference when converting each pressure output. The exact sensor transfer function and pressure range still require confirmation.
+- Filter/average the rail reading and sample it close in time to pressure acquisition. Since the rail is common, it need not be read for every channel if measured stability and distribution drop justify a slower update; establish the update interval by test.
+- If voltage differs materially between sensor connector locations because of harness drop, one board-level measurement is not sufficient to compensate every sensor. Measure worst-case connector drop under all 32 sensors powered and decide whether one representative sense point is adequate.
+
+### Important limitations
+
+A single ADC measurement can correct common-mode supply variation only to the extent that the measured voltage represents the supply actually present at each sensor. It cannot correct individual sensor tolerance, pressure transfer-function variation, ground-return drop, ADC gain/offset error, MUX settling/crosstalk or sensor-specific faults. The divider itself adds a small load to +5V_SYS and its tolerance must be included in calibration. No pressure firmware scale change is authorized until the divider is captured, calibrated against a DMM and verified across supply/load conditions.
