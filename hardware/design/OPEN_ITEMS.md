@@ -465,3 +465,10 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Successful run: `49009824564`, commit `c6a8e44586d4780b46b963fcbeace523759c89fe`.
 - Result: **54 footprints placed; 0 missing library entries; 0 schematic-pin/pad mismatches; 0 cross-footprint pad overlaps; minimum measured pad-to-pad gap 1.050 mm** among the currently placed components.
 - This check only catches pad overlap in the partial placement. It does not establish the required design-rule clearance, courtyard spacing, thermal clearance, creepage/clearance, or a PCB DRC pass. The 54 blocked mechanical components are not included in this check.
+
+
+### H36. Additional connector evidence — ECA RJ45 and KEFA KF300 — 2026-12-12
+
+- ECA item 2171013002 product page provides a support-reply body envelope of 15 × 12.8 × 17.7 mm and lists 2.54 mm pin pitch, 8P8C and seller electrical ratings. It still lacks a complete pin-tail/peg coordinate drawing and exact manufacturer MPN. Keep its PCB footprint blocked until the sample's complete hole pattern and contact mapping are verified.
+- KEFA's manufacturer-family datasheet lists KF300-5.0 / KF300R-5.0 at 5.0 mm pitch and M3 screw variant; ECA seller Q&A for item 2171012002 reports 4.4 mm. This family evidence narrows but does not resolve the exact delivered item. Keep the KF300 footprint blocked.
+- ECA RJ11/Jahan listing remains inaccessible to the web reader and no exact mechanical drawing has been obtained; do not substitute unrelated 6P4C footprints.
