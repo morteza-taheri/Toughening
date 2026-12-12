@@ -16,6 +16,7 @@ on:
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_plc_inputs_netlist.py"
       - ".github/scripts/validate_pressure_frontend.py"
+      - ".github/scripts/validate_hierarchical_mux_pressure.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
       - "hardware/design/**"
       - "hardware/bom/**"
@@ -25,6 +26,7 @@ on:
       - ".github/workflows/kicad.yml"
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
+      - ".github/scripts/validate_hierarchical_mux_pressure.py"
       - "hardware/design/**"
       - "hardware/bom/**"
   workflow_dispatch:
@@ -103,6 +105,12 @@ jobs:
             kicad-cli sch export svg -o "output/kicad/svg/${name}/" "${schematic}" || failed=1
             echo "::endgroup::"
           done
+          if [[ -f output/kicad/Toughening-Controller.net ]]; then
+            python3 .github/scripts/validate_hierarchical_mux_pressure.py output/kicad/Toughening-Controller.net || failed=1
+          else
+            echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
+            failed=1
+          fi
           if [[ -f output/kicad/PLC-Inputs.net && -f output/kicad/PLC-Inputs-09-16.net ]]; then
             python3 .github/scripts/validate_plc_inputs_netlist.py output/kicad/PLC-Inputs.net output/kicad/PLC-Inputs-09-16.net || failed=1
           else
