@@ -1,6 +1,6 @@
 # Hierarchical Schematic — Sheet and Net Interface Matrix
 
-Status: **hierarchical root now contains POWER_MUX_ADDRESS, PLC_INPUTS_A/B, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 and four logical connector pages; physical footprints/contact mapping and final integration remain open**.
+Status: **hierarchical root includes POWER_MUX_ADDRESS, PLC_INPUTS_A/B, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32, four logical connector pages and STATUS_OUTPUT; physical footprints/contact mapping and bench qualification remain open**.
 Active branch: `hardware/complete-hierarchical-design`.
 
 This document defines ownership and cross-sheet interfaces before the root is drawn. It is intended to prevent duplicated connectors, hidden ground bonds, missing nets and dangling labels. The physical connector contact numbers remain TBD until the delivered parts are continuity-tested.
@@ -14,12 +14,13 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | ESP32 | Logical-only GPIO interface block with GPIO16–19, GPIO25, GPIO27, GPIO34/35 and 3V3/GND; physical 30-pin header mapping/footprint still TBD | MUX circuits and external sensor connectors |
 | MUX | Three 16:1 CD74HC4067 devices, shared S0–S3, /E low, channel mapping and COM outputs; local decoupling/physical package validation open | 32 pressure connector symbols and 16 PLC optocoupler input loops |
 | PRESSURE_INPUTS | Two 12k/10k common-output divider paths, ADC net labels and candidate ratio; clamps/filter/test pads remain open | Physical RJ11 connector symbols; these are owned by CONNECTORS |
-| PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
+| PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 | RJ45 physical connector and power input |
 | PLC_INPUTS_B | Existing PC817 input channels ST09–ST16 | RJ45 physical connector and power input |
+| STATUS_OUTPUT | SN74HCT14D, MMBT3904LT1G and output PC817C #21; separate MUX-side/GPIO-side 4.7kΩ pull-ups | PLC field inputs or physical connectors |
 | TEMPERATURE | Shared DS18B20_DATA bus, one 4.7kΩ pull-up to +3V3_LOGIC and GPIO25 interface; probe ROM-ID/harness checks open | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32 and four logical connector pages are integrated. KiCad CI run #358: root export, hierarchical netlist mapping and ERC pass with 0 errors and 0 warnings; physical connector mapping and full electrical review remain open.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, ESP32, STATUS_OUTPUT and four logical connector pages are integrated. KiCad CI run #358: root export, hierarchical netlist mapping and ERC pass with 0 errors and 0 warnings; physical connector mapping and full electrical review remain open.
 
 ## 2. Cross-sheet signal ownership
 
