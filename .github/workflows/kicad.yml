@@ -128,7 +128,8 @@ jobs:
             python3 .github/scripts/validate_pcb_footprint_readiness.py output/kicad/Toughening-Controller.net --report output/kicad/pcb-footprint-readiness.md || failed=1
             /usr/bin/python3 .github/scripts/generate_provisional_pcb_placement.py output/kicad/Toughening-Controller.net --output output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb --report output/kicad/provisional-placement/placement-report.md || failed=1
             if [[ -f output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
-              kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Dwgs.User -o output/kicad/provisional-placement/svg/ output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
+              mkdir -p output/kicad/provisional-placement/svg
+              kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Dwgs.User -o output/kicad/provisional-placement/svg/placement.svg output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
             fi
           else
             echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
