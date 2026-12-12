@@ -134,3 +134,27 @@ The POWER sheet's external +3V3_LOGIC injection into the DevKit 3V3 pin is not a
 7. Only after the above evidence: assign footprints, perform PCB DRC, review Gerbers/drills and run the complete bench validation.
 
 No physical part, protection rating, connector contact numbering, fuse rating or fabrication release is approved by this audit.
+
+
+### H6. Divider loading calculation — candidate values are not an ideal 0.4545 transfer
+
+The nominal divider calculation (10 kΩ / (12 kΩ + 10 kΩ) = 0.454545) ignores the MUX on-resistance and sensor source impedance. With the TI CD74HC4067 on-resistance values cited in the design notes (70 Ω typical, 200 Ω maximum at the stated test condition), the simplified transfer becomes:
+
+```text
+V_ADC / V_SENSOR = 10k / (12k + R_SOURCE + R_ON + 10k)
+```
+
+Assuming R_SOURCE=0 solely to isolate the MUX contribution:
+- R_ON=0 Ω: ratio 0.45455; 4.5 V input -> 2.045 V ADC node.
+- R_ON=70 Ω: ratio 0.45310; 4.5 V input -> 2.039 V ADC node.
+- R_ON=200 Ω: ratio 0.45045; 4.5 V input -> 2.027 V ADC node.
+
+The real transfer also includes sensor output impedance, resistor tolerance, MUX supply/temperature dependence, board leakage and ADC loading. The MUX on-resistance figure is not a guaranteed universal bound across every module and operating condition; verify the exact IC datasheet conditions and physical part.
+
+**Firmware consequence:** the current reconstruction multiplier 5.0/3.3 = 1.515 is not the inverse of the candidate divider transfer (approximately 2.20–2.22 before sensor source impedance). If the candidate divider were populated unchanged, the current reconstruction would report only about 68–69% of the true sensor voltage in this simplified model (roughly 31% low). This is a large deterministic scale error, not a minor calibration detail. The hardware candidate must remain marked NOT APPROVED until the actual assembled transfer is measured and firmware uses its measured inverse.
+
+**Test requirement:** drive each pressure input with at least five traceable voltage points spanning the sensor's specified output range; repeat on all 32 channels, at minimum and maximum allowed +5V_SYS, after channel switching, and with the complete sensor cable/harness connected. Record per-channel slope, offset, noise, settling and channel-to-channel variation. Decide whether one common calibration is sufficient or whether per-channel correction is required. Check sensor output impedance and verify that the 22 kΩ nominal divider load plus MUX path does not disturb the pressure sensor output.
+
+### H7. ADC protection boundary
+
+The ESP32 ADC pin sees only the divided MUX common output in normal operation, but the 16 MUX channel pins still see the full sensor output. A protection element placed only at GPIO34/GPIO35 cannot protect the selected MUX channel from an overvoltage on a station connector. Conversely, a clamp at each MUX input must be designed for the fault energy and powered-off states, including possible injection into +5V_SYS. Keep these two protection boundaries distinct in the schematic and review checklist.
