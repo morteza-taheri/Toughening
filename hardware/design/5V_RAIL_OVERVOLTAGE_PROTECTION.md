@@ -19,7 +19,7 @@ TI specifies TPS25940-Q1 for 2.7 V to 18 V operation, adjustable overvoltage/und
 - It is **not** suitable on the 24 V input: its operating input maximum is 18 V (20 V absolute maximum).
 - Place it only after the LM2596 module, where its input is nominally 5 V.
 - Configure OVP so the worst-case minimum trip point remains above the maximum legitimate LM2596 output (including tolerance, ripple and startup overshoot), while the worst-case maximum trip point remains below the safe input limit of the downstream rail/shunt and devices.
-- Use the latch-off variant if the selected ordering code and system recovery behavior support it; otherwise explicitly assess auto-retry cycling during a persistent converter fault.
+- Select the **TPS25940L-Q1 (latch-off)** variant for the current design direction. A persistent OVP/overcurrent event must require deliberate service/reset rather than repeated automatic restart. Confirm the exact orderable suffix and reset/recovery procedure before BOM release.
 - Select current limit from measured peak load and inrush, not from the advertised 3 A module rating.
 - Check thermal dissipation at actual continuous current: the device's typical 42 mΩ path resistance is not zero and PCB copper/thermal layout are part of its rating.
 - Check the exact ordering code, package, pinout, OVP divider equations, threshold accuracy, timing, current-limit resistor and layout against the current TI datasheet before capture.
@@ -83,3 +83,62 @@ The shunt does not eliminate powered-off phantom-power risk: when the board is u
 ## 8. Engineering conclusion
 
 The preferred architecture is **LM2596 → TPS25940-Q1 eFuse → protected +5V_SYS, with a precision active shunt across the protected rail**. The eFuse protects against an upstream converter overvoltage and blocks reverse current toward the converter; the active shunt absorbs downstream clamp injection. This layered approach addresses both known overvoltage paths without pretending that a TVS or the buck converter can absorb unlimited fault energy.
+
+
+## 9. TPS25940L-Q1 datasheet audit and calculation rules — 2026-12-12
+
+The current TI Rev. E datasheet (SLVSDJ0E, January 2021) was checked directly. The design direction is now narrowed to **TPS25940L-Q1**, not the generic TPS25940-Q1 family name.
+
+### 9.1 Verified device facts
+
+- TPS25940L-Q1 is the **latch-off** variant. TPS25940-Q1 and TPS259401A-Q1 are auto-retry variants.
+- Operating input range: 2.7–18 V; absolute maximum is 20 V. Therefore it belongs only after the 5 V buck, never on the 24 V input.
+- The 20-pin RVC/WQFN package is 3.0 mm × 4.0 mm. Exposed PowerPAD must connect to the ground plane with multiple thermal vias.
+- Adjustable current limit range for TPS25940-Q1 / TPS25940L-Q1 family: 0.5–5.3 A; datasheet gives ±8% accuracy. The 0.5 A minimum is important: the part cannot be programmed to protect a downstream branch whose safe current is below that threshold.
+- Typical switch-path resistance is 42 mΩ; maximum listed in the device comparison table is 64 mΩ. Thermal evaluation must use the applicable maximum and real PCB thermal conditions, not only the typical figure.
+- OVP rising threshold is 0.99 V typical, 0.97–1.01 V limits; falling threshold is 0.92 V typical, 0.90–0.94 V limits.
+- The OVP comparator disconnects the internal FET; the device does not act as a shunt regulator.
+- FLT is open-drain, active-low. PGOOD is open-drain, active-high according to the datasheet pin table. If status is not routed to ESP32, each unused open-drain output may be left open as allowed by the datasheet.
+- dVdT capacitor controls startup ramp; with no external capacitor the internal ramp is 30 V/ms. The external-capacitor relation is approximately:
+  `t_dVdT = 8.3 × 10^4 × V_IN × C_dVdT`
+  with V in volts, C in farads, t in seconds. Final C is dependent on measured output capacitance and load/inrush.
+- Current limit relation:
+  `I_LIM(A) = 89 / R_ILIM(kΩ)`
+  Datasheet design guidance requires selecting R_ILIM from actual load, startup and thermal constraints. Do not copy the 17.8 kΩ / 5 A example into this 5 V design.
+- OVP/UVLO programming uses the three-resistor divider in the TI reference circuit:
+  `V_OV_trip = 0.99 × (R1 + R2 + R3) / R3`
+  `V_UV_rise = 0.99 × (R1 + R2 + R3) / (R2 + R3)`
+  Use the full min/max comparator thresholds and resistor tolerances for worst-case trip calculations. If programmable UVLO is not required, follow the datasheet's permitted EN/UVLO connection rather than leaving the pin floating; retain a separate, correctly calculated OVP divider.
+
+### 9.2 What can and cannot be selected now
+
+**Selected for next schematic iteration:** TPS25940L-Q1, RVC 20-pin WQFN package, latch-off response.
+
+**Not selected:** OVP threshold/divider values, UVLO policy, R_ILIM, C_dVdT, output capacitance, FLT/PGOOD pull-ups and MCU routing, and thermal copper/via geometry.
+
+Reason: the actual LM2596 module output range, ripple, startup overshoot, downstream peak current, output capacitance and allowed +5V_SYS maximum have not yet been measured. Setting an OVP threshold now would either risk nuisance trips or leave insufficient protection margin.
+
+### 9.3 Mandatory threshold coordination
+
+Define these measured quantities before calculating the divider:
+- V5_NORMAL_MIN and V5_NORMAL_MAX, including the full input range, load range, module temperature and tolerance;
+- V5_STARTUP_PEAK and V5_SHUTDOWN_PEAK;
+- V5_SAFE_MAX, the lowest maximum permitted by the selected MUX, sensors, clamp network and shunt;
+- measurement uncertainty and resistor/reference/comparator tolerance.
+
+The design must satisfy both conditions:
+1. Minimum possible OVP trip threshold is higher than the highest legitimate normal/startup excursion with documented margin.
+2. Maximum possible OVP trip threshold is lower than V5_SAFE_MAX with documented margin.
+
+If these inequalities cannot both be met, the LM2596 module is not suitable for this protected rail or the downstream protection topology must change. Do not solve a poor tolerance window by choosing a nominal threshold alone.
+
+### 9.4 Package and implementation risk
+
+The RVC package is a fine-pitch 20-pin WQFN with exposed thermal pad. Before committing it to the PCB:
+- confirm availability of the exact TPS25940L-Q1 orderable part from a reputable supplier;
+- verify the KiCad symbol pin numbers against the TI top-view pinout, including all five IN pins, all five OUT pins and the exposed PowerPAD;
+- provide thermal vias and copper area per TI layout guidance;
+- ensure assembly capability for a 3 mm × 4 mm WQFN with exposed pad and inspectability;
+- consider a commercially available evaluation module or a more hand-assemblable alternative if prototype assembly cannot reliably handle this package.
+
+No hand-wired or adapter-board substitution is assumed safe without its own thermal, parasitic and layout review.
