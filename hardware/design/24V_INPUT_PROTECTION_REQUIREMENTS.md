@@ -8,9 +8,19 @@ The logical input path is J1 pin 1 (+24V_IN) → F1 → +24V_PROTECTED, then F2/
 
 The current schematic does not yet contain reverse-polarity protection, a selected TVS clamp, input decoupling chosen against the actual harness/modules, a documented surge envelope, or fuse/TVS fault-energy coordination.
 
-## 2. Define the electrical environment first
+## 2. Known upstream supply envelope (new evidence)
 
-Record the minimum and maximum continuous voltage at J1, supply tolerance, transient amplitude/polarity/duration/source impedance/repetition, cable length and routing, supply type (regulated cabinet supply or battery-derived), available fault current, and ambient/enclosure conditions.
+The user identified the upstream device as Siemens SITOP PSE202U redundancy module, order number 6EP1961-3BA21. The Siemens data sheet states:
+- DC input range: 24 to 28.8 V.
+- Controlled output: approximately input voltage minus 0.5 V; nominal output 24 V.
+- Therefore the calculated normal output envelope from the stated input limits is approximately 23.5 to 28.3 V DC. Treat this as a derived envelope, not a measured cabinet value.
+- The module is a redundancy/decoupling device for two SITOP supplies (maximum 20 A per input, 40 A aggregate); it is not itself the upstream AC/DC power supply.
+
+The board input at J1 is downstream of this module. Confirm actual minimum/maximum at J1 under normal operation, startup, load changes and redundancy switchover before freezing the design. The upstream power supply models and their own tolerance/transient specifications are still unknown.
+
+The selected ECA LM2596 CV/CC module listing (item 3011015038) specifies 5–35 V DC input, 1.25–30 V adjustable output, 3 A maximum output, 150 kHz, and CV/CC adjustment. The derived 23.5–28.3 V normal input envelope is inside the advertised 5–35 V module input range, with 6.7 V between the derived high end and the advertised 35 V ceiling. This does not establish transient immunity or module safety margin; verify the actual board components and input surge envelope. TI's LM2596 IC itself is specified for 4.5–40 V, but the complete ECA module is the limiting assembly until all onboard component ratings are verified.
+
+Still record the transient amplitude/polarity/duration/source impedance/repetition, cable length and routing, available fault current, and ambient/enclosure conditions. Do not infer surge immunity from the redundancy module's industrial EMC claims.
 
 Do not assume a nominal 24 V bus never exceeds 24 V. Battery and industrial buses can have different continuous maxima and transient environments.
 
