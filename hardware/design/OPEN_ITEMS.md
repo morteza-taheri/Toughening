@@ -424,3 +424,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The layout plan preserves the single intentional GND_SENSOR–GND_LOGIC bond and isolated PLC_RETURN_0V region; it also keeps converter switching loops away from pressure analog acquisition and the ESP32 antenna region.
 - No board dimensions, connector pin numbers, footprints, copper widths, isolation distances or protection parts were guessed. A first placement-only PCB is deferred until the actual components/enclosure are measured and the exact hierarchical netlist can be mapped to physical pins.
 - **Disposition: PCB layout IN PROGRESS; fabrication HOLD.** This is a physical-design planning milestone, not a claim that a PCB file or manufacturing package has been completed.
+
+
+### H32. Provisional passive footprints and automated footprint-readiness audit — 2026-12-12
+
+- Assigned provisional KiCad 0805 footprints to the four 12.0 kΩ / 10.0 kΩ pressure-divider resistors and the 4.7 kΩ DS18B20 shared pull-up. The pressure-divider values dissipate only a small fraction of a standard 0805 resistor rating at the nominal 5 V MUX output; the final exact resistor MPN, working-voltage limit, tolerance and derating remain subject to BOM verification.
+- Updated the BOM to make the provisional nature explicit. These are layout-enabling candidates, not a claim that the exact parts are stocked or approved for assembly.
+- Added `.github/scripts/validate_pcb_footprint_readiness.py` and integrated it into the KiCad CI workflow. The validator parses the authoritative hierarchical root netlist, rejects duplicate references and unexplained missing footprints, and reports every intentionally blocked physical part.
+- Explicit footprint blockers remain: 21 PC817 SMD placements, fuse holders, input terminal, two LM2596 modules, three MUX modules, ESP32 DevKit, 20 RJ11 jacks, two RJ45 jacks, KF300 terminal and the 0 Ω ground-bond link.
+- The validator does not treat a populated footprint field as proof of mechanical fit. Exact part/package matching, pin mapping, 1:1 fit, board DRC and prototype review remain separate release gates.
+- **Disposition: PCB preparation advanced; no fabrication-ready board is claimed.** The first physical board placement remains gated by connector/module dimensions and unresolved power/USB safety interfaces.
