@@ -51,6 +51,42 @@ TI CD74HC4067 Rev. D specifies HC VIH(min)=3.15 V at VCC=4.5 V and VIL(max)=1.35
 - Test all 32 channels, channel-to-channel variation, settling after MUX address changes, and crosstalk from adjacent channels.
 - Verify firmware scaling only after the measured hardware transfer is approved. The legacy 5.0/3.3 reconstruction factor is not compatible with the candidate 0.4545 divider without a coordinated firmware calibration update.
 
+## 3.1 ESP32 ADC range and accuracy — reference calculations (classic ESP32 only)
+
+The current firmware uses GPIO34/GPIO35 with 12-bit resolution and `ADC_11db`. This is consistent with ADC1 pins on the classic ESP32 DevKit V1 assumption, but the exact module/SoC marking must be checked before applying these figures.
+
+For the proposed 12.0 kΩ / 10.0 kΩ divider (ideal ratio = 0.454545; inverse gain = 2.2):
+
+| Sensor output | ADC pin voltage (ideal) |
+|---:|---:|
+| 0.50 V | 0.227 V |
+| 0.70 V | 0.318 V |
+| 2.00 V | 0.909 V |
+| 4.50 V | 2.045 V |
+| 5.00 V | 2.273 V |
+| 5.25 V | 2.386 V |
+
+Espressif's classic ESP32 documentation gives an approximate most-accurate range of 150–2450 mV for the highest attenuation setting (legacy 11 dB / current naming depends on framework version). The table above places the nominal sensor range and the 5.25 V high-side case inside that approximate range. The 5.25 V case has only about 64 mV nominal headroom to 2.45 V; resistor tolerance, rail/sensor maximum and the actual board's attenuation transfer must be included before declaring margin.
+
+Espressif's ESP32 datasheet reports a calibrated ADC1 total-error range of up to ±60 mV for attenuation setting 3 over 150–2450 mV. Referred through an ideal 2.2 gain, this is up to ±132 mV at the sensor side. With the sensor's nominal 1.0 V/bar sensitivity (0.5–4.5 V for 0–4 bar), that corresponds to approximately ±0.132 bar. Therefore the generic datasheet/calibrated ADC figure alone does **not** guarantee the requested 0.1 bar resolution/accuracy target. Treat 0.1 bar as a display resolution requirement, not proven measurement accuracy. Board-specific multi-point calibration and a complete error budget are mandatory.
+
+The ESP32 reference voltage varies between chips; use the framework's calibrated millivolt API only as a starting point, and verify it against a traceable DMM/precision source on the actual DevKit. Do not infer ADC accuracy from 12-bit code width. The nominal ideal code step is not the same as effective accuracy.
+
+### ADC acquisition and settling test
+
+- Verify the exact ESP32 SoC and Arduino-ESP32 core version; confirm the selected attenuation enum and calibrated conversion behavior for that version.
+- Measure actual divider resistors and calculate the actual sensor-to-ADC transfer ratio. Include sensor output impedance, channel series protection resistor (if later approved), MUX R_ON, leakage, cable capacitance and clamp leakage.
+- For each station change, record the first ADC conversion separately. Compare first sample vs subsequent samples; discard the first conversion after switching if repeatable settling error is observed. Do not assume four averaged samples remove a systematic first-sample error.
+- Sweep the post-address delay from short to long values and determine the minimum delay that meets the project error target under worst-case channel-to-channel voltage steps, cable length, temperature and Wi-Fi activity. The current 500 µs delay is provisional, not a validated guarantee.
+- Calibrate each ADC path (GPIO34 upper, GPIO35 lower) independently. Use at least five known sensor-side voltages spanning 0.5–4.5 V, repeat measurements, and retain raw codes, calibrated millivolts, reference DMM values, temperature and rail voltage.
+- Convert voltage residuals to pressure error using the actual sensor transfer curve; report offset, gain, nonlinearity, repeatability and worst-case error. If the worst-case error exceeds ±0.1 bar, improve the analog/ADC architecture or explicitly revise the accuracy requirement; do not hide the error with display rounding.
+
+References:
+- Espressif ESP32 datasheet, ADC calibration results and attenuation range: https://documentation.espressif.com/ESP32_datasheet_en.pdf
+- Espressif ESP-IDF ADC calibration guide: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_calibration.html
+- Arduino-ESP32 ADC API (`analogReadMilliVolts` calibrated millivolt conversion): https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html
+- TI CD74HC4067/CD74HCT4067 Rev. D datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
+
 ## 4. PLC station-active inputs
 
 - Use a current-limited isolated 24 V source; test at 24 V, 28 V and 30 V.
