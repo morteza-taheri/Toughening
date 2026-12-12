@@ -25,18 +25,19 @@
 8. Provide serviceable protection and clear test points.
 
 ## 2. Station connector — 6P6C
-Proposed contact assignment, subject to connector orientation/pin-1 confirmation:
 
-| Contact | Signal | Notes |
-|---:|---|---|
-| 1 | +5V_SENSOR | Pressure sensor supply |
-| 2 | GND_SENSOR | Pressure sensor return / analog reference |
-| 3 | PRESSURE_UPPER | 0.5–4.5 V nominal sensor output |
-| 4 | PRESSURE_LOWER | 0.5–4.5 V nominal sensor output |
-| 5 | PLC_ACTIVE_24V | PNP sourcing output: approx. +24 V active, approx. 0 V inactive |
-| 6 | PLC_RETURN_0V | PLC output return; keep isolated from ESP32 logic ground across optocoupler barrier |
+Each station uses one six-contact connector (J_ST01…J_ST16). The six electrical roles are fixed, but **physical contact numbering is intentionally unresolved** until the exact jack part, mating-face/PCB-side drawings and harness continuity are verified.
 
-The physical 6P6C contact numbering must be checked against the exact jack drawing and mating plug orientation before wiring harness production. Do not infer pin 1 from a front-view photograph.
+| Electrical role | Net for station xx | Direction at motherboard | Notes |
+|---|---|---|---|
+| Upper nozzle pressure | PRESSURE_UPPER_STxx | Input | 0.5–4.5 V nominal sensor output |
+| Lower nozzle pressure | PRESSURE_LOWER_STxx | Input | 0.5–4.5 V nominal sensor output |
+| Sensor supply | +5V_SYS | Output | Supplies both pressure sensors |
+| Sensor return | GND_SENSOR | Return | Pressure sensor 0 V; intentional single-point bond to ESP32 ADC reference must be shown in the analog/power design |
+| PLC station active | PLC_STxx_ACTIVE | Input | PNP sourcing output: approximately +24 V active and approximately 0 V inactive; feeds only the isolated PC817 field-side circuit |
+| PLC field return | PLC_RETURN_0V | Return | Dedicated PLC-loop return; isolated from GND_SENSOR and GND_LOGIC |
+
+Do not treat any proposed contact-number table as a released pinout. Do not infer pin 1 from a front-view photograph. Before harness production, record the exact connector manufacturer/part number, mating-face and solder-side views, pin-1 marker, viewing convention, cable color map and end-to-end continuity results in CONNECTORS_SHEET_SPEC.md.
 
 ## 3. Pressure sensor interface
 - Sensor supply: +5 V.
