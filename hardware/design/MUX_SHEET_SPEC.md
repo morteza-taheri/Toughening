@@ -8,7 +8,7 @@ Three 16:1 CD74HC4067 multiplexers share one 4-bit station address so the upper-
 
 - U_MUX_UPPER: 16 upper pressure signals; COM = MUX_UPPER_OUT.
 - U_MUX_LOWER: 16 lower pressure signals; COM = MUX_LOWER_OUT.
-- U_MUX_STATUS: 16 isolated PLC optocoupler collector signals; COM = STATION_STATUS_SIG.
+- U_MUX_STATUS: 16 isolated PLC optocoupler collector signals; COM = STATUS_MUX_COM.
 
 All three devices are shown powered from +5V_SYS and GND_LOGIC. Their active-low `/E` inputs are tied to GND_LOGIC (permanently enabled). Address nets MUX_ADDR_S0…MUX_ADDR_S3 are shared across all devices. This simultaneous selection is intentional: one station index selects all three corresponding channels.
 
@@ -62,7 +62,7 @@ Reference: Texas Instruments, CD74HC4067/CD74HCT4067 datasheet, pin configuratio
 - U_MUX_LOWER COM must connect to the lower divider/protection network on PRESSURE_INPUTS, then to ESP32 GPIO35.
 - Never connect either 5 V MUX COM output directly to an ESP32 ADC pin.
 - U_MUX_STATUS COM is a MUX-side signal only; it must not connect directly to ESP32 GPIO27.
-- U3 COM is pulled up to +3V3_LOGIC by the single 4.7 kΩ MUX-side pull-up, then feeds the input of the proposed 5 V SN74HCT14 Schmitt inverter. Its output drives an NPN low-side LED driver for the 21st PC817 output optocoupler. The PC817 transistor side alone drives the ESP32 GPIO27 net with a separate 4.7 kΩ pull-up to +3V3_LOGIC.
+- U3 COM net STATUS_MUX_COM is pulled up to +3V3_LOGIC by R_STATUS_MUX_PU = 4.7 kΩ and feeds the SN74HCT14 gate 1 input. The HCT14 output drives the MMBT3904LT1G low-side LED stage (R_BASE=2.2 kΩ, R_BE=100 kΩ), which sinks the PC817C #21 LED through R_STATUS_LED=560 Ω from +5V_SYS. The PC817 transistor collector drives STATION_STATUS_GPIO; its emitter returns to GND_LOGIC and a separate R_STATUS_GPIO_PU=4.7 kΩ pulls GPIO27 to +3V3_LOGIC.
 - Required polarity: selected station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
 - The proposed values and exact topology are specified in `STATUS_OUTPUT_INTERFACE.md`; they remain subject to schematic capture, datasheet qualification and bench verification.
 - The pressure divider candidate remains 12.0 kΩ upper / 10.0 kΩ lower, 1%, on each pressure COM output. It is not a fabrication release until sensor, rail, MUX, ADC and protection limits are measured.
@@ -93,6 +93,6 @@ The four PC817 output stages are retained on POWER_MUX_ADDRESS. Do not assume a 
 9. Do not release PCB footprints, Gerbers or drill files until the physical implementation is confirmed.
 
 
-## Status output interface — blocking schematic correction
+## Status output interface — captured in hierarchy, bench gate open
 
-The current KiCad draft still has a direct `STATION_STATUS_SIG` connection from U3 COM to GPIO27 and is therefore not compliant with the confirmed user requirement. Do not treat the current MUX/PLC/ESP32 schematic pages as fabrication-ready until the output buffer, NPN driver and 21st PC817 are inserted and the root netlist proves that U3 COM and GPIO27 are distinct nets. See [STATUS_OUTPUT_INTERFACE.md](STATUS_OUTPUT_INTERFACE.md).
+The output stage is now captured on `STATUS_OUTPUT.kicad_sch` and included in the `Toughening-Controller` hierarchy. The root netlist validator checks the two separate status nets, all HCT14/NPN/PC817 connections and the two independent pull-ups. The interface remains a draft until the selected physical parts/footprints are verified, the ERC and PDF/SVG review are clean, and the full 16-channel bench test passes. See [STATUS_OUTPUT_INTERFACE.md](STATUS_OUTPUT_INTERFACE.md).
