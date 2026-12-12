@@ -158,3 +158,14 @@ The real transfer also includes sensor output impedance, resistor tolerance, MUX
 ### H7. ADC protection boundary
 
 The ESP32 ADC pin sees only the divided MUX common output in normal operation, but the 16 MUX channel pins still see the full sensor output. A protection element placed only at GPIO34/GPIO35 cannot protect the selected MUX channel from an overvoltage on a station connector. Conversely, a clamp at each MUX input must be designed for the fault energy and powered-off states, including possible injection into +5V_SYS. Keep these two protection boundaries distinct in the schematic and review checklist.
+
+
+### H8. Series-resistor / fuse-function clarification — 2026-12-12
+
+- The user's request for low-wattage series resistors on all 32 pressure inputs is recorded as a request for stronger input protection. **Do not treat an ordinary low-wattage resistor as a fuse.** Its overload/open-circuit behavior is not controlled; it may overheat, char or fail in an unsafe mode.
+- A dedicated fuse or manufacturer-qualified fusible resistor may be evaluated if a defined sacrificial open-circuit function is required. Its time-current / overload curves, flame behavior, voltage rating and fault interruption rating must match the actual fault envelope.
+- A per-channel series resistor also changes the analog transfer because it is in series with the 12 kΩ upper divider leg. First-order ratio changes from 0.45455 (no added resistance) to 0.43478 with 1 kΩ, 0.45005 with 220 Ω, and 0.37453 with 4.7 kΩ, before sensor output impedance and MUX R_ON. Do not keep the existing firmware scale or divider assumption if a series resistor is populated.
+- At a simplified +30 V DC fault clamped near +5.3 V, 1 kΩ carries about 24.7 mA and dissipates about 0.61 W; 0.25 W is inadequate for sustained fault. A 220 Ω resistor would dissipate about 2.77 W. These are illustrative steady-state calculations, not guaranteed component operating points.
+- The BAT54S upper clamp can inject fault current into +5V_SYS; at 32 simultaneous 1 kΩ-limited faults the illustrative aggregate is approximately 0.79 A. The LM2596 is not assumed to sink reverse current. Define rail energy absorption/shunt behavior and powered-off/phantom-power handling before approval.
+- Keep the 32 BAT54S and 32 series resistors unallocated and the protection network unapproved until exact pressure sensor output impedance/fault behavior, credible connector fault cases, exact MUX ratings, resistor/fuse curves, rail clamp energy path, and scan settling are verified.
+- Full calculations and provisional design direction are in PRESSURE_INPUT_PROTECTION_ANALYSIS.md.
