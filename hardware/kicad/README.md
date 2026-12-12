@@ -4,7 +4,7 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 ## Project files
 
-- `Toughening-Controller.kicad_pro` / `Toughening-Controller.kicad_sch` — new independent hierarchical project and root. The root currently contains the two PLC child sheets; other functional sheets are not yet integrated.
+- `Toughening-Controller.kicad_pro` / `Toughening-Controller.kicad_sch` — new independent hierarchical project and root. The root currently contains POWER_MUX_ADDRESS plus the two PLC child sheets. ESP32, MUX device bank, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages are still outstanding.
 - `Toughening-Hardware.kicad_pro` / `Toughening-Hardware.kicad_sch` — inherited legacy project and A3 draft for 24 V input, converter interfaces, fusing and four PC817 MUX-address channels. Preserved unchanged as a reference; it is not the new hierarchy.
 - `PLC-Inputs.kicad_sch` — native KiCad capture for station-active channels ST01–ST08.
 - `PLC-Inputs-09-16.kicad_sch` — native KiCad capture for station-active channels ST09–ST16.
@@ -14,7 +14,7 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 PR #10 (hardware rebuild) has been merged into `main`. On merge commit `bd7b95bbc1626f48ecdda3507fe1572579fa1a60`, the PC software tests, KiCad export/ERC workflow and ESP32 firmware workflow all completed successfully. The firmware workflow built the production firmware, production SPIFFS image and development firmware and uploaded the production artifact.
 
-The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root now instantiates both PLC pages as child sheets (ST01–ST08 on page 2; ST09–ST16 on page 3), with child symbol instance paths re-parented to the new root. This is an initial hierarchy integration only; POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS remain to be captured. The baseline CI result predates this new root and does not validate the new hierarchy. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
+The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root instantiates POWER_MUX_ADDRESS (page 4) and both PLC pages (ST01–ST08 page 2; ST09–ST16 page 3). The POWER_MUX_ADDRESS page is a re-parented copy of the legacy power/address schematic; the legacy file itself remains unchanged. The new root and child files have passed KiCad CLI export/ERC with no severity-Error exit. This does not establish warning-free ERC or electrical correctness. ESP32, the three MUX devices, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS remain to be captured. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
 
 ## Connector architecture — selected, physical mapping pending
 
