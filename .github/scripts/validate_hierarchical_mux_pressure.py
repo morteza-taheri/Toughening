@@ -30,7 +30,7 @@ def expect(ref: str, pin: int | str, net: str) -> None:
 required = {
     "U_MUX_UPPER", "U_MUX_LOWER", "U_MUX_STATUS",
     "R_PRESS_UPPER_TOP", "R_PRESS_UPPER_BOTTOM",
-    "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM",
+    "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP",
 }
 missing = sorted(required - components)
 if missing:
@@ -71,10 +71,14 @@ for ref, pin, net in (
 ):
     expect(ref, pin, net)
 
+# The two off-board probes share one controller-end 4.7k pull-up.
+expect("R_DS18B20_PULLUP", 1, "+3V3_LOGIC")
+expect("R_DS18B20_PULLUP", 2, "DS18B20_DATA")
+
 if failures:
-    print("HIERARCHICAL MUX / PRESSURE NETLIST VALIDATION FAILED:", file=sys.stderr)
+    print("HIERARCHICAL MUX / PRESSURE / TEMPERATURE NETLIST VALIDATION FAILED:", file=sys.stderr)
     for failure in failures:
         print(f"- {failure}", file=sys.stderr)
     raise SystemExit(1)
 
-print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs and both pressure dividers match the station map.")
+print("Hierarchical netlist OK: all 48 MUX inputs, shared address/enable, COM outputs, both pressure dividers and the single OneWire pull-up match the interface map.")
