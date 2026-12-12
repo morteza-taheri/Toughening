@@ -26,7 +26,7 @@ struct SensorSnapshot {
 static const uint8_t TM_MUX_ADDR_GPIO[4] = {16, 17, 18, 19};
 static const uint8_t TM_PRESSURE_UPPER_ADC_GPIO = 34;
 static const uint8_t TM_PRESSURE_LOWER_ADC_GPIO = 35;
-static const uint8_t TM_STATION_STATUS_ADC_GPIO = 27;
+static const uint8_t TM_STATION_STATUS_GPIO = 27;
 static const uint8_t TM_DS18B20_DATA_GPIO = 25;
 
 // DS18B20 ROMs must be filled with the two discovered 8-byte addresses.
@@ -44,7 +44,10 @@ static const uint16_t TM_MUX_SETTLE_US = 500;
 static const uint32_t TM_DS18B20_CONVERSION_MS = 750;
 static const uint32_t TM_DS18B20_STALE_MS = 3000;
 
-// PC817 address-line stages are assumed open-collector and inverted.
+// PC817 address stages use the documented emitter-follower topology:
+// GPIO LOW lights the optocoupler LED and raises the MUX address input HIGH;
+// GPIO HIGH turns it off and the 10 kOhm pull-down holds the input LOW.
+// Therefore the firmware output level is inverted relative to the MUX bit.
 static const bool TM_MUX_OPTO_INVERTED = true;
 
 void sensorAcquisitionBegin();
