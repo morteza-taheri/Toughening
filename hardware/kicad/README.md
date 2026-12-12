@@ -1,63 +1,60 @@
 # KiCad Workspace
 
-This directory contains the native KiCad project workspace for the Toughening controller. On `hardware/kicad-rebuild`, the inherited schematic is retained as a legacy draft while the new seven-sheet design is being specified and rebuilt. Do not treat the legacy sheet's historical ERC snapshot as validation of the rebuild.
+This directory contains the native KiCad workspace for the Toughening controller. The branch `hardware/kicad-rebuild` is an engineering rebuild in progress. It is **not released for PCB fabrication**. Keep all work on this branch; do not merge PR #10 or alter `main` as part of this task.
 
 ## Project files
 
-- `Toughening-Hardware.kicad_pro` — initial KiCad project settings.
-- `Toughening-Hardware.kicad_sch` — inherited editable A3 portrait legacy draft for the 24 V input, two LM2596 module interfaces, branch fuses, and four PC817C MUX-address channels. The +5 V net label has been normalized to `+5V_SYS` on this rebuild branch; the legacy sheet is not yet the new hierarchical design.
-- `Toughening.kicad_sym` and `sym-lib-table` — reusable project-local custom symbol library and its registration.
+- `Toughening-Hardware.kicad_pro` — project settings.
+- `Toughening-Hardware.kicad_sch` — inherited legacy A3 draft for 24 V input, two LM2596 module interfaces, branch fuses and four PC817 MUX-address channels. It is not yet the hierarchical root for the complete new design.
+- `PLC-Inputs.kicad_sch` — native KiCad capture for station-active channels ST01–ST08.
+- `PLC-Inputs-09-16.kicad_sch` — native KiCad capture for station-active channels ST09–ST16.
+- `Toughening.kicad_sym` and `sym-lib-table` — project-local symbol library and registration.
 
-## Current schematic coverage
+## Current validated capture
 
-The current sheet now contains editable KiCad symbols and instances for:
-- J1, the two-pin 24 V DC input.
-- F1 main 24 V fuse and F2/F3 branch fuses.
-- U1/U2, represented as four-terminal LM2596 converter modules (not as the LM2596 IC).
-- Four PC817C optocouplers, four 300 ohm LED resistors, and four 10 kohm emitter pull-down resistors.
-- Global net labels for the power rails, ESP32 GPIO16..GPIO19, and MUX S0..S3.
+The two PLC pages contain the 16 repeated field-input circuits. The GitHub Actions workflow exports netlists, ERC reports, PDFs and SVGs for all schematic files and runs a netlist contract validator across both PLC pages.
 
-The two LM2596 modules are non-isolated. The schematic deliberately labels both module 0 V outputs as GND_LOGIC. PLC_RETURN_0V is not bonded to GND_LOGIC. The pressure-sensor return remains `GND_SENSOR` and must be bonded to `GND_LOGIC` / ESP32 ADC reference at exactly one documented star point on the POWER sheet; the actual net-tie and MUX analog reference path are still pending schematic capture.
+The latest observed KiCad workflow on this branch (commit `b5b337b60405c86975a83cc88b6a52a64f1d4045`, run `48939999330`) completed successfully, including:
+- canonical 16-station channel-map validation;
+- separated RJ11 pressure / RJ45 PLC / KF300 return contract validation;
+- resistor/optocoupler connectivity diagnostics;
+- KiCad netlist, ERC, PDF and SVG export;
+- aggregate validation of all 16 PLC optocoupler channels and the isolated PLC return.
 
-## Important limitations — not released for fabrication
+This is a successful automated capture/export and contract-validation run. It does **not** establish fabrication readiness, exact connector pin numbering, validated footprints, electrical margin, PCB DRC, or physical bench validation. Consult `README-ERC.md` and `../design/OPEN_ITEMS.md` for remaining limits.
 
-This is a component-level draft, not a fully reviewed electrical release:
-- The LM2596 module terminal order and connector orientation must be checked against the exact physical module.
-- Fuse-holder and PC817 SMD footprints are intentionally blank until the exact supplied part/package is confirmed.
-- PC817C emitter-follower HIGH level is not guaranteed by CTR alone. Every MUX address input must exceed the exact selected IC's guaranteed VIH at maximum +5V_SYS, with margin, across all address patterns. For TI CD74HC4067, VIH(min)=0.7×VCC: 3.5 V at 5.0 V and 3.675 V at 5.25 V. A fixed 3.5 V test is insufficient if the rail can reach 5.25 V.
-- Confirm the actual PC817 SMD pin numbering and package footprint against the purchased part.
-- Verify LED current through each 300 ohm resistor and ESP32 GPIO sink-current margin.
-- Confirm 24 V input polarity, fuse ratings, LM2596 input/output current, thermal rise, ripple and decoupling.
-- The native PLC_INPUTS KiCad sheet is still pending capture. PLC active signals now arrive via two RJ45 connectors (eight per connector); the common isolated PLC return uses KF300 screw terminal(s), not the station RJ11 connectors. Its frozen electrical capture specification is documented in `../design/PLC_INPUTS_SHEET_SPEC.md`: 16 × 4.7 kΩ 1206 (≥0.25 W) series resistors, 16 red 0805 indicators, 16 PC817C channels, and one external 4.7 kΩ 0805 pull-up on SIG-S / GPIO27. Their confirmed topology is PLC +24 V → 4.7 kΩ → red indicator LED → PC817 pin 1, pin 2 → PLC 0 V; output pin 4 (collector) → MUX-S channel, pin 3 (emitter) → GND_LOGIC. GPIO27 uses one external 4.7 kΩ 0805 pull-up to +3V3_LOGIC at the MUX-S common output; configure GPIO27 as INPUT. No per-channel pull-down is used. Active PLC pulls the selected signal LOW, matching firmware's active-LOW station interpretation. The 16 tested 4.7 kΩ PLC series resistors retain their value but use 1206 packages rated at least 0.25 W; verify the exact part's working-voltage rating and derating.
+## Connector architecture — selected, physical mapping pending
 
-KiCad 9.0.8 CLI parsing and PDF export have now been exercised in GitHub Actions. The complete schematic loads and exports to a one-page A3 portrait PDF. The current ERC snapshot is **4 errors and 8 warnings**: four `wire_dangling` errors on the repeated resistor-to-opto paths, four `unconnected_wire_endpoint` warnings on the resistor stubs, and four `global_label_dangling` warnings because the GPIO labels are not yet paired on other sheets. The custom symbol library is registered locally and CI installs the KiCad footprint library package. The remaining wire/pin connectivity must be corrected and verified in KiCad before this sheet is considered electrically valid. Do not generate production Gerbers from this draft.
+- 20 right-angle RJ11 6P4C jacks: 16 pressure stations, 2 DS18B20 probes and 2 spare I²C ports.
+- Each station pressure RJ11 uses four logical conductors only: upper pressure analog, lower pressure analog, +5V_SYS and GND_SENSOR.
+- Each temperature RJ11 uses +3V3_LOGIC, GND_LOGIC, DS18B20_DATA and one NC/reserved contact. OneWire pull-up is 3.3 V only.
+- Each spare I²C RJ11 uses +3V3_LOGIC, GND_LOGIC, I2C_SDA and I2C_SCL. These two jacks replace separate I²C terminal connectors; do not retain duplicate terminal blocks.
+- Two RJ45 connectors carry PLC_ST01_ACTIVE…PLC_ST08_ACTIVE and PLC_ST09_ACTIVE…PLC_ST16_ACTIVE. They carry industrial PLC signals, **not Ethernet**; label both **PLC 24 V — NOT ETHERNET**.
+- PLC_RETURN_0V is a separate isolated field-side common return on KF300-2Pin terminal(s). Keep it isolated from GND_LOGIC and GND_SENSOR.
 
-## Rebuild status on hardware/kicad-rebuild
+The selected connector product links and detailed logical interfaces are recorded in `../design/CONNECTORS_SHEET_SPEC.md`. Exact physical contact numbering, mating-face orientation, footprint, solder-tail geometry, current/voltage ratings and cable-color mapping remain unverified. Do not infer pin numbering from generic RJ11/RJ45 conventions or release footprints until the delivered parts are inspected and continuity-tested.
 
-The new design is currently captured as engineering specifications, not as validated KiCad sheets. The planned hierarchy is POWER, ESP32, MUX, PRESSURE_INPUTS, PLC_INPUTS, TEMPERATURE and CONNECTORS. Capture specifications are maintained under `../design/`:
+## Remaining schematic capture
 
-- `POWER_SHEET_SPEC.md`
-- `ESP32_SHEET_SPEC.md`
-- `MUX_SHEET_SPEC.md`
-- `PRESSURE_INPUTS_SHEET_SPEC.md`
-- `PLC_INPUTS_SHEET_SPEC.md`
-- `TEMPERATURE_SHEET_SPEC.md`
-- `CONNECTORS_SHEET_SPEC.md`
+The current files are not yet a complete hierarchical design. The following functional sheets still need to be captured and integrated with a new root:
+- POWER — input protection, LM2596 modules, fuse branches, power injection and ground reference strategy;
+- ESP32 — controller, programming/USB interface, GPIO mapping and test points;
+- MUX — three 16:1 banks (upper pressure, lower pressure and station status), address interface and settling;
+- PRESSURE_INPUTS — 32 protected analog inputs and fixed divider networks;
+- TEMPERATURE — two DS18B20 probes, shared OneWire bus and ROM mapping;
+- CONNECTORS — all 20 RJ11 jacks, two RJ45 ports and KF300 return terminal(s), once exact pin numbering and footprints are verified.
 
-No new hierarchical root or child sheet has yet passed KiCad CLI parse/ERC on this branch. The legacy ERC snapshot above is historical only. The old connectivity checker and workflow are not yet approved for the new architecture; do not add this branch to CI path filters until the checker is rewritten for the three-MUX, separate 6P4C pressure and RJ45/KF300 PLC interfaces.
+The PLC input circuits are captured as two standalone sheets at present; they still need integration into the hierarchical root with actual connector symbols and destination sheets. Their standalone ERC may report expected dangling global interfaces until integrated. Do not suppress these warnings as a substitute for correct inter-sheet connectivity.
 
-## Next sheets
+## Electrical and release constraints
 
-1. Create a new hierarchical root and POWER sheet from the power specification.
-2. Add ESP32 and OneWire sheets and validate all cross-sheet labels.
-3. Add the three 16:1 MUX banks, 32 pressure channels and 16 isolated PLC inputs; map the latter from the two RJ45 ports and separate KF300 PLC-return terminal.
-4. Add 16 RJ11 6P4C pressure jacks, two RJ11 6P4C temperature jacks, two spare RJ11 6P4C I²C jacks, two RJ45 PLC signal jacks and the required KF300-2Pin PLC-return terminal(s); keep physical contact numbers TBD until the actual parts and harnesses are verified.
-5. Run KiCad CLI parse, ERC, netlist connectivity tests and export PDF/SVG before any PCB work.
+- The three CD74HC4067 modules are planned for +5V_SYS; verify exact IC markings and guaranteed VIH before accepting PC817 address-drive HIGH levels.
+- The 32 pressure channels need fixed divider values selected from worst-case sensor output and rail tolerance. Match firmware scaling to measured divider ratio; the current nominal 5.0/3.3 factor is not proof of a safe divider.
+- Keep the pressure-sensor return GND_SENSOR referenced to ESP32 ADC ground at one intentional, documented point.
+- Keep PLC_RETURN_0V isolated through the PC817 barrier; do not bond it to GND_LOGIC or GND_SENSOR.
+- Confirm 4.7 kΩ PLC input resistor working-voltage rating and power derating at maximum ambient and 28–30 V field input.
+- Define LM2596 current/thermal margins, fuse ratings, reverse-polarity and transient protection, and USB/3.3 V back-feed prevention.
+- Run complete integrated ERC, netlist contract checks, PDF/SVG visual review and PCB DRC before any fabrication output is treated as a release candidate.
+- Complete the documented bench sequence in `../design/OPEN_ITEMS.md`.
 
-## Design conventions
-
-- Use explicit net names: +24V_IN, +24V_PROTECTED, +24V_TO_BUCK_5V, +24V_TO_BUCK_3V3, +5V_SYS, +3V3_LOGIC, GND_LOGIC, GND_SENSOR, PLC_RETURN_0V, MUX_S0..S3, PRESSURE_UPPER_ADC, PRESSURE_LOWER_ADC, STATION_STATUS and ONEWIRE_DATA.
-- Separate sheets by power, pressure acquisition, PLC isolation, temperature, ESP32 and connectors.
-- Include test points and connector pin-1/orientation markings.
-- Run ERC and DRC; document all intentional exclusions.
-- Do not publish fabrication outputs until the release gate in ../design/OPEN_ITEMS.md is satisfied.
+No Gerber or drill output is approved for manufacture until the release gate is closed with evidence.
