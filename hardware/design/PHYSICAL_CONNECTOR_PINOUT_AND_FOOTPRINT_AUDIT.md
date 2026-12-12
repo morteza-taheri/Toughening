@@ -99,3 +99,13 @@ Do not assign generic footprints from a library based only on the family name.
 - [ ] PCB silkscreen warnings and service access checked.
 
 **Hold:** no physical connector footprint or pin mapping is approved by this audit. No schematic contact numbering has been changed.
+
+
+### Additional manufacturer-family evidence found 2026-12-12
+
+A KEFA manufacturer datasheet was located for the **KF300-5.0 / KF300R-5.0** family. It explicitly lists 5.0 mm pitch, two- and three-pole versions, M3 screws for the KF300 version, and 300 V / 16 A headline ratings. This supports the existence of a genuine 5.0 mm KF300 family variant; it does **not** prove that the delivered ECA item 2171012002 is that exact KEFA manufacturer variant. The ECA listing's seller Q&A still reports 4.4 mm for the item being sold, so the discrepancy is unresolved until the delivered part's marking and pin pitch are checked.
+
+- Manufacturer-family datasheet: https://file.elecfans.com/web1/M00/9E/E3/pIYBAF06w7yANDZLAJgdi2ostwY790.pdf
+- Independent catalog record for KEFA KF300-5.0-2P, manufacturer MPN C474885: https://www.lcsc.com/product-detail/New-Quadratic-Unclassified-Data_Cixi-Kefa-Elec-KF300-5-0-2P_C474885.html
+
+**Disposition unchanged:** do not release a KF300 footprint for the ECA item until the physical sample confirms the exact manufacturer/variant and 5.0 mm versus 4.4 mm pitch. If the delivered part is positively identified as KEFA KF300-5.0-2P, use its matching manufacturer drawing and verify pin diameter, body outline, row offset and hole diameter before finalizing the footprint; do not substitute another family member based on pitch alone.
