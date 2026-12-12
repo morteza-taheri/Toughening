@@ -24,7 +24,6 @@
   (instances (project "Toughening-Controller" (path "/d2000000-0000-4000-8000-000000000001/d5000000-0000-4000-8000-000000000001/d5000000-0000-4000-8000-000000000010" (reference "R_DS18B20_PULLUP") (unit 1)))))
  (global_label "+3V3_LOGIC" (shape input) (at 100 121.19 90) (effects (font (size 0.90 0.90)) (justify left bottom)) (uuid "d5000000-0000-4000-8000-000000000018"))
  (global_label "DS18B20_DATA" (shape bidirectional) (at 100 128.81 90) (effects (font (size 0.90 0.90)) (justify left bottom)) (uuid "d5000000-0000-4000-8000-000000000019"))
- (global_label "GND_LOGIC" (shape input) (at 150 128.81 90) (effects (font (size 0.90 0.90)) (justify left bottom)) (uuid "d5000000-0000-4000-8000-000000000020"))
  (text "CONNECTOR PAGE INTERFACE: both probes receive +3V3_LOGIC, GND_LOGIC and DS18B20_DATA; fourth RJ11 contact NC/reserved." (at 35 155 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "d5000000-0000-4000-8000-000000000021"))
  (sheet_instances (path "/d2000000-0000-4000-8000-000000000001/d5000000-0000-4000-8000-000000000001" (page "7")))
  (embedded_fonts no)
