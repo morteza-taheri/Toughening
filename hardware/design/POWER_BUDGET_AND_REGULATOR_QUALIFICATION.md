@@ -129,3 +129,50 @@ The existing BOM's three 5×20 fuse holders are inventory/planning only. No fuse
 - [ ] Ground-domain isolation and single sensor-ground bond verified.
 
 Until all gates pass, keep both regulator modules, all fuses and the power connector marked **provisional / no fabrication release**.
+
+
+## 2.1 User-supplied pressure-sensor electrical specification — 2026-12-12
+
+The user supplied the following operating specification for the pressure-sensor type used in this project. The project uses **pressure output only**; the sensor's internal NTC temperature element is not used. Its two NTC conductors are left open/unconnected at the station harness and must not be tied to GND, +5 V or any other net.
+
+| Parameter | User-supplied value | Design treatment |
+|---|---:|---|
+| Sensor supply | 5 V DC; allowed range 4.75–5.25 V | Keep +5V_SYS within this range at the sensor connector, including ripple and transient behavior. |
+| Typical supply current | 6–10 mA per sensor | Informational; not used for worst-case sizing. |
+| Maximum supply current | 12.5–15 mA per sensor | Use 15 mA per sensor for preliminary worst-case load budgeting until exact part-number datasheet confirms it. |
+| Pressure output | Ratiometric, nominal 0.5–4.5 V at 5.00 V supply | ADC conversion/calibration must account for actual sensor supply; do not assume a fixed absolute transfer independent of VCC. |
+| Pressure range | Usually 0.5–4 bar; some versions 0.5–5 bar absolute | Exact pressure range/transfer function remains unresolved; confirm the installed sensor variant before final calibration. |
+| Signal output current | Approximately 0.5–1 mA maximum stated | Treat output as a measurement signal; do not add a low-impedance load. Verify source impedance and short-circuit/fault behavior from the exact datasheet. |
+| Response time | Approximately 1–2 ms | Sensor response is not the only scan limit; MUX settling and ADC acquisition must also be measured. |
+| NTC element | Approximately 2.0–2.5 kΩ at 25 °C | Not used by this project; both NTC pins remain unconnected. No NTC bias current is included in either rail budget. |
+
+### Preliminary +5 V pressure-sensor load
+
+Each station has two pressure sensors. For 16 stations there are 32 sensors:
+
+```text
+I_sensor_typical = 32 × (6…10 mA) = 192…320 mA
+I_sensor_max      = 32 × 15 mA       = 480 mA
+P_sensor_max      = 5.00 V × 0.480 A = 2.40 W
+```
+
+The 480 mA figure is the preliminary maximum sensor-only load at nominal 5 V. It excludes all three CD74HC4067 devices, protection leakage, indicator/logic loads and wiring losses. It is not the complete +5V_SYS load budget and must not be used alone to set the eFuse current limit or converter rating.
+
+At the sensor's stated supply limits, the simple upper-bound sensor power using 15 mA per sensor is 2.28 W at 4.75 V and 2.52 W at 5.25 V. The 5.25 V case is relevant to power/thermal budgeting, while the connector voltage must still remain within the specified 4.75–5.25 V operating window.
+
+### Four-conductor station pressure harness
+
+With two sensors per station and the NTC functions unused, the station harness can use four conductors if the two sensors share the 5 V supply and sensor return:
+
+1. +5V pressure-sensor supply shared by both sensors;
+2. GND_SENSOR return shared by both sensors;
+3. upper pressure analog output;
+4. lower pressure analog output.
+
+The two NTC pins on each sensor are left individually open. Do not connect either NTC lead to the shared ground. Verify the actual sensor connector pinout from markings/datasheet before wiring; generic four-pin sensor pin numbering is not universal. Check the connector contact rating and wire gauge against the combined two-sensor maximum current of 30 mA per station, plus margin and any fault-current requirements.
+
+### Ratiometric measurement implications
+
+Because the pressure output is ratiometric, the ideal output scales with sensor supply voltage. At nominal 5.00 V the stated endpoints are 0.50 V and 4.50 V. A first-order normalized ratio is Vout/Vsupply = 0.1…0.9; use the exact sensor transfer function and exact pressure range for calibration. If firmware continues to reconstruct sensor voltage from the ADC path, document whether it measures or assumes sensor supply voltage. Supply drop along the harness, shared-ground voltage drop and sensor-to-ADC reference offsets can otherwise appear as pressure error.
+
+**Evidence limitation:** these values are user-supplied specifications, not yet tied to a confirmed manufacturer/model/part number or a manufacturer datasheet. Keep the 15 mA maximum as a conservative project input for preliminary budgeting, but retain exact model verification as a release gate.
