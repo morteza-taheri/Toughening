@@ -97,6 +97,7 @@ def main():
     blocked = []
     missing_libraries = []
     pad_errors = []
+    geometry_errors = []
     placed = []
     pad_records = []
     for comp in comps:
@@ -131,6 +132,25 @@ def main():
         pad_by_number = {}
         for pad in fp.Pads():
             pad_by_number.setdefault(pad.GetNumber(), []).append(pad)
+
+        if footprint_id == "Toughening:PC817_Sharp_SMT_Gullwing_8.2x2.54":
+            expected = {
+                "1": (-4.10, -1.27, 2.20, 1.70),
+                "2": (-4.10,  1.27, 2.20, 1.70),
+                "3": ( 4.10,  1.27, 2.20, 1.70),
+                "4": ( 4.10, -1.27, 2.20, 1.70),
+            }
+            origin = fp.GetPosition()
+            if set(pad_by_number) != set(expected) or any(len(v) != 1 for v in pad_by_number.values()):
+                geometry_errors.append((ref, "expected exactly pads 1-4 once each", str(sorted(pad_by_number))))
+            else:
+                for pad_number, spec in expected.items():
+                    pad = pad_by_number[pad_number][0]
+                    p = pad.GetPosition()
+                    z = pad.GetSize()
+                    actual = ((p.x - origin.x) / 1000000.0, (p.y - origin.y) / 1000000.0, z.x / 1000000.0, z.y / 1000000.0)
+                    if any(abs(actual[i] - spec[i]) > 0.02 for i in range(4)):
+                        geometry_errors.append((ref, "pad " + pad_number, "actual=%s expected=%s" % (actual, spec)))
         for (node_ref, pin), net_name in net_nodes.items():
             if node_ref != ref:
                 continue
@@ -198,6 +218,7 @@ def main():
         "- Components held without assigned footprints: %d" % len(blocked),
         "- Missing library footprints: %d" % len(missing_libraries),
         "- Netlist pin-to-footprint-pad mismatches: %d" % len(pad_errors),
+        "- Custom footprint geometry errors: %d" % len(geometry_errors),
         "- Cross-footprint copper-pad overlaps: %d" % len(overlap_pairs),
         "- Minimum pad-to-pad gap across placed footprints: %s mm" % ("n/a" if min_pad_gap is None else "%.3f" % min_pad_gap),
         "", "## Placed footprints", "", "| Ref | Value | Footprint | X (mm) | Y (mm) |", "|---|---|---|---:|---:|"
@@ -214,6 +235,9 @@ def main():
     if pad_errors:
         lines += ["", "## Netlist pin / footprint pad mismatches", "", "| Ref | Pin | Net | Footprint |", "|---|---|---|---|"]
         lines += ["| %s | %s | %s | %s |" % item for item in pad_errors]
+    if geometry_errors:
+        lines += ["", "## Custom footprint geometry errors", "", "| Ref | Item | Detail |", "|---|---|---|"]
+        lines += ["| %s | %s | %s |" % item for item in geometry_errors]
     lines += ["", "The placement is a component grouping aid only. It does not establish connector placement, board dimensions, mechanical fit, isolation spacing, copper routing, DRC, thermal performance or manufacturing readiness.", ""]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")
@@ -222,7 +246,7 @@ def main():
         lines += ["", "## Overlapping pad pairs", "", "| Ref A | Pad A | Ref B | Pad B |", "|---|---|---|---|"]
         lines += ["| %s | %s | %s | %s |" % item for item in overlap_pairs]
         args.report.write_text("\n".join(lines), encoding="utf-8")
-    if missing_libraries or pad_errors or overlap_pairs:
+    if missing_libraries or pad_errors or geometry_errors or overlap_pairs:
         return 1
     return 0
 
