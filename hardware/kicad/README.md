@@ -4,8 +4,8 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 ## Project files
 
-- `Toughening-Hardware.kicad_pro` — KiCad project settings.
-- `Toughening-Hardware.kicad_sch` — inherited legacy A3 draft for 24 V input, converter interfaces, fusing and four PC817 MUX-address channels. It is not the complete hierarchical root.
+- `Toughening-Controller.kicad_pro` / `Toughening-Controller.kicad_sch` — new independent hierarchical project and root. The root currently contains the two PLC child sheets; other functional sheets are not yet integrated.
+- `Toughening-Hardware.kicad_pro` / `Toughening-Hardware.kicad_sch` — inherited legacy project and A3 draft for 24 V input, converter interfaces, fusing and four PC817 MUX-address channels. Preserved unchanged as a reference; it is not the new hierarchy.
 - `PLC-Inputs.kicad_sch` — native KiCad capture for station-active channels ST01–ST08.
 - `PLC-Inputs-09-16.kicad_sch` — native KiCad capture for station-active channels ST09–ST16.
 - `Toughening.kicad_sym` and `sym-lib-table` — project-local symbol library and registration.
@@ -14,7 +14,7 @@ This directory contains the native KiCad workspace for the Toughening controller
 
 PR #10 (hardware rebuild) has been merged into `main`. On merge commit `bd7b95bbc1626f48ecdda3507fe1572579fa1a60`, the PC software tests, KiCad export/ERC workflow and ESP32 firmware workflow all completed successfully. The firmware workflow built the production firmware, production SPIFFS image and development firmware and uploaded the production artifact.
 
-The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The two PLC sheets are still standalone and have expected unresolved global-interface warnings because the full hierarchy has not yet been captured. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
+The KiCad reports on the merged baseline show zero ERC errors on the three current schematic files. The new `Toughening-Controller` root now instantiates both PLC pages as child sheets (ST01–ST08 on page 2; ST09–ST16 on page 3), with child symbol instance paths re-parented to the new root. This is an initial hierarchy integration only; POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS remain to be captured. The baseline CI result predates this new root and does not validate the new hierarchy. Automated export and these limited checks do not establish complete-system ERC closure, PCB DRC, electrical margin, footprint correctness, bench validation or fabrication readiness.
 
 ## Connector architecture — selected, physical mapping pending
 
@@ -29,12 +29,12 @@ The selected connector product links and detailed logical interfaces are recorde
 
 ## Remaining schematic capture
 
-The design is not yet a complete hierarchical schematic. Functional pages to capture and integrate:
+The new project is a partial hierarchical schematic, not a complete design. Functional pages to capture and integrate:
 - POWER — 24 V input, protection/fusing, two non-isolated converter modules, rails, explicit ground-reference bond and test points.
 - ESP32 — controller, programming/USB interface, GPIO mapping and test points.
 - MUX — three 16:1 devices, address interface, enable handling and decoupling.
 - PRESSURE_INPUTS — 32 sensor channels, two ADC conditioning paths and protection.
-- PLC_INPUTS — integrate both existing eight-channel pages into the hierarchy.
+- PLC_INPUTS_A / PLC_INPUTS_B — already integrated as child sheets; validate the root export and cross-sheet connectivity.
 - TEMPERATURE — two shared DS18B20 probes and OneWire bus.
 - CONNECTORS — all 20 RJ11 jacks, two RJ45 ports and KF300 return terminal(s), after physical pinout verification.
 
