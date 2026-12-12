@@ -173,7 +173,7 @@ def main():
         ("ONEWIRE PULL-UP", 185, 84, 1.1),
         ("SINGLE SENSOR-GROUND BOND", 205, 65, 1.1),
         ("STATUS OUTPUT — PARTIAL", 205, 105, 1.2),
-        ("PC817 SMT GULLWING CANDIDATE — VERIFY STOCK MPN", 32, 38, 0.9),
+        ("PC817 SMT LAND-PATTERN CANDIDATE", 125, 25, 1.0),
     ]
     for label, x, y, size in labels:
         text = pcbnew.PCB_TEXT(board)
