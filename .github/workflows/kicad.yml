@@ -49,7 +49,7 @@ jobs:
       - name: Install KiCad CLI
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends kicad kicad-footprints
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
           kicad-cli version
           # Load the repository's custom symbol library in the headless CI environment.
           mkdir -p "$HOME/.config/kicad/9.0"
