@@ -102,3 +102,16 @@ The exact series resistor, indicator LED connection, PC817 CTR margin, output pu
 
 ## 7. User-provided available parts
 The user's supplied inventory list is treated as available stock. The BOM document records quantities and flags design checks; flags do not mean the parts are unavailable.
+
+
+## 8. Controlled architecture decisions and document authority
+
+The binding user-approved choices, superseded alternatives, and open verification gates are recorded in `hardware/design/ARCHITECTURE_DECISIONS.md`. In case of conflicting older notes, follow that decision register and the detailed sheet specifications it references. Do not silently revive superseded 6P6C station wiring or separate I²C terminal blocks.
+
+Current selected connector arrangement:
+- 20 right-angle RJ11 6P4C jacks: 16 pressure, 2 DS18B20, 2 I²C expansion.
+- Two RJ45 ports for 16 PLC active signals (eight per port), explicitly marked **PLC 24 V — NOT ETHERNET**.
+- Separate KF300-2Pin terminal(s) for isolated PLC_RETURN_0V; quantity remains TBD.
+- Physical contact numbering, connector orientation and footprints remain TBD pending inspection/continuity testing of actual parts.
+
+Implementation evidence and remaining release gates are maintained in `hardware/design/OPEN_ITEMS.md`. The PLC capture is implemented on two native sheets and automated checks passed on the recorded CI commit, but full hierarchical integration and physical validation remain open.
