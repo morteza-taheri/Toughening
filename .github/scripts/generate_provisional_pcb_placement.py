@@ -7,6 +7,7 @@ connectors/modules are reported, no board outline is drawn, and no DRC/fab
 release is implied.
 """
 import argparse
+import math
 import os
 import re
 import sys
@@ -86,6 +87,7 @@ def main():
     missing_libraries = []
     pad_errors = []
     placed = []
+    pad_records = []
     for comp in comps:
         ref = comp.get("ref", "")
         value = comp.findtext("value", "")
@@ -128,8 +130,27 @@ def main():
             for pad in pads:
                 pad.SetNet(net_objects[net_name])
         board.Add(fp)
+        for pad in fp.Pads():
+            p = pad.GetPosition()
+            z = pad.GetSize()
+            pad_records.append((ref, pad.GetNumber(), p.x / 1000000.0, p.y / 1000000.0, z.x / 1000000.0, z.y / 1000000.0))
         assigned.append((ref, value, footprint_id))
         placed.append((ref, x, y, footprint_id))
+
+    # Check for copper-pad overlaps between different footprints. This is not a
+    # substitute for KiCad DRC or a design-rule clearance check.
+    overlap_pairs = []
+    min_pad_gap = None
+    for i, a in enumerate(pad_records):
+        for b in pad_records[i + 1:]:
+            if a[0] == b[0]:
+                continue
+            dx = max(0.0, abs(a[2] - b[2]) - (a[4] + b[4]) / 2.0)
+            dy = max(0.0, abs(a[3] - b[3]) - (a[5] + b[5]) / 2.0)
+            gap = math.hypot(dx, dy)
+            min_pad_gap = gap if min_pad_gap is None else min(min_pad_gap, gap)
+            if dx == 0.0 and dy == 0.0:
+                overlap_pairs.append((a[0], a[1], b[0], b[1]))
 
     # A review canvas only: deliberately no Edge.Cuts outline or board dimensions.
     labels = [
@@ -164,6 +185,8 @@ def main():
         "- Components held without assigned footprints: %d" % len(blocked),
         "- Missing library footprints: %d" % len(missing_libraries),
         "- Netlist pin-to-footprint-pad mismatches: %d" % len(pad_errors),
+        "- Cross-footprint copper-pad overlaps: %d" % len(overlap_pairs),
+        "- Minimum pad-to-pad gap across placed footprints: %s mm" % ("n/a" if min_pad_gap is None else "%.3f" % min_pad_gap),
         "", "## Placed footprints", "", "| Ref | Value | Footprint | X (mm) | Y (mm) |", "|---|---|---|---:|---:|"
     ]
     pos = {r: (x, y) for r, x, y, _ in placed}
@@ -182,7 +205,11 @@ def main():
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines[:12]))
-    if missing_libraries or pad_errors:
+    if overlap_pairs:
+        lines += ["", "## Overlapping pad pairs", "", "| Ref A | Pad A | Ref B | Pad B |", "|---|---|---|---|"]
+        lines += ["| %s | %s | %s | %s |" % item for item in overlap_pairs]
+        args.report.write_text("\n".join(lines), encoding="utf-8")
+    if missing_libraries or pad_errors or overlap_pairs:
         return 1
     return 0
 
