@@ -128,6 +128,6 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 No fabrication or PCB release is approved by this matrix.
 
 
-## Status output isolation stage — mandatory before netlist release
+## Status output interface — captured draft, release checks open
 
-The existing KiCad draft is stale: it still connects U3 COM directly to GPIO27. The intended two-net interface is `STATUS_MUX_COM` → HCT14/NPN/PC817 optical stage → `STATION_STATUS_GPIO`. The 4.7 kΩ MUX-side pull-up and the 4.7 kΩ ESP32-side pull-up are separate components on separate nets. Update the schematic hierarchy and custom netlist validator before marking this interface complete.
+The `STATUS_OUTPUT` child sheet is integrated in the `Toughening-Controller` root. The path is `STATUS_MUX_COM` → SN74HCT14 → MMBT3904LT1G → PC817C #21 → `STATION_STATUS_GPIO`. Root netlist assertions check the distinct nets, component pins, separate 4.7 kΩ pull-ups, and unused HCT14 inputs tied LOW / unused outputs left unconnected. The output PC817 shares GND_LOGIC on both sides, so it is optical signal transfer, not galvanic isolation. Exact part/footprint verification and bench testing remain mandatory.
