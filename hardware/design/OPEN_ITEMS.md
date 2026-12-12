@@ -206,3 +206,12 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Documented the TI equations for OVP/UVLO divider, ILIM resistor and dVdT capacitor in 5V_RAIL_OVERVOLTAGE_PROTECTION.md.
 - No component values are approved. OVP threshold cannot be safely calculated until actual LM2596 normal/startup/shutdown envelope and the strictest downstream safe rail maximum are measured. ILIM and dVdT likewise require peak load, inrush and output capacitance.
 - WQFN assembly/thermal-via capability is now an explicit implementation gate; evaluate an easier-to-assemble alternative if this package cannot be reliably assembled and inspected.
+
+
+### H13. Active-shunt comparator and current-limit coordination — 2026-12-12
+
+- Added TLV3012B-Q1 as a comparator/reference evaluation candidate for the active shunt. Verified TI Rev. D: 1.65–5.5 V supply, 1.242 V reference with 1.5% initial accuracy, 6 mV typical internal hysteresis, push-pull output, POR/fail-safe inputs and 2 µs response (B version). This is not a selected BOM item.
+- Identified a critical interaction: a direct MOSFET crowbar may draw source current through the eFuse and trip its 0.5 A minimum programmable current limit. The active shunt concept therefore now includes a dedicated series power resistor to limit shunt current; exact value and rating remain TBD.
+- First-order 30–33 Ω / approximately 1 W calculations are illustrative only and require worst-case clamp voltage, resistor tolerance, thermal derating and measured 5 V load budget. Not approved for schematic or fabrication.
+- The active shunt is scoped to downstream pressure-clamp injection only; it is not claimed as backup protection against a failed/bypassed eFuse or sustained buck overvoltage.
+- Full details and test gates: `5V_RAIL_OVERVOLTAGE_PROTECTION.md`, section 10. No schematic/BOM/fabrication change authorized.
