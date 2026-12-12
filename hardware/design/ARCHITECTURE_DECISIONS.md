@@ -200,3 +200,20 @@ When a decision changes, update this register and all affected detailed specs/BO
 ## 8. Hierarchical capture and validation status (2026-12-12)
 
 The current root project includes POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 I/O, both PLC input banks and four logical connector pages. The integrated KiCad CI run #358 reports 0 ERC errors and 0 warnings. A root-netlist contract validates all 48 MUX inputs, the 16-station channel map, pressure dividers, DS18B20 pull-up, ESP32 GPIO allocation, single 0 Ω ground-reference link and all abstract connector contacts. This is schematic-level validation only; physical pin numbering, footprints, ratings, bench measurements and PCB DRC remain mandatory before release.
+
+
+## Status MUX output stage — user-confirmed requirement (2026-12-12)
+
+The status MUX common output must not connect directly to ESP32 GPIO27. The user explicitly requires an additional optocoupler between U3 COM and a digital ESP32 input. Preserve the 16 existing PLC-input PC817s and add one output PC817, for 21 PC817 devices total in the current design.
+
+The current candidate signal chain is:
+
+`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14 Schmitt inverter → MMBT3904 NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
+
+Required polarity: selected PLC station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
+
+Candidate values: 4.7 kΩ MUX-COM pull-up to +3V3_LOGIC; SN74HCT14 powered from +5V_SYS with 100 nF bypass; 3.3 kΩ NPN base resistor; 100 kΩ base-emitter default-OFF resistor; 560 Ω output PC817 LED resistor; output PC817 transistor collector to GPIO27, emitter to GND_LOGIC; separate 4.7 kΩ GPIO27 pull-up to +3V3_LOGIC. Values and exact parts remain provisional pending datasheet, schematic and bench checks. The previous PNP high-side driver idea is withdrawn because U3 COM HIGH is only the 3.3 V pull-up level and cannot reliably turn off a PNP with a +5 V emitter.
+
+The output optocoupler provides optical signal transfer but not a galvanic barrier in the present shared-GND_LOGIC architecture. True galvanic isolation would require a separate isolated supply/return on the ESP32 side and no conductive bridge.
+
+The current KiCad hierarchy still contains the superseded direct U3 COM-to-GPIO27 net. It is a known schematic blocker; do not release PCB files until the two distinct nets `STATUS_MUX_COM` and `STATION_STATUS_GPIO` are captured, and netlist assertions prove no direct continuity. Detailed design: `STATUS_OUTPUT_INTERFACE.md`.
