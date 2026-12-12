@@ -1,6 +1,6 @@
 # Hierarchical Schematic — Sheet and Net Interface Matrix
 
-Status: **interface contract prepared; KiCad root/child sheet capture is the next implementation stage**.
+Status: **initial KiCad root created; PLC_INPUTS_A and PLC_INPUTS_B are now child sheets; full hierarchy and electrical integration remain incomplete**.
 Active branch: `hardware/complete-hierarchical-design`.
 
 This document defines ownership and cross-sheet interfaces before the root is drawn. It is intended to prevent duplicated connectors, hidden ground bonds, missing nets and dangling labels. The physical connector contact numbers remain TBD until the delivered parts are continuity-tested.
@@ -19,7 +19,7 @@ This document defines ownership and cross-sheet interfaces before the root is dr
 | TEMPERATURE | Shared OneWire bus, one 3.3 V pull-up, upper/lower logical probe mapping and test point | Physical RJ11 probe connectors |
 | CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
 
-Do not duplicate connector symbols between CONNECTORS and functional sheets. Existing PLC pages remain reusable as child sheets only after their sheet-instance UUIDs and hierarchy are configured correctly.
+Do not duplicate connector symbols between CONNECTORS and functional sheets. The two existing PLC pages are now attached to the new root with stable sheet UUIDs and re-parented symbol instance paths. This first integration still requires KiCad CLI validation and visual review.
 
 ## 2. Cross-sheet signal ownership
 
@@ -107,9 +107,10 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 
 ## 4. Root integration acceptance
 
-- [ ] Create a new ROOT schematic; retain the inherited A3 draft unchanged as legacy.
-- [ ] Add the child sheet instances listed in section 1 with stable UUIDs and unique page numbers.
-- [ ] Integrate the two existing PLC pages as child sheets without copying their circuits.
+- [x] Create a new ROOT schematic; retain the inherited A3 draft unchanged as legacy.
+- [x] Add initial child sheet instances for PLC_INPUTS_A and PLC_INPUTS_B with stable UUIDs and unique page numbers.
+- [x] Integrate the two existing PLC pages as child sheets without copying their circuits.
+- [ ] Add POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS child pages.
 - [ ] Add actual hierarchical pins/global labels so every cross-sheet interface has one intended source and destination.
 - [ ] Add physical connector symbols only after pin numbering and footprint are verified.
 - [ ] Export the complete root netlist and assert all 32 pressure channels, 16 PLC channels, two temperature probes and power/ground domains.
