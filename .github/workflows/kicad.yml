@@ -133,6 +133,9 @@ jobs:
             python3 .github/scripts/validate_24v_power_path.py output/kicad/Toughening-Controller.net || failed=1
             python3 .github/scripts/validate_pcb_footprint_readiness.py output/kicad/Toughening-Controller.net --report output/kicad/pcb-footprint-readiness.md || failed=1
             /usr/bin/python3 .github/scripts/generate_provisional_pcb_placement.py output/kicad/Toughening-Controller.net --output output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb --report output/kicad/provisional-placement/placement-report.md || failed=1
+            if [[ -s output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
+              /usr/bin/python3 .github/scripts/validate_placement_board_parity.py output/kicad/Toughening-Controller.net output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
+            fi
             if [[ -f output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
               mkdir -p output/kicad/provisional-placement/svg
               kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Dwgs.User -o output/kicad/provisional-placement/svg/placement.svg output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
