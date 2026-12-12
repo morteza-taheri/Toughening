@@ -17,14 +17,14 @@ The current sheet now contains editable KiCad symbols and instances for:
 - Four PC817C optocouplers, four 300 ohm LED resistors, and four 10 kohm emitter pull-down resistors.
 - Global net labels for the power rails, ESP32 GPIO16..GPIO19, and MUX S0..S3.
 
-The two LM2596 modules are non-isolated. The schematic deliberately labels both module 0 V outputs as GND_LOGIC. PLC_RETURN_0V is not bonded to GND_LOGIC. The pressure-sensor return to ESP32 ADC ground still requires an explicit single-point connection decision in the acquisition sheet.
+The two LM2596 modules are non-isolated. The schematic deliberately labels both module 0 V outputs as GND_LOGIC. PLC_RETURN_0V is not bonded to GND_LOGIC. The pressure-sensor return remains `GND_SENSOR` and must be bonded to `GND_LOGIC` / ESP32 ADC reference at exactly one documented star point on the POWER sheet; the actual net-tie and MUX analog reference path are still pending schematic capture.
 
 ## Important limitations — not released for fabrication
 
 This is a component-level draft, not a fully reviewed electrical release:
 - The LM2596 module terminal order and connector orientation must be checked against the exact physical module.
 - Fuse-holder and PC817 SMD footprints are intentionally blank until the exact supplied part/package is confirmed.
-- PC817C emitter-follower HIGH level is not guaranteed by CTR alone. Every MUX address input must measure at least 3.5 V with the lowest expected 3V3 rail and all address patterns before connecting the CD74HC4067.
+- PC817C emitter-follower HIGH level is not guaranteed by CTR alone. Every MUX address input must exceed the exact selected IC's guaranteed VIH at maximum +5V_SYS, with margin, across all address patterns. For TI CD74HC4067, VIH(min)=0.7×VCC: 3.5 V at 5.0 V and 3.675 V at 5.25 V. A fixed 3.5 V test is insufficient if the rail can reach 5.25 V.
 - Confirm the actual PC817 SMD pin numbering and package footprint against the purchased part.
 - Verify LED current through each 300 ohm resistor and ESP32 GPIO sink-current margin.
 - Confirm 24 V input polarity, fuse ratings, LM2596 input/output current, thermal rise, ripple and decoupling.
