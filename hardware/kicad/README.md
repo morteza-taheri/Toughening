@@ -111,3 +111,6 @@ Download the latest `kicad-reports` artifact from the branch's [KiCad Actions ru
 ### Project-specific footprint library
 
 The project footprint library is registered in `fp-lib-table` and stored at `hardware/kicad/footprints/Toughening.pretty`. It currently contains the provisional Sharp PC817 SMT gullwing reference land pattern `PC817_Sharp_SMT_Gullwing_8.2x2.54`, based on the SHARP PC817XxNSZ1B datasheet's recommended 8.2 mm × 2.54 mm pad arrangement. The exact ECA stock MPN and sample geometry remain a manufacturing hold; the custom footprint is a placement candidate only.
+
+
+Latest successful full placement generation (workflow run `49010296074`) reports 108 netlist components, 75 placed footprints and 33 explicit physical holds. It found zero missing library footprints, zero netlist pin-to-pad mismatches, zero cross-footprint pad overlaps and 1.050 mm minimum pad-to-pad gap in the placed subset. The 21 PC817 placements use the project-specific Sharp SMT-gullwing candidate; exact stock-part verification is still a release gate.
