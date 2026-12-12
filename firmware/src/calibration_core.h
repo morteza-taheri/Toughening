@@ -30,6 +30,30 @@ struct Channel {
 
 enum class Result : uint8_t { valid, unconfigured, out_of_range };
 
+enum class ValidationIssue : uint8_t {
+    none, invalid_mode, point_count, not_finite, voltage_range,
+    not_ascending, window_invalid
+};
+
+inline ValidationIssue validate(const Channel &c) {
+    if (c.mode > 2) return ValidationIssue::invalid_mode;
+    const uint8_t expected = c.mode == 0 ? 0 : (c.mode == 1 ? 2 : 5);
+    if (c.pointCount != expected) return ValidationIssue::point_count;
+    for (uint8_t i = 0; i < expected; ++i) {
+        const Point &p = c.points[i];
+        if (!std::isfinite(p.voltage) || !std::isfinite(p.value))
+            return ValidationIssue::not_finite;
+        if (p.voltage < kVoltageMin || p.voltage > kVoltageMax)
+            return ValidationIssue::voltage_range;
+        if (i && p.voltage <= c.points[i - 1].voltage)
+            return ValidationIssue::not_ascending;
+    }
+    if (!std::isfinite(c.windowMin) || !std::isfinite(c.windowMax) ||
+        c.windowMin < kVoltageMin || c.windowMax > kVoltageMax ||
+        c.windowMin >= c.windowMax) return ValidationIssue::window_invalid;
+    return ValidationIssue::none;
+}
+
 inline uint8_t pressureChannelId(uint8_t stationId, uint8_t nozzleId) {
     if (stationId < 1 || stationId > kStationCount ||
         nozzleId < 1 || nozzleId > kNozzlesPerStation) return 0;
