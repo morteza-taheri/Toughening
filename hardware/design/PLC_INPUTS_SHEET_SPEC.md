@@ -2,7 +2,7 @@
 
 Status: **electrical topology frozen for schematic capture; KiCad sheet and ERC still pending**
 
-This document is the authoritative capture specification for the 16 isolated station-active inputs. It does not claim that a native KiCad sheet has already been created or electrically validated. The station harness has six active conductors; the field-side PLC input uses its own dedicated return conductor.
+This document is the authoritative capture specification for the 16 isolated station-active inputs. It does not claim that a native KiCad sheet has already been created or electrically validated. The PLC status harness is separate from the RJ11 pressure-sensor harness: sixteen PLC active signals arrive through two RJ45 connectors (eight per connector), and the shared field-side return arrives through KF300 screw terminal(s).
 
 ## Per-channel circuit (repeat for stations 01–16)
 
@@ -43,20 +43,18 @@ SIG-S ---> R_PULL_STATUS 4.7 kΩ 0805 ---> +3V3_LOGIC
 - Inactive PLC output turns the PC817 off and the common-node pull-up makes SIG-S HIGH.
 - Firmware interpretation remains `LOW = station active`.
 
-## Station connector interface (six active contacts)
+## PLC connector interface (two RJ45 signal ports plus KF300 return)
 
-Each station connector carries the following electrical roles. Physical contact numbers are intentionally not assigned until the exact 6P6C jack drawing, viewing direction, and harness continuity are verified.
+The PLC active signals do not use the station pressure RJ11 connectors. Use two RJ45 connectors:
 
-| Contact role | Net | Description |
+| Connector | Contacts/signals | Nets |
 |---|---|---|
-| Upper pressure | `PRESSURE_UPPER_STxx` | Analog output from upper nozzle pressure sensor |
-| Lower pressure | `PRESSURE_LOWER_STxx` | Analog output from lower nozzle pressure sensor |
-| Sensor supply | `+5V_SYS` | 5 V sensor supply |
-| Sensor return | `GND_SENSOR` | Pressure sensor 0 V return |
-| PLC active | `PLC_STxx_ACTIVE` | PLC switched +24 V signal, active when high |
-| PLC return | `PLC_RETURN_0V` | Dedicated field-side return for PC817 input LED circuit |
+| J_PLC_A | 8 active signal contacts | PLC_ST01_ACTIVE … PLC_ST08_ACTIVE |
+| J_PLC_B | 8 active signal contacts | PLC_ST09_ACTIVE … PLC_ST16_ACTIVE |
 
-`PLC_RETURN_0V` must remain separate from `GND_SENSOR` and `GND_LOGIC` through the connector and motherboard. It connects only to PC817 pin 2 on the isolated field side. Do not add a connector bridge or net tie.
+The common field-side return is connected through KF300-2Pin screw terminal(s) and named `PLC_RETURN_0V`. Exact terminal quantity is TBD until the cabinet/field wiring plan is finalized. The PLC return remains isolated from `GND_SENSOR` and `GND_LOGIC`; do not route it through RJ11 pressure connectors or bond it to sensor ground.
+
+Do not assign RJ45 physical contact numbers until the exact connector drawing and cable convention are verified. Mark both RJ45 ports **PLC 24 V — NOT ETHERNET**. They carry industrial PLC signals, not Ethernet; accidental connection to network equipment can damage equipment and create a hazardous fault.
 
 ## Net naming
 
