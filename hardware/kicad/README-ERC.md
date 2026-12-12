@@ -49,9 +49,9 @@ A successful workflow means the schematic loaded, netlist/PDF/SVG export complet
 
 ## Hierarchical integration status
 
-Active continuation branch: `hardware/complete-hierarchical-design`, based on merged main. The PLC pages remain independent schematics until the root sheet and child sheet interfaces are created. The dangling global-label warnings are expected only in this standalone state; they must be resolved by actual parent/child connectivity when integration is implemented.
+Active continuation branch: `hardware/complete-hierarchical-design`. The PLC input pages, MUX, ESP32, connectors and STATUS_OUTPUT page are integrated beneath `Toughening-Controller.kicad_sch`. Use the root ERC/netlist exports, not standalone child-sheet exports, as the authoritative connectivity check.
 
 
-## Status output optocoupler — schematic blocker
+## Status output optocoupler — captured draft
 
-The current schematic still connects U3 COM directly to GPIO27 and therefore does not yet implement the user's confirmed output-optocoupler requirement. Root ERC success is only a syntax/electrical-rule check of the old connectivity; it is not acceptance of the new topology. Before the next release candidate, capture the SN74HCT14 + NPN driver + PC817 #21 chain, separate `STATUS_MUX_COM` and `STATION_STATUS_GPIO`, and add a CI netlist assertion that the two nets are not the same. See `../design/STATUS_OUTPUT_INTERFACE.md`.
+The `STATUS_OUTPUT` sheet captures U3 COM → SN74HCT14 → MMBT3904LT1G → PC817C #21 → GPIO27. The root netlist contract verifies separate `STATUS_MUX_COM` and `STATION_STATUS_GPIO` nets, the complete component-pin chain, separate 4.7 kΩ pull-ups, all HCT14 input pins tied to GND_LOGIC and unused outputs left unconnected. The interface is still not fabrication-approved: exact parts/footprints, visual inspection, power validation and bench tests remain open. See `../design/STATUS_OUTPUT_INTERFACE.md`.
