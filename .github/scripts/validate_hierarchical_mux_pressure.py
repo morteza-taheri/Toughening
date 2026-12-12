@@ -33,8 +33,8 @@ required = {
     "R_PRESS_LOWER_TOP", "R_PRESS_LOWER_BOTTOM", "R_DS18B20_PULLUP", "R_GND_SENSOR_BOND",
     "J_TEMP_UPPER", "J_TEMP_LOWER", "J_I2C_A", "J_I2C_B", "J_PLC_RETURN", "J_PLC_A", "J_PLC_B",
 }
-missing = sorted(required - components)
 required.update(f"J_ST{station:02d}" for station in range(1, 17))
+missing = sorted(required - components)
 if missing:
     failures.append(f"Missing hierarchical components: {missing}")
 
