@@ -70,3 +70,12 @@ No Gerber or drill output is approved for manufacture until the release gate is 
 ## Controlled decisions
 
 Before changing connector assignments, power/ground domains, MUX topology or PLC polarity, consult `../design/ARCHITECTURE_DECISIONS.md`. This is the binding decision register; update it and all affected specifications/BOM whenever an approved decision changes.
+
+
+## Mandatory status-output correction — not yet captured in KiCad
+
+The current hierarchical KiCad drawing still shows the superseded direct `U_MUX_STATUS COM → GPIO27` connection. This does **not** satisfy the user's confirmed requirement for an additional output optocoupler. The design specification now requires:
+
+`U3 COM → SN74HCT14 → NPN driver → PC817 #21 LED → PC817 #21 transistor → GPIO27`.
+
+The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separate nets with separate 4.7 kΩ pull-ups. See `../design/STATUS_OUTPUT_INTERFACE.md`. Until the schematic, hierarchy, netlist validator and BOM are updated and CI passes, the existing root ERC success must not be interpreted as validation of this revised status-output requirement.
