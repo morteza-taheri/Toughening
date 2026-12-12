@@ -94,3 +94,8 @@ The candidate resistor values are not yet frozen for fabrication. Confirm maximu
 - ADC source impedance, sampling behavior, settling after channel changes and any proposed capacitor time constant.
 - Calibration error, noise, channel-to-channel crosstalk and scan repeatability.
 - Full 32-channel scan while Wi-Fi is active.
+
+
+## MUX on-resistance contribution (TI reference, not module proof)
+
+The TI CD74HC4067 Rev. D datasheet lists 70 Ω typical and 200 Ω maximum switch on-resistance at VCC = 4.5 V over −40 to +85 °C. If the actual module uses this device and the sensor output impedance is small, a conservative 200 Ω series contribution ahead of the 12.0 kΩ upper divider resistor changes the nominal ratio from 10k/(12k+10k) = 0.45455 to 10k/(12.2k+10k) = 0.45045 (about 0.9% lower relative). This is not a replacement for measuring the actual module and sensor output impedance; RON is signal-dependent and clone modules may differ. Include this effect in the bench calibration and verify channel-to-channel variation. Reference: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
