@@ -186,3 +186,13 @@ The next engineering decision is evidence-driven:
 - Select F1/F2/F3 only after current, inrush, source fault current, DC interruption, wiring and time-current coordination are known.
 
 No schematic, BOM, footprint, fuse value, capacitor, TVS, diode, MOSFET or surge-stopper part number was changed or approved. **PCB fabrication remains on hold.**
+
+
+## 12. Manufacturer-source cross-check
+
+The upstream voltage arithmetic was cross-checked against the Siemens product datasheet for order number 6EP1961-3BA21. It states an input range of 24–28.8 V and output approximately Vin − 0.5 V. The 23.5–28.3 V values above are therefore arithmetic endpoints derived from the published limits; the datasheet does not define those values as a guaranteed transient envelope or a measured cabinet range.
+
+- Siemens data sheet (6EP1961-3BA21): https://media.distributordatasolutions.com/siemenscomplete/2021q1/documents/a853aaa715c602096939559567343d09931be5c4.pdf
+- TI LM2596 data sheet (Rev. G): https://www.ti.com/lit/ds/symlink/lm2596.pdf
+
+TI specifies the LM2596 IC operating input range as 4.5–40 V and absolute maximum input as 45 V. These are IC-level ratings only. They do not supersede the seller-advertised 35 V limit for the complete ECA module, nor do they establish the ratings of the module's fitted input capacitor, diode or other components. The seller listing for ECA item 3011015038 remains a catalogue claim until the exact delivered module and its components are identified.
