@@ -56,7 +56,7 @@
 (text "CH1: GPIO17 -> PC817C -> MUX_S1" (at 35.56 224.79 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000089"))
 (text "CH2: GPIO18 -> PC817C -> MUX_S2" (at 35.56 260.35 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000112"))
 (text "CH3: GPIO19 -> PC817C -> MUX_S3" (at 35.56 295.91 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000135"))
-(text "HARD ACCEPTANCE GATE: measure each S0..S3 >=3.5 V at minimum logic rail and all address patterns before connecting CD74HC4067." (at 35.56 345.44 0) (effects (font (size 1.2 1.2) bold) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000136"))
+(text "HC ACCEPTANCE GATE: HIGH >= 0.7 x actual maximum VCC + 0.4 V margin; at VCC=5.25 V require >=4.075 V at every MUX S pin. Recalculate for measured rail limits and verify all patterns." (at 35.56 345.44 0) (effects (font (size 1.2 1.2) bold) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000136"))
 (text "PC817C emitter-follower HIGH is NOT guaranteed by CTR alone. Verify actual SMD package pinout and footprint." (at 35.56 351.79 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000137"))
 (text "Verify 300R LED current and GPIO sink current. Do not release PCB before ERC and bench validation." (at 35.56 359.41 0) (effects (font (size 1.1 1.1)) (justify left bottom)) (uuid "d10c0000-0000-4000-8000-000000000138"))
 (wire (pts (xy 119.38 187.96) (xy 128.27 187.96)) (stroke (width 0) (type default)) (uuid "d10c0000-0000-4000-8000-000000000060"))
