@@ -1049,21 +1049,36 @@ static bool validateSettingsPatch(JsonObjectConst patch,
         }
     }
     if (patch["calibration"].is<JsonObjectConst>()) {
-        JsonArrayConst channels = patch["calibration"]["channels"]
-                                      .as<JsonArrayConst>();
-        for (JsonObjectConst channel : channels) {
-            int number = channel["channel_id"] | 0;
-            if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
-                addValidationError(details, "calibration.channels",
-                                   number > PRESSURE_CHANNEL_COUNT
-                                       ? "digital_channel_no_calibration"
-                                       : "unknown_channel");
-                continue;
+        JsonVariantConst channelsValue = patch["calibration"]["channels"];
+        if (!channelsValue.is<JsonArrayConst>()) {
+            addValidationError(details, "calibration.channels", "required_array");
+        } else {
+            JsonArrayConst channels = channelsValue.as<JsonArrayConst>();
+            if (channels.size() == 0) {
+                addValidationError(details, "calibration.channels", "empty");
             }
-            CalibrationChannel calibration;
-            String field = String("calibration.channels[") + number + "]";
-            if (validateCalibration(channel, calibration, field, details)) {
-                candidate.calibration[number - 1] = calibration;
+            bool seen[PRESSURE_CHANNEL_COUNT] = {};
+            for (JsonObjectConst channel : channels) {
+                int number = channel["channel_id"] | 0;
+                if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
+                    addValidationError(details, "calibration.channels",
+                                       number > PRESSURE_CHANNEL_COUNT
+                                           ? "digital_channel_no_calibration"
+                                           : "unknown_channel");
+                    continue;
+                }
+                if (seen[number - 1]) {
+                    addValidationError(details,
+                        String("calibration.channels[") + number + "].channel_id",
+                        "duplicate_channel");
+                    continue;
+                }
+                seen[number - 1] = true;
+                CalibrationChannel calibration;
+                String field = String("calibration.channels[") + number + "]";
+                if (validateCalibration(channel, calibration, field, details)) {
+                    candidate.calibration[number - 1] = calibration;
+                }
             }
         }
     }
