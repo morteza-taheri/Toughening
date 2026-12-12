@@ -46,7 +46,7 @@ The ESP32 child sheet currently uses a logical-only symbol. Pin numbers 1–10 a
 | 18 | ESP32_GPIO18 | PC817 address LED drive for MUX_ADDR_S2 |
 | 19 | ESP32_GPIO19 | PC817 address LED drive for MUX_ADDR_S3 |
 | 25 | DS18B20_DATA | Shared upper/lower OneWire bus |
-| 27 | STATION_STATUS_SIG | Station-status MUX common output; active LOW |
+| 27 | STATION_STATUS_GPIO | Output-PC817 transistor collector; active LOW |
 | 34 | PRESSURE_UPPER_ADC | Conditioned upper pressure MUX output |
 | 35 | PRESSURE_LOWER_ADC | Conditioned lower pressure MUX output |
 
@@ -58,7 +58,7 @@ GPIO34/35 must never be connected directly to a 5 V MUX output. GPIO27 is a digi
 |---|---|---|
 | U_MUX_UPPER | PRESSURE_UPPER_ST01…ST16, channels 0…15 | MUX_UPPER_OUT |
 | U_MUX_LOWER | PRESSURE_LOWER_ST01…ST16, channels 0…15 | MUX_LOWER_OUT |
-| U_MUX_STATUS | MUX_S_CH01…MUX_S_CH16, channels 0…15 | STATION_STATUS_SIG |
+| U_MUX_STATUS | MUX_S_CH01…MUX_S_CH16, channels 0…15 | STATUS_MUX_COM |
 
 Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station address. The four PC817 address stages retain the approved emitter-follower topology; do not replace it with the PLC-status open-collector topology.
 
@@ -77,7 +77,10 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - PLC_RETURN_0V enters from the separate KF300 terminal and feeds only PC817 input cathodes.
 - MUX_S_CH01…MUX_S_CH16 leave the PC817 collectors and connect to U_MUX_STATUS channels.
 - PC817 emitters connect to GND_LOGIC.
-- STATION_STATUS_SIG is the MUX status common output, with one external 4.7 kΩ pull-up to +3V3_LOGIC, and connects to ESP32 GPIO27.
+- U3 COM is named `STATUS_MUX_COM` and has one 4.7 kΩ pull-up to +3V3_LOGIC on the MUX side.
+- `STATUS_MUX_COM` feeds the proposed SN74HCT14 + NPN driver + 21st PC817 LED chain.
+- The output PC817 transistor collector is a separate net `STATION_STATUS_GPIO`, with its own 4.7 kΩ pull-up to +3V3_LOGIC, and connects to ESP32 GPIO27.
+- There must be no direct net continuity between `STATUS_MUX_COM` and `STATION_STATUS_GPIO`. See `STATUS_OUTPUT_INTERFACE.md`.
 - No PLC field-return net may cross to GND_LOGIC or GND_SENSOR.
 
 ### TEMPERATURE
@@ -123,3 +126,8 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - [ ] Export multi-page PDF/SVG and visually inspect page order, title blocks and readability.
 
 No fabrication or PCB release is approved by this matrix.
+
+
+## Status output isolation stage — mandatory before netlist release
+
+The existing KiCad draft is stale: it still connects U3 COM directly to GPIO27. The intended two-net interface is `STATUS_MUX_COM` → HCT14/NPN/PC817 optical stage → `STATION_STATUS_GPIO`. The 4.7 kΩ MUX-side pull-up and the 4.7 kΩ ESP32-side pull-up are separate components on separate nets. Update the schematic hierarchy and custom netlist validator before marking this interface complete.
