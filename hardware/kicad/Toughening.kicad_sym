@@ -175,7 +175,7 @@
  (property "Reference" "Q" (id 0) (at 0 8.89 0) (effects (font (size 1.27 1.27))))
  (property "Value" "MMBT3904LT1G" (id 1) (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
- (property "Datasheet" "~" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+ (property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
  (symbol "STATUS_NPN_0_1" (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
  (symbol "STATUS_NPN_1_1"
   (pin input line (at -7.62 0 0) (length 2.54) (name "B" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
