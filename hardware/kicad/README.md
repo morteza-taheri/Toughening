@@ -56,7 +56,7 @@ Do not suppress ERC warnings or infer connector pin numbering as a substitute fo
 - Pressure ADC divider values must be calculated for the full sensor and rail range, and the firmware scaling must match the measured transfer ratio.
 - Keep GND_SENSOR referenced to ESP32 ADC ground at one intentional, documented point.
 - Keep PLC_RETURN_0V isolated through the PC817 barrier.
-- Confirm 4.7 kΩ PLC input resistor working-voltage rating and power derating at maximum ambient and 28–30 V field input.
+- Confirm 4.7 kΩ PLC input resistor working-voltage rating and power derating at maximum ambient and 28–30 V field input; illustrative 30 V/−5% case is ~0.168 W per resistor, not 0.094 W.
 - Define LM2596 current/thermal margins, fuse ratings, reverse-polarity and transient protection, and USB/3.3 V back-feed prevention.
 - Run complete integrated ERC, netlist contract checks, PDF/SVG visual review and PCB DRC before any fabrication output is treated as a release candidate.
 - Complete the documented bench sequence in `../design/OPEN_ITEMS.md`.
