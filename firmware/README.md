@@ -32,7 +32,7 @@ The firmware advertises protocol **1.2.0** and a 34-channel `hello`. Live-state 
 - The proposed DATA pin is GPIO25. Verify this against the actual wiring before connecting the sensors. Use a 4.7 kΩ pull-up from DATA to 3.3 V and power both sensors in normal three-wire mode (VDD, GND, DATA); do not use parasite power.
 - At boot, the firmware prints every discovered 8-byte ROM address. Copy the correct upper and lower ROMs into the constants TM_DS18B20_UPPER_ROM and TM_DS18B20_LOWER_ROM in src/sensor_acquisition.h. The firmware deliberately does not assign roles by discovery order. Until both fixed ROMs are configured, temperature readings remain null/unconfigured.
 - A disconnected sensor, failed scratchpad/CRC read or out-of-range reading is reported as null/out_of_range, never as 0 °C.
-- The pressure reconstruction uses the nominal 5.0/3.3 front-end ratio. Verify the actual resistor divider and ADC node voltage with a meter before connecting the ESP32. ADC clipping cannot be corrected by calibration.
+- The currently built firmware still reconstructs pressure using the legacy nominal 5.0/3.3 front-end ratio. The active hardware design branch is evaluating two 12.0 kΩ / 10.0 kΩ common-output dividers (ratio 0.4545); **these are not yet electrically released**. If adopted, firmware scaling/calibration must be updated to the measured ratio before flashing or connecting the ESP32. Do not treat the current firmware build as compatible with that candidate divider. ADC clipping cannot be corrected by calibration.
 
 **CI verifies compilation only.** No physical ESP32, MUX, pressure sensor, PLC optocoupler or DS18B20 bench test has been performed. GPIO25 and the OneWire pull-up arrangement must be confirmed against the final wiring before deployment.
 
