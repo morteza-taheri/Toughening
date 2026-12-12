@@ -45,6 +45,11 @@ The logical hierarchical schematic is captured and passes root ERC/netlist check
 
 Do not suppress ERC warnings or infer connector pin numbering as a substitute for real physical verification.
 
+## Next physical validation documents
+
+- `hardware/design/PHYSICAL_FOOTPRINT_MEASUREMENT_CHECKLIST.md` — exact dimensions, pin mapping and orientation to capture from the delivered RJ11/RJ45/KF300/ESP32 parts before assigning footprints.
+- `hardware/design/BRINGUP_AND_BENCH_TEST_PLAN.md` — staged power, MUX address, pressure ADC, PLC optocoupler, OneWire and system acceptance tests.
+
 ## Electrical and release constraints
 
 - The three CD74HC4067 modules are planned for +5V_SYS; verify exact IC markings and guaranteed VIH before accepting PC817 address-drive HIGH levels.
