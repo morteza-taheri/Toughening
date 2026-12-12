@@ -84,6 +84,13 @@ jobs:
           failed=0
           for schematic in "${schematics[@]}"; do
             name="$(basename "${schematic}" .kicad_sch)"
+            # MUX.kicad_sch is a hierarchical child sheet. Validate/export it through
+            # Toughening-Controller.kicad_sch so its parent sheet path and project
+            # context are preserved; it is not a standalone root project.
+            if [[ "${name}" == "MUX" ]]; then
+              echo "Skipping standalone MUX child export; it is included in Toughening-Controller root export/ERC."
+              continue
+            fi
             echo "::group::KiCad checks: ${name}"
             if ! kicad-cli sch export netlist --format kicadxml -o "output/kicad/${name}.net" "${schematic}"; then
               echo "Netlist export failed for ${schematic}" >&2
