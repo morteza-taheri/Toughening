@@ -12,7 +12,7 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 6 | 2-way Phoenix-style screw terminal | 1 | 24 V input | Verify pitch/current rating |
 | 7 | 5×20 mm fuse holder | 3 | Main, 5 V, 3.3 V branches | Fuse values TBD by current budget |
 | 8 | BAT54S SOT-23 dual-series Schottky diode | 32 in user-supplied stock | Unallocated; possible one-per-pressure-channel rail-clamp candidate | Pin 1=A1, pin 3=K1/A2 junction, pin 2=K2; not interchangeable with BAT54A/C. Do not allocate until series-current limiting, +5V rail back-feed and fault cases are resolved; see PRESSURE_INPUT_PROTECTION_ANALYSIS.md |
-| 9 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 2 reserved outputs, 2 reserved inputs | Verify exact CTR grade, pinout and footprint |
+| 9 | PC817C SMD optocoupler | 24 | 16 station inputs, 4 MUX address emitters, 1 station-status output (#21), 1 reserved output, 2 reserved inputs | Verify traceable C-grade CTR, manufacturer pinout and footprint |
 | 10 | 4.7 kΩ SMD resistor, 1206 or higher-power package | 16 | Series current limiting for PLC red LED + PC817 input LED | Prefer ≥0.5 W rated at operating temperature; a 0.25 W 1206 is acceptable only with documented derating/thermal evidence. 30 V illustrative worst case ~0.168 W each; verify working voltage |
 | 11 | Red SMD LED 0805 | 16 | Station-active indication, in series with PC817 input LED | Preserve tested circuit and confirm current limit / forward voltage |
 | 12 | 10 kΩ SMD 0805 resistor | 4 | Pull-down from each PC817 address emitter to MUX address net ground | Verify physical topology |
@@ -20,10 +20,16 @@ This BOM separates the user's supplied inventory (items 1–16) from later desig
 | 14 | 10 kΩ trimmer potentiometer | 2 | Bench-only adjustment / spare | Not used in the preferred fixed-divider candidate |
 | 15 | 4.7 kΩ SMD 0805 resistor | 2 | DS18B20 pull-up (user inventory) | One shared bus normally needs one pull-up; second may be spare |
 | 16 | Double-sided FR-4 copper-clad board, 15×20 cm | 1 | Initial toner-transfer prototype | Not assumed to be final PCB fabrication material |
-| 17 | 4.7 kΩ SMD 0805 resistor | 1 | External +3V3_LOGIC pull-up at MUX status common output / ESP32 GPIO27 | GPIO27 configured as INPUT; verify signal settling |
+| 17 | 4.7 kΩ SMD 0805 resistor | 2 | Separate pull-ups: R_STATUS_MUX_PU on STATUS_MUX_COM and R_STATUS_GPIO_PU on STATION_STATUS_GPIO | Two distinct components/nets; GPIO27 configured as INPUT |
 | 18 | 12.0 kΩ SMD resistor, 1% | 2 | Upper legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
 | 19 | 10.0 kΩ SMD resistor, 1% | 2 | Lower legs of two pressure MUX common-output divider candidates | Design candidate; not confirmed in stock; footprint/power rating TBD |
 | 20 | 0 Ω link resistor | 1 | Single intentional GND_SENSOR-to-GND_LOGIC bond, R_GND_SENSOR_BOND | Design addition; not confirmed in stock; package/footprint TBD |
+| 21 | SN74HCT14, SOIC-14 candidate | 1 | 5 V Schmitt inverter between STATUS_MUX_COM and NPN driver | Captured symbol includes all 14 pins; verify exact manufacturer, package, unused gate handling and footprint |
+| 22 | onsemi MMBT3904LT1G, SOT-23 | 1 | Low-side PC817 #21 LED driver | Pin map 1=B, 2=E, 3=C per onsemi datasheet; not confirmed in stock |
+| 23 | 2.2 kΩ SMD 0805 resistor | 1 | HCT14 output to NPN base, R_STATUS_BASE | Candidate; not confirmed in stock |
+| 24 | 100 kΩ SMD 0805 resistor | 1 | NPN base-emitter default-OFF bias, R_STATUS_BE | Candidate; not confirmed in stock |
+| 25 | 560 Ω SMD 0805 resistor, 1% | 1 | PC817 #21 LED series resistor, R_STATUS_LED | Candidate; verify actual LED current and derating |
+| 26 | 100 nF ceramic 0805 capacitor | 1 | Local SN74HCT14 supply bypass, C_STATUS_BUF | Candidate; place adjacent to supply pins |
 
 ## Selected connector architecture
 
@@ -44,9 +50,10 @@ The linked product classes are selected, but exact dimensions, pin numbering, so
 ## PC817 allocation
 
 The stated 24-piece allocation is:
-- 16 channels for the station PNP-active signals;
+- 16 channels for the station PLC-active signals;
 - 4 channels for the shared MUX address interface;
-- 2 channels reserved for future digital outputs;
+- 1 channel for station-status output PC817 #21;
+- 1 channel reserved for a future digital output;
 - 2 channels reserved for future digital inputs.
 
 The two reserved input/output channels are not included in the current functional design and should not consume GPIOs until the pin map is reviewed.
