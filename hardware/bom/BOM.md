@@ -55,3 +55,8 @@ The two reserved input/output channels are not included in the current functiona
 - The separate 4.7 kΩ 0805 pull-up is one additional component and is not part of the 16-resistor PLC allocation.
 - The four 300 Ω address LED resistors are recorded from the previously agreed address-interface design; confirm that the physical stock quantity is four before schematic freeze.
 - A module's advertised peak current is not the same as guaranteed continuous current on the finished board.
+
+
+## Architecture decision authority
+
+The connector inventory and electrical architecture in this BOM follow `hardware/design/ARCHITECTURE_DECISIONS.md`. If an older inventory note conflicts with that register, use the current selected architecture there and update this BOM in the same change. Selected connector product references are not substitutes for verified physical drawings, ratings or footprints.
