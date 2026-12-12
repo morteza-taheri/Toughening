@@ -33,7 +33,7 @@ The selected connector product links and detailed logical interfaces are recorde
 
 The logical hierarchical schematic is captured and passes root ERC/netlist checks. The remaining work is physical/electrical validation before PCB release:
 
-- Confirm exact CD74HC4067 module markings, VCC range, decoupling and guaranteed VIH; measure all four PC817 address outputs under worst-case rail/load.
+- Confirm exact CD74HC4067/HC-vs-HCT module markings, VCC range and decoupling; test address levels at both rail extremes. For HC, VIH(min)=0.7×VCC: with 0.4 V margin the target is ≥3.55 V at 4.5 V and ≥4.075 V at 5.25 V. Measure all 16 patterns at every MUX.
 - Confirm pressure sensor full-scale/fault output and MUX limits; bench-measure the 12k/10k divider ratio, ESP32 ADC transfer, settling, crosstalk and Wi-Fi scan stability.
 - Select a verified protection/clamp topology and confirm whether any optional ADC filter capacitor is required; BAT54S/BAT54C pinouts must not be interchanged.
 - Confirm LM2596 continuous current/thermal margin, fuse values, reverse-polarity/transient protection and external 3.3 V / USB back-feed procedure.
