@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Generate a placement-only KiCad PCB from the hierarchical KiCad XML netlist.
+
+Only components with explicit schematic footprint assignments are placed.
+This is a review artifact, not a complete board: intentionally blocked
+connectors/modules are reported, no board outline is drawn, and no DRC/fab
+release is implied.
+"""
+import argparse
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pcbnew
+
+def mm(value):
+    return pcbnew.FromMM(float(value))
+
+def position(fp, x, y):
+    fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+
+def place_xy(ref):
+    m = re.fullmatch(r"([DR])_ST(\d{2})", ref)
+    if m:
+        station = int(m.group(2))
+        col = (station - 1) % 8
+        row = (station - 1) // 8
+        x = 32 + col * 13.0
+        y = 35 + row * 42.0
+        return (x, y) if m.group(1) == "D" else (x + 4.5, y)
+    if re.fullmatch(r"R[1-8]", ref):
+        n = int(ref[1:])
+        return (35 + ((n - 1) % 4) * 15.0, 112 + ((n - 1) // 4) * 15.0)
+    fixed = {
+        "R_PRESS_UPPER_TOP": (185, 38),
+        "R_PRESS_UPPER_BOTTOM": (195, 38),
+        "R_PRESS_LOWER_TOP": (185, 53),
+        "R_PRESS_LOWER_BOTTOM": (195, 53),
+        "R_DS18B20_PULLUP": (185, 78),
+        "U_STATUS_BUF": (225, 115),
+        "Q_STATUS_LED": (210, 115),
+        "R_STATUS_BASE": (205, 130),
+        "R_STATUS_BE": (215, 130),
+        "R_STATUS_LED": (225, 130),
+        "R_STATUS_GPIO_PU": (235, 130),
+        "R_STATUS_MUX_PU": (245, 130),
+        "C_STATUS_BUF": (235, 115),
+    }
+    return fixed.get(ref, (265, 165))
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("netlist", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--footprints", type=Path, default=Path("/usr/share/kicad/footprints"))
+    args = parser.parse_args()
+
+    root = ET.parse(args.netlist).getroot()
+    comps = root.findall(".//components/comp")
+    if not comps:
+        raise SystemExit("ERROR: hierarchical netlist has no components")
+
+    net_nodes = {}
+    net_names = []
+    for net_el in root.findall(".//nets/net"):
+        name = net_el.get("name")
+        if not name:
+            continue
+        net_names.append(name)
+        for node in net_el.findall("node"):
+            net_nodes[(node.get("ref"), node.get("pin"))] = name
+
+    board = pcbnew.BOARD()
+    net_objects = {}
+    for name in sorted(set(net_names)):
+        net = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(net)
+        net_objects[name] = net
+
+    assigned = []
+    blocked = []
+    missing_libraries = []
+    pad_errors = []
+    placed = []
+    for comp in comps:
+        ref = comp.get("ref", "")
+        value = comp.findtext("value", "")
+        footprint_id = (comp.findtext("footprint") or "").strip()
+        if not footprint_id:
+            blocked.append((ref, value))
+            continue
+        if ":" not in footprint_id:
+            missing_libraries.append((ref, footprint_id, "invalid footprint identifier"))
+            continue
+        library, footprint_name = footprint_id.split(":", 1)
+        library_path = args.footprints / (library + ".pretty")
+        footprint_file = library_path / (footprint_name + ".kicad_mod")
+        if not footprint_file.exists():
+            missing_libraries.append((ref, footprint_id, str(footprint_file)))
+            continue
+        fp = pcbnew.FootprintLoad(str(library_path), footprint_name)
+        if fp is None:
+            missing_libraries.append((ref, footprint_id, "FootprintLoad returned None"))
+            continue
+        fp.SetReference(ref)
+        fp.SetValue(value)
+        fp.Reference().SetVisible(True)
+        fp.Value().SetVisible(False)
+        x, y = place_xy(ref)
+        position(fp, x, y)
+
+        pad_by_number = {}
+        for pad in fp.Pads():
+            pad_by_number.setdefault(pad.GetNumber(), []).append(pad)
+        for (node_ref, pin), net_name in net_nodes.items():
+            if node_ref != ref:
+                continue
+            pads = pad_by_number.get(pin, [])
+            if not pads:
+                pad_errors.append((ref, pin, net_name, footprint_id))
+                continue
+            for pad in pads:
+                pad.SetNet(net_objects[net_name])
+        board.Add(fp)
+        assigned.append((ref, value, footprint_id))
+        placed.append((ref, x, y, footprint_id))
+
+    # A review canvas only: deliberately no Edge.Cuts outline or board dimensions.
+    labels = [
+        ("PROVISIONAL PLACEMENT ONLY — NO BOARD OUTLINE / NOT FOR FABRICATION", 32, 18, 2.0),
+        ("PLC INPUT INDICATORS + SERIES RESISTORS / ST01-ST16", 32, 25, 1.5),
+        ("MUX ADDRESS PASSIVES — PC817 / MUX MODULES NOT PLACED", 35, 105, 1.3),
+        ("PRESSURE ADC DIVIDERS", 185, 28, 1.4),
+        ("DS18B20 PULL-UP", 185, 70, 1.2),
+        ("STATUS OUTPUT — OPTO / MUX / ESP32 INTERFACES BLOCKED", 205, 105, 1.2),
+    ]
+    for label, x, y, size in labels:
+        text = pcbnew.PCB_TEXT(board)
+        text.SetText(label)
+        text.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+        text.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        text.SetTextThickness(mm(0.2))
+        text.SetLayer(pcbnew.Dwgs_User)
+        board.Add(text)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    pcbnew.SaveBoard(str(args.output), board)
+
+    lines = [
+        "# Provisional PCB placement report", "",
+        "- Scope: placement-only review artifact generated from the authoritative hierarchical root netlist.",
+        "- Board outline: intentionally absent.",
+        "- Fabrication status: HOLD — not for fabrication.",
+        "- Components in netlist: %d" % len(comps),
+        "- Footprints placed: %d" % len(assigned),
+        "- Components held without assigned footprints: %d" % len(blocked),
+        "- Missing library footprints: %d" % len(missing_libraries),
+        "- Netlist pin-to-footprint-pad mismatches: %d" % len(pad_errors),
+        "", "## Placed footprints", "", "| Ref | Value | Footprint | X (mm) | Y (mm) |", "|---|---|---|---:|---:|"
+    ]
+    pos = {r: (x, y) for r, x, y, _ in placed}
+    for ref, value, fp in sorted(assigned):
+        x, y = pos[ref]
+        lines.append("| %s | %s | %s | %.2f | %.2f |" % (ref, value, fp, x, y))
+    lines += ["", "## Explicitly held components", "", "| Ref | Value |", "|---|---|"]
+    lines += ["| %s | %s |" % item for item in sorted(blocked)]
+    if missing_libraries:
+        lines += ["", "## Missing footprint library entries", "", "| Ref | Footprint | Detail |", "|---|---|---|"]
+        lines += ["| %s | %s | %s |" % item for item in missing_libraries]
+    if pad_errors:
+        lines += ["", "## Netlist pin / footprint pad mismatches", "", "| Ref | Pin | Net | Footprint |", "|---|---|---|---|"]
+        lines += ["| %s | %s | %s | %s |" % item for item in pad_errors]
+    lines += ["", "The placement is a component grouping aid only. It does not establish connector placement, board dimensions, mechanical fit, isolation spacing, copper routing, DRC, thermal performance or manufacturing readiness.", ""]
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines[:12]))
+    if missing_libraries or pad_errors:
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
