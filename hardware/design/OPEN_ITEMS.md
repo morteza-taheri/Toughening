@@ -178,3 +178,12 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - At +30 V fault and assumed 5.3 V clamp, 4.7 kΩ gives approximately 5.26 mA and 0.13 W per resistor; 32 simultaneous faults could inject approximately 168 mA into +5V_SYS. The buck is not assumed to sink current. A properly engineered +5V_SYS shunt/energy path and powered-off/phantom-power test remain mandatory.
 - A 0.5 W flameproof resistor is an evaluation choice for thermal margin, not a fuse. If an intentional open-circuit trip is required, evaluate a specified fuse or manufacturer-qualified fusible resistor with documented time-current and overload curves.
 - Full TI limits, calculations, gain preservation and design gates are in PRESSURE_INPUT_PROTECTION_ANALYSIS.md. No schematic or firmware change is authorized until the rail-energy path and analog settling tests are closed.
+
+
+### H10. Clamp energy destination and powered-off phantom-power review — 2026-12-12
+
+- Added `PRESSURE_CLAMP_ENERGY_AND_POWER_OFF_REVIEW.md` to compare centralized +5V_SYS shunt, local GND_SENSOR clamp, separate clamp rail and controlled-disconnect approaches.
+- No Zener, TVS, shunt setpoint or clamp topology is selected. A nominal part voltage is insufficient; normal rail tolerance, clamp I-V curve, dynamic resistance, temperature, simultaneous fault current and buck interaction must be evaluated.
+- The 4.7 kΩ / 0.5 W + BAT54S candidate could inject about 168 mA into +5V_SYS for 32 simultaneous +30 V faults under the simplified 5.3 V clamp assumption. With +5V_SYS unpowered, the same BAT54S topology can phantom-power the rail and downstream devices.
+- Required next evidence: exact pressure-sensor model/output impedance/fault behavior; exact MUX marking; measured +5V_SYS startup/ripple/shutdown envelope; controlled single- and multi-channel fault tests; powered-off/brownout tests; analog settling and crosstalk measurements.
+- **Hold:** no protection-network schematic finalization, firmware scale change, BOM approval or fabrication release until the energy path and power-off behavior are demonstrated safe.
