@@ -1,0 +1,119 @@
+# Hierarchical Schematic — Sheet and Net Interface Matrix
+
+Status: **interface contract prepared; KiCad root/child sheet capture is the next implementation stage**.
+Active branch: `hardware/complete-hierarchical-design`.
+
+This document defines ownership and cross-sheet interfaces before the root is drawn. It is intended to prevent duplicated connectors, hidden ground bonds, missing nets and dangling labels. The physical connector contact numbers remain TBD until the delivered parts are continuity-tested.
+
+## 1. Planned hierarchy
+
+| Sheet | Owns | Does not own |
+|---|---|---|
+| ROOT | Project title, hierarchy, top-level sheet instances and global notes | Functional circuitry |
+| POWER | 24 V input, protection/fuses, two non-isolated buck modules, rails, ground domains, single GND_SENSOR reference bond, test points | ESP32 module and field connectors |
+| ESP32 | DevKit V1 module symbol, GPIO allocation, 3V3 injection/service interface, local decoupling and test points | MUX circuits and external sensor connectors |
+| MUX | Three 16:1 MUX devices, four agreed PC817 address emitter-follower stages, EN policy, decoupling | 32 pressure connector symbols and 16 PLC optocoupler input loops |
+| PRESSURE_INPUTS | Two common-output divider/protection candidates, ADC test points, 32 pressure signal names and their bank/channel assignment | Physical RJ11 connector symbols; these are owned by CONNECTORS |
+| PLC_INPUTS_A | Existing PC817 input channels ST01–ST08 and their common status output | RJ45 physical connector and power input |
+| PLC_INPUTS_B | Existing PC817 input channels ST09–ST16 | RJ45 physical connector and power input |
+| TEMPERATURE | Shared OneWire bus, one 3.3 V pull-up, upper/lower logical probe mapping and test point | Physical RJ11 probe connectors |
+| CONNECTORS | All 20 RJ11 6P4C jacks, two RJ45 8P8C ports and KF300 PLC-return terminal(s); physical pin numbering once verified | Signal conditioning or optocoupler circuitry |
+
+Do not duplicate connector symbols between CONNECTORS and functional sheets. Existing PLC pages remain reusable as child sheets only after their sheet-instance UUIDs and hierarchy are configured correctly.
+
+## 2. Cross-sheet signal ownership
+
+### POWER
+
+| Interface | Net names | Rule |
+|---|---|---|
+| Input | +24V_IN, GND_LOGIC | Nominal 24 V DC input; connector and polarity protection are TBD |
+| Protected input | +24V_PROTECTED | Feeds separately fused converter branches |
+| 5 V rail | +5V_SYS | Shared by pressure sensors and all three MUX devices |
+| 3.3 V rail | +3V3_LOGIC | ESP32 logic, OneWire pull-up and logic-side optocoupler LEDs |
+| Logic return | GND_LOGIC | ESP32 and non-isolated converter return |
+| Sensor return | GND_SENSOR | Bonds to GND_LOGIC at exactly one intentional ADC-reference point |
+| PLC return | PLC_RETURN_0V | Must remain isolated from both logic and sensor ground |
+
+### ESP32
+
+| GPIO | Sheet interface net | Destination |
+|---:|---|---|
+| 16 | ESP32_GPIO16 | PC817 address LED drive for MUX_ADDR_S0 |
+| 17 | ESP32_GPIO17 | PC817 address LED drive for MUX_ADDR_S1 |
+| 18 | ESP32_GPIO18 | PC817 address LED drive for MUX_ADDR_S2 |
+| 19 | ESP32_GPIO19 | PC817 address LED drive for MUX_ADDR_S3 |
+| 25 | DS18B20_DATA | Shared upper/lower OneWire bus |
+| 27 | STATION_STATUS_SIG | SIG-S from station-status MUX common output; active LOW |
+| 34 | PRESSURE_UPPER_ADC | Conditioned upper pressure MUX output |
+| 35 | PRESSURE_LOWER_ADC | Conditioned lower pressure MUX output |
+
+GPIO34/35 must never be connected directly to a 5 V MUX output. GPIO27 is a digital input, not an ADC input.
+
+### MUX
+
+| MUX group | Inputs | Common output |
+|---|---|---|
+| U_MUX_UPPER | PRESSURE_UPPER_ST01…ST16, channels 0…15 | MUX_UPPER_OUT |
+| U_MUX_LOWER | PRESSURE_LOWER_ST01…ST16, channels 0…15 | MUX_LOWER_OUT |
+| U_MUX_STATUS | MUX_S_CH01…MUX_S_CH16, channels 0…15 | SIG-S |
+
+Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station address. The four PC817 address stages retain the approved emitter-follower topology; do not replace it with the PLC-status open-collector topology.
+
+### PRESSURE_INPUTS
+
+- Connector-side logical nets: PRESSURE_UPPER_ST01…ST16 and PRESSURE_LOWER_ST01…ST16.
+- These 32 signals feed the matching upper/lower MUX input channels.
+- The two MUX common outputs pass through separate candidate 12.0 kΩ / 10.0 kΩ, 1% divider networks before GPIO34/35.
+- +5V_SYS and GND_SENSOR supply the station pressure sensors.
+- The candidate divider ratio is 0.4545 nominal; it is not released until actual MUX/sensor/ADC and protection measurements pass.
+- PLC_STxx_ACTIVE and PLC_RETURN_0V do not belong on the pressure connector interface.
+
+### PLC_INPUTS_A / PLC_INPUTS_B
+
+- PLC_ST01_ACTIVE…PLC_ST08_ACTIVE and PLC_ST09_ACTIVE…PLC_ST16_ACTIVE enter from the two RJ45 connectors through CONNECTORS.
+- PLC_RETURN_0V enters from the separate KF300 terminal and feeds only PC817 input cathodes.
+- MUX_S_CH01…MUX_S_CH16 leave the PC817 collectors and connect to U_MUX_STATUS channels.
+- PC817 emitters connect to GND_LOGIC.
+- SIG-S is the MUX status common output, with one external 4.7 kΩ pull-up to +3V3_LOGIC, and connects to ESP32 GPIO27.
+- No PLC field-return net may cross to GND_LOGIC or GND_SENSOR.
+
+### TEMPERATURE
+
+- One shared net DS18B20_DATA connects GPIO25 to both physical probe connectors.
+- One pull-up resistor at the controller/bus root connects DS18B20_DATA to +3V3_LOGIC.
+- Both probes use +3V3_LOGIC and GND_LOGIC; fourth RJ11 contacts remain NC/reserved.
+- Upper/lower assignment is by fixed DS18B20 ROM IDs in firmware, not enumeration order.
+
+### CONNECTORS
+
+- J_ST01…J_ST16: each pressure RJ11 uses only PRESSURE_UPPER_STxx, PRESSURE_LOWER_STxx, +5V_SYS and GND_SENSOR.
+- J_TEMP_UPPER / J_TEMP_LOWER: +3V3_LOGIC, GND_LOGIC, DS18B20_DATA, NC.
+- J_I2C_A / J_I2C_B: +3V3_LOGIC, GND_LOGIC, I2C_SDA, I2C_SCL.
+- J_PLC_A: PLC_ST01_ACTIVE…PLC_ST08_ACTIVE.
+- J_PLC_B: PLC_ST09_ACTIVE…PLC_ST16_ACTIVE.
+- KF300 terminal(s): PLC_RETURN_0V only.
+- Both RJ45 ports must be marked **PLC 24 V — NOT ETHERNET**.
+- Do not assign physical contact numbers or footprints until the exact part and mating-face orientation are confirmed.
+
+## 3. Ground and isolation invariants
+
+1. PLC_RETURN_0V is a separate isolated field-side domain and may connect only to the PC817 input loops and its field connector.
+2. GND_SENSOR is the pressure-sensor return and must have exactly one intentional reference bond to GND_LOGIC/ESP32 ADC ground.
+3. GND_LOGIC is the ESP32, MUX logic-side and non-isolated converter reference.
+4. The non-isolated LM2596 modules do not provide galvanic isolation between their returns.
+5. Do not use cable shields, connector shells or mounting hardware as an undocumented signal-ground bond.
+6. The KiCad netlist validator must assert that PLC_RETURN_0V has no path to GND_SENSOR or GND_LOGIC.
+
+## 4. Root integration acceptance
+
+- [ ] Create a new ROOT schematic; retain the inherited A3 draft unchanged as legacy.
+- [ ] Add the child sheet instances listed in section 1 with stable UUIDs and unique page numbers.
+- [ ] Integrate the two existing PLC pages as child sheets without copying their circuits.
+- [ ] Add actual hierarchical pins/global labels so every cross-sheet interface has one intended source and destination.
+- [ ] Add physical connector symbols only after pin numbering and footprint are verified.
+- [ ] Export the complete root netlist and assert all 32 pressure channels, 16 PLC channels, two temperature probes and power/ground domains.
+- [ ] Run full-project ERC; resolve dangling labels through real connections, not blanket exclusions.
+- [ ] Export multi-page PDF/SVG and visually inspect page order, title blocks and readability.
+
+No fabrication or PCB release is approved by this matrix.
