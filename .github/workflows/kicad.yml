@@ -29,6 +29,7 @@ on:
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_hierarchical_mux_pressure.py"
+      - ".github/scripts/extract_kicad_testpoint_symbol.py"
       - "hardware/design/**"
       - "hardware/bom/**"
   workflow_dispatch:
