@@ -26,7 +26,7 @@
 
 ## 2. Connector architecture — selected parts
 
-The user-selected connector inventory is:
+The user-selected connector inventory is (the two RJ11 I²C ports replace the previously planned separate I²C terminal connectors):
 
 | Connector | Quantity | Purpose |
 |---|---:|---|
@@ -87,7 +87,7 @@ The exact series resistor, indicator LED connection, PC817 CTR margin, output pu
 ## 5. Shared temperature interface
 - Two DS18B20 devices share one three-wire OneWire bus.
 - Firmware currently proposes GPIO25 for DATA and a 4.7 kΩ pull-up to 3.3 V.
-- Each probe connector is 3-pin: supply, DATA, GND; the exact connector pinout must be labeled on the PCB and harness.
+- Each probe uses one RJ11 6P4C jack with +3V3_LOGIC, GND_LOGIC, DS18B20_DATA and one NC/reserved contact; the OneWire pull-up is 3.3 V only. Exact physical contact numbers remain TBD.
 - Each sensor must have a fixed ROM assignment (upper/lower); discovery order must not determine roles.
 - Use normal powered mode, not parasite power.
 
