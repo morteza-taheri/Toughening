@@ -34,7 +34,7 @@ for token in ("RJ11 6P4C", "RJ45", "KF300-2Pin", "PRESSURE_UPPER_ST", "PRESSURE_
     assert token in connectors, f"connector spec missing {token}"
 for token in ("PLC 24 V — NOT ETHERNET", "PLC_RETURN_0V", "GND_SENSOR", "GND_LOGIC"):
     assert token in connectors, f"connector safety/isolation requirement missing {token}"
-for token in ("RJ11 6P4C", "20", "J_PLC_A", "J_PLC_B", "KF300", "PLC_RETURN_0V"):
+for token in ("RJ11 6P4C", "20", "two RJ45 connectors", "KF300", "PLC_RETURN_0V"):
     assert token in baseline, f"rebuild baseline missing {token}"
 
 assert "six-wire station interface" not in baseline.lower()
