@@ -244,5 +244,16 @@
 
 
 
+(text "SINGLE-POINT SENSOR / LOGIC GROUND BOND — ONLY HERE" (at 270 185 0) (effects (font (size 1.15 1.15) bold) (justify left bottom)) (uuid "d9000000-0000-4000-8000-000000000004"))
+(symbol (lib_id "Toughening:R") (at 304.8 203.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d9000000-0000-4000-8000-000000000001")
+ (property "Reference" "R_GND_SENSOR_BOND" (at 317.5 200.66 0) (effects (font (size 1.27 1.27))))
+ (property "Value" "0Ω LINK — SINGLE POINT" (at 317.5 205.74 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 304.8 203.2 0) (effects (font (size 1.27 1.27)) hide))
+ (property "Datasheet" "~" (at 304.8 203.2 0) (effects (font (size 1.27 1.27)) hide))
+ (pin "1" (uuid "d9000000-0000-4000-8000-000000000002")) (pin "2" (uuid "d9000000-0000-4000-8000-000000000003"))
+ (instances (project "Toughening-Controller" (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000004/d9000000-0000-4000-8000-000000000001" (reference "R_GND_SENSOR_BOND") (unit 1)))))
+(global_label "GND_SENSOR" (shape passive) (at 304.8 199.39 180) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "d9000000-0000-4000-8000-000000000005"))
+(global_label "GND_LOGIC" (shape passive) (at 304.8 207.01 180) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "d9000000-0000-4000-8000-000000000006"))
+
 (sheet_instances (path "/d2000000-0000-4000-8000-000000000001/d2000000-0000-4000-8000-000000000004" (page "4")))
 (embedded_fonts no))
