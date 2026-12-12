@@ -1,7 +1,7 @@
 # Toughening Hardware — Architecture Decision Register
 
-Status: **controlled baseline for the hardware rebuild branch; selected architecture is recorded, implementation and verification are tracked separately.**
-Branch: `hardware/kicad-rebuild`
+Status: **controlled baseline for the hierarchical hardware completion branch; selected architecture is recorded, implementation and verification are tracked separately.**
+Branch: `hardware/complete-hierarchical-design`
 Last consolidated: 2026-12-12
 
 This register preserves user-approved design decisions and explicitly marks superseded approaches. It is intended to prevent accidental regressions while the KiCad project is rebuilt. A selected decision is not automatically proof of electrical safety, exact footprint correctness or fabrication readiness.
@@ -124,7 +124,8 @@ This is separate from the 16 conventional open-collector PLC status channels. Do
 - Two analog mux banks: upper and lower, each 16:1.
 - ESP32 ADC destinations: GPIO34 (upper) and GPIO35 (lower), subject to exact DevKit verification.
 - 5 V sensor output must never reach ESP32 ADC directly. Use a calculated divider and valid protection/clamp topology.
-- Do not adopt the existing firmware's nominal 5.0/3.3 reconstruction factor as proof that a divider is correct. Freeze fixed resistor values/tolerances from worst-case sensor voltage, 5V rail tolerance, ADC safe limits, mux behavior and transient margin; update firmware scaling/calibration to match the measured ratio.
+- Preferred low-component-count capture candidate: two fixed common-output dividers, one after each pressure MUX. Candidate values are 12.0 kΩ upper and 10.0 kΩ lower, 1% each (nominal ratio 0.4545; 4.5 V maps to 2.045 V and 5.25 V maps to 2.386 V). This is an engineering candidate, not a released BOM selection; verify actual maximum sensor/MUX output, ADC limits, source impedance, clamp leakage, MUX settling and fault behavior.
+- The current firmware's 5.0/3.3 reconstruction factor is incompatible with the candidate divider. Do not change firmware scaling until the hardware ratio and calibration are measured and approved; then update firmware and hardware specs together.
 - The two 10 kΩ trimmers are not the default production divider; fixed precision resistors are preferred.
 - BAT54S must be wired according to its actual pinout/topology; do not assume it is interchangeable with BAT54C/BAT54A.
 - Firmware's mux settling delay and sample count are assumptions until tested with actual source impedance, cable, mux, divider and ADC attenuation.
@@ -171,6 +172,7 @@ Implemented:
 Still open:
 - Integrate PLC pages and all other functional sheets into a hierarchical root.
 - Capture POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
+- Ensure the pressure RJ11 contract remains four conductors only; PLC active and PLC return remain on separate RJ45/KF300 interfaces.
 - Verify exact connector contact numbers, footprints, mechanical dimensions, cable ratings and cable map from delivered parts.
 - Verify exact MUX IC markings, supply thresholds, address-stage margins and enable/decoupling.
 - Calculate pressure divider/protection and synchronize firmware scale.
