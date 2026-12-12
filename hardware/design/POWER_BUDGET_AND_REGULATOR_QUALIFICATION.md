@@ -32,15 +32,17 @@ I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + Iother,3.3
 
 Do not assume that all 32 pressure sensors draw identical current; use the maximum sensor specification and confirm the aggregate on the actual harness. Add margin for startup, tolerance, enclosure temperature and future expansion only after peak and thermal measurements are known.
 
-For a buck converter with output voltage Vo, output current Io, input Vin = 24 V and measured efficiency η:
+For a buck converter with output voltage Vo, output current Io and measured efficiency η, use the measured J1 voltage rather than assuming exactly 24 V:
 
 ```text
 Po    = Vo × Io
-Iin   ≈ Po / (24 × η)
+Iin   ≈ Po / (Vin_J1 × η)
 Ploss = Po × (1/η − 1)
 ```
 
-Calculate the two converter input branch currents separately, then size the 24 V input, wiring and fuses using the selected module's documented input limits, startup/inrush behavior and fault protection. The 3.3 V branch current at 24 V input can be much lower than its output current; do not size the input fuse from output current alone.
+Known upstream evidence: Siemens SITOP PSE202U redundancy module 6EP1961-3BA21 specifies 24–28.8 V input and output approximately Vin − 0.5 V, implying a preliminary 23.5–28.3 V planning envelope at J1. The ECA LM2596 CV/CC module listing (item 3011015038) advertises 5–35 V input, 1.25–30 V output and 3 A maximum. The calculated planning envelope is within the advertised input range, but actual cabinet voltage, transients, module component ratings and continuous thermal capability remain to be verified.
+
+Calculate the two converter input branch currents separately, then size the 24 V input, wiring and fuses using the selected module's documented input limits, startup/inrush behavior and fault protection. The 3.3 V branch current at the measured J1 input can be much lower than its output current; do not size the input fuse from output current alone.
 
 ## 3. Measurement worksheet
 
