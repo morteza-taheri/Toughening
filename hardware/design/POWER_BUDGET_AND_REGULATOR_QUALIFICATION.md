@@ -6,8 +6,8 @@ Status: **open engineering gate — no fuse, regulator module, connector current
 
 | Rail | Loads | Required measurement |
 |---|---|---|
-| +5V_SYS | 32 pressure sensors (two per station), three CD74HC4067 modules, analog protection, and the LED-side driver for the 21st/status-output PC817 | Maximum current with all sensors powered and worst-case pressure/temperature |
-| +3V3_LOGIC | ESP32 DevKit (including Wi-Fi transmit peaks), four MUX-address PC817 input LEDs, two DS18B20 probes, GPIO27 pull-up and output-PC817 transistor load | Peak and average current, transient droop and regulator/board temperature |
+| +5V_SYS | 32 pressure sensors (two per station), three CD74HC4067 modules, analog protection, SN74HCT14 buffer and LED-side driver for the 21st/status-output PC817 | Maximum current with all sensors powered and worst-case pressure/temperature |
+| +3V3_LOGIC | ESP32 DevKit (including Wi-Fi transmit peaks), four MUX-address PC817 input LEDs, two DS18B20 probes, MUX-side status pull-up, GPIO27 pull-up and output-PC817 transistor load | Peak and average current, transient droop and regulator/board temperature |
 | PLC_RETURN_0V domain | Sixteen PLC input loops: 4.7 kΩ + red LED + PC817 input LED in series | Current is supplied by the external PLC field supply, not by either LM2596 rail; measure return current and maintain isolation |
 | GND_SENSOR | Sensor return and ADC reference | Verify the single R_GND_SENSOR_BOND connection only |
 
@@ -15,7 +15,7 @@ The 16 station PC817 input loops are not loads on +3V3_LOGIC or +5V_SYS. The fou
 
 A **21st PC817 is required as the output optocoupler after the third/status MUX (U3)**. U3 COM must not directly drive the PC817 LED: the MUX is an analog switch, not a guaranteed LED-current driver. Insert a low-current-input transistor/buffer stage between U3 COM and the output-PC817 LED branch. The buffer polarity must be selected so that the complete chain preserves the active-low firmware convention (station active → GPIO27 LOW). The LED-side driver and output-PC817 LED are powered from the MUX-side rail; the output-PC817 transistor and GPIO27 pull-up are on the ESP32 3.3 V side. Do not connect U3 COM directly to GPIO27.
 
-Use explicit terms in the load equations: IOUT_OPTO_LED is the output PC817 LED current, IOUT_DRIVER is the buffer-stage supply current, IGPIO27_PULLUP is the 3.3 V pull-up current in the asserted state, and IOUT_OPTO_COLLECTOR is the ESP32-side optocoupler collector current. The final resistor values, transistor type, CTR grade, base/gate drive, logic polarity and fault-state behavior remain unreleased pending schematic-level calculation and bench verification. A PNP high-side driver controlled by U3's active-low state is one candidate topology; it is not yet approved for fabrication. The CD74HC4067 datasheet's ±25 mA figure is an absolute-maximum stress rating, not a design target or proof of a safe LED drive capability; use the guaranteed operating characteristics and keep U3 loading to a small, calculated buffer-input current.
+Use explicit terms in the load equations: IHCT14 is the SN74HCT14 supply current, IOUT_OPTO_LED is the output PC817 LED current, INPN_DRIVER is the NPN driver/base current, IMUX_STATUS_PULLUP is the 3.3 V MUX-COM pull-up current in the active state, IGPIO27_PULLUP is the ESP32-side 3.3 V pull-up current in the active state, and IOUT_OPTO_COLLECTOR is the ESP32-side optocoupler collector current. The final resistor values, transistor type, CTR grade, base/gate drive, logic polarity and fault-state behavior remain unreleased pending schematic-level calculation and bench verification. The current candidate is an SN74HCT14 inverter followed by an NPN low-side LED driver. The previous PNP high-side proposal has been withdrawn because U3 COM's inactive HIGH is only the 3.3 V pull-up level, not a 5 V PNP emitter-level HIGH. The HCT14/NPN candidate is not approved for fabrication until the exact circuit and parts are verified. The CD74HC4067 datasheet's ±25 mA figure is an absolute-maximum stress rating, not a design target or proof of a safe LED drive capability; use the guaranteed operating characteristics and keep U3 loading to a small, calculated buffer-input current.
 
 **Galvanic-isolation qualification:** the output PC817 only provides a true galvanic barrier if its LED-side supply/return is electrically separate from the ESP32-side supply/return. If the LED side uses GND_SENSOR and GND_SENSOR is bonded to GND_LOGIC at R_GND_SENSOR_BOND, the optocoupler still provides optical signal transfer but the overall circuit is not galvanically isolated across this stage. Verify all ground paths before describing this as an isolation barrier.
 
@@ -32,8 +32,8 @@ Let the variables be:
 Use these equations (all currents in amperes):
 
 ```text
-I_5V,max   = 32 × IP,max + 3 × IM,max + IOUT_OPTO_LED + IOUT_DRIVER + Iother,5
-I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + IGPIO27_PULLUP + IOUT_OPTO_COLLECTOR + Iother,3.3
+I_5V,max   = 32 × IP,max + 3 × IM,max + IHCT14 + IOUT_OPTO_LED + INPN_DRIVER + Iother,5
+I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + IMUX_STATUS_PULLUP + IGPIO27_PULLUP + IOUT_OPTO_COLLECTOR + Iother,3.3
 ```
 
 Do not assume that all 32 pressure sensors draw identical current; use the maximum sensor specification and confirm the aggregate on the actual harness. Add margin for startup, tolerance, enclosure temperature and future expansion only after peak and thermal measurements are known.
@@ -290,3 +290,8 @@ The existing pressure acquisition code reconstructs MUX voltage using the consta
 #### Data sheet / uncertainty caveats
 
 The 15mA-per-sensor maximum and 4.75–5.25V range are user-supplied preliminary specifications, not yet tied to an exact sensor model. The final test must include the actual sensor variant and its production wiring. The LM2596 module is a third-party assembly; its real current capability, thermal behavior, output ripple and transient response must be measured on the actual module. TI's IC datasheet is not a qualification of the assembled module: https://www.ti.com/lit/ds/symlink/lm2596.pdf.
+
+
+## Status-output driver power notes
+
+The status-output interface candidate is specified in `STATUS_OUTPUT_INTERFACE.md`. Its 560 Ω PC817 LED resistor gives a preliminary LED current of roughly 5.6–7.4 mA over the assumed 4.75–5.25 V rail and LED/driver drops. This is an estimate only; confirm the actual PC817 vendor's forward-voltage limits and measure the current. The MUX-side 4.7 kΩ pull-up draws approximately 0.6–0.7 mA when the selected station is active. The ESP32-side 4.7 kΩ pull-up draws approximately 0.6–0.7 mA when the output PC817 is on. The HCT14 and NPN stage add their own current and must be measured. Do not omit any of these terms from regulator qualification.
