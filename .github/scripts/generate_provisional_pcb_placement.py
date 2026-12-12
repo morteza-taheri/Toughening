@@ -41,7 +41,7 @@ def place_xy(ref):
         n = int(ref[1:]) - 3
         return (35 + n * 20.0, 150)
     if ref == "U_STATUS_OPTO":
-        return (235, 180)
+        return (235, 165)
     if re.fullmatch(r"R[1-8]", ref):
         n = int(ref[1:])
         return (35 + ((n - 1) % 4) * 15.0, 112 + ((n - 1) // 4) * 15.0)
@@ -173,6 +173,7 @@ def main():
         ("ONEWIRE PULL-UP", 185, 84, 1.1),
         ("SINGLE SENSOR-GROUND BOND", 205, 65, 1.1),
         ("STATUS OUTPUT — PARTIAL", 205, 105, 1.2),
+        ("STATUS PC817", 235, 157, 1.0),
         ("PC817 SMT LAND-PATTERN CANDIDATE", 125, 25, 1.0),
     ]
     for label, x, y, size in labels:
