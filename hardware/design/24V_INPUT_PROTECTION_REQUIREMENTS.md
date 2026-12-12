@@ -1,0 +1,72 @@
+# 24 V Input Protection — Design Requirements and Selection Gates
+
+Status: **not implemented / no part numbers selected.** The current schematic shows J1 → F1 → +24V_PROTECTED and separate F2/F3 regulator branches, but it does not yet capture a verified reverse-polarity or transient-protection network. The label +24V_PROTECTED currently means only after the main fuse; it must not be interpreted as surge-protected or reverse-polarity-protected.
+
+## 1. Existing topology and its limits
+
+The logical input path is J1 pin 1 (+24V_IN) → F1 → +24V_PROTECTED, then F2/F3 feed the two non-isolated LM2596 modules. J1 pin 2 is GND_LOGIC / common negative return.
+
+The current schematic does not yet contain reverse-polarity protection, a selected TVS clamp, input decoupling chosen against the actual harness/modules, a documented surge envelope, or fuse/TVS fault-energy coordination.
+
+## 2. Define the electrical environment first
+
+Record the minimum and maximum continuous voltage at J1, supply tolerance, transient amplitude/polarity/duration/source impedance/repetition, cable length and routing, supply type (regulated cabinet supply or battery-derived), available fault current, and ambient/enclosure conditions.
+
+Do not assume a nominal 24 V bus never exceeds 24 V. Battery and industrial buses can have different continuous maxima and transient environments.
+
+## 3. Reverse-polarity protection options
+
+### A. Series Schottky diode
+- Simple polarity blocking, but forward drop creates heat: P_D ≈ I_IN × V_F.
+- Check continuous and surge current, reverse voltage, thermal resistance and worst-case ambient.
+- Evaluate whether voltage drop and heat are acceptable at measured board current.
+
+### B. Series P-channel MOSFET / ideal-diode controller
+- Lower forward loss is possible, but a MOSFET alone is not automatically a complete ideal-diode solution.
+- Check V_DS, V_GS, SOA, avalanche rating, body-diode behavior, startup and reverse-current blocking.
+- Verify gate protection and safe failure behavior.
+
+Do not insert a generic diode or MOSFET symbol into the production schematic until the exact device and topology are calculated.
+
+## 4. Transient suppression and TVS selection
+
+A TVS is not selected from the 24 V label alone:
+1. V_RWM (stand-off) must exceed the highest legitimate continuous input, including supply tolerance and temperature.
+2. V_C at the actual surge current must remain below the lowest downstream absolute-maximum limit, including wiring/layout inductance and dynamic overshoot.
+3. Peak pulse power/energy and waveform rating must exceed the defined transient with suitable margin.
+4. Check repetitive-event capability, temperature derating and leakage at maximum normal input.
+5. Assess failure mode and interaction with F1. A shorted TVS must cause a suitably coordinated upstream fuse to clear safely.
+6. Place the TVS close to the input/protected bus return with a short, low-inductance current loop.
+
+The LM2596 controller IC absolute maximum is not automatically the correct clamp target. The complete module may contain lower-rated capacitors, diodes or other parts. Use the lowest verified downstream limit.
+
+## 5. Fuse coordination
+
+F1 must protect input wiring and the downstream protection path. Select it using DC voltage rating, interrupt capacity, time-current curve, startup/inrush, available fault current, TVS short-circuit behavior, connector rating and PCB copper thermal limits.
+
+F2 and F3 are separate branch-protection decisions based on measured load, converter behavior and downstream wiring. Do not choose fuse ratings from nominal output wattage or an advertised 3 A module label.
+
+## 6. Input capacitance and layout
+
+After identifying the exact LM2596 modules and their onboard capacitance, determine whether additional bulk capacitance is required at J1 or each branch. Check voltage rating, ripple current, ESR, temperature, lifetime and inrush. Keep the TVS/fuse/input loop compact, and route converter switching loops away from ADC, OneWire and MUX analog signals.
+
+Do not assume the module's onboard capacitors are sufficient without inspecting the actual modules.
+
+## 7. Net naming and release criteria
+
+- +24V_IN: raw positive input from J1.
+- +24V_PROTECTED: post-F1 node only; not yet fully protected.
+- GND_LOGIC: common input return and non-isolated converter return.
+
+Before PCB release:
+- [ ] Input operating range and surge environment documented.
+- [ ] Reverse-polarity topology selected and calculated.
+- [ ] TVS or justified no-TVS decision documented.
+- [ ] F1 coordinated with wiring, TVS and available fault current.
+- [ ] F2/F3 coordinated with converter and load behavior.
+- [ ] Input capacitance and inrush checked.
+- [ ] All downstream voltage limits checked.
+- [ ] Layout reviewed for short surge-current loops and analog separation.
+- [ ] Bench test includes polarity error with current-limited source, input min/max, startup, load step and a defined transient test method.
+
+No protection rating or component footprint is approved by this document. Validate the protection stage separately with controlled equipment before connecting the ESP32 or MUX assemblies.
