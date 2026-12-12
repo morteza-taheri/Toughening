@@ -135,6 +135,7 @@ def main():
     labels = [
         ("PLACEMENT ONLY — NO OUTLINE / NO FAB", 32, 18, 1.5),
         ("PLC BANK ST01-ST08", 32, 25, 1.2),
+        ("PLC BANK ST09-ST16", 32, 67, 1.2),
         ("MUX ADDRESS PASSIVES", 35, 105, 1.2),
         ("PRESSURE DIVIDERS", 185, 28, 1.2),
         ("ONEWIRE PULL-UP", 185, 70, 1.1),
