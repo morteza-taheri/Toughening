@@ -190,13 +190,13 @@ Because the pressure output is ratiometric, the ideal output scales with sensor 
 
 ### Divider concept — calculation only, not a released circuit
 
-The 5 V rail must never be connected directly to an ESP32 ADC pin. A resistor divider is required. An initial candidate is 10 kΩ from +5V_SYS to the ADC node and 15 kΩ from the ADC node to GND_LOGIC:
+The 5 V rail must never be connected directly to an ESP32 ADC pin. A resistor divider is required. An initial candidate is 10 kΩ from +5V_SYS to the ADC node and 12 kΩ from the ADC node to GND_LOGIC:
 
 ```text
-V_ADC = V_5V × 15k / (10k + 15k) = 0.6 × V_5V
-At 4.75 V: V_ADC = 2.85 V
-At 5.00 V: V_ADC = 3.00 V
-At 5.25 V: V_ADC = 3.15 V
+V_ADC = V_5V × 12k / (10k + 12k) = 0.54545 × V_5V
+At 4.75 V: V_ADC = 2.591 V
+At 5.00 V: V_ADC = 2.727 V
+At 5.25 V: V_ADC = 2.864 V
 ```
 
 This keeps the nominal divided voltage below 3.3 V across the sensor's stated 4.75–5.25 V supply range, but final design must include resistor tolerance, rail overshoot, ESP32 ADC input limits, attenuation setting and any series/protection elements. Do not use this candidate if the measured +5V_SYS transient can exceed the verified ADC-safe input envelope. A small capacitor at the ADC node may be evaluated to reduce switching noise; select its value only after checking startup/settling time and ADC sampling strategy.
