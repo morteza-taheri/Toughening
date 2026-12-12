@@ -46,6 +46,8 @@ Provide accessible test points for:
 
 ## Power budget and validation gates
 
+See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. The two LM2596 modules remain provisional until that evidence is completed.
+
 Before selecting fuses or approving regulators, calculate and then measure:
 1. ESP32 Wi-Fi peak and average current.
 2. 32 pressure sensor supply current at worst-case load.
