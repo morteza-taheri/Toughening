@@ -213,3 +213,19 @@ Latest successful CI verification (run `49010296074`, commit `4faa45913a3780847d
 - 1.050 mm minimum pad-to-pad gap among placed components.
 
 The 33 remaining holds are the 24 connectors, three MUX modules, two LM2596 modules, three fuse holders and ESP32 DevKit. The placement board still has no Edge.Cuts outline, mounting holes, copper zones, routed tracks or manufacturing output. Full PCB design and DRC remain open.
+
+
+## 15. Placement-board parity and diagnostic DRC gate — 2026-12-12
+
+CI now runs `.github/scripts/validate_placement_board_parity.py` against the generated hierarchical root XML netlist and the placement-only PCB. It checks:
+- every schematic component with an assigned footprint is represented exactly once on the board;
+- every board footprint reference and library footprint identifier matches the root netlist;
+- every connected pin belonging to a placed component resolves to a same-numbered PCB pad carrying the expected net;
+- every schematic net is present in the PCB net table;
+- the placement-only artifact has no tracks/vias or copper zones.
+
+The workflow also exports a KiCad PCB DRC report as a diagnostic artifact. This DRC is intentionally informational at this stage: the review board has no Edge.Cuts outline, no copper routing and 33 unresolved physical component footprints, so its findings cannot be interpreted as fabrication DRC approval. CI blocks on schematic-to-board parity failures, not on expected pre-layout DRC findings.
+
+Successful verification: workflow run [49013460476](https://github.com/morteza-taheri/Toughening/actions/runs/49013460476), commit `6f73f925edaa4eacca67208db84e032ede8db8bd`.
+
+**Release boundary unchanged:** no board outline, copper, mounting holes, isolation distances, routing, Gerbers or fabrication approval are established by this gate. The next release gate must run full PCB DRC only after exact physical footprints, Edge.Cuts and routing are completed.
