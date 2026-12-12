@@ -39,6 +39,7 @@ def place_xy(ref):
         "R_PRESS_LOWER_TOP": (185, 53),
         "R_PRESS_LOWER_BOTTOM": (195, 53),
         "R_DS18B20_PULLUP": (185, 78),
+        "R_GND_SENSOR_BOND": (185, 145),
         "U_STATUS_BUF": (225, 115),
         "Q_STATUS_LED": (210, 115),
         "R_STATUS_BASE": (205, 130),
@@ -135,6 +136,7 @@ def main():
         ("MUX ADDRESS PASSIVES — PC817 / MUX MODULES NOT PLACED", 35, 105, 1.3),
         ("PRESSURE ADC DIVIDERS", 185, 28, 1.4),
         ("DS18B20 PULL-UP", 185, 70, 1.2),
+        ("SINGLE GND_SENSOR BOND — NO SECOND BOND", 185, 137, 1.2),
         ("STATUS OUTPUT — OPTO / MUX / ESP32 INTERFACES BLOCKED", 205, 105, 1.2),
     ]
     for label, x, y, size in labels:
