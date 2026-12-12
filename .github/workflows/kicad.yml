@@ -7,6 +7,7 @@ on:
       - main
       - hardware/kicad-design
       - hardware/kicad-rebuild
+      - hardware/complete-hierarchical-design
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
@@ -15,14 +16,16 @@ on:
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_plc_inputs_netlist.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
-      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
+      - "hardware/design/**"
+      - "hardware/bom/**"
   pull_request:
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
-      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
+      - "hardware/design/**"
+      - "hardware/bom/**"
   workflow_dispatch:
 
 permissions:
