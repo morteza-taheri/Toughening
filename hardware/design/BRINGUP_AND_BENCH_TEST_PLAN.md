@@ -21,7 +21,8 @@ Status: the 12-page logical schematic passes integrated KiCad ERC (0 errors, 0 w
 
 ## 1. Power system
 
-- Apply 24 V with a conservative current limit; verify no unexpected current or heating.
+- Before connecting the converter/ESP32 assembly, qualify the input-protection stage separately. The current +24V_PROTECTED net is only post-F1; reverse-polarity and TVS protection are not yet implemented. Follow `24V_INPUT_PROTECTION_REQUIREMENTS.md` and do not perform destructive polarity/surge tests on the populated controller.
+- Apply the documented minimum, nominal and maximum continuous 24 V input using a current-limited bench supply; verify no unexpected current or heating.
 - Measure +5V_SYS and +3V3_LOGIC at no load and at representative worst-case loads.
 - Measure ripple, startup overshoot, shutdown behavior and recovery after short-circuit/current-limit events.
 - Run all 16 PLC inputs and all three MUXes while loading the 5 V and 3.3 V rails.
