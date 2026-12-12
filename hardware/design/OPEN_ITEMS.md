@@ -342,3 +342,14 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Compare a coordinated TVS/fuse stage, an overvoltage disconnect/surge-stopper, and replacement with a documented converter whose input/surge ratings cover the actual environment. Calculate fuse clearing, TVS energy, capacitor derating, wiring and PCB loop inductance before schematic capture.
 - Detailed requirements and test plan: `24V_INPUT_PROTECTION_COMPATIBILITY_AUDIT.md`. No schematic/BOM/fuse/footprint value was changed or approved.
 - **Hold:** no PCB release until the input environment and downstream withstand limits are documented and the protection architecture passes controlled bench validation.
+
+
+### H24. Physical connector contact mapping and footprint qualification — 2026-12-12
+
+- The hierarchical schematic intentionally uses abstract RJ11 A–D, RJ45 A–H and KF300 A/B identifiers. These are not physical pin numbers; no connector footprint is assigned.
+- Clarified that 6P4C means six positions/four installed contacts; the four contacts occupy the four center positions (2–5) in the standard modular arrangement. This alone does not establish logical signal order because mating-face/PCB-side viewing direction, latch orientation and cable straight/reverse wiring must be verified.
+- The exact Jahan Electronics right-angle RJ11 listing lacks a verified pin-numbered mechanical drawing in current project evidence. Do not borrow dimensions or numbering from unrelated generic 6P4C jacks.
+- RJ45 seller data does not provide a complete verified solder-tail/hole-pattern drawing for the exact delivered part. Confirm exact variant, contact-to-tail continuity, pin numbering, pegs, tail coordinates, insulation and warning visibility before footprint assignment.
+- KF300 evidence has a dimensional conflict: listing headline says 5.0 mm pitch while a seller response reports 4.4 mm center spacing. Manufacturer-family references to 5.00 mm do not prove the exact seller-delivered part. Measure the actual sample; do not select a 5.00 mm footprint by family name.
+- Required qualification: exact part marking/revision, mating-face and PCB-side photos, continuity map, actual cable end-to-end wiring, caliper measurements, 1:1 fit check, contact heating/current test and review of isolation/creepage. Full procedure: `PHYSICAL_CONNECTOR_PINOUT_AND_FOOTPRINT_AUDIT.md`.
+- No schematic pin numbers, footprints, connector BOM ratings or PCB geometry were changed. **Hold:** physical connector release remains blocked pending exact samples/drawings and measurements.
