@@ -98,6 +98,12 @@ def main():
     missing_libraries = []
     pad_errors = []
     geometry_errors = []
+    pc817_components = [c for c in comps if "PC817C" in (c.findtext("value") or "")]
+    if len(pc817_components) != 21:
+        geometry_errors.append(("GLOBAL", "PC817 instance count", "found %d, expected 21" % len(pc817_components)))
+    for pc in pc817_components:
+        if (pc.findtext("footprint") or "").strip() != "Toughening:PC817_Sharp_SMT_Gullwing_8.2x2.54":
+            geometry_errors.append((pc.get("ref", ""), "PC817 candidate assignment", pc.findtext("footprint") or "blank"))
     placed = []
     pad_records = []
     for comp in comps:
