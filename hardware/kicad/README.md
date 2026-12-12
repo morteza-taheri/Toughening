@@ -86,3 +86,14 @@ The MUX-side `STATUS_MUX_COM` and ESP32-side `STATION_STATUS_GPIO` must be separ
 The latest completed KiCad workflow is run `48988328216`, validating commit `3f7ee4316f1dbc8510758102e10692439b53d900` on `hardware/complete-hierarchical-design`. All 12 workflow steps completed successfully, including the KiCad 9 TestPoint comparison, canonical station-map validation, connector contract validation, pressure-divider/sensor interface checks, resistor/opto net diagnostics, schematic exports and report upload. Both root projects (`Toughening-Controller` and `Toughening-Hardware`) passed the configured ERC/netlist validation. The `kicad-reports` artifact (54 report/export files, approximately 3.54 MB) is available until 2026-12-26. The subsequent commit `6edb9ef8a494182c66a28f19539e214ab6b72c36` only updates documentation.
 
 This is not PCB validation: the branch contains no `.kicad_pcb` file. Physical footprints, connector pin numbering, component ratings, electrical margins and bench tests remain open; no Gerbers or fabrication package are approved.
+
+
+## PCB layout phase — started 2026-12-12
+
+The next physical-design contract is documented in `../design/PCB_LAYOUT_ARCHITECTURE_AND_FOOTPRINT_GATE.md`. It defines the placement zones, ground-domain strategy, candidate stack-up, net classes, connector-edge strategy, footprint evidence register and placement/routing sequence.
+
+**Important repository status:** no `.kicad_pcb` board file, verified physical connector footprints, board outline, routed copper, Gerber or drill package exists yet. The current schematic ERC workflow does not run PCB DRC. Do not interpret schematic CI success as PCB completion.
+
+The first placement-only board is gated on measuring the exact delivered RJ11/RJ45/KF300 connectors, ESP32 DevKit, MUX modules, LM2596 modules, fuse holders and PC817C SMD package. The KF300 pitch discrepancy must be resolved on the physical part. Do not create generic footprints from product titles or assume RJ contact numbering.
+
+PCB layout is now an active engineering phase; fabrication remains HOLD until physical footprints, electrical power/protection calculations, isolation/clearance, board DRC, prototype bench tests and manufacturing outputs have all been reviewed.
