@@ -57,3 +57,17 @@ For this controller, the 1.5 mm SMD pad is a compact initial candidate, but it i
 
 - KiCad official TestPoint footprint library: https://kicad.github.io/footprints/TestPoint.html
 - KiCad official symbol libraries: https://kicad.github.io/symbols/Connector.html
+
+
+## Latest hierarchical validation evidence
+
+Validated against commit `52097613f486fb20753d4f2ea2e18c9d31019ea0` (2026-12-12), GitHub Actions run [48969609141](https://github.com/morteza-taheri/Toughening/actions/runs/48969609141):
+
+- The full `Toughening-Controller` hierarchical ERC reports **0 errors and 0 warnings**.
+- The exported root netlist confirms `R_STATUS_MUX_PU.1` is on `+3V3_LOGIC` and `R_STATUS_MUX_PU.2` is on `STATUS_MUX_COM`.
+- `STATUS_MUX_COM` contains the status MUX COM pin, HCT14 input and pull-up resistor pin 2.
+- `STATION_STATUS_GPIO` remains a separate net containing GPIO27, the PC817 collector and its own pull-up resistor.
+- The repository's `validate_hierarchical_mux_pressure.py` validator checks the complete status chain, both pull-ups, component values/footprints, unused HCT14 pins and the separation of the two signal nets. The CI run passed this validator.
+- Some standalone child-sheet ERC reports contain dangling-global-label warnings because their peer labels exist in the parent/other child sheets. These are not root-project ERC warnings; the authoritative hierarchical root report is clean.
+
+This confirms schematic/netlist connectivity only. It does not approve PCB placement, test-point footprints, PC817 package selection, electrical margins or physical commissioning.
