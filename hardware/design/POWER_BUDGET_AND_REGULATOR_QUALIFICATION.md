@@ -66,6 +66,23 @@ Complete this table using the actual parts and assembled wiring:
 
 ## 4. LM2596 module qualification
 
+### 4.1 Exact selected catalogue module
+
+The selected part is the ECA eShop CV/CC adjustable LM2596 DC-DC buck module, catalogue item **3011015038** (user-provided product listing). Record the seller-advertised characteristics as catalogue claims, not independently verified board-level guarantees:
+
+- Input: 5–35 V DC.
+- Adjustable output: 1.25–30 V.
+- Advertised maximum output current: 3 A; seller notes cooling is required for the full-current claim.
+- Switching frequency: 150 kHz.
+- CV (constant-voltage) and CC (current-limit / constant-current) adjustment controls.
+- Advertised board dimensions: approximately 48 × 23 × 10 mm.
+
+For the Toughening rails, configure the module in **CV mode** to provide the fixed 5 V or 3.3 V rail. The CC control is a current limit; it is not a second regulated voltage output and must not be used as a substitute for a fixed-voltage rail. Set and verify the output with no load before connecting electronics, then verify it again under representative load.
+
+The seller listing does not establish the exact fitted IC manufacturer/marking, input/output capacitor voltage and ripple ratings, catch-diode part number, inductor saturation current, PCB copper/thermal capability, or guaranteed continuous current at the intended enclosure temperature. Do not fill those fields from photographs of visually similar LM2596 boards or from the generic TI reference design. The seller-advertised 35 V module input ceiling remains the limiting published value for this selected assembly unless ECA supplies a more specific datasheet for the exact revision.
+
+## 4. LM2596 module qualification — exact ECA item 3011015038
+
 The BOM lists two adjustable LM2596 modules. Before assigning them to continuous service:
 
 1. Photograph both sides and record the exact module manufacturer, PCB revision, inductor marking, diode marking, IC marking, input/output capacitor markings and terminal order.
