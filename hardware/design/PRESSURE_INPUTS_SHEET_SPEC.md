@@ -54,6 +54,9 @@ Candidate for each pressure MUX common output:
 - Lower resistor: 10.0 kΩ, 1%, from divider node to GND_SENSOR/ADC reference (confirm the exact grounding point in the POWER sheet).
 - Nominal divider ratio: 10 / (12 + 10) = **0.4545**.
 - Nominal sensor full-scale 4.5 V maps to approximately **2.045 V** at the divider node.
+- At the expected 0.7–2.0 bar operating range, the nominal sensor output is approximately 1.2–2.5 V, mapping to about **0.545–1.136 V** at the ADC node.
+- A 0.1 bar pressure change corresponds to approximately 0.1 V at the sensor output and **45.5 mV** at the ADC node, before ADC calibration/nonlinearity.
+- At zero pressure, the nominal 0.5 V sensor offset maps to approximately **0.227 V**; this is above the approximate 150 mV lower measurable point reported for classic ESP32 ADC at 11 dB, but must be characterized on the actual board.
 - A conservative 5.25 V MUX-output case maps to approximately **2.386 V nominal** before clamp/series effects.
 - With independent 1% resistor tolerances, the divider ratio ranges approximately 0.4496–0.4595; the 5.25 V high-side case therefore reaches approximately **2.412 V worst case** before clamp/series effects.
 - Divider Thevenin resistance is approximately 5.45 kΩ nominal before any added series resistor.
@@ -66,7 +69,7 @@ The candidate resistor values are not yet frozen for fabrication. Confirm maximu
 
 - Select the clamp device only after verifying the exact part number, pinout and datasheet. BAT54S and BAT54C are not interchangeable pin-for-pin assumptions.
 - Place current-limiting impedance and clamps so faults cannot inject uncontrolled current into +3V3_LOGIC or an unpowered ESP32 rail.
-- Evaluate a small capacitor at each ADC node as an anti-alias/charge reservoir only after calculating its time constant with the divider source impedance and confirming that it settles within the firmware's MUX delay. Do not assign a capacitor value without the scan-timing calculation.
+- A 10 nF capacitor at each ADC node is a useful first bench candidate, not yet a frozen value: with the nominal 5.45 kΩ divider Thevenin resistance its first-order time constant is about 54.5 µs, so the current 500 µs MUX settle delay is about 9.2 time constants. Recalculate if a series resistor or buffer is added, then verify step response and crosstalk on the actual board. Do not fit it without checking stability and settling.
 - Verify the selected MUX powered-off behavior and whether sensor voltage can inject current into an unpowered +5V_SYS rail.
 - Add test points for MUX_UPPER_OUT, MUX_LOWER_OUT, PRESSURE_UPPER_ADC and PRESSURE_LOWER_ADC.
 - Keep analog return current paths controlled. Show the intentional single-point GND_SENSOR-to-GND_LOGIC/ESP32 ADC reference bond explicitly on the POWER sheet. PLC_RETURN_0V must remain isolated from both.
