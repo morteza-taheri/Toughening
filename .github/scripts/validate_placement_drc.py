@@ -24,7 +24,7 @@ def main() -> int:
         raise SystemExit(f"ERROR: KiCad DRC report is missing or empty: {report}")
 
     content = report.read_text(encoding="utf-8", errors="replace")
-    categories = re.findall(r"^\\[([a-z0-9_]+)\\]:", content, flags=re.MULTILINE)
+    categories = re.findall(r"^\[([a-z0-9_]+)\]:", content, flags=re.MULTILINE)
     if not categories:
         raise SystemExit("ERROR: no native KiCad DRC categories found in report")
 
