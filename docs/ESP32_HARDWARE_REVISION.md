@@ -45,20 +45,23 @@ The proposed protection path is MUX output → divider → 1 kΩ series resistor
 - Until both ROMs are configured, temperature channels remain unconfigured/null. Disconnect, CRC/scratchpad error and out-of-range values remain null/invalid; firmware never substitutes 0 °C.
 - DS18B20 readings are direct °C values. They bypass voltage calibration. Protocol field `raw_temperature_voltage` is null because there is no analog temperature voltage.
 
-## 5. Station cable and connector
+## 5. Station cable and connector — superseding user decision
 
-Each station uses five populated conductors on a six-position connector (6P6C / RJ12-style):
+The former 6P6C/RJ12 six-position station connector is **superseded** by the user's selected connector inventory:
 
-| Contact | Signal | Notes |
-|---|---|---|
-| 1 | +5 V | Pressure sensor supply; verify aggregate current and contact rating |
-| 2 | GND | Common analog/sensor return |
-| 3 | Upper pressure analog | 0.5–4.5 V nominal |
-| 4 | Lower pressure analog | 0.5–4.5 V nominal |
-| 5 | PLC station-active | 24 V field signal; isolate before low-voltage logic/MUX |
-| 6 | Spare / NC | Leave unconnected at both ends |
+| Connector | Qty | Assignment |
+|---|---:|---|
+| Right-angle PCB RJ11 6P4C female | 16 | One per station: upper pressure, lower pressure, +5V_SYS, GND_SENSOR |
+| Right-angle PCB RJ11 6P4C female | 2 | Upper and lower DS18B20 probe ports: +3V3_LOGIC, GND_LOGIC, DS18B20_DATA, NC |
+| Right-angle PCB RJ11 6P4C female | 2 | Spare I²C ports: +3V3_LOGIC, GND_LOGIC, SDA, SCL |
+| Plastic RJ45 | 2 | PLC_ST01…08_ACTIVE and PLC_ST09…16_ACTIVE, eight active signals per connector |
+| KF300-2Pin screw terminal | TBD | Shared isolated PLC_RETURN_0V field return |
 
-Freeze contact orientation and connector/cable part numbers against the selected connector datasheet before PCB routing. Five conductors are populated; the sixth position is intentionally spare.
+Total RJ11 quantity: 20. The station pressure RJ11 carries only the two analog outputs and sensor 5 V / return. PLC active signals are separated onto the two RJ45 connectors; their common field return uses the KF300 terminal arrangement. Do not connect PLC_RETURN_0V to GND_SENSOR or GND_LOGIC.
+
+For each DS18B20 RJ11 port, use +3V3_LOGIC, GND_LOGIC and the shared DS18B20_DATA bus; the fourth contact is NC. Pull OneWire DATA up to +3V3_LOGIC, never +5 V. For each spare I²C port, allocate +3V3_LOGIC, GND_LOGIC, SDA and SCL. Define pull-up aggregation before connecting multiple devices/cables.
+
+The RJ45 connectors carry PLC signals up to the reported 28–30 V range; mark them **PLC 24 V — NOT ETHERNET** and verify connector/cable voltage ratings, insulation and contact ratings. Never connect these ports to Ethernet equipment. Exact KF300 quantity, all connector footprints, contact numbering, mating-face/PCB-side orientation and harness continuity remain open until the actual parts are received and inspected. This new physical connector arrangement does not change the isolated PC817 input topology or the separate PLC_RETURN_0V isolation domain.
 
 ## 6. Required bench checks
 
