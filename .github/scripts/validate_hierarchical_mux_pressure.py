@@ -152,6 +152,10 @@ gpio_status_net = next((name for name in (n.get("name", "").lstrip("/") for n in
                         if name == "STATION_STATUS_GPIO"), None)
 if mux_status_net is None or gpio_status_net is None or mux_status_net == gpio_status_net:
     failures.append("U3 COM and ESP32 GPIO27 must be two distinct nets (STATUS_MUX_COM / STATION_STATUS_GPIO).")
+if "STATION_STATUS_SIG" in {n.get("name", "").lstrip("/") for n in root.findall(".//nets/net")}:
+    failures.append("Legacy STATION_STATUS_SIG net remains; remove the superseded direct status interface.")
+if "R_PULL_STATUS" in components:
+    failures.append("Legacy R_PULL_STATUS on the PLC input sheet must be removed; status pull-ups belong on STATUS_OUTPUT.")
 
     for unused_output in ("4", "6", "8", "10", "12"):
         if ( "U_STATUS_BUF", unused_output) in pin_to_net:
