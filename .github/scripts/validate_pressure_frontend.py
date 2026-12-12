@@ -40,7 +40,7 @@ bom = BOM.read_text(encoding="utf-8")
 
 for token in ("12.0 kΩ", "10.0 kΩ", "0.4545", "5.25 V", "2.386 V", "PLC signals are not part of this RJ11 interface"):
     assert token in spec, f"pressure spec missing {token}"
-for token in ("four used contacts only", "PRESSURE_UPPER_STxx", "PRESSURE_LOWER_STxx", "+5V_SYS", "GND_SENSOR"):
+for token in ("four electrical contacts are used", "PRESSURE_UPPER_STxx", "PRESSURE_LOWER_STxx", "+5V_SYS", "GND_SENSOR"):
     assert token in connectors, f"connector contract missing {token}"
 assert "PLC_RETURN_0V" not in spec.split("## Station pressure connector interface", 1)[1].split("## ADC and MUX interface", 1)[0] or "not part of this RJ11 interface" in spec
 assert "12.0 kΩ SMD resistor, 1%" in bom
