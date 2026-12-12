@@ -28,7 +28,7 @@ on:
       - ".github/scripts/extract_kicad_testpoint_symbol.py"
       - ".github/scripts/validate_official_testpoint_symbol.py"
       - ".github/scripts/validate_pcb_footprint_readiness.py"
-      - ".github/scripts/generate_provisional_pcb_placement.py"
+      - ".github/scripts/generate_provisional_pcb_placement.py"\n      - ".github/scripts/validate_placement_board_parity.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
