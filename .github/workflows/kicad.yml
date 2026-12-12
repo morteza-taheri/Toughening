@@ -154,20 +154,7 @@ jobs:
           source_board="output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb"
           target_board="hardware/kicad/Toughening-Controller.kicad_pcb"
           changed_files="$(git diff-tree --no-commit-id --name-only -r HEAD)"
-          if ! grep -Eq '^(hardware/kicad/.*\\.kicad_sch|hardware/kicad/.*\\.kicad_sym|hardware/kicad/footprints/|hardware/kicad/fp-lib-table|\\.github/scripts/generate_provisional_pcb_placement\\.py|\\.github/scripts/validate_pcb_footprint_readiness\\.py)
-
-      - name: Upload KiCad reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kicad-reports
-          path: output/kicad/
-          if-no-files-found: warn
-          retention-days: 14
-
-
-# Re-run ERC after promoting PLC channel interface labels to global labels.
- <<< "$changed_files"; then
+          if ! printf '%s\\n' "$changed_files" | grep -Eq '^(hardware/kicad/.*\\.kicad_sch|hardware/kicad/.*\\.kicad_sym|hardware/kicad/footprints/.*|hardware/kicad/fp-lib-table|\\.github/scripts/generate_provisional_pcb_placement\\.py|\\.github/scripts/validate_pcb_footprint_readiness\\.py)$'; then
             echo "No schematic, footprint-library or placement-generator changes; board commit is not needed."
             exit 0
           fi
