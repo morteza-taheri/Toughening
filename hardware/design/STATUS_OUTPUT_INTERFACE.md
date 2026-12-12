@@ -29,7 +29,7 @@ Use one gate of a 5 V SN74HCT14 Schmitt-trigger inverter followed by an NPN low-
 
 1. U3 COM / STATION_STATUS_SIG → one SN74HCT14 input.
 2. SN74HCT14 VCC → +5V_SYS; GND → GND_LOGIC. Add a local 100 nF ceramic bypass capacitor at the IC supply pins.
-3. HCT14 output → 3.3 kΩ base resistor → NPN base.
+3. HCT14 output → 2.2 kΩ base resistor → NPN base.
 4. NPN emitter → GND_LOGIC.
 5. NPN collector → PC817 output optocoupler LED cathode.
 6. +5V_SYS → 560 Ω LED series resistor → PC817 LED anode.
@@ -49,7 +49,7 @@ These are starting values for schematic capture and bench verification, not rele
 |---|---|---|
 | U_STATUS_BUF | SN74HCT14, one gate | TTL-compatible input accepts the 3.3 V U3 COM HIGH; powered from 5 V |
 | Q_STATUS_LED | MMBT3904 NPN | Low-side LED current switch |
-| R_BASE | 3.3 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
+| R_BASE | 2.2 kΩ | Approx. 0.85–1.3 mA base drive for HCT14 output HIGH; verify at rail/temperature corners |
 | R_BE | 100 kΩ | Holds NPN OFF during power-up or a floating driver output |
 | R_OPTO_LED | 560 Ω, 1% | Preliminary PC817 LED current target about 5.6–7.5 mA over the stated rail range and assumed LED/driver drops |
 | U_STATUS_OPTO | PC817C only if grade is traceable | Sharp PC817C CTR bin is specified 200–400% at IF=5 mA, VCE=5 V; do not substitute ungraded PC817 |
