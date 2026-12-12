@@ -129,6 +129,10 @@ def main():
         fp.SetReference(ref)
         fp.SetValue(value)
         fp.Reference().SetVisible(True)
+        # Keep reference designators on fabrication documentation, not silk.
+        # The automatic provisional coordinates are not yet optimized for
+        # readable silk; F.Fab avoids publishing overlapping silkscreen text.
+        fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
         fp.Reference().SetTextThickness(mm(0.15))
         fp.Value().SetVisible(False)
