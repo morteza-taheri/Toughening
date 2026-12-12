@@ -6,14 +6,16 @@ Status: **open engineering gate — no fuse, regulator module, connector current
 
 | Rail | Loads | Required measurement |
 |---|---|---|
-| +5V_SYS | 32 pressure sensors (two per station), three CD74HC4067 modules, any approved analog protection | Maximum current with all sensors powered and worst-case pressure/temperature |
-| +3V3_LOGIC | ESP32 DevKit (including Wi-Fi transmit peaks), four MUX-address PC817 input LEDs and any logic pull-ups, two DS18B20 probes | Peak and average current, transient droop and regulator/board temperature |
+| +5V_SYS | 32 pressure sensors (two per station), three CD74HC4067 modules, analog protection, and the LED-side driver for the 21st/status-output PC817 | Maximum current with all sensors powered and worst-case pressure/temperature |
+| +3V3_LOGIC | ESP32 DevKit (including Wi-Fi transmit peaks), four MUX-address PC817 input LEDs, two DS18B20 probes, GPIO27 pull-up and output-PC817 transistor load | Peak and average current, transient droop and regulator/board temperature |
 | PLC_RETURN_0V domain | Sixteen PLC input loops: 4.7 kΩ + red LED + PC817 input LED in series | Current is supplied by the external PLC field supply, not by either LM2596 rail; measure return current and maintain isolation |
 | GND_SENSOR | Sensor return and ADC reference | Verify the single R_GND_SENSOR_BOND connection only |
 
 The 16 station PC817 input loops are not loads on +3V3_LOGIC or +5V_SYS. The four address PC817 LED inputs are supplied from +3V3_LOGIC; their transistor outputs are pulled toward +5V_SYS.
 
-A **21st PC817 is required as the isolated output stage after the third/status MUX (U3)**. Its LED-side drive is taken from U3 COM through a calculated series resistor and its transistor side drives GPIO27 through a 3.3 V-side pull-up. The final LED current is supplied by the MUX-side rail; the ESP32-side pull-up is supplied by +3V3_LOGIC. Include both loads in the respective measured rail budgets. Do not connect U3 COM directly to GPIO27. The exact polarity and resistor values must be designed to retain active-low firmware semantics and verified against the selected PC817 CTR grade and CD74HC4067 sink/source limits.
+A **21st PC817 is required as the output optocoupler after the third/status MUX (U3)**. U3 COM must not directly drive the PC817 LED: the MUX is an analog switch, not a guaranteed LED-current driver. Insert a low-current-input transistor/buffer stage between U3 COM and the output-PC817 LED branch. The buffer polarity must be selected so that the complete chain preserves the active-low firmware convention (station active → GPIO27 LOW). The LED-side driver and output-PC817 LED are powered from the MUX-side rail; the output-PC817 transistor and GPIO27 pull-up are on the ESP32 3.3 V side. Do not connect U3 COM directly to GPIO27.
+
+Use explicit terms in the load equations: IOUT_OPTO_LED is the output PC817 LED current, IOUT_DRIVER is the buffer-stage supply current, IGPIO27_PULLUP is the 3.3 V pull-up current in the asserted state, and IOUT_OPTO_COLLECTOR is the ESP32-side optocoupler collector current. The final resistor values, transistor type, CTR grade, base/gate drive, logic polarity and fault-state behavior remain unreleased pending schematic-level calculation and bench verification. The CD74HC4067 datasheet's ±25 mA figure is an absolute-maximum stress rating, not a design target or proof of a safe LED drive capability; use the guaranteed operating characteristics and keep U3 loading to a small, calculated buffer-input current.
 
 ## 2. Load equations — populate from exact datasheets and measurements
 
@@ -28,8 +30,8 @@ Let the variables be:
 Use these equations (all currents in amperes):
 
 ```text
-I_5V,max   = 32 × IP,max + 3 × IM,max + Iother,5
-I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + Iother,3.3
+I_5V,max   = 32 × IP,max + 3 × IM,max + IOUT_OPTO_LED + IOUT_DRIVER + Iother,5
+I_3V3,max  = IESP,peak + 4 × IADDR + 2 × ITEMP,max + IGPIO27_PULLUP + IOUT_OPTO_COLLECTOR + Iother,3.3
 ```
 
 Do not assume that all 32 pressure sensors draw identical current; use the maximum sensor specification and confirm the aggregate on the actual harness. Add margin for startup, tolerance, enclosure temperature and future expansion only after peak and thermal measurements are known.
