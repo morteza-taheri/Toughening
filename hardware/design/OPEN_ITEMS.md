@@ -533,3 +533,15 @@ The PCB work continues in the meantime with the current 75-part native KiCad pla
 - Board auto-commit now runs only when the pushed commit changes a schematic, symbol, project footprint library/table, or the footprint-readiness/placement generator. Documentation-only pushes no longer regenerate the PCB.
 - The workflow fetches the parent commit for reliable path filtering and rebases on the current remote branch before pushing a generated board, avoiding blind non-fast-forward updates.
 - Verified workflow run `49011305435` completed successfully and correctly skipped board regeneration for a workflow-only change. The committed board remained unchanged.
+
+## Latest KiCad validation — 2026-12-12 (workflow run 639)
+
+- Branch HEAD at validation: `2f310e1b3d5ea50560e872fb99d0b212e536b29a`.
+- GitHub Actions workflow `KiCad Export & ERC`: **PASS**. The schematic export/ERC job completed successfully.
+- Root hierarchical schematic ERC: **0 errors, 0 warnings**. Legacy hardware sheet ERC: **0 errors, 0 warnings**.
+- Native KiCad DRC on the placement-only board: **1 violation** — missing Edge.Cuts outline. The previous 17 F.SilkS reference-text overlaps are no longer reported after reference designators were moved to F.Fab.
+- DRC also reports **108 unconnected pads**. This is expected for this explicitly placement-only prototype because it has no tracks or copper zones; it is not a DRC pass and must not be hidden or waived as a fabrication result.
+- Placement generator report remains: 108 schematic components, 75 candidate footprints placed, 33 physically unverified components held, 0 missing library footprints, 0 netlist pin/pad mismatches, 0 custom PC817 geometry errors, 0 cross-footprint copper-pad overlaps, minimum placed pad gap 1.050 mm.
+- Artifact `kicad-reports` from run 639 contains the native DRC report, placement report, footprint readiness audit, schematic ERC reports, netlists and exports.
+
+**Interpretation:** the text-overlap issue is resolved in the review artifact. The next physical PCB milestone is not merely suppressing DRC findings: obtain the exact 33 held part geometries and pin maps, then produce a dimensioned outline, complete copper/track connectivity and run full DRC. The 108 unconnected pads remain a hard indicator that the current board is not routed and is not suitable for fabrication.
