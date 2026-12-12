@@ -71,3 +71,8 @@ At 30 V, 1206 / 0.25 W is not unconditional approval: confirm the exact part's d
 6. Bench-test all 16 channels and isolation with the actual MUX, harness and PLC states.
 
 No PCB fabrication release is implied by this schedule.
+
+
+## Mandatory electrical qualification terms and acceptance
+
+The exact selected resistor must pass its continuous **working-voltage rating** and **ambient-temperature derating** checks. The 1206 / 0.25 W entry is a provisional minimum only. Confirm PC817C **CTR** at the actual input current and worst-case temperature. The conservative upper-bound at 30 V is **0.191 W** in a nominal **0.25 W** resistor before derating; this is not an approval by itself. These checks are release blockers.
