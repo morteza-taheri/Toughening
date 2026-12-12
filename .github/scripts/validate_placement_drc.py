@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 ALLOWED = {"invalid_outline", "unconnected_items"}
+EXPECTED_UNCONNECTED = 108
 
 
 def main() -> int:
@@ -40,6 +41,12 @@ def main() -> int:
         )
 
     unconnected = categories.count("unconnected_items")
+    if unconnected != EXPECTED_UNCONNECTED:
+        raise SystemExit(
+            f"ERROR: expected {EXPECTED_UNCONNECTED} unconnected items on the 75-footprint "
+            f"placement-only board, found {unconnected}; review netlist/placement changes."
+        )
+
     print("Placement-only DRC regression gate: PASS")
     print("  Expected missing outline findings: 1")
     print(f"  Expected unconnected-item findings: {unconnected}")
