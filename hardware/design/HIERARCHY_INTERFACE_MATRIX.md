@@ -111,7 +111,8 @@ Shared controls: MUX_ADDR_S0…MUX_ADDR_S3. All three MUXes use the same station
 - [x] Add initial child sheet instances for PLC_INPUTS_A and PLC_INPUTS_B with stable UUIDs and unique page numbers.
 - [x] Integrate the two existing PLC pages as child sheets without copying their circuits.
 - [x] Add POWER_MUX_ADDRESS child page by re-parenting a copy of the legacy power/address draft; legacy original remains unchanged.
-- [ ] Audit POWER_MUX_ADDRESS electrical connectivity and complete ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
+- [ ] Audit POWER_MUX_ADDRESS electrical connectivity and complete ESP32, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
+- [x] Capture three shared-address 16:1 MUX banks and the complete channel 0–15 to station 01–16 map.
 - [ ] Add actual hierarchical pins/global labels so every cross-sheet interface has one intended source and destination.
 - [ ] Add physical connector symbols only after pin numbering and footprint are verified.
 - [ ] Export the complete root netlist and assert all 32 pressure channels, 16 PLC channels, two temperature probes and power/ground domains.
