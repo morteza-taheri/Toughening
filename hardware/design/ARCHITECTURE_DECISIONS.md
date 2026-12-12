@@ -191,6 +191,7 @@ No Gerber/drill or PCB fabrication release is approved until all release gates i
 - `hardware/design/PLC_INPUTS_SHEET_SPEC.md`: frozen PLC electrical topology and native capture status.
 - `hardware/design/OPEN_ITEMS.md`: unresolved engineering work, bench validation and release gate.
 - `hardware/kicad/REBUILD_BASELINE.md`: KiCad sheet hierarchy and rebuild workflow.
+- `hardware/design/HIERARCHY_INTERFACE_MATRIX.md`: sheet ownership, cross-sheet net contract and root integration acceptance.
 - `hardware/bom/BOM.md`: stock and component planning list.
 
 When a decision changes, update this register and all affected detailed specs/BOM/schematic in the same work sequence. Preserve superseded decisions in the table rather than silently deleting design history.
