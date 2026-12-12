@@ -103,20 +103,29 @@ For each module, record:
 https://eshop.eca.ir/جا-فیوزی-/21492-جافیوز-بدون-درب-5x20-مشکی-مدل-mf563.html
 
 - Holder type: PCB-soldered, black, open/no-cover, for 5 × 20 mm glass or ceramic fuses.
-- ECA specifies **22 mm lead spacing** (pin centre-to-centre mounting distance).
-- ECA advertises 10 A current and 110/220 V AC; these seller ratings are not, by themselves, proof of a suitable **24 V DC** fuse interruption rating or safe DC use.
-- The page does **not** state the overall body dimensions, lead diameter, lead cross-section, exact lead geometry, or a full dimensioned footprint drawing.
+- ECA drawing dimensions (read directly from the user-supplied product image):
+  - Lead centre spacing: **22 mm**.
+  - Lead rectangular cross-section: **1.25 mm wide × 0.4 mm thick**. The drawing labels 1.25 across the narrow front view and 0.4 in the side view.
+  - Main body plan dimensions: **25 mm × 9.9 mm**.
+  - Body height: **11.8 mm**.
+  - The side-view dimension **15.4 mm** is the overall vertical envelope from the body top datum to the lead end; retain it as an envelope dimension, not the PCB body height.
+  - Top view also shows a **Ø3 mm** central feature; treat this as the indicated body feature, not a PCB mounting hole.
 - Seller item code: **2190001265**; model marking: **MF563**.
+- ECA advertises 10 A and 110/220 V AC; these seller ratings are not, by themselves, proof of a suitable **24 V DC** fuse interruption rating or safe DC use.
 
-Still required before footprint release:
-- Measure/obtain the exact pin centre coordinates and confirm whether the two leads are collinear; 22 mm is the only published mounting dimension.
-- Pin diameter/width, lead thickness, recommended drill size and pad dimensions.
-- Body length/width/height, body-to-lead offsets and maximum height above PCB.
-- Fuse insertion/removal clearance and orientation.
-- Exact fuse voltage rating, current rating and DC breaking/interrupt rating appropriate to the 24 V supply fault current.
-- Confirm all three purchased holders are the same MF563 revision.
+Footprint engineering interpretation:
+- A 22 mm two-pad through-hole footprint can now be created as a **provisional slotted-pad candidate** for rectangular 1.25 × 0.4 mm leads.
+- Do not silently convert the lead dimensions into a final drill size: add insertion clearance and manufacturing tolerance, then verify the slot against the actual holder lead and PCB fabricator's plated-slot capability. A nominal slot around 1.5 × 0.6 mm is only a starting CAD candidate, not a manufacturer-approved drill.
+- Preserve the 25 × 9.9 mm body courtyard/outline and 15.4 mm total height envelope in the 3D/mechanical clearance review.
+- Keep fuse insertion/removal access and 5 × 20 mm fuse length clear.
 
-**Hold:** record 22 mm as a verified nominal lead spacing only. Do not generate a final footprint from that single dimension or treat the advertised AC rating as a DC interrupt rating.
+Remaining verification before footprint release:
+- Confirm all three purchased holders match the MF563 drawing/revision and verify the rectangular lead orientation.
+- Confirm the PCB manufacturer's minimum plated-slot width, length, corner radius and tolerances.
+- Verify body-to-lead offsets from the drawing/physical part before final courtyard placement.
+- Select a fuse with appropriate DC voltage and breaking/interrupt rating for the 24 V supply fault current; the holder's advertised AC rating is not a substitute.
+
+**Status:** geometry is sufficiently specified to create and place a provisional custom footprint. Only slot manufacturing tolerance, exact purchased-part revision and electrical fuse coordination remain open; these do not justify holding unrelated PCB design work.
 
 ## Release rule
 
