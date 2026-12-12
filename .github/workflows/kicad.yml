@@ -21,6 +21,7 @@ on:
       - "hardware/design/STATION_CHANNEL_MAP.csv"
       - "hardware/design/**"
       - "hardware/bom/**"
+      - ".github/scripts/extract_kicad_testpoint_symbol.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
@@ -54,6 +55,10 @@ jobs:
           mkdir -p "$HOME/.config/kicad/9.0"
           sed "s|\${KIPRJMOD}|\${GITHUB_WORKSPACE}/hardware/kicad|g" \
             hardware/kicad/sym-lib-table > "$HOME/.config/kicad/9.0/sym-lib-table"
+
+      - name: Extract official KiCad 9 TestPoint symbol for review
+        run: |
+          python3 .github/scripts/extract_kicad_testpoint_symbol.py /usr/share/kicad/symbols/Connector.kicad_sym output/kicad/official-symbols/Connector-TestPoint.kicad_sym
 
       - name: Prepare output directory
         run: mkdir -p output/kicad
