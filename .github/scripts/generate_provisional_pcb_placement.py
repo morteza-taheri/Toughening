@@ -31,7 +31,7 @@ def place_xy(ref):
         x = 32 + col * 13.0
         y = 35 + row * 42.0
         return (x, y) if m.group(1) == "D" else (x + 4.5, y)
-    m = re.fullmatch(r"U_ST(\\d{2})", ref)
+    m = re.fullmatch(r"U_ST(\d{2})", ref)
     if m:
         station = int(m.group(1))
         col = (station - 1) % 8
