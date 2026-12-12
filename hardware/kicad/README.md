@@ -47,6 +47,7 @@ Do not suppress ERC warnings or infer connector pin numbering as a substitute fo
 
 ## Next physical validation documents
 - `hardware/design/POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` — formula-based rail load budget, exact-module qualification, thermal/ripple/USB back-feed tests and fuse-release gates.
+- `hardware/design/24V_INPUT_PROTECTION_REQUIREMENTS.md` — raw 24 V input, post-fuse naming, reverse-polarity options, TVS selection constraints and fuse coordination.
 
 
 
