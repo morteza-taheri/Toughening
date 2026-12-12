@@ -383,3 +383,13 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Existing 4.7 kΩ / 0.5 W per-channel resistor, 7.32 kΩ divider upper leg, BAT54S, TPS25940L-Q1 and active-shunt concepts remain evaluation candidates only. No part/value is approved; the resistor is not a fuse.
 - Required evidence: exact sensor output impedance/power-off behavior, exact MUX and ESP32 orderable parts, normal/transient/fault voltage envelopes, clamp current and rail rise, powered-off phantom-power measurements, ADC pin current, ESD/EFT environment, thermal/SOA tests, and full-chain accuracy/settling/crosstalk.
 - **Hold:** do not modify the protection schematic/BOM or release fabrication until the fault envelope and bench results close these gates.
+
+### H28. Power-rail load envelope and LM2596 module qualification — 2026-12-12
+
+- The 32 pressure sensors contribute up to 480 mA / 2.40 W at nominal 5.00 V (15 mA each), excluding all three MUX modules, status logic, protection leakage and other +5V_SYS loads. At 5.25 V the sensor-only upper-bound power is 2.52 W.
+- The complete +3V3_LOGIC peak load is not quantified; ESP32 Wi-Fi transmit current, DevKit board loads and peripheral currents require measurement at the actual DevKit 3V3 pin.
+- ECA LM2596 CV/CC module item 3011015038 is seller-advertised as 5–35 V input and 3 A maximum. This does not establish continuous thermal capability or the ratings of the exact fitted IC, diode, inductor and capacitors. Both purchased module revisions and component markings must be recorded.
+- Derived J1 planning high is approximately 28.3 V, leaving approximately 6.7 V to the seller-advertised 35 V ceiling; this is not transient margin or a qualified component withstand limit. Input transient protection remains unresolved.
+- TPS25940L-Q1 minimum programmable current limit (0.5 A nominal family lower boundary) is close to the 0.48 A sensor-only maximum; do not set its current limit until the full +5V_SYS load, MUX current, inrush and tolerance are measured.
+- Added `POWER_RAIL_LOAD_ENVELOPE_AND_LM2596_QUALIFICATION_AUDIT.md` with load arithmetic, rail ownership, converter identification, input compatibility, dynamic/thermal measurement plan, eFuse coordination and fuse/wiring release gates.
+- **Hold:** no regulator rating, fuse value, eFuse setting, shunt value, capacitor, connector rating, copper width or external ESP32 3V3 connection is approved until measurements and exact module/DevKit identification close the gates.
