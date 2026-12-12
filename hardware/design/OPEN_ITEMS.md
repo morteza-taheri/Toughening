@@ -457,3 +457,11 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - The SVG is a placement inspection drawing, not a board outline. KiCad parser/render success does not equal DRC pass. The prototype still has no Edge.Cuts, mounting holes, connector/module footprints, routed copper, zones, or Gerbers.
 - Follow-up commits `e974431a` and `d80e8c46` improve the provisional coordinate grouping, label readability and station-bank labelling; their own CI rerun is pending at the time of this entry.
 - KF300 evidence update: a KEFA manufacturer-family datasheet explicitly lists KF300-5.0 / KF300R-5.0 as 5.0 mm pitch, but it does not identify the delivered ECA item. Keep the terminal footprint blocked until the actual sample resolves the seller's 4.4 mm statement.
+
+
+### H35. Provisional pad-overlap check — 2026-12-12
+
+- Added a geometry check to `.github/scripts/generate_provisional_pcb_placement.py` that compares copper-pad bounding boxes between different placed footprints.
+- Successful run: `49009824564`, commit `c6a8e44586d4780b46b963fcbeace523759c89fe`.
+- Result: **54 footprints placed; 0 missing library entries; 0 schematic-pin/pad mismatches; 0 cross-footprint pad overlaps; minimum measured pad-to-pad gap 1.050 mm** among the currently placed components.
+- This check only catches pad overlap in the partial placement. It does not establish the required design-rule clearance, courtyard spacing, thermal clearance, creepage/clearance, or a PCB DRC pass. The 54 blocked mechanical components are not included in this check.
