@@ -80,7 +80,7 @@ Do not label the KiCad project fabrication-ready until:
 ### Remaining engineering / physical verification
 - Confirm exact CD74HC4067/HC-vs-HCT module marking, VCC limits, local decoupling and guaranteed VIH; TI HC VIH(min) is 3.15 V at VCC=4.5 V, so require at least 3.55 V measured HIGH at the MUX pin with 10 kΩ pull-downs and all three devices connected. Measure all 16 address patterns.
 - Bench-verify the 12k/10k divider transfer including MUX on-resistance (TI CD74HC4067 reference: 70 Ω typ / 200 Ω max at 4.5 V), actual sensor output impedance/fault limits, ESP32 ADC transfer, settling, crosstalk and firmware scaling. Current firmware 5.0/3.3 reconstruction is not compatible with the candidate 0.4545 divider until updated and calibrated.
-- Select and verify analog input protection; BAT54S pinout/topology and any optional ADC filter capacitor remain unresolved.
+- Select and verify analog input protection; the 32 BAT54S stock parts may form one rail-clamp pair per channel (pin 1=GND_SENSOR, pin 3=signal, pin 2=+5V_SYS), but current limiting and +5V rail back-feed are unresolved. See PRESSURE_INPUT_PROTECTION_ANALYSIS.md. RJ11 ports are sensor/I-O only; never connect a telephone line. Optional ADC filter capacitor remains unresolved.
 - Verify LM2596 continuous/thermal margins, fuse ratings, input protection and external 3.3 V / USB back-feed behavior.
 - Inspect delivered RJ11/RJ45/KF300 parts and probe harnesses; confirm physical contact numbers, mating-face orientation, footprints, solder tails and ratings. Do not treat A–H logical identifiers as physical pin numbers.
 - Confirm the exact ESP32 DevKit V1 board revision, physical header mapping, footprint and USB power path.
