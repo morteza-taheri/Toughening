@@ -53,3 +53,57 @@ These are simple DC estimates, not a complete protection design. A 4.7 kΩ serie
 6. Recalculate the divider including series resistor and MUX on-resistance; validate the complete path on the bench before updating firmware scaling.
 
 Until these gates are closed, keep all 32 BAT54S devices listed as **unallocated stock** and keep the schematic protection network marked TBD.
+
+
+## 5. Updated series-resistor decision — do not use resistor wattage as a fuse
+
+The user's preference is to make every pressure input more fault-tolerant and to use a low-power series resistor so that a severe fault is interrupted. The safety review distinguishes two functions:
+
+- A **series resistor** limits current and dissipates energy. Its wattage rating does not define a repeatable trip current or safe-open behavior.
+- A **fusible resistor** is a specifically safety-qualified component with documented fusing characteristics, flame behavior and overload curves. An ordinary 0805/1206 resistor selected to be under-rated is not an acceptable substitute. It may crack, char, arc or fail short rather than open cleanly.
+
+Do not intentionally undersize ordinary resistors or claim that they provide fuse protection. If a sacrificial open-circuit function is required, specify a real fuse or manufacturer-rated fusible resistor after defining the fault current/time profile.
+
+### 5.1 Loading impact of a per-channel series resistor
+
+With the existing 12 kΩ / 10 kΩ common-output divider, a series resistor at each connector is electrically in series with the upper divider leg for the selected channel. Ignoring sensor source impedance and MUX on-resistance for this first-order calculation:
+
+| Per-channel series resistor | Effective upper leg | ADC ratio 10k/(upper+10k) | Change vs 12k/10k |
+|---:|---:|---:|---:|
+| 0 Ω | 12.0 kΩ | 0.45455 | baseline |
+| 220 Ω | 12.22 kΩ | 0.45005 | −0.99% |
+| 330 Ω | 12.33 kΩ | 0.44783 | −1.48% |
+| 1.0 kΩ | 13.0 kΩ | 0.43478 | −4.35% |
+| 2.2 kΩ | 14.2 kΩ | 0.41322 | −9.09% |
+| 4.7 kΩ | 16.7 kΩ | 0.37453 | −17.61% |
+
+The prior 4.7 kΩ candidate therefore causes a substantial gain change unless the divider is redesigned. A 1 kΩ candidate also changes gain enough that it must be included in the divider calculation and firmware calibration; it is not electrically transparent. Sensor source impedance, MUX R_ON, tolerances and ADC loading add further error.
+
+### 5.2 Illustrative 30 V DC fault
+
+Assuming a positive clamp near 5.3 V and a 30 V source, the approximate current and resistor dissipation are:
+
+| Series resistor | Approx. clamp current | Approx. resistor dissipation |
+|---:|---:|---:|
+| 220 Ω | 112 mA | 2.77 W |
+| 330 Ω | 74.8 mA | 1.85 W |
+| 1.0 kΩ | 24.7 mA | 0.61 W |
+| 2.2 kΩ | 11.2 mA | 0.28 W |
+| 4.7 kΩ | 5.3 mA | 0.13 W |
+
+These are steady-state estimates using a fixed 5.3 V clamp approximation, not guaranteed BAT54S operating points. They show why a low-wattage resistor is not a safe substitute for a fuse: the resistor may be forced to dissipate beyond its rating, but its opening behavior is unspecified. At 1 kΩ, specify at least the calculated continuous/pulse duty and temperature derating; do not choose 0.25 W. A 1 W flameproof/fusible-qualified part may be evaluated, but no part is approved until its datasheet overload/fusing curves are reviewed.
+
+### 5.3 Positive-rail energy and powered-off behavior
+
+The upper BAT54S diode sends positive fault current into +5V_SYS. The LM2596 buck is not assumed to sink reverse current. If multiple channels are faulted, the rail current can add: 32 channels at approximately 24.7 mA each would inject about 0.79 A into +5V_SYS. This is a stress case, not a predicted normal event, but the rail must not rise beyond the MUX/sensor ratings. The powered-off case also needs review because the clamp can phantom-power +5V_SYS and connected devices.
+
+Before approving the rail clamp, provide a defined energy path for injected current (for example, a suitably rated rail shunt/crowbar or a different clamp topology that returns fault energy to the appropriate reference), and verify startup, shutdown and simultaneous-fault behavior. Do not assume the regulator or its output capacitors absorb the energy safely.
+
+### 5.4 Provisional engineering direction
+
+- Keep BAT54S as a valid candidate rail clamp: pin 1 → GND_SENSOR, pin 3 → protected signal, pin 2 → +5V_SYS, subject to exact manufacturer/package confirmation.
+- Keep one current-limiting element at every one of the 32 pressure connector inputs, before the corresponding MUX input.
+- Do not finalize its resistance or wattage until the exact sensor output impedance/fault behavior, connector fault envelope, MUX input limits, and required scan settling are known.
+- If a 1 kΩ-class resistor is selected, redesign the common divider top leg to include its series resistance (13 kΩ is only the ideal first-order compensation for 1 kΩ plus the existing 12 kΩ; re-calculate with sensor impedance, MUX R_ON and tolerances).
+- Treat a real fusible resistor or separate fuse as an independent component choice, not as an automatic property of a low-wattage resistor.
+- Keep all 32 BAT54S devices and 32 series resistors **unallocated / not approved for fabrication** until the rail-energy and power-off cases are closed.
