@@ -295,3 +295,15 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - Required tests: all 32 ID boundaries; 2/5-point knots/interpolation/extrapolation parity; malformed JSON and duplicate IDs; unique-value legacy NVS migration mapping; current-layout reboot persistence; injected NVS write/read failure behavior; PC/ESP32 agreement after H18 voltage-domain decision.
 - Full evidence and release test plan: `CALIBRATION_NVS_AND_CHANNEL_MAPPING_AUDIT.md`.
 - **Hold:** no NVS schema, protocol, calibration value limits or voltage-coordinate changes until approved engineering units/pressure range and H18 sensor-side-versus-ADC-pin voltage semantics are resolved.
+
+
+### H20. Firmware calibration regression tests and NVS failure atomicity — 2026-12-12
+
+- Existing `firmware/tests/web_ui_contract.mjs` validates static UI assets, LED pin parity and shared-temperature dashboard markup only; it does not execute calibration conversion, channel mapping, HTTP validation, NVS migration or persistence.
+- No dedicated native firmware unit-test target or fake Preferences/NVS adapter was found. PC test T-P08 remains intentionally skipped because remote `config_set` is not implemented.
+- Additional migration risk: legacy migration writes the new `cal_blob` and then `cal_ver`, but ignores the return value of the version-marker write. A failed marker write can leave the new blob paired with an old/default marker and cause a later boot to classify it as a layout mismatch.
+- `settingsSave()` writes independent NVS keys sequentially without a generation/commit marker or read-back verification. Settings POST and calibration copy publish mutations to live RAM before durable save succeeds. On failure the API returns storage_error, but RAM may remain changed; multi-key NVS state may be mixed after interruption.
+- The recursive state mutex is used by nested save paths; this audit did not identify a mutex deadlock in the inspected POST/copy paths.
+- Required architecture: portable calibration core + native tests; fault-injectable Preferences adapter; strict HTTP request tests; HIL reboot/power-interruption tests. Define an old-or-new complete-state invariant before introducing a two-slot/journal scheme or schema-versioned blob.
+- Full analysis and staged plan: `FIRMWARE_CALIBRATION_TEST_GAP_ANALYSIS.md`.
+- **Hold:** no NVS format or save-order modification until migration behavior, power-loss semantics and rollback strategy are covered by tests. No claim of actual flash corruption is made; these are confirmed code paths with unverified hardware failure outcomes.
