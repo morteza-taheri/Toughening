@@ -215,3 +215,12 @@ The ESP32 ADC pin sees only the divided MUX common output in normal operation, b
 - First-order 30–33 Ω / approximately 1 W calculations are illustrative only and require worst-case clamp voltage, resistor tolerance, thermal derating and measured 5 V load budget. Not approved for schematic or fabrication.
 - The active shunt is scoped to downstream pressure-clamp injection only; it is not claimed as backup protection against a failed/bypassed eFuse or sustained buck overvoltage.
 - Full details and test gates: `5V_RAIL_OVERVOLTAGE_PROTECTION.md`, section 10. No schematic/BOM/fabrication change authorized.
+
+
+### H14. Active-shunt/eFuse current-balance correction — 2026-12-12
+
+- Corrected the active-shunt analysis to distinguish external clamp-injection current from source current. Protected-rail balance is I_eFuse = I_normal_load + I_shunt − I_injected; the eFuse does not necessarily supply the full shunt current during the intended downstream-injection event.
+- A false/independent shunt turn-on with zero injection is a separate case: the eFuse supplies the full normal load plus shunt current and may current-limit/latch off. Do not size or approve the shunt using a single undifferentiated current budget.
+- Required cases: normal/shunt-off; maximum downstream injection; injection below/above shunt capacity; shunt falsely on with zero injection; eFuse disconnected with downstream injection continuing. Include tolerances, transient response and rail maximum.
+- The 30–33 Ω / approximately 1 W estimate remains illustrative and is not approved. Its worst-case sink current must be proven at minimum threshold and maximum resistance; the 32-sensor +5 V load worksheet remains unpopulated.
+- No shunt threshold, resistor, MOSFET, eFuse ILIM or protection topology is released. See section 10.6 of 5V_RAIL_OVERVOLTAGE_PROTECTION.md.
