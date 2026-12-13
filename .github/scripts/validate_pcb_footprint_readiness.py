@@ -6,8 +6,7 @@ from pathlib import Path
 
 HOLD = [
  r"^J1$", r"^U[12]$", r"^U_MUX_(LOWER|STATUS|UPPER)$", r"^U_ESP32$",
- r"^J_ST\d{2}$", r"^J_(PLC_A|PLC_B)$", r"^J_(I2C_A|I2C_B)$",
- r"^J_PLC_RETURN$", r"^J_TEMP_(LOWER|UPPER)$"
+ r"^J_(PLC_A|PLC_B)$", r"^J_PLC_RETURN$"
 ]
 def main():
     p = argparse.ArgumentParser()
@@ -24,12 +23,14 @@ def main():
     if dup:
         print("ERROR: duplicate refs: " + ", ".join(dup), file=sys.stderr)
         return 2
-    assigned, blocked, unexpected = [], [], []
+    assigned, blocked, legacy_removed, unexpected = [], [], [], []
     for c in comps:
         ref, value = c.get("ref", ""), c.findtext("value", "")
         fp = (c.findtext("footprint") or "").strip()
         if fp:
             assigned.append((ref, value, fp))
+        elif re.fullmatch(r'J_ST\d{2}|J_TEMP_(LOWER|UPPER)|J_I2C_[AB]', ref):
+            legacy_removed.append((ref, value))
         elif any(re.fullmatch(pat, ref) for pat in HOLD):
             blocked.append((ref, value))
         else:
@@ -39,6 +40,7 @@ def main():
         "- Components: %d" % len(comps),
         "- Footprints assigned: %d" % len(assigned),
         "- Explicit physical blockers: %d" % len(blocked),
+        "- Legacy removed-interface references (no footprint permitted): %d" % len(legacy_removed),
         "- Unexpected unassigned: %d" % len(unexpected), "",
         "> Assigned footprints are candidates until exact part identity, pin mapping and 1:1 fit are verified.", "",
         "## Assigned", "", "| Ref | Value | Footprint |", "|---|---|---|"
@@ -46,6 +48,9 @@ def main():
     lines += ["| %s | %s | %s |" % x for x in sorted(assigned)]
     lines += ["", "## Explicit blockers", "", "| Ref | Value |", "|---|---|"]
     lines += ["| %s | %s |" % x for x in sorted(blocked)]
+    if legacy_removed:
+        lines += ["", "## Legacy removed-interface references — schematic cleanup required", "", "| Ref | Value |", "|---|---|"]
+        lines += ["| %s | %s |" % x for x in sorted(legacy_removed)]
     if unexpected:
         lines += ["", "## Unexpected unassigned", "", "| Ref | Value |", "|---|---|"]
         lines += ["| %s | %s |" % x for x in sorted(unexpected)]
