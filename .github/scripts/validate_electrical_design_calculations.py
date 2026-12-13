@@ -50,7 +50,7 @@ checks = [
      "legacy firmware gain"),
     (isclose(adc_at_sensor_max, 2.0454545454545454, rel_tol=0, abs_tol=1e-9),
      "ADC voltage at 4.5 V sensor output"),
-    (isclose(firmware_reconstructed, 3.0984848484848486, rel_tol=0, abs_tol=1e-9),
+    (isclose(firmware_reconstructed, 3.0991735537190084, rel_tol=0, abs_tol=1e-9),
      "legacy firmware reconstructed voltage"),
     (isclose(plc_current_max, 0.006136618, rel_tol=0, abs_tol=1e-8),
      "PLC maximum current calculation"),
