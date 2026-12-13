@@ -52,6 +52,7 @@ def place_xy(ref):
     if re.fullmatch(r"R[1-8]", ref):
         n = int(ref[1:])
         return (35 + ((n - 1) % 4) * 15.0, 112 + ((n - 1) // 4) * 15.0)
+    # Dedicated right-hand fuse service column clears the 16-channel optocoupler bank.
     fixed = {
         "F1": (145, 72),
         "F2": (145, 90),
