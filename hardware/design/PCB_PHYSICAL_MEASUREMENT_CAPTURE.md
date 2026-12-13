@@ -11,7 +11,11 @@ Purpose: close the remaining physical-footprint blockers so the provisional plac
 - Record the manufacturer and full MPN from the package or PCB silkscreen. If no MPN exists, record the seller item code and mark the identity as generic/unverified.
 - Measure hole centres from one fixed datum; do not measure centre-to-centre by eye from perspective photographs.
 
-## A. RJ11 right-angle PCB jacks — 20 positions
+## A. Former RJ11 family — removed from current physical selection
+
+The user has explicitly confirmed that the RJ11 6P4C component is removed. Do not create an RJ11 footprint, use a generic RJ11 library footprint, or include any RJ11 item in the physical BOM. The existing schematic pages still contain 20 legacy references (`J_ST01…J_ST16`, `J_TEMP_UPPER/LOWER`, `J_I2C_A/B`); these are not evidence that the physical part remains selected. They must be removed or replaced at the schematic/interface level before the hierarchical connector contract can be considered current. The replacement connector/interface type and revised harness pinout have not yet been specified, so do not guess them.
+
+
 
 Applies to ST01–ST16, TEMP_UPPER/LOWER and I2C_A/B if the same physical jack is used.
 
