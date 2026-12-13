@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ALLOWED = {"invalid_outline", "unconnected_items"}
-EXPECTED_UNCONNECTED = 108
+EXPECTED_UNCONNECTED = 110
 
 
 def main() -> int:
@@ -43,7 +43,7 @@ def main() -> int:
     unconnected = categories.count("unconnected_items")
     if unconnected != EXPECTED_UNCONNECTED:
         raise SystemExit(
-            f"ERROR: expected {EXPECTED_UNCONNECTED} unconnected items on the 75-footprint "
+            f"ERROR: expected {EXPECTED_UNCONNECTED} unconnected items on the 78-footprint "
             f"placement-only board, found {unconnected}; review netlist/placement changes."
         )
 
