@@ -36,16 +36,16 @@ PLC_RETURN_0V
 U_STxx PC817 pin 4 (collector) ---> MUX_S_CHxx
 U_STxx PC817 pin 3 (emitter)   ---> GND_LOGIC
 
-MUX-S common output SIG-S ---> ESP32 GPIO27
-SIG-S ---> R_PULL_STATUS 4.7 kΩ 0805 ---> +3V3_LOGIC
+U_MUX_STATUS COM ---> STATUS_MUX_COM ---> SN74HCT14 ---> MMBT3904LT1G ---> PC817C #21
+PC817C #21 collector ---> STATION_STATUS_GPIO ---> ESP32 GPIO27 (INPUT)
 ```
 
-- No per-channel pull-down resistor.
-- No 5 V pull-up on SIG-S.
-- GPIO27 is configured as `INPUT`; the external resistor establishes idle HIGH.
-- Active PLC output turns the PC817 on and pulls the selected MUX channel LOW.
-- Inactive PLC output leaves the selected channel HIGH through the common-node pull-up.
-- Firmware interpretation remains `LOW = station active`.
+- The 16 PLC channels terminate at MUX_S_CH01…MUX_S_CH16; there is no direct connection from the status MUX COM to GPIO27.
+- R_STATUS_MUX_PU = 4.7 kΩ pulls STATUS_MUX_COM to +3V3_LOGIC.
+- R_STATUS_GPIO_PU = 4.7 kΩ independently pulls STATION_STATUS_GPIO to +3V3_LOGIC.
+- The output chain is captured on the STATUS_OUTPUT sheet and checked by the integrated root-netlist validator.
+- Active PLC output pulls the selected MUX channel LOW; the status output stage preserves `LOW = station active` at GPIO27.
+- The output PC817 shares GND_LOGIC on both sides and is optical signal transfer, not galvanic isolation.
 
 ## PLC connector interface
 
@@ -66,13 +66,13 @@ PLC active signals do not use station pressure RJ11 harnesses. Do not assign RJ4
 | +3V3_LOGIC | ESP32 logic supply |
 | GND_LOGIC | PC817 output-side / ESP32 ground |
 | MUX_S_CH01 … MUX_S_CH16 | Individual PC817 collector outputs to MUX-S channels |
-| SIG-S | MUX-S common output to GPIO27 |
+| STATUS_MUX_COM | U3 COM net feeding the STATUS_OUTPUT interface |
 
 ## Capture and verification state
 
 - [x] Two native KiCad sheets created for ST01–ST08 and ST09–ST16.
 - [x] Unique R/D/U references and station-specific nets captured.
-- [x] Automated netlist checker validates all 16 input loops, shared pull-up, and PLC_RETURN_0V membership/isolation.
+- [x] Automated netlist checker validates all 16 input loops and PLC_RETURN_0V membership/isolation; the separate status-output pull-ups and optical chain are checked by the root hierarchical netlist validator.
 - [x] Latest observed KiCad workflow passed the connector contract, netlist diagnostics, and schematic export/ERC workflow.
 - [ ] Verify PC817 pin numbering against the exact purchased SMD package and assign matching footprint.
 - [ ] Verify LED polarity/forward current and exact LED package.

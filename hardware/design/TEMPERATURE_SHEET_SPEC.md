@@ -1,6 +1,6 @@
 # TEMPERATURE Sheet Capture Specification
 
-Status: **two shared DS18B20 channels are implemented in firmware; selected RJ11 6P4C probe connectors; physical probe wiring and ROM identities are not yet commissioned**.
+Status: **shared DS18B20_DATA bus and one 4.7 kΩ pull-up are now captured on the TEMPERATURE child sheet; selected RJ11 6P4C probe connectors; physical probe wiring and ROM identities are not yet commissioned**.
 
 ## Functional architecture
 - Two temperature probes total for the machine:
@@ -47,3 +47,11 @@ The OneWire pull-up is from DS18B20_DATA to +3V3_LOGIC only. Do not pull the dat
 8. Confirm the RJ11 pinout and continuity for each probe connector before plugging in probes.
 
 Do not release the temperature sheet as electrically validated until both ROM IDs are programmed and the physical upper/lower mapping test passes.
+
+
+## KiCad capture status
+
+- TEMPERATURE child page now contains one 4.7 kΩ pull-up from DS18B20_DATA to +3V3_LOGIC.
+- The two physical RJ11 connectors remain owned by CONNECTORS and will share +3V3_LOGIC, GND_LOGIC and DS18B20_DATA; fourth contacts remain NC.
+- The sheet deliberately does not add a disconnected GND_LOGIC label or extra pull-up at either probe.
+- Probe test pads and physical pin numbers remain pending until the exact connector and harness are verified.

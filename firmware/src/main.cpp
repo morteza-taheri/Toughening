@@ -41,6 +41,7 @@
 #include <memory>
 #include <new>
 #include "sensor_acquisition.h"
+#include "calibration_core.h"
 
 // ===========================================================================
 // DEVELOPMENT FLAG
@@ -153,18 +154,8 @@ static const int ALLOWED_LED_PINS[] = {
     2, 4, 13, 14, 23, 26, 32, 33
 };
 
-struct CalibrationPoint {
-    float voltage;
-    float value;
-};
-
-struct CalibrationChannel {
-    uint8_t mode;
-    uint8_t pointCount;
-    CalibrationPoint points[5];
-    float windowMin;
-    float windowMax;
-};
+using CalibrationPoint = tm_calibration::Point;
+using CalibrationChannel = tm_calibration::Channel;
 
 struct AppSettings {
     String wifiSsid;
@@ -310,22 +301,18 @@ static bool constantTimeEquals(const String &left, const String &right) {
 //   1..32  = pressure, station-major, upper nozzle then lower nozzle
 //   33     = one shared upper-nozzle temperature sensor
 //   34     = one shared lower-nozzle temperature sensor
+// Keep firmware call sites explicit while sharing the tested mapping rules.
 static uint8_t pressureChannelId(uint8_t stationId, uint8_t nozzleId) {
-    if (stationId < 1 || stationId > STATION_COUNT
-        || nozzleId < 1 || nozzleId > NOZZLES_PER_STATION) {
-        return 0;
-    }
-    return static_cast<uint8_t>((stationId - 1) * NOZZLES_PER_STATION + nozzleId);
+    return tm_calibration::pressureChannelId(stationId, nozzleId);
 }
 
 static uint8_t sharedTemperatureChannelId(bool upper) {
-    return static_cast<uint8_t>(PRESSURE_CHANNEL_COUNT + (upper ? 1 : 2));
+    return tm_calibration::sharedTemperatureChannelId(upper);
 }
 
-// Previous 64-channel calibration layout: P1,T1,P2,T2 for every station.
-// Used only to migrate the 32 pressure calibrations out of legacy NVS.
+// Previous 64-channel layout: P1,T1,P2,T2 per station.
 static uint8_t legacyPressureChannelId(uint8_t stationId, uint8_t nozzleId) {
-    return static_cast<uint8_t>((stationId - 1) * 4 + (nozzleId - 1) * 2 + 1);
+    return tm_calibration::legacyPressureChannelId(stationId, nozzleId);
 }
 
 // Create an unconfigured calibration record with the default 0..5 V window.
@@ -338,29 +325,7 @@ static CalibrationChannel emptyCalibration() {
 
 // Return true when a calibration record read from NVS is self-consistent.
 static bool calibrationIsSane(const CalibrationChannel &calibration) {
-    if (calibration.mode > 2) {
-        return false;
-    }
-    uint8_t expected = calibration.mode == 0 ? 0 : (calibration.mode == 1 ? 2 : 5);
-    if (calibration.pointCount != expected) {
-        return false;
-    }
-    if (!isfinite(calibration.windowMin) || !isfinite(calibration.windowMax)
-        || calibration.windowMin < 0.0f || calibration.windowMax > 5.0f
-        || calibration.windowMin >= calibration.windowMax) {
-        return false;
-    }
-    for (uint8_t index = 0; index < expected; ++index) {
-        const CalibrationPoint &point = calibration.points[index];
-        if (!isfinite(point.voltage) || !isfinite(point.value)
-            || point.voltage < 0.0f || point.voltage > 5.0f) {
-            return false;
-        }
-        if (index > 0 && point.voltage <= calibration.points[index - 1].voltage) {
-            return false;
-        }
-    }
-    return true;
+    return tm_calibration::isSane(calibration);
 }
 
 // Check the API-approved LED GPIO set.
@@ -906,56 +871,57 @@ static bool validateCalibration(JsonObjectConst source,
     uint8_t mode = 0;
     if (!source["mode"].isNull()) {
         String modeText = source["mode"] | "";
-        if (modeText == "linear") {
-            mode = 1;
-        } else if (modeText == "nonlinear") {
-            mode = 2;
-        } else {
+        if (modeText == "linear") mode = 1;
+        else if (modeText == "nonlinear") mode = 2;
+        else {
             addValidationError(details, field + ".mode", "invalid_enum");
             return false;
         }
     }
+
     JsonArrayConst points = source["points"].as<JsonArrayConst>();
-    uint8_t expected = mode == 0 ? 0 : (mode == 1 ? 2 : 5);
+    CalibrationChannel candidate = emptyCalibration();
+    candidate.mode = mode;
+    candidate.pointCount = static_cast<uint8_t>(points.size());
+    for (uint8_t index = 0; index < candidate.pointCount && index < 5; ++index) {
+        candidate.points[index].voltage = points[index]["voltage"] | NAN;
+        candidate.points[index].value = points[index]["value"] | NAN;
+    }
+    JsonArrayConst window = source["valid_window"].as<JsonArrayConst>();
+    candidate.windowMin = window.size() > 0 ? (window[0] | NAN) : NAN;
+    candidate.windowMax = window.size() > 1 ? (window[1] | NAN) : NAN;
+
+    // Keep the established API validation order and error codes.
+    const uint8_t expected = mode == 0 ? 0 : (mode == 1 ? 2 : 5);
     if (points.size() != expected) {
         addValidationError(details, field + ".points", "point_count");
         return false;
     }
-    CalibrationChannel candidate = emptyCalibration();
-    candidate.mode = mode;
-    candidate.pointCount = expected;
-    float previousVoltage = -1.0f;
-    for (uint8_t index = 0; index < expected; ++index) {
-        float voltage = points[index]["voltage"] | NAN;
-        float value = points[index]["value"] | NAN;
-        if (!isfinite(voltage) || !isfinite(value)) {
+    const tm_calibration::ValidationIssue issue = tm_calibration::validate(candidate);
+    switch (issue) {
+        case tm_calibration::ValidationIssue::none:
+            destination = candidate;
+            return true;
+        case tm_calibration::ValidationIssue::not_finite:
             addValidationError(details, field + ".points", "not_finite");
-            return false;
-        }
-        if (voltage < 0.0f || voltage > 5.0f) {
+            break;
+        case tm_calibration::ValidationIssue::voltage_range:
             addValidationError(details, field + ".points.voltage", "voltage_range");
-            return false;
-        }
-        if (index > 0 && voltage <= previousVoltage) {
+            break;
+        case tm_calibration::ValidationIssue::not_ascending:
             addValidationError(details, field + ".points.voltage", "not_ascending");
-            return false;
-        }
-        candidate.points[index].voltage = voltage;
-        candidate.points[index].value = value;
-        previousVoltage = voltage;
+            break;
+        case tm_calibration::ValidationIssue::window_invalid:
+            addValidationError(details, field + ".valid_window", "window_invalid");
+            break;
+        case tm_calibration::ValidationIssue::invalid_mode:
+            addValidationError(details, field + ".mode", "invalid_enum");
+            break;
+        case tm_calibration::ValidationIssue::point_count:
+            addValidationError(details, field + ".points", "point_count");
+            break;
     }
-    JsonArrayConst window = source["valid_window"].as<JsonArrayConst>();
-    float minimum = window.size() > 0 ? (window[0] | NAN) : NAN;
-    float maximum = window.size() > 1 ? (window[1] | NAN) : NAN;
-    if (!isfinite(minimum) || !isfinite(maximum) || minimum < 0.0f
-        || maximum > 5.0f || minimum >= maximum) {
-        addValidationError(details, field + ".valid_window", "window_invalid");
-        return false;
-    }
-    candidate.windowMin = minimum;
-    candidate.windowMax = maximum;
-    destination = candidate;
-    return true;
+    return false;
 }
 
 // Validate a partial settings document without mutating live settings.
@@ -1083,21 +1049,36 @@ static bool validateSettingsPatch(JsonObjectConst patch,
         }
     }
     if (patch["calibration"].is<JsonObjectConst>()) {
-        JsonArrayConst channels = patch["calibration"]["channels"]
-                                      .as<JsonArrayConst>();
-        for (JsonObjectConst channel : channels) {
-            int number = channel["channel_id"] | 0;
-            if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
-                addValidationError(details, "calibration.channels",
-                                   number > PRESSURE_CHANNEL_COUNT
-                                       ? "digital_channel_no_calibration"
-                                       : "unknown_channel");
-                continue;
+        JsonVariantConst channelsValue = patch["calibration"]["channels"];
+        if (!channelsValue.is<JsonArrayConst>()) {
+            addValidationError(details, "calibration.channels", "required_array");
+        } else {
+            JsonArrayConst channels = channelsValue.as<JsonArrayConst>();
+            if (channels.size() == 0) {
+                addValidationError(details, "calibration.channels", "empty");
             }
-            CalibrationChannel calibration;
-            String field = String("calibration.channels[") + number + "]";
-            if (validateCalibration(channel, calibration, field, details)) {
-                candidate.calibration[number - 1] = calibration;
+            bool seen[PRESSURE_CHANNEL_COUNT] = {};
+            for (JsonObjectConst channel : channels) {
+                int number = channel["channel_id"] | 0;
+                if (number < 1 || number > PRESSURE_CHANNEL_COUNT) {
+                    addValidationError(details, "calibration.channels",
+                                       number > PRESSURE_CHANNEL_COUNT
+                                           ? "digital_channel_no_calibration"
+                                           : "unknown_channel");
+                    continue;
+                }
+                if (seen[number - 1]) {
+                    addValidationError(details,
+                        String("calibration.channels[") + number + "].channel_id",
+                        "duplicate_channel");
+                    continue;
+                }
+                seen[number - 1] = true;
+                CalibrationChannel calibration;
+                String field = String("calibration.channels[") + number + "]";
+                if (validateCalibration(channel, calibration, field, details)) {
+                    candidate.calibration[number - 1] = calibration;
+                }
             }
         }
     }
@@ -1182,30 +1163,13 @@ static bool calibratedPressure(uint8_t channelNumber, float voltage,
         }
         calibration = settings.calibration[channelNumber - 1];
     }
-    if (calibration.mode == 0 || calibration.pointCount < 2) {
+    const tm_calibration::Result result =
+        tm_calibration::convert(calibration, voltage, converted);
+    if (result == tm_calibration::Result::unconfigured) {
         state = "unconfigured";
         return false;
     }
-    if (!isfinite(voltage) || voltage < calibration.windowMin
-        || voltage > calibration.windowMax) {
-        state = "out_of_range";
-        return false;
-    }
-    uint8_t segment = 0;
-    while (segment + 1 < calibration.pointCount - 1
-           && voltage > calibration.points[segment + 1].voltage) {
-        ++segment;
-    }
-    const CalibrationPoint &left = calibration.points[segment];
-    const CalibrationPoint &right = calibration.points[segment + 1];
-    const float span = right.voltage - left.voltage;
-    if (!isfinite(span) || span <= 0.0f) {
-        state = "unconfigured";
-        return false;
-    }
-    const float fraction = (voltage - left.voltage) / span;
-    converted = left.value + fraction * (right.value - left.value);
-    if (!isfinite(converted)) {
+    if (result == tm_calibration::Result::out_of_range) {
         state = "out_of_range";
         return false;
     }

@@ -1,18 +1,18 @@
 # KiCad Rebuild — Capture Baseline
 
-Status: **rebuild branch initialized; capture in progress; not for fabrication**.
+Status: **hierarchical completion branch initialized from merged main; capture in progress; not for fabrication**.
 
 This document is the controlled baseline for replacing the fragile single-sheet draft with a hierarchical KiCad design. The previous schematic is retained in Git history and remains available on `hardware/kicad-design` / PR #9. Do not delete or overwrite that branch.
 
 ## Sheet hierarchy
 
-The rebuilt root schematic will contain these child sheets:
+The completed root schematic is planned to contain these child sheets:
 
 1. `POWER` — 24 V input, protection/fusing, two non-isolated converter modules, a shared +5 V system rail and external +3.3 V rail, explicit logic/sensor return strategy. Capture details: `hardware/design/POWER_SHEET_SPEC.md`.
 2. `ESP32` — ESP32 DevKit V1 30-pin module and verified pin mapping. Capture details: `hardware/design/ESP32_SHEET_SPEC.md`.
 3. `MUX` — three 16:1 muxes: two analog devices for upper/lower pressure banks and one digital device for station-active status; shared S0..S3 address, defined enable handling and decoupling.
 4. `PRESSURE_INPUTS` — 32 sensor connectors/signals, two pressure MUX banks, ADC outputs and the selected conditioning/protection topology (still TBD; common-output versus per-channel networks must be decided by calculation and bench evidence).
-5. `PLC_INPUTS` — sixteen isolated station-active inputs plus the single MUX-S common pull-up and GPIO27. **Captured as two standalone native sheets** (`PLC-Inputs.kicad_sch` for ST01–ST08 and `PLC-Inputs-09-16.kicad_sch` for ST09–ST16); not yet integrated into the hierarchical root.
+5. `PLC_INPUTS` — sixteen isolated station-active inputs feeding the status MUX; the U3 COM output must pass through the dedicated HCT14/NPN/PC817 #21 interface before GPIO27. **Captured as two standalone native sheets** (`PLC-Inputs.kicad_sch` for ST01–ST08 and `PLC-Inputs-09-16.kicad_sch` for ST09–ST16); not yet integrated into the hierarchical root.
 6. `TEMPERATURE` — two shared DS18B20 probes on the OneWire interface. Capture details: `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 7. `CONNECTORS` — 20 RJ11 6P4C jacks (16 pressure, 2 temperature, 2 I²C), two RJ45 PLC-signal jacks, and separate KF300 PLC-return terminal(s).
 
@@ -24,14 +24,14 @@ The rebuilt root schematic will contain these child sheets:
 - Two shared DS18B20 temperature sensors, upper and lower.
 - ESP32 DevKit V1 30-pin; internal ADC inputs GPIO34/GPIO35 receive the two mux outputs. Address GPIOs GPIO16..GPIO19; station status GPIO27; OneWire GPIO25 (verify against the actual DevKit variant before release).
 - Three 16-channel mux devices/modules are required by the current firmware scan: two analog muxes for upper/lower pressure and one digital mux for station-active status. Exact IC/module marking and supply/logic thresholds must be verified. Current design target is CD74HC4067-class modules at +5 V, not a fabrication approval.
-- PLC field side remains isolated: PLC +24 V -> 4.7 kΩ series resistor (1206, >=0.25 W) -> red indicator LED -> PC817C pin 1; PC817C pin 2 -> PLC_RETURN_0V. Logic side: pin 4 collector -> corresponding MUX-S channel; pin 3 emitter -> GND_LOGIC. One external 4.7 kΩ pull-up from +3V3_LOGIC to SIG-S at MUX-S common / GPIO27. GPIO27 is INPUT; active station reads LOW. No per-channel pull-down and no 5 V pull-up.
+- PLC field side remains isolated: PLC +24 V -> 4.7 kΩ series resistor (1206, >=0.25 W) -> red indicator LED -> PC817C pin 1; PC817C pin 2 -> PLC_RETURN_0V. Logic side: pin 4 collector -> corresponding MUX-S channel; pin 3 emitter -> GND_LOGIC. The MUX-S common pull-up is 4.7 kΩ to +3V3_LOGIC; U3 COM must then pass through SN74HCT14 + NPN driver + output PC817 #21 before GPIO27. GPIO27 has its own 4.7 kΩ pull-up on the ESP32 side. Active station reads LOW. No direct U3 COM-to-GPIO27 connection.
 - Four MUX address optocoupler stages remain separate from the 16 PLC status channels. **User-approved topology is fixed:** PC817 pin 4 collector to +5V_SYS; pin 3 emitter to MUX S0…S3; 10 kΩ pull-down from each emitter/address node to GND_LOGIC. LED side: +3V3_LOGIC through 300 Ω to pin 1 anode; pin 2 cathode to ESP32 GPIO. GPIO LOW illuminates the LED and produces address HIGH; GPIO HIGH turns it off and the 10 kΩ pull-down produces LOW. Expected LED current is ~7 mA nominal (previous minimum calculation ~5.3 mA); target address HIGH ≥3.5 V. Do not reopen or replace this agreed topology without the user's direction. Bench validation must confirm ≥3.5 V and the exact selected MUX IC's guaranteed VIH at maximum +5V_SYS, with margin.
 - LM2596 modules are non-isolated. Their 0 V references share the logic reference. `+5V_SYS` is the common 5 V rail for both pressure sensors and all three mux modules unless a later load/noise study justifies separation. `GND_SENSOR` bonds to `GND_LOGIC` at one explicit ADC-reference point. `PLC_RETURN_0V` must not be bonded to either.
 - External 3.3 V regulator is required; do not depend on the DevKit onboard 3.3 V regulator for the system load.
 
 ## Firmware-to-hardware consistency finding
 
-The acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The pressure ADC conditioning ratio is not yet frozen; the firmware's current 5.0/3.3 reconstruction factor is provisional and must be reconciled with the final divider ratio and measured calibration. See `hardware/design/MUX_SHEET_SPEC.md`, `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`, and `hardware/design/ESP32_SHEET_SPEC.md`.
+The acquisition implementation reads GPIO34, GPIO35 and GPIO27 for upper pressure, lower pressure and station status respectively. This implies three separate mux common outputs. The preferred pressure ADC conditioning candidate is a 0.4545 divider ratio (12.0 kΩ / 10.0 kΩ) on each MUX common output. It is not yet released; the firmware's current 5.0/3.3 reconstruction factor is incompatible with this candidate and must be reconciled only after the hardware ratio is verified. See `hardware/design/MUX_SHEET_SPEC.md`, `hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md`, and `hardware/design/ESP32_SHEET_SPEC.md`.
 
 The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire bus and upper/lower identity must be commissioned using the actual probes; see `hardware/design/TEMPERATURE_SHEET_SPEC.md`.
 
@@ -39,7 +39,7 @@ The two DS18B20 ROM arrays in firmware are still zero placeholders. The OneWire 
 
 - Exact ESP32 DevKit V1 board/vendor revision and connector footprint.
 - Exact analog mux IC/module marking, enable-pin treatment and decoupling.
-- Pressure divider resistor values/tolerance/power and BAT54S pinout/clamp topology.
+- Pressure divider candidate: two common-output networks, each 12.0 kΩ / 10.0 kΩ, 1% (ratio 0.4545), pending electrical review and bench validation; protection values and BAT54S pinout/clamp topology remain TBD.
 - Sensor analog return bonding point and cable shield/chassis strategy.
 - RJ11 6P4C, RJ45 and KF300 pin numbering/orientation and cable-view convention (electrical roles are confirmed; physical pin numbers still require exact connector drawings and harness continuity checks).
 - Fuse ratings, converter current/thermal margins, transient protection.
@@ -60,6 +60,10 @@ Do not infer values for these from a generic module photograph or assign arbitra
 ## Current PLC capture evidence
 
 The two PLC pages are native KiCad sheets. The latest observed KiCad CI on commit `b5b337b60405c86975a83cc88b6a52a64f1d4045` passed canonical station mapping, the separated RJ11/RJ45/KF300 connector contract, resistor/optocoupler pin-to-net diagnostics, and the workflow that exports netlists, ERC reports, PDF and SVG for each schematic. This is not evidence of physical bench validation, completed root integration, complete-system ERC closure, PCB DRC or fabrication readiness. Detailed status is in `hardware/design/OPEN_ITEMS.md` and `hardware/design/PLC_INPUTS_SHEET_SPEC.md`.
+
+## Hierarchical interface matrix
+
+`hardware/design/HIERARCHY_INTERFACE_MATRIX.md` defines sheet ownership, cross-sheet nets, GPIO destinations, connector separation and integration acceptance criteria. Use it as the root-sheet implementation contract.
 
 ## Architecture decision register
 
@@ -85,3 +89,8 @@ The 16 PLC station-active signals are separate from the pressure harness: ST01�
 Two additional RJ11 6P4C jacks serve the upper/lower DS18B20 probes (3V3, GND, OneWire, NC), and two further RJ11 6P4C jacks replace the previously planned I²C terminal connectors (3V3, GND, SDA, SCL). The total RJ11 6P4C count is 20; no separate I²C terminal connectors remain in the selected inventory.
 
 Physical contact numbering, connector orientation, mating-face/PCB-side view and cable continuity must be documented from the actual delivered parts before assigning pin numbers or footprints in the schematic.
+
+
+## Status output optocoupler — captured draft, release gate open
+
+The hierarchy now contains `STATUS_OUTPUT.kicad_sch`: U3 COM → SN74HCT14 → MMBT3904LT1G → PC817C #21 → GPIO27. The root netlist contract checks the distinct nets `STATUS_MUX_COM` and `STATION_STATUS_GPIO`, every required component pin, two separate 4.7 kΩ pull-ups and the unused HCT14 gate handling. The PLC sheet's obsolete shared pull-up was removed. This capture is not a fabrication release; verify exact delivered parts, footprints, layout, power/thermal margins and bench behavior first.

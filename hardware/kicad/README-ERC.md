@@ -2,12 +2,12 @@
 
 ## Current verified baseline
 
-The headless KiCad 9 CI run on branch `hardware/kicad-rebuild` (2026-12-11, workflow run 48866273703, commit `62eb06e5e776f6fdb932ff84ba10be7c1ff37119`) completed successfully.
+The headless KiCad 9 CI run on the merged baseline (workflow run `48940519620`, commit `0debb2fa98aeaa9a0bd47f326ebf466e41db63d8`) completed successfully. It exported the legacy root and both standalone PLC pages.
 
 - `Toughening-Hardware.kicad_sch`: 0 ERC errors, 0 warnings.
 - `PLC-Inputs.kicad_sch`: 0 ERC errors, 34 warnings.
 - All 34 PLC warnings are `global_label_dangling`. The 17 `lib_symbol_mismatch` warnings have been eliminated by synchronizing the embedded `Toughening:R` symbol with the library definition.
-- The CI netlist/contract checks passed for all 16 PLC input channels and the isolated PLC return.
+- The CI netlist/contract checks passed for all 16 PLC input channels and the isolated PLC return. This remains standalone-page validation; full hierarchical ERC is still pending.
 
 ## Why the PLC page still has warnings
 
@@ -40,9 +40,18 @@ Each channel retains the approved topology:
 
 `PC817C pin 3 -> GND_LOGIC`
 
-The shared status pull-up remains one 4.7 kΩ resistor from `+3V3_LOGIC` to `SIG-S`; `SIG-S` is the MUX common to ESP32 GPIO27. The field return remains isolated.
+The MUX-side status pull-up is one 4.7 kΩ resistor from `+3V3_LOGIC` to U3 COM. U3 COM must feed the HCT14/NPN/output-PC817 stage; the output PC817 transistor collector alone connects to GPIO27, with a separate 4.7 kΩ pull-up on the ESP32 side. The field return remains isolated.
 
 ## Release gate
 
 A successful workflow means the schematic loaded, netlist/PDF/SVG export completed, the contract validator passed, and ERC found no errors. It does **not** mean the PLC page is production-ready: global interfaces still need integration, the PLC page still needs a readability/layout redesign and integration with actual destinations; connector pin numbering/footprints remain TBD, and physical/electrical validation is still required.
 \n\n## Latest visual review\n\nThe run 142 A3 PDF was inspected. The page is still too crowded: signal labels around the LED and PC817 symbols overlap at normal viewing scale. Do not use this PDF as a manufacturing release. The next schematic revision should provide more space per channel (preferably a two-page 8-channel layout or a larger sheet) and be rechecked visually after export.\n
+
+## Hierarchical integration status
+
+Active continuation branch: `hardware/complete-hierarchical-design`. The PLC input pages, MUX, ESP32, connectors and STATUS_OUTPUT page are integrated beneath `Toughening-Controller.kicad_sch`. Use the root ERC/netlist exports, not standalone child-sheet exports, as the authoritative connectivity check.
+
+
+## Status output optocoupler — captured draft
+
+The `STATUS_OUTPUT` sheet captures U3 COM → SN74HCT14 → MMBT3904LT1G → PC817C #21 → GPIO27. The root netlist contract verifies separate `STATUS_MUX_COM` and `STATION_STATUS_GPIO` nets, the complete component-pin chain, separate 4.7 kΩ pull-ups, all HCT14 input pins tied to GND_LOGIC and unused outputs left unconnected. The interface is still not fabrication-approved: exact parts/footprints, visual inspection, power validation and bench tests remain open. See `../design/STATUS_OUTPUT_INTERFACE.md`.

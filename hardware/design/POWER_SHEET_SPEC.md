@@ -8,10 +8,12 @@ The POWER sheet distributes the motherboard 24 V input to the external 5 V and 3
 
 ## Input and protection
 
-- Motherboard input: nominal 24 V DC.
+- Motherboard input: nominal 24 V DC. User-identified upstream device is Siemens SITOP PSE202U redundancy module 6EP1961-3BA21. Its data sheet specifies 24–28.8 V input and output approximately Vin − 0.5 V, giving a preliminary calculated output/J1 planning envelope of approximately 23.5–28.3 V DC. This must be confirmed by measurement at J1; it is not a surge/transient specification.
+- Selected ECA LM2596 CV/CC module listing (item 3011015038) advertises 5–35 V input, 1.25–30 V output and 3 A maximum. The calculated 23.5–28.3 V normal input envelope is inside the advertised range, but transient headroom and the actual module component ratings remain open.
 - Provide a correctly polarized two-pin input connector and a main fuse in the positive lead.
-- Add reverse-polarity and transient protection only after selecting parts against the actual supply environment and available fault current.
-- Split protected 24 V into independently fused branches for the 5 V and 3.3 V converter modules.
+- The current schematic's +24V_PROTECTED label is only the post-F1 node; reverse-polarity and transient protection are not yet implemented. Follow `24V_INPUT_PROTECTION_REQUIREMENTS.md` before selecting parts or calling this rail fully protected.
+- Define the actual continuous input range and transient environment before choosing a TVS, series diode/MOSFET, capacitors or fuse ratings.
+- Split the post-F1 24 V bus into independently fused branches for the 5 V and 3.3 V converter modules.
 - Fuse values, voltage ratings, inrush behavior, wire gauge and thermal derating remain TBD pending a measured load budget.
 - LM2596 modules are non-isolated. Confirm the purchased module's actual terminal order; do not infer it from generic module photos.
 
@@ -45,6 +47,8 @@ Provide accessible test points for:
 - GND_SENSOR (on the sensor side of the intentional reference bond)
 
 ## Power budget and validation gates
+
+See `POWER_BUDGET_AND_REGULATOR_QUALIFICATION.md` for the mandatory worksheet and staged qualification sequence. See `24V_INPUT_PROTECTION_REQUIREMENTS.md` for the reverse-polarity, transient-suppression and fuse-coordination gates. The two LM2596 modules remain provisional until that evidence is completed. The 5 V branch must additionally follow `5V_RAIL_OVERVOLTAGE_PROTECTION.md`: LM2596 output → TPS25940L-Q1 latch-off eFuse source disconnect → protected `+5V_SYS`, with a precision active shunt across the protected rail to absorb downstream pressure-clamp injection. TPS25940L-Q1 is the selected latch-off device candidate (20-pin WQFN); its OVP/current-limit/dVdT settings and the active-shunt circuit remain unselected pending measured rail/load data, tolerance calculations and package/thermal review.
 
 Before selecting fuses or approving regulators, calculate and then measure:
 1. ESP32 Wi-Fi peak and average current.

@@ -1,4 +1,8 @@
 name: KiCad Export & ERC
+
+concurrency:
+  group: kicad-${{ github.ref }}
+  cancel-in-progress: true
 # Trigger validation after synchronizing the embedded resistor symbol and improving PLC sheet readability.
 
 on:
@@ -7,6 +11,7 @@ on:
       - main
       - hardware/kicad-design
       - hardware/kicad-rebuild
+      - hardware/complete-hierarchical-design
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
@@ -14,19 +19,34 @@ on:
       - ".github/scripts/validate_station_channel_map.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_plc_inputs_netlist.py"
+      - ".github/scripts/validate_pressure_frontend.py"
+      - ".github/scripts/validate_electrical_design_calculations.py"
+      - ".github/scripts/validate_hierarchical_mux_pressure.py"
+      - ".github/scripts/validate_24v_power_path.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
-      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
+      - "hardware/design/**"
+      - "hardware/bom/**"
+      - ".github/scripts/extract_kicad_testpoint_symbol.py"
+      - ".github/scripts/validate_official_testpoint_symbol.py"
+      - ".github/scripts/validate_pcb_footprint_readiness.py"
+      - ".github/scripts/generate_provisional_pcb_placement.py"
+      - ".github/scripts/validate_placement_drc.py"
+      - ".github/scripts/validate_placement_board_parity.py"
   pull_request:
     paths:
       - "hardware/kicad/**"
       - ".github/workflows/kicad.yml"
       - ".github/scripts/kicad_netlist_connectivity.py"
       - ".github/scripts/validate_plc_inputs_contract.py"
-      - "hardware/design/PLC_INPUTS_CAPTURE_SCHEDULE.md"
+      - ".github/scripts/validate_hierarchical_mux_pressure.py"
+      - ".github/scripts/extract_kicad_testpoint_symbol.py"
+      - ".github/scripts/validate_official_testpoint_symbol.py"
+      - "hardware/design/**"
+      - "hardware/bom/**"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   kicad:
@@ -37,16 +57,26 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Install KiCad CLI
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends kicad kicad-footprints
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
           kicad-cli version
+          python3 -c 'import pcbnew; print("pcbnew Python API:", pcbnew.GetBuildVersion())'
           # Load the repository's custom symbol library in the headless CI environment.
           mkdir -p "$HOME/.config/kicad/9.0"
           sed "s|\${KIPRJMOD}|\${GITHUB_WORKSPACE}/hardware/kicad|g" \
             hardware/kicad/sym-lib-table > "$HOME/.config/kicad/9.0/sym-lib-table"
+
+      - name: Extract official KiCad 9 TestPoint symbol for review
+        run: |
+          python3 .github/scripts/extract_kicad_testpoint_symbol.py /usr/share/kicad/symbols/Connector.kicad_sym output/kicad/official-symbols/Connector-TestPoint.kicad_sym
+
+      - name: Verify project TestPoint matches official KiCad symbol
+        run: python3 .github/scripts/validate_official_testpoint_symbol.py output/kicad/official-symbols/Connector-TestPoint.kicad_sym hardware/kicad/Toughening.kicad_sym
 
       - name: Prepare output directory
         run: mkdir -p output/kicad
@@ -56,6 +86,12 @@ jobs:
 
       - name: Validate PLC input and separated RJ11/RJ45/KF300 connector contract
         run: python3 .github/scripts/validate_plc_inputs_contract.py
+
+      - name: Validate pressure divider candidate and sensor-only RJ11 interface
+        run: python3 .github/scripts/validate_pressure_frontend.py
+
+      - name: Regression-check electrical design calculations and unresolved release gates
+        run: python3 .github/scripts/validate_electrical_design_calculations.py
 
       - name: Diagnose resistor and optocoupler net connectivity
         run: |
@@ -77,6 +113,15 @@ jobs:
           failed=0
           for schematic in "${schematics[@]}"; do
             name="$(basename "${schematic}" .kicad_sch)"
+            # These files are hierarchical child sheets. Validate/export them through
+            # Toughening-Controller.kicad_sch so cross-sheet nets and power sources
+            # are evaluated in their real parent-project context.
+            case "${name}" in
+              MUX|ESP32|POWER-MUX-Address|PRESSURE_INPUTS|TEMPERATURE|STATUS_OUTPUT)
+                echo "Skipping standalone child export for ${name}; included in Toughening-Controller root export/netlist/ERC."
+                continue
+                ;;
+            esac
             echo "::group::KiCad checks: ${name}"
             if ! kicad-cli sch export netlist --format kicadxml -o "output/kicad/${name}.net" "${schematic}"; then
               echo "Netlist export failed for ${schematic}" >&2
@@ -89,6 +134,39 @@ jobs:
             kicad-cli sch export svg -o "output/kicad/svg/${name}/" "${schematic}" || failed=1
             echo "::endgroup::"
           done
+          if [[ -f output/kicad/Toughening-Controller.net ]]; then
+            python3 .github/scripts/validate_hierarchical_mux_pressure.py output/kicad/Toughening-Controller.net || failed=1
+            python3 .github/scripts/validate_24v_power_path.py output/kicad/Toughening-Controller.net || failed=1
+            python3 .github/scripts/validate_pcb_footprint_readiness.py output/kicad/Toughening-Controller.net --report output/kicad/pcb-footprint-readiness.md || failed=1
+            /usr/bin/python3 .github/scripts/generate_provisional_pcb_placement.py output/kicad/Toughening-Controller.net --output output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb --report output/kicad/provisional-placement/placement-report.md || failed=1
+            if [[ -s output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
+              /usr/bin/python3 .github/scripts/validate_placement_board_parity.py output/kicad/Toughening-Controller.net output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
+            fi
+            if [[ -f output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
+              mkdir -p output/kicad/provisional-placement/svg
+              kicad-cli pcb export svg --layers F.Cu,F.Silkscreen,Dwgs.User -o output/kicad/provisional-placement/svg/placement.svg output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || failed=1
+            fi
+            # Run native PCB DRC on the provisional placement artifact now.
+            # This is diagnostic only: the artifact intentionally has no outline,
+            # no copper and omits physically unverified components. Do not treat
+            # its DRC report as fabrication approval or suppress findings.
+            if [[ -s output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb ]]; then
+              mkdir -p output/kicad/provisional-placement/drc
+              kicad-cli pcb drc --severity-all \
+                -o output/kicad/provisional-placement/drc/placement-only-drc.rpt \
+                output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb || true
+              echo "Diagnostic placement-only DRC report generated; findings require classification against the explicitly incomplete board scope."
+            fi
+            if [[ -s output/kicad/provisional-placement/drc/placement-only-drc.rpt ]]; then
+              python3 .github/scripts/validate_placement_drc.py output/kicad/provisional-placement/drc/placement-only-drc.rpt || failed=1
+            else
+              echo "Native placement-only DRC report is missing." >&2
+              failed=1
+            fi
+          else
+            echo "Hierarchical controller root netlist is required for MUX/pressure validation." >&2
+            failed=1
+          fi
           if [[ -f output/kicad/PLC-Inputs.net && -f output/kicad/PLC-Inputs-09-16.net ]]; then
             python3 .github/scripts/validate_plc_inputs_netlist.py output/kicad/PLC-Inputs.net output/kicad/PLC-Inputs-09-16.net || failed=1
           else
@@ -96,6 +174,34 @@ jobs:
             failed=1
           fi
           exit "${failed}"
+
+      - name: Commit placement-only PCB prototype to hardware branch
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/hardware/complete-hierarchical-design'
+        shell: bash
+        run: |
+          source_board="output/kicad/provisional-placement/Toughening-Controller-PLACEMENT-ONLY.kicad_pcb"
+          target_board="hardware/kicad/Toughening-Controller.kicad_pcb"
+          changed_files="$(git diff-tree --no-commit-id --name-only -r HEAD)"
+          if ! printf '%s\n' "$changed_files" | grep -Eq '^(hardware/kicad/.*\.kicad_sch|hardware/kicad/.*\.kicad_sym|hardware/kicad/footprints/.*|hardware/kicad/fp-lib-table|\.github/scripts/generate_provisional_pcb_placement\.py|\.github/scripts/validate_pcb_footprint_readiness\.py)$'; then
+            echo "No schematic, footprint-library or placement-generator changes; board commit is not needed."
+            exit 0
+          fi
+          if [[ ! -s "$source_board" ]]; then
+            echo "Generated placement-only PCB is missing; refusing to commit." >&2
+            exit 1
+          fi
+          install -D "$source_board" "$target_board"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$target_board"
+          if git diff --cached --quiet; then
+            echo "Placement-only PCB is unchanged."
+          else
+            git commit -m "pcb: update placement-only controller board [skip ci]"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
 
       - name: Upload KiCad reports
         if: always()

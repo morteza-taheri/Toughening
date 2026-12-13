@@ -380,6 +380,9 @@
     window_invalid: 'پنجرهٔ ولتاژ معتبر نادرست است.',
     quantity_mismatch: 'کمیت کانال مقصد با مبدأ یکسان نیست.',
     unknown_channel: 'کانال وجود ندارد.',
+    required_array: 'فهرست کانال‌های کالیبراسیون باید ارسال شود.',
+    empty: 'فهرست کانال‌های کالیبراسیون خالی است.',
+    duplicate_channel: 'شناسهٔ یک کانال بیش از یک بار ارسال شده است.',
   };
 
   /* ---------- Calibration math + preview chart (SVG, no library) ----------

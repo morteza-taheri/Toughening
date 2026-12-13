@@ -1,7 +1,7 @@
 # Toughening Hardware — Architecture Decision Register
 
-Status: **controlled baseline for the hardware rebuild branch; selected architecture is recorded, implementation and verification are tracked separately.**
-Branch: `hardware/kicad-rebuild`
+Status: **controlled baseline for the hierarchical hardware completion branch; selected architecture is recorded, implementation and verification are tracked separately.**
+Branch: `hardware/complete-hierarchical-design`
 Last consolidated: 2026-12-12
 
 This register preserves user-approved design decisions and explicitly marks superseded approaches. It is intended to prevent accidental regressions while the KiCad project is rebuilt. A selected decision is not automatically proof of electrical safety, exact footprint correctness or fabrication readiness.
@@ -83,7 +83,7 @@ Three distinct net names are mandatory:
 - GND_SENSOR: pressure sensor return / analog reference.
 - PLC_RETURN_0V: isolated PLC field-side return.
 
-The two LM2596 modules are non-isolated; their 0 V references share the logic reference. GND_SENSOR is intended to bond to the ESP32 ADC reference at one explicit, documented point. PLC_RETURN_0V must remain isolated through the PC817 input barriers and must not be bonded to GND_LOGIC or GND_SENSOR, including through connector contacts or cable shields. Chassis/shield treatment is a separate engineering decision and remains open.
+The two LM2596 modules are non-isolated; their 0 V references share the logic reference. GND_SENSOR is connected to GND_LOGIC/ESP32 ADC reference through exactly one explicit 0 Ω link, R_GND_SENSOR_BOND, on POWER_MUX_ADDRESS. Do not add a second sensor/logic bond. PLC_RETURN_0V must remain isolated through the PC817 input barriers and must not be bonded to GND_LOGIC or GND_SENSOR, including through connector contacts or cable shields. Chassis/shield treatment is a separate engineering decision and remains open.
 
 ## 4. PLC station-active input circuit — frozen topology
 
@@ -93,14 +93,18 @@ For each of 16 stations, preserve the user-tested series path:
 - PC817C pin 4 (collector) → MUX_S_CHxx.
 - PC817C pin 3 (emitter) → GND_LOGIC.
 
-Status MUX common output:
-- SIG-S → ESP32 GPIO27.
-- One external 4.7 kΩ 0805 pull-up from SIG-S to +3V3_LOGIC.
-- GPIO27 is configured as INPUT.
-- No per-channel pull-downs and no 5 V pull-up.
-- Active PLC energizes the PC817 and reads LOW; inactive PLC reads HIGH. Firmware meaning remains LOW = station active.
+Status MUX common output — revised 2026-12-12:
+- U_MUX_STATUS COM is the MUX-side net STATUS_MUX_COM, pulled up to +3V3_LOGIC by R_STATUS_MUX_PU = 4.7 kΩ.
+- STATUS_MUX_COM → SN74HCT14 gate 1 input; HCT14 runs from +5V_SYS with local 100 nF bypass.
+- HCT14 output → R_STATUS_BASE 2.2 kΩ → MMBT3904LT1G base (pin 1); R_STATUS_BE 100 kΩ from base to emitter.
+- MMBT3904LT1G emitter pin 2 → GND_LOGIC; collector pin 3 → PC817C #21 LED cathode.
+- +5V_SYS → R_STATUS_LED 560 Ω → PC817C #21 LED anode.
+- PC817C #21 transistor emitter pin 3 → GND_LOGIC; collector pin 4 → STATION_STATUS_GPIO.
+- STATION_STATUS_GPIO → R_STATUS_GPIO_PU 4.7 kΩ → +3V3_LOGIC; ESP32 GPIO27 remains INPUT.
+- Active PLC station → U3 COM LOW → HCT14 HIGH → NPN ON → PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
+- No direct U3 COM-to-GPIO27 copper connection and no +5 V pull-up on GPIO27.
 
-Series resistor package target is 1206, minimum nominal rating 0.25 W, but this is provisional pending the exact manufacturer's working-voltage rating and ambient/PCB derating. Conservative resistor-only dissipation bounds (ignoring LED drops): 0.123 W at 24 V, 0.167 W at 28 V, 0.191 W at 30 V. Verify CTR/current, resistor thermal margin and maximum field voltage. Do not increase the 30 V design envelope without recalculation.
+Series resistor value remains 4.7 kΩ. Package/rating is not frozen: prefer a part rated at least 0.5 W at the actual operating temperature. A 0.25 W 1206 is acceptable only if its exact datasheet, board thermal conditions and measured temperature prove adequate derated margin. For an illustrative 30 V input, 2.6 V combined red-LED + PC817-LED drop and −5% resistor (4.465 kΩ), current is about 6.14 mA and resistor dissipation about 0.168 W per channel (about 2.69 W for 16 channels). This is not a guaranteed worst case until actual LED drops and maximum PLC voltage are measured; also check resistor working-voltage rating. Verify PC817 CTR/current, red LED rating and thermal margin before release.
 
 The 16 PLC channels are distinct from the four MUX address optocoupler stages.
 
@@ -124,7 +128,8 @@ This is separate from the 16 conventional open-collector PLC status channels. Do
 - Two analog mux banks: upper and lower, each 16:1.
 - ESP32 ADC destinations: GPIO34 (upper) and GPIO35 (lower), subject to exact DevKit verification.
 - 5 V sensor output must never reach ESP32 ADC directly. Use a calculated divider and valid protection/clamp topology.
-- Do not adopt the existing firmware's nominal 5.0/3.3 reconstruction factor as proof that a divider is correct. Freeze fixed resistor values/tolerances from worst-case sensor voltage, 5V rail tolerance, ADC safe limits, mux behavior and transient margin; update firmware scaling/calibration to match the measured ratio.
+- Preferred low-component-count capture candidate: two fixed common-output dividers, one after each pressure MUX. Candidate values are 12.0 kΩ upper and 10.0 kΩ lower, 1% each (nominal ratio 0.4545; 4.5 V maps to 2.045 V and 5.25 V maps to 2.386 V). This is an engineering candidate, not a released BOM selection; verify actual maximum sensor/MUX output, ADC limits, source impedance, clamp leakage, MUX settling and fault behavior.
+- **Confirmed firmware mismatch:** `firmware/src/sensor_acquisition.cpp::reconstructMuxVoltage()` currently multiplies ADC voltage by 5.0/3.3 ≈ 1.515. The 12 kΩ / 10 kΩ divider candidate has an ideal inverse ratio of 2.2. For example, a 4.5 V sensor output becomes approximately 2.045 V at the ADC, but current firmware reconstructs approximately 3.10 V (about −31% error). Do not treat the current firmware as calibrated for this divider. Before release, either change and re-qualify the analog divider or update firmware using the measured divider ratio plus ESP32 ADC calibration, with unit tests and multi-point bench validation. No firmware change is authorized by this hardware decision register.
 - The two 10 kΩ trimmers are not the default production divider; fixed precision resistors are preferred.
 - BAT54S must be wired according to its actual pinout/topology; do not assume it is interchangeable with BAT54C/BAT54A.
 - Firmware's mux settling delay and sample count are assumptions until tested with actual source impedance, cable, mux, divider and ADC attenuation.
@@ -171,6 +176,7 @@ Implemented:
 Still open:
 - Integrate PLC pages and all other functional sheets into a hierarchical root.
 - Capture POWER, ESP32, MUX, PRESSURE_INPUTS, TEMPERATURE and CONNECTORS pages.
+- Ensure the pressure RJ11 contract remains four conductors only; PLC active and PLC return remain on separate RJ45/KF300 interfaces.
 - Verify exact connector contact numbers, footprints, mechanical dimensions, cable ratings and cable map from delivered parts.
 - Verify exact MUX IC markings, supply thresholds, address-stage margins and enable/decoupling.
 - Calculate pressure divider/protection and synchronize firmware scale.
@@ -189,6 +195,34 @@ No Gerber/drill or PCB fabrication release is approved until all release gates i
 - `hardware/design/PLC_INPUTS_SHEET_SPEC.md`: frozen PLC electrical topology and native capture status.
 - `hardware/design/OPEN_ITEMS.md`: unresolved engineering work, bench validation and release gate.
 - `hardware/kicad/REBUILD_BASELINE.md`: KiCad sheet hierarchy and rebuild workflow.
+- `hardware/design/HIERARCHY_INTERFACE_MATRIX.md`: sheet ownership, cross-sheet net contract and root integration acceptance.
 - `hardware/bom/BOM.md`: stock and component planning list.
 
 When a decision changes, update this register and all affected detailed specs/BOM/schematic in the same work sequence. Preserve superseded decisions in the table rather than silently deleting design history.
+
+
+## 8. Hierarchical capture and validation status (2026-12-12)
+
+The current root project includes POWER_MUX_ADDRESS, MUX, PRESSURE_INPUTS, TEMPERATURE, logical ESP32 I/O, both PLC input banks and four logical connector pages. The integrated KiCad root now also includes the STATUS_OUTPUT sheet. The current root-netlist contract validates all 48 MUX inputs, the 16-station channel map, pressure dividers, DS18B20 pull-up, ESP32 GPIO allocation, single 0 Ω ground-reference link, all abstract connector contacts and the HCT14D/NPN/PC817 #21 status path. This is schematic-level validation only; physical pin numbering, footprints, ratings, bench measurements and PCB DRC remain mandatory before release.
+
+
+## Status MUX output stage — user-confirmed requirement (2026-12-12)
+
+The status MUX common output must not connect directly to ESP32 GPIO27. The user explicitly requires an additional optocoupler between U3 COM and a digital ESP32 input. Preserve the 16 existing PLC-input PC817s and add one output PC817, for 21 PC817 devices total in the current design.
+
+The current candidate signal chain is:
+
+`16 × PLC PC817 → U_MUX_STATUS / U3 COM → SN74HCT14D Schmitt inverter → MMBT3904LT1G NPN low-side LED driver → PC817 #21 LED → PC817 #21 transistor → ESP32 GPIO27`.
+
+Required polarity: selected PLC station active → U3 COM LOW → HCT14 output HIGH → NPN ON → output PC817 LED ON → GPIO27 LOW. Inactive → GPIO27 HIGH.
+
+Candidate values: 4.7 kΩ MUX-COM pull-up to +3V3_LOGIC; SN74HCT14D powered from +5V_SYS with 100 nF bypass; 2.2 kΩ NPN base resistor; 100 kΩ base-emitter default-OFF resistor; 560 Ω output PC817 LED resistor; output PC817 transistor collector to GPIO27, emitter to GND_LOGIC; separate 4.7 kΩ GPIO27 pull-up to +3V3_LOGIC. Values and exact parts remain provisional pending datasheet, schematic and bench checks. The previous PNP high-side driver idea is withdrawn because U3 COM HIGH is only the 3.3 V pull-up level and cannot reliably turn off a PNP with a +5 V emitter.
+
+The onsemi MMBT3904LT1G SOT-23 pin map is 1=BASE, 2=EMITTER, 3=COLLECTOR (datasheet: https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf). The output optocoupler provides optical signal transfer but not a galvanic barrier in the present shared-GND_LOGIC architecture. True galvanic isolation would require a separate isolated supply/return on the ESP32 side and no conductive bridge.
+
+The hierarchy now includes the `STATUS_OUTPUT` sheet. The root netlist contract checks the complete HCT14/NPN/PC817 #21 chain, distinct `STATUS_MUX_COM` and `STATION_STATUS_GPIO` nets, the two independent pull-ups, and unused HCT14 gates. This is still a draft capture: exact procurement grade, PCB footprint, visual review, bench behavior and electrical margin remain open. Detailed design: `STATUS_OUTPUT_INTERFACE.md`.
+
+
+## Regulator input compatibility addendum (2026-12-12)
+
+A later MP1584EN proposal was evaluated against the identified Siemens SITOP PSE202U 6EP1961-3BA21 supply. Its derived normal output envelope is approximately 23.5–28.3 V at J1. MPS specifies MP1584 recommended operating VIN as 4.5–28 V and absolute maximum as 30 V; therefore MP1584EN is **not approved for direct J1 connection** (the planning maximum exceeds recommended operation, and absolute maximum is not a transient design limit). MPS also marks MP1584 as not recommended for new designs. Keep the two ECA LM2596 modules as the current documented baseline candidate pending inspection and qualification; their seller-advertised 5–35 V input range is not proof of transient immunity or continuous thermal capability. See `hardware/design/REGULATOR_INPUT_COMPATIBILITY_AUDIT.md`. Do not silently replace the baseline with MP1584 or release the power stage until J1 transients and actual module components are verified.

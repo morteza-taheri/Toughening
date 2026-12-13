@@ -28,7 +28,7 @@ connectors = CONNECTORS.read_text(encoding="utf-8")
 schedule = SCHEDULE.read_text(encoding="utf-8")
 baseline = BASELINE.read_text(encoding="utf-8")
 
-for token in ("4.7 kΩ", "1206", "PC817", "GPIO27", "SIG-S", "PLC_RETURN_0V", "GND_LOGIC", "LOW = station active"):
+for token in ("4.7 kΩ", "1206", "PC817", "GPIO27", "STATUS_MUX_COM", "PLC_RETURN_0V", "GND_LOGIC", "LOW = station active"):
     assert token.lower() in spec.lower(), f"PLC spec missing {token}"
 for token in ("RJ11 6P4C", "RJ45", "KF300-2Pin", "PRESSURE_UPPER_ST", "PRESSURE_LOWER_ST", "+5V_SYS", "GND_SENSOR", "PLC_ST01_ACTIVE", "PLC_ST16_ACTIVE", "PLC_RETURN_0V"):
     assert token in connectors, f"connector spec missing {token}"
