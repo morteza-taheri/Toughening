@@ -89,6 +89,9 @@ jobs:
       - name: Validate pressure divider candidate and sensor-only RJ11 interface
         run: python3 .github/scripts/validate_pressure_frontend.py
 
+      - name: Regression-check electrical design calculations and unresolved release gates
+        run: python3 .github/scripts/validate_electrical_design_calculations.py
+
       - name: Diagnose resistor and optocoupler net connectivity
         run: |
           set -o pipefail
