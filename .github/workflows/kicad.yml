@@ -20,6 +20,7 @@ on:
       - ".github/scripts/validate_plc_inputs_contract.py"
       - ".github/scripts/validate_plc_inputs_netlist.py"
       - ".github/scripts/validate_pressure_frontend.py"
+      - ".github/scripts/validate_electrical_design_calculations.py"
       - ".github/scripts/validate_hierarchical_mux_pressure.py"
       - ".github/scripts/validate_24v_power_path.py"
       - "hardware/design/STATION_CHANNEL_MAP.csv"
