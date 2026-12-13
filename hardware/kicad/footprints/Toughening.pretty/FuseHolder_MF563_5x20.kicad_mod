@@ -17,7 +17,7 @@
     (stroke (width 0.12) (type default)) (layer "F.SilkS"))
   (fp_line (start -13 6.4) (end 13 6.4)
     (stroke (width 0.12) (type default)) (layer "F.SilkS"))
-  (fp_text user "FUSE 5x20" (at 0 0 0) (layer "F.SilkS")
+  (fp_text user "FUSE 5x20" (at 0 0 0) (layer "F.Fab")
     (effects (font (size 0.8 0.8) (thickness 0.12))))
   (pad "1" thru_hole oval (at -11 0) (size 2.4 1.5) (drill oval 1.5 0.6)
     (layers "*.Cu" "*.Mask"))
