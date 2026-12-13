@@ -59,8 +59,8 @@ Use this table for each unique connector/module variant. Add rows for every phys
 | 2 | TBD | TBD | TBD | TBD | TBD |
 | 3 | TBD | TBD | TBD | TBD | TBD |
 | 4 | TBD | TBD | TBD | TBD | TBD |
-| 5 | TBD | TBD | TBD | TBD |
-| 6 | TBD | TBD | TBD | TBD |
+| 5 | TBD | TBD | TBD | TBD | TBD |
+| 6 | TBD | TBD | TBD | TBD | TBD |
 | 7+ | Add rows as needed | TBD | TBD | TBD | TBD |
 
 ## Mechanical acceptance criteria
