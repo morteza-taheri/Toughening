@@ -37,6 +37,13 @@ def place_xy(ref):
         col = (station - 1) % 8
         row = (station - 1) // 8
         return (32 + col * 13.0, 48 + row * 42.0)
+    m = re.fullmatch(r"R_ST(\d{2})", ref)
+    if m:
+        # Place each 4.7k / 1206 PLC series resistor beside its own optocoupler.
+        station = int(m.group(1))
+        col = (station - 1) % 8
+        row = (station - 1) // 8
+        return (23 + col * 13.0, 48 + row * 42.0)
     if ref in {"U3", "U4", "U5", "U6"}:
         n = int(ref[1:]) - 3
         return (35 + n * 20.0, 150)
