@@ -51,6 +51,19 @@ PLC signals and PLC return are not carried by these RJ11 connectors.
 
 Two RJ11 6P4C jacks, one for each DS18B20 probe. Use +3V3_LOGIC, GND_LOGIC, DS18B20_DATA, and one NC/reserved contact. OneWire pull-up is to 3.3 V only, never 5 V.
 
+### Additional four-pin I²C header — J_I2C_HDR
+
+The PCB design also includes a separate four-pin I²C pin header connected to the same 3.3 V I²C bus:
+
+| Header pin | Net / connection |
+|---|---|
+| +3.3 V | +3V3_LOGIC |
+| GND | GND_LOGIC |
+| SCL | I2C_SCL — ESP32 GPIO22 |
+| SDA | I2C_SDA — ESP32 GPIO21 |
+
+This header is an additional access point alongside the two RJ11 I²C expansion jacks. Keep both I²C signal lines at 3.3 V logic; do not allow connected modules to pull them up to 5 V. Review total pull-up resistance and bus capacitance across all connected ports.
+
 ### Spare I²C jacks — J_I2C_A / J_I2C_B
 
 Two RJ11 6P4C jacks reserved for +3V3_LOGIC, GND_LOGIC, I2C_SDA and I2C_SCL. Pull-up aggregation and cable capacitance must be reviewed before use.
