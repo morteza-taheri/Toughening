@@ -10,7 +10,9 @@ const html = readFileSync('firmware/data/index.html', 'utf8');
 function numbers(source, pattern, label) {
   const match = source.match(pattern);
   assert.ok(match, label + ' declaration must exist');
-  return match[1].match(/\d+/g).map(Number).sort((a, b) => a - b);
+  // Ignore numeric pin references in C++ comments inside initializer lists.
+  const values = match[1].replace(/\/\/.*$/gm, '');
+  return (values.match(/\d+/g) || []).map(Number).sort((a, b) => a - b);
 }
 
 const firmwarePins = numbers(
