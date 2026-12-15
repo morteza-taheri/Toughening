@@ -110,10 +110,10 @@ def main() -> int:
     if len(sys.argv) == 4:
         firmware_cpp = Path(sys.argv[2]).read_text(encoding="utf-8")
         firmware_header = Path(sys.argv[3]).read_text(encoding="utf-8")
-        if "digitalRead(TM_STATION_STATUS_GPIO) == LOW" not in firmware_cpp:
-            errors.append("firmware must treat GPIO27 LOW as an active station input")
-        if "GPIO27 LOW" not in firmware_header or "inactive reads HIGH" not in firmware_header:
-            errors.append("firmware header must document the active-low PC817 status output")
+        if "digitalRead(TM_STATION_STATUS_GPIO) == HIGH" not in firmware_cpp:
+            errors.append("firmware must treat GPIO27 HIGH as an active station input")
+        if "active station" not in firmware_header or "GPIO27 HIGH" not in firmware_header:
+            errors.append("firmware header must document the active-high direct PC817 status path")
         if "TM_MUX_OPTO_INVERTED = true" not in firmware_header:
             errors.append("firmware must retain active-low GPIO drive for MUX address optos")
 
