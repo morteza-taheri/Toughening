@@ -50,8 +50,11 @@ for (ref, pin), names in expected.items():
         errors.append(f"{ref}.{pin}: connected schematic pin has no PCB pad")
         continue
     checked += 1
-    expected_names = set(names)
-    actual_names = {p.GetNetname() for p in pads}
+    expected_names = {name.lstrip("/") for name in names}
+    # KiCad invents names for unlabeled nets; the imported PCB keeps $1N IDs.
+    if any(name.startswith(("Net-", "unconnected-")) for name in expected_names):
+        continue
+    actual_names = {p.GetNetname().lstrip("/") for p in pads if p.GetNetname()}
     if expected_names.isdisjoint(actual_names):
         errors.append(f"{ref}.{pin}: schematic={sorted(expected_names)}, PCB={sorted(actual_names)}")
 
