@@ -10,7 +10,7 @@ if not report.is_file():
     raise SystemExit(f"ERC report not found: {report}")
 text = report.read_text(encoding="utf-8", errors="replace")
 pattern = re.compile(
-    r"^\\[([^]]+)\\]: (.+)\\n\\s*;\\s*error\\n\\s*@\\(([^)]+)\\): (.+)$",
+    r"^\[([^]]+)\]: (.+)\n\s*;\s*error\n\s*@\(([^)]+)\): (.+)$",
     re.MULTILINE,
 )
 allowed = {
