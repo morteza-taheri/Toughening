@@ -1,3 +1,14 @@
+> **Implementation-status note — 2026-12-15**
+>
+> This document describes a buffered HCT14/NPN/PC817 alternative. That circuit is **not present** in the current ProtoFlow board at `hardware/kicad/Toughening`.
+> The current ProtoFlow schematic instead uses the direct U4 PC817 path: MUX3 COM is pulled up by R52 (1.5 kΩ to +5V), then drives U4's input LED through R49 (330 Ω); U4's transistor output is pulled up by R50 (10 kΩ to 3V3) and feeds GPIO27.
+>
+> Consequently, the current hardware logic is **active-high at GPIO27**: an active selected PLC input pulls MUX3 COM low, turns U4 off, and lets R50 pull GPIO27 high. Firmware on the ProtoFlow review branch is kept consistent with this polarity.
+>
+> The direct path remains a validation item: U4 LED current is approximately 2 mA, below the 5 mA CTR test condition commonly used for optocoupler minimum-CTR specifications. Verify GPIO27 low-level margin on the actual assembled board across all 16 channels and operating temperature. If margin is inadequate, implement the buffered HCT14/NPN topology below before fabrication. Do not treat the buffered alternative as already implemented.
+>
+> ---
+>
 # Station-status MUX output interface — design note
 
 Status: **captured in the hierarchical KiCad draft and covered by root-netlist assertions; not approved for fabrication**.
