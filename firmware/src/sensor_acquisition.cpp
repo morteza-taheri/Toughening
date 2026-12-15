@@ -155,7 +155,7 @@ void sensorAcquisitionBegin() {
 
     pinMode(TM_PRESSURE_UPPER_ADC_GPIO, INPUT);
     pinMode(TM_PRESSURE_LOWER_ADC_GPIO, INPUT);
-    // SIG-S has an external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX common output.
+    // U4 isolates the 5 V MUX common output; R52 pulls DO_COM up to +5 V.
     pinMode(TM_STATION_STATUS_GPIO, INPUT);
 
     analogReadResolution(12);
@@ -187,7 +187,8 @@ void sensorAcquisitionScanStep() {
         readAdcMilliVoltsAveraged(TM_PRESSURE_UPPER_ADC_GPIO);
     const uint16_t lowerMilliVolts =
         readAdcMilliVoltsAveraged(TM_PRESSURE_LOWER_ADC_GPIO);
-    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
+    // U4 inverts the MUX common signal: HIGH means the selected 24 V input is active.
+    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == HIGH;
 
     const float upperVoltage = reconstructMuxVoltage(upperMilliVolts);
     const float lowerVoltage = reconstructMuxVoltage(lowerMilliVolts);

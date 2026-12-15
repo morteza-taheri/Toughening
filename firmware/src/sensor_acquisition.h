@@ -27,6 +27,7 @@ static const uint8_t TM_MUX_ADDR_GPIO[4] = {16, 17, 18, 19};
 static const uint8_t TM_PRESSURE_UPPER_ADC_GPIO = 34;
 static const uint8_t TM_PRESSURE_LOWER_ADC_GPIO = 35;
 static const uint8_t TM_STATION_STATUS_GPIO = 27;
+// U4 output is active-high: GPIO27 HIGH means the selected PLC 24 V input is active.
 static const uint8_t TM_DS18B20_DATA_GPIO = 25;
 
 // DS18B20 ROMs must be filled with the two discovered 8-byte addresses.
