@@ -7,6 +7,7 @@ on:
     paths:
       - "hardware/kicad/Toughening/**"
       - ".github/scripts/validate_protoflow_net_parity.py"
+      - ".github/scripts/validate_protoflow_erc.py"
       - ".github/workflows/kicad-protoflow.yml"
   pull_request:
     paths:
@@ -48,13 +49,6 @@ jobs:
             output/protoflow-kicad/Toughening.net \
             hardware/kicad/Toughening/Toughening.kicad_pcb
 
-      - name: Fail on schematic ERC errors
-        working-directory: hardware/kicad/Toughening
-        run: |
-          kicad-cli sch erc --severity-error --exit-code-violations \
-            -o ../../../output/protoflow-kicad/Toughening-erc-errors.rpt \
-            Schematic1/Toughening.kicad_sch
-
       - name: Generate ERC and PCB DRC diagnostics
         if: always()
         working-directory: hardware/kicad/Toughening
@@ -65,6 +59,11 @@ jobs:
           kicad-cli pcb drc --severity-all \
             -o ../../../output/protoflow-kicad/Toughening-drc.rpt \
             Toughening.kicad_pcb || true
+
+      - name: Validate schematic ERC errors
+        if: always()
+        run: |
+          python3 .github/scripts/validate_protoflow_erc.py output/protoflow-kicad/Toughening-erc.rpt
 
       - name: Upload KiCad diagnostics
         if: always()
