@@ -399,7 +399,10 @@
         "GPIO27",
         "COIL1_LOW",
         "COIL2_LOW",
-        "COIL3_LOW"
+        "COIL3_LOW",
+        "LED_DO1_A",
+        "LED_DO2_A",
+        "LED_DO3_A"
       ]
     }
   ],
