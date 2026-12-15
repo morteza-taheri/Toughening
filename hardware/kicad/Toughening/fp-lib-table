@@ -1,3 +1,4 @@
 (fp_lib_table
   (lib (name "ProtoFlow_Parts")(type "KiCad")(uri "${KIPRJMOD}/ProtoFlow_Parts.pretty")(options "")(descr "Parts imported by ProtoFlow"))
+  (lib (name "Altium")(type "KiCad")(uri "${KIPRJMOD}/Altium.pretty")(options "")(descr "Native footprint compatibility library extracted from embedded board footprints"))
 )
