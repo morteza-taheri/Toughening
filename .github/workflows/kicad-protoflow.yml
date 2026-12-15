@@ -60,6 +60,9 @@ jobs:
             output/protoflow-kicad/Toughening.net \
             firmware/src/sensor_acquisition.cpp \
             firmware/src/sensor_acquisition.h
+          python3 .github/scripts/validate_resistor_footprint_contract.py \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch \
+            hardware/kicad/Toughening/Toughening.kicad_pcb
 
       - name: Generate ERC and PCB DRC diagnostics
         if: always()

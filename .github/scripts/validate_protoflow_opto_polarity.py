@@ -72,6 +72,21 @@ def main() -> int:
     if component_values.get("R52") != "1.5kΩ":
         errors.append(f"R52: expected 1.5kΩ, got {component_values.get('R52')!r}")
 
+    # ADC voltage divider: 1 kΩ input + 1 kΩ common series + 4.02 kΩ shunt.
+    same_net(("R47", "1"), ("R46", "1"), "upper ADC divider node")
+    require_name(("R47", "2"), "GND")
+    same_net(("R75", "1"), ("R74", "1"), "lower ADC divider node")
+    require_name(("R75", "2"), "GND")
+    for ref in ("R46", "R74"):
+        if component_values.get(ref) != "1kΩ":
+            errors.append(f"{ref}: expected 1kΩ series resistor, got {component_values.get(ref)!r}")
+    for ref in ("R47", "R75"):
+        if component_values.get(ref) != "4.02kΩ":
+            errors.append(f"{ref}: expected 4.02kΩ ADC shunt, got {component_values.get(ref)!r}")
+    nominal_ratio = 4020.0 / (4020.0 + 1000.0 + 1000.0 + 70.0)
+    if not 0.65 <= nominal_ratio <= 0.67:
+        errors.append(f"ADC divider nominal ratio outside 0.65..0.67: {nominal_ratio:.4f}")
+
     # Active-low ESP32 drive and emitter-follower MUX address outputs.
     for channel in range(4):
         gpio = f"GPIO{16 + channel}"
