@@ -51,6 +51,15 @@ def main() -> int:
     for ref, expected in (("O17", "GPIO32"), ("O18", "GPIO33"), ("O19", "GPIO36")):
         require_name((ref, "4"), expected)
 
+    # The selected 4067 channel is open-collector; bias its common node high.
+    require_name(("R52", "1"), "+5V")
+    require_name(("R52", "2"), "DO_COM")
+    same_net(("R52", "2"), ("MUT3", "24"), "MUX3 common pull-up node")
+    same_net(("R52", "2"), ("R49", "1"), "MUX3 common to U4 current-limit path")
+    same_net(("R49", "2"), ("U4", "1"), "U4 optocoupler input resistor")
+    require_name(("R50", "1"), "GPIO27")
+    require_name(("R50", "2"), "3V3")
+
     if errors:
         print("24 V optocoupler polarity: FAIL")
         for error in errors:

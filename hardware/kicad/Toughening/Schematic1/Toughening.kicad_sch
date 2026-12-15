@@ -8069,7 +8069,7 @@
   (label "+5V" (at 73.66 106.934 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "82a297e5-4615-44f9-a044-9239801bcd1b"))
   (label "3V3" (at 73.66 81.534 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "de9ceb5d-b64a-4c45-89af-865bd08f6375"))
   (label "+24" (at 38.1 123.444 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "819bf095-9889-44df-aa7a-e5df80c228ae"))
-  (label "GND" (at 207.01 172.974 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "88b8c5c8-3226-4bf4-8d1e-f76f89f917ef"))
+  (label "+5V" (at 207.01 172.974 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "88b8c5c8-3226-4bf4-8d1e-f76f89f917ef"))
   (label "GND" (at 96.52 150.114 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8e1151c7-3138-483c-9021-30f781a3e27a"))
   (label "GND" (at 97.79 165.354 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cbbae9e6-917a-416b-8323-9b972d9f4d34"))
   (label "GND" (at 97.79 180.594 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "314c13a9-7296-4a38-9979-f0d97745f859"))
