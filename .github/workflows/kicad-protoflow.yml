@@ -99,9 +99,9 @@ jobs:
           (cd hardware/kicad/Toughening && kicad-cli sch erc --severity-all \
             -o ../../../output/protoflow-kicad/Toughening-erc.rpt \
             Schematic1/Toughening.kicad_sch) || true
-          kicad-cli pcb drc --severity-all \
-            -o output/protoflow-kicad/Toughening-drc.rpt \
-            hardware/kicad/Toughening/Toughening.kicad_pcb || true
+          (cd hardware/kicad/Toughening && kicad-cli pcb drc --severity-all \
+            -o ../../../output/protoflow-kicad/Toughening-drc.rpt \
+            Toughening.kicad_pcb) || true
           if [ -f output/protoflow-kicad/Toughening-drc.rpt ]; then
             cat output/protoflow-kicad/Toughening-drc.rpt
           fi
