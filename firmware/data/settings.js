@@ -136,9 +136,9 @@
 
   /* ---------- System ---------- */
   // Keep this allow-list identical to ALLOWED_LED_PINS in main.cpp.
-  // MUX address pins, pressure/status inputs and the proposed OneWire bus
-  // are deliberately excluded from user-selectable LED outputs.
-  const LED_PINS = [2, 4, 13, 14, 23, 26, 32, 33];
+  // Reserved hardware pins are excluded: MUX address 16-19, DS18B20 25,
+  // status 27, DI1-DI3 32/33/36, DO1-DO3 13/14/26, ADC 34/35 and I2C 21/22.
+  const LED_PINS = [2, 4, 23];
   function system(root) {
     const wdt = inp({ class: 'input', value: T.numT(S.wdt_sec), inputmode: 'numeric', maxlength: 3 });
     const gpio = h('select', { class: 'input' }, LED_PINS.map((p) => h('option', { value: String(p), text: 'پایهٔ ' + num(p), selected: p === S.led.gpio })));
