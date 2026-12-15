@@ -187,8 +187,9 @@ void sensorAcquisitionScanStep() {
         readAdcMilliVoltsAveraged(TM_PRESSURE_UPPER_ADC_GPIO);
     const uint16_t lowerMilliVolts =
         readAdcMilliVoltsAveraged(TM_PRESSURE_LOWER_ADC_GPIO);
-    // U4 inverts the MUX common signal: HIGH means the selected 24 V input is active.
-    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == HIGH;
+    // The status output PC817 transistor sinks GPIO27 when the selected PLC
+    // station is active. R50 provides the inactive-state pull-up to 3V3.
+    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
 
     const float upperVoltage = reconstructMuxVoltage(upperMilliVolts);
     const float lowerVoltage = reconstructMuxVoltage(lowerMilliVolts);
