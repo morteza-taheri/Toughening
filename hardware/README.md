@@ -11,9 +11,11 @@ This directory contains the electrical design baseline and KiCad project work fo
 - ESP32 DevKit V1, 30-pin.
 - 24 V DC motherboard input; independent 5 V and 3.3 V buck supplies.
 - Three CD74HC4067-family 16:1 multiplexers: upper pressure, lower pressure, and station status.
+- Three additional digital inputs, three digital outputs, and a four-pin I²C expansion header.
 
 ## Documents
 - [Hardware baseline](design/HARDWARE_BASELINE.md)
+- [Final ESP32 pin assignment](design/ESP32_PIN_ASSIGNMENT.md) — user-selected and implemented PCB pin map, including DI/DO and I²C.
 - [Electrical architecture](design/ELECTRICAL_ARCHITECTURE.md)
 - [Hierarchical sheet and net interface matrix](design/HIERARCHY_INTERFACE_MATRIX.md)
 - [Open engineering decisions and verification](design/OPEN_ITEMS.md)
@@ -21,6 +23,6 @@ This directory contains the electrical design baseline and KiCad project work fo
 - [KiCad workspace notes](kicad/README.md)
 
 ## Important status
-Active KiCad continuation work is on `hardware/complete-hierarchical-design`, based on the merged `main` baseline. The latest verified schematic CI is workflow run `48988328216` at commit `3f7ee4316f1dbc8510758102e10692439b53d900` (2026-12-12): the custom TestPoint symbol check, canonical station/connector/analog-net validators, full schematic exports and root ERC completed successfully. The reports are retained in the `kicad-reports` workflow artifact. A later documentation-only commit records this result; it does not alter the validated schematics. The documents record selected parts and firmware assumptions, but they are **not** a released PCB or fabrication package. MUX logic-level margins, exact PC817 identity/footprint and CTR, resistor power ratings, analog protection topology, power distribution and physical pin mapping must be resolved before PCB fabrication or field wiring. No `.kicad_pcb` board file exists yet, so PCB DRC has not been run.
+Active KiCad continuation work is on `hardware/complete-hierarchical-design`, based on the merged `main` baseline. The latest verified schematic CI is workflow run `48988328216` at commit `3f7ee4316f1dbc8510758102e10692439b53d900` (2026-12-12): the custom TestPoint symbol check, canonical station/connector/analog-net validators, full schematic exports and root ERC completed successfully. The reports are retained in the `kicad-reports` workflow artifact. The ESP32 pin assignment is now selected by the user and implemented in the user's PCB design; see the pin-assignment document. This does not by itself constitute a released fabrication package or independent electrical validation. MUX logic-level margins, exact PC817 identity/footprint and CTR, resistor power ratings, analog protection topology, power distribution and physical wiring/bench verification remain subject to their documented engineering checks. PCB DRC status must be taken from the current KiCad workspace and CI evidence; this pin-map record does not claim a DRC or fabrication release.
 
-No firmware upload, ESP32 flashing, or physical machine wiring is authorized by this hardware-design work.
+No firmware upload, ESP32 flashing, or physical machine wiring is authorized by this documentation update.
