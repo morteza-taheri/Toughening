@@ -7,12 +7,14 @@ on:
     paths:
       - "hardware/kicad/Toughening/**"
       - ".github/scripts/validate_protoflow_net_parity.py"
+      - ".github/scripts/validate_protoflow_opto_polarity.py"
       - ".github/scripts/validate_protoflow_erc.py"
       - ".github/workflows/kicad-protoflow.yml"
   pull_request:
     paths:
       - "hardware/kicad/Toughening/**"
       - ".github/scripts/validate_protoflow_net_parity.py"
+      - ".github/scripts/validate_protoflow_opto_polarity.py"
       - ".github/workflows/kicad-protoflow.yml"
   workflow_dispatch:
 
@@ -48,6 +50,10 @@ jobs:
           /usr/bin/python3 .github/scripts/validate_protoflow_net_parity.py \
             output/protoflow-kicad/Toughening.net \
             hardware/kicad/Toughening/Toughening.kicad_pcb
+      - name: Validate active-high 24 V optocoupler polarity
+        run: |
+          python3 .github/scripts/validate_protoflow_opto_polarity.py \
+            output/protoflow-kicad/Toughening.net
 
       - name: Generate ERC and PCB DRC diagnostics
         if: always()

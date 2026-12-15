@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Verify the active-high 24 V optocoupler input polarity in the KiCad netlist."""
+from __future__ import annotations
+
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: validate_protoflow_opto_polarity.py <netlist.xml>")
+    netlist = Path(sys.argv[1])
+    root = ET.parse(netlist).getroot()
+    nodes: dict[tuple[str, str], tuple[str, str]] = {}
+    for net in root.findall("./nets/net"):
+        code = net.get("code", "")
+        name = net.get("name", "").strip("/")
+        for node in net.findall("node"):
+            ref, pin = node.get("ref", ""), node.get("pin", "")
+            if ref and pin:
+                nodes[(ref, pin)] = (code, name)
+
+    errors: list[str] = []
+
+    def same_net(left: tuple[str, str], right: tuple[str, str], label: str) -> None:
+        a, b = nodes.get(left), nodes.get(right)
+        if a is None or b is None:
+            errors.append(f"{label}: missing net node(s): {left}={a}, {right}={b}")
+        elif a[0] != b[0]:
+            errors.append(f"{label}: expected same net, got {left}={a[1]} and {right}={b[1]}")
+
+    def require_name(node: tuple[str, str], expected: str) -> None:
+        actual = nodes.get(node)
+        if actual is None:
+            errors.append(f"{node}: missing net node")
+        elif actual[1].split("/")[-1] != expected:
+            errors.append(f"{node}: expected net {expected}, got {actual[1]}")
+
+    # For each active-high 24 V input, current must enter PC817 pin 1 (AN)
+    # through its series resistor and leave pin 2 (CAT) through the indicator LED.
+    for channel in range(1, 20):
+        same_net((f"O{channel}", "1"), (f"DR{channel}", "1"),
+                 f"DI{channel} optocoupler anode")
+        same_net((f"O{channel}", "2"), (f"LR{channel}", "2"),
+                 f"DI{channel} optocoupler cathode")
+        require_name((f"O{channel}", "3"), "GND")
+
+    for channel in range(1, 17):
+        require_name((f"O{channel}", "4"), f"DIN{channel}")
+    for ref, expected in (("O17", "GPIO32"), ("O18", "GPIO33"), ("O19", "GPIO36")):
+        require_name((ref, "4"), expected)
+
+    if errors:
+        print("24 V optocoupler polarity: FAIL")
+        for error in errors:
+            print(" - " + error)
+        return 1
+    print("24 V optocoupler polarity: PASS (19 channels)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
