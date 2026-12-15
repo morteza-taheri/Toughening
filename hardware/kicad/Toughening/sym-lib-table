@@ -1,3 +1,9 @@
 (sym_lib_table
   (version 7)
+  (lib (name "Protoflow")
+    (type "KiCad")
+    (uri "${KIPRJMOD}/Protoflow_Compat.kicad_sym")
+    (options "")
+    (descr "Native KiCad compatibility library extracted from the schematic's embedded symbol cache")
+  )
 )
