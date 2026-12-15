@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/esp32-live-pressure-shared-temperatures
+      - fix/kicad-electrical-review
   pull_request:
     branches:
       - main
