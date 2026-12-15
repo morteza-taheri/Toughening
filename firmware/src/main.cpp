@@ -151,7 +151,9 @@ static const size_t MAX_PC_MESSAGE = 8192;
 // LED GPIO allow-list excludes all pins assigned to the pressure MUX,
 // ADC/status paths and the proposed DS18B20 OneWire bus in this revision.
 static const int ALLOWED_LED_PINS[] = {
-    2, 4, 13, 14, 23, 26, 32, 33
+    // GPIO13/14/26 are DO1-DO3; GPIO32/33/36 are DI1-DI3.
+    // Keep assigned hardware-I/O pins unavailable to the LED feature.
+    2, 4, 23
 };
 
 using CalibrationPoint = tm_calibration::Point;

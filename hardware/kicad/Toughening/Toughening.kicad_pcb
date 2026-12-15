@@ -141,7 +141,6 @@
   (net 67 "+24")
   (net 68 "+5V")
   (net 69 "3V3")
-  (net 70 "5V")
   (net 71 "A00")
   (net 72 "A01")
   (net 73 "AI1")
@@ -268,6 +267,7 @@
   (net 194 "S3")
   (net 195 "SCL")
   (net 196 "SDA")
+  (net 197 "GPIO27")
   (footprint "Altium:CONN-TH_P3.50_KF350-3.5-2P"
     (layer "F.Cu")
     (at 4.064 100.838 90)
@@ -592,7 +592,7 @@
     (pad "D33" thru_hole circle (at 19.504152 1.888744) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 136 "GPIO33"))
     (pad "D25" thru_hole circle (at 19.504152 -0.651256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 133 "GPIO25"))
     (pad "D26" thru_hole circle (at 19.504152 -3.191256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 134 "GPIO26"))
-    (pad "D27" thru_hole circle (at 19.504152 -5.731256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 133 "GPIO25"))
+    (pad "D27" thru_hole circle (at 19.504152 -5.731256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 197 "GPIO27"))
     (pad "D14" thru_hole circle (at 19.504152 -8.271256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 128 "GPIO14"))
     (pad "D12" thru_hole circle (at 19.504152 -10.811256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask"))
     (pad "D13" thru_hole circle (at 19.504152 -13.351256) (size 1.9304 1.9304) (drill oval 0.999998 0.999744) (layers "*.Cu" "*.Mask") (net 127 "GPIO13"))
@@ -11839,7 +11839,7 @@
     (pad "1" smd rect (at -4.649978 -1.27 90) (size 1.499997 1.999996) (layers "F.Cu" "F.Mask" "F.Paste") (net 9 "$1N1185"))
     (pad "2" smd rect (at -4.649978 1.27 90) (size 1.499997 1.999996) (layers "F.Cu" "F.Mask" "F.Paste") (net 123 "GND"))
     (pad "3" smd rect (at 4.649953 1.27 90) (size 1.499997 1.999996) (layers "F.Cu" "F.Mask" "F.Paste") (net 123 "GND"))
-    (pad "4" smd rect (at 4.649953 -1.27 90) (size 1.499997 1.999996) (layers "F.Cu" "F.Mask" "F.Paste") (net 133 "GPIO25"))
+    (pad "4" smd rect (at 4.649953 -1.27 90) (size 1.499997 1.999996) (layers "F.Cu" "F.Mask" "F.Paste") (net 197 "GPIO27"))
   )
   (footprint "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
     (layer "B.Cu")
@@ -11931,7 +11931,7 @@
     (fp_line (start -2.311121 1.079094) (end -0.951205 1.079094) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (fp_poly (pts (xy 0.875005 -0.750494) (xy 0.875005 -0.389179) (xy 0.975004 -0.289179) (xy 1.18557 -0.289179) (xy 1.28557 -0.189179) (xy 1.28557 0.189179) (xy 1.18557 0.289179) (xy 0.975004 0.289179) (xy 0.875005 0.389179) (xy 0.875005 0.750494) (xy 0.975004 0.850494) (xy 1.982521 0.850494) (xy 2.082521 0.750494) (xy 2.082521 -0.750494) (xy 1.982521 -0.850494) (xy 0.975004 -0.850494)) (stroke (width 0) (type solid)) (fill solid) (layer "B.Paste"))
     (fp_poly (pts (xy -0.875005 -0.750494) (xy -0.875005 -0.389179) (xy -0.975004 -0.289179) (xy -1.18557 -0.289179) (xy -1.28557 -0.189179) (xy -1.28557 0.189179) (xy -1.18557 0.289179) (xy -0.975004 0.289179) (xy -0.875005 0.389179) (xy -0.875005 0.750494) (xy -0.975004 0.850494) (xy -1.982521 0.850494) (xy -2.082521 0.750494) (xy -2.082521 -0.750494) (xy -1.982521 -0.850494) (xy -0.975004 -0.850494)) (stroke (width 0) (type solid)) (fill solid) (layer "B.Paste"))
-    (pad "2" smd rect (at 1.478788 0 180) (size 1.207516 1.701013) (layers "B.Cu" "B.Mask") (net 133 "GPIO25"))
+    (pad "2" smd rect (at 1.478788 0 180) (size 1.207516 1.701013) (layers "B.Cu" "B.Mask") (net 197 "GPIO27"))
     (pad "1" smd rect (at -1.478788 0 180) (size 1.207516 1.701013) (layers "B.Cu" "B.Mask") (net 69 "3V3"))
   )
   (footprint "Altium:RJ11-TH_616-PCB-4P4C-90"
@@ -12856,7 +12856,7 @@
     (fp_line (start 2.701188 1.363675) (end 2.701188 1.013181) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (fp_line (start 2.701188 -1.363726) (end 2.701188 -1.013231) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (pad "2" smd rect (at 2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 18 "$1N1536"))
-    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 70 "5V"))
+    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 68 "+5V"))
   )
   (footprint "Altium:SMA_L4.4-W2.8-LS5.4-RD"
     (layer "B.Cu")
@@ -12874,7 +12874,7 @@
     (fp_line (start 2.701188 1.363675) (end 2.701188 1.013181) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (fp_line (start 2.701188 -1.363726) (end 2.701188 -1.013231) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (pad "2" smd rect (at 2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 23 "$1N1546"))
-    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 70 "5V"))
+    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 68 "+5V"))
   )
   (footprint "Altium:SMA_L4.4-W2.8-LS5.4-RD"
     (layer "B.Cu")
@@ -12892,7 +12892,7 @@
     (fp_line (start 2.701188 1.363675) (end 2.701188 1.013181) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (fp_line (start 2.701188 -1.363726) (end 2.701188 -1.013231) (stroke (width 0.1524) (type solid)) (layer "B.SilkS"))
     (pad "2" smd rect (at 2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 28 "$1N1555"))
-    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 70 "5V"))
+    (pad "1" smd rect (at -2.5654 0 180) (size 2.046376 1.620012) (layers "B.Cu" "B.Mask" "B.Paste") (net 68 "+5V"))
   )
   (footprint "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
     (layer "F.Cu")
@@ -12937,7 +12937,7 @@
     (pad "12" thru_hole circle (at -7.099935 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 16 "$1N1420"))
     (pad "A1" thru_hole circle (at 5.100066 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 18 "$1N1536"))
     (pad "11" thru_hole circle (at 7.100062 0 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 15 "$1N1419"))
-    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 70 "5V"))
+    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 68 "+5V"))
     (pad "14" thru_hole circle (at -7.099935 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 14 "$1N1418"))
   )
   (footprint "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
@@ -12958,7 +12958,7 @@
     (pad "12" thru_hole circle (at -7.099935 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 19 "$1N1540"))
     (pad "A1" thru_hole circle (at 5.100066 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 23 "$1N1546"))
     (pad "11" thru_hole circle (at 7.100062 0 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 20 "$1N1541"))
-    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 70 "5V"))
+    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 68 "+5V"))
     (pad "14" thru_hole circle (at -7.099935 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 21 "$1N1542"))
   )
   (footprint "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
@@ -12979,7 +12979,7 @@
     (pad "12" thru_hole circle (at -7.099935 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 24 "$1N1549"))
     (pad "A1" thru_hole circle (at 5.100066 -6.000013 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 28 "$1N1555"))
     (pad "11" thru_hole circle (at 7.100062 0 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 25 "$1N1550"))
-    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 70 "5V"))
+    (pad "A2" thru_hole circle (at 5.100066 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 68 "+5V"))
     (pad "14" thru_hole circle (at -7.099935 5.999988 270) (size 2.999999 2.999999) (drill 1.300023) (layers "*.Cu" "*.Mask") (net 26 "$1N1551"))
   )
   (footprint "Altium:R1206"
