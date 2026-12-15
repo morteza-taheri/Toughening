@@ -64,12 +64,28 @@ def main() -> int:
     component_values = {c.get("ref", ""): (c.findtext("value") or "") for c in root.findall("./components/comp")}
     if component_values.get("R52") != "1.5kΩ":
         errors.append(f"R52: expected 1.5kΩ pull-up, got {component_values.get('R52')!r}")
+    # Active-low ESP32 drive and emitter-follower MUX address outputs.
+    for channel in range(4):
+        gpio = f"GPIO{16 + channel}"
+        mux_addr = f"S{channel}"
+        opto = f"O{20 + channel}"
+        resistor = f"R{1 + channel}"
+        pulldown = f"PDR{1 + channel}"
+        same_net((opto, "1"), (resistor, "2"), f"{opto} LED anode series resistor")
+        require_name((resistor, "1"), "3V3")
+        require_name((opto, "2"), gpio)
+        require_name((opto, "3"), mux_addr)
+        require_name((opto, "4"), "+5V")
+        require_name((pulldown, "1"), mux_addr)
+        require_name((pulldown, "2"), "GND")
+        if component_values.get(resistor) != "330Ω":
+            errors.append(f"{resistor}: expected 330Ω, got {component_values.get(resistor)!r}")
 
     # The selected 4067 channel is open-collector; bias its common node high.
-    require_name(("R52", "1"), "+5V")
-    require_name(("R52", "2"), "DO_COM")
-    same_net(("R52", "2"), ("MUT3", "24"), "MUX3 common pull-up node")
-    same_net(("R52", "2"), ("R49", "1"), "MUX3 common to U4 current-limit path")
+    require_name(("R52", "1"), "DO_COM")
+    require_name(("R52", "2"), "+5V")
+    same_net(("R52", "1"), ("MUT3", "24"), "MUX3 common pull-up node")
+    same_net(("R52", "1"), ("R49", "1"), "MUX3 common to U4 current-limit path")
     same_net(("R49", "2"), ("U4", "1"), "U4 optocoupler input resistor")
     require_name(("R50", "1"), "GPIO27")
     require_name(("R50", "2"), "3V3")
