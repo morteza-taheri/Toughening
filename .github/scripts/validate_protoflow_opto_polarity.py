@@ -51,6 +51,20 @@ def main() -> int:
     for ref, expected in (("O17", "GPIO32"), ("O18", "GPIO33"), ("O19", "GPIO36")):
         require_name((ref, "4"), expected)
 
+    # Bias the open-collector 4067 common node from +5 V. R52 and R49
+    # form the U4 LED current path; R52 is deliberately 1.5 kΩ, not 10 kΩ.
+    require_name(("R52", "1"), "DO_COM")
+    require_name(("R52", "2"), "+5V")
+    same_net(("R52", "1"), ("MUT3", "24"), "MUX3 common pull-up node")
+    same_net(("R52", "1"), ("R49", "1"), "MUX3 common to U4 current-limit path")
+    same_net(("R49", "2"), ("U4", "1"), "U4 optocoupler input resistor")
+    require_name(("U4", "4"), "GPIO27")
+    require_name(("R50", "1"), "GPIO27")
+    require_name(("R50", "2"), "3V3")
+    component_values = {c.get("ref", ""): (c.findtext("value") or "") for c in root.findall("./components/comp")}
+    if component_values.get("R52") != "1.5kΩ":
+        errors.append(f"R52: expected 1.5kΩ pull-up, got {component_values.get('R52')!r}")
+
     # The selected 4067 channel is open-collector; bias its common node high.
     require_name(("R52", "1"), "+5V")
     require_name(("R52", "2"), "DO_COM")
