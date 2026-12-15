@@ -51,13 +51,19 @@ jobs:
             -o ../../../output/protoflow-kicad/Toughening-project.net \
             Schematic1/Toughening.kicad_sch
 
-      - name: Fallback schematic netlist export without project context
+      - name: Fallback schematic netlist export without project file
         if: always()
         continue-on-error: true
+        working-directory: hardware/kicad/Toughening
         run: |
+          mv Toughening.kicad_pro /tmp/Toughening.kicad_pro
+          set +e
           kicad-cli sch export netlist --format kicadxml \
-            -o output/protoflow-kicad/Toughening-fallback.net \
-            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
+            -o ../../../output/protoflow-kicad/Toughening-fallback.net \
+            Schematic1/Toughening.kicad_sch
+          status=$?
+          mv /tmp/Toughening.kicad_pro Toughening.kicad_pro
+          exit $status
 
       - name: Select available schematic netlist
         if: always()
