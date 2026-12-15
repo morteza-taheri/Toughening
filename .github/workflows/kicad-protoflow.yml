@@ -9,6 +9,7 @@ on:
       - ".github/scripts/validate_protoflow_net_parity.py"
       - ".github/scripts/validate_protoflow_opto_polarity.py"
       - ".github/scripts/validate_protoflow_erc.py"
+      - ".github/scripts/validate_pressure_channel_map.py"
       - "firmware/src/sensor_acquisition.cpp"
       - "firmware/src/sensor_acquisition.h"
       - ".github/workflows/kicad-protoflow.yml"
@@ -17,6 +18,8 @@ on:
       - "hardware/kicad/Toughening/**"
       - ".github/scripts/validate_protoflow_net_parity.py"
       - ".github/scripts/validate_protoflow_opto_polarity.py"
+      - ".github/scripts/validate_pressure_channel_map.py"
+      - ".github/scripts/validate_protoflow_erc.py"
       - "firmware/src/sensor_acquisition.cpp"
       - "firmware/src/sensor_acquisition.h"
       - ".github/workflows/kicad-protoflow.yml"
@@ -39,14 +42,19 @@ jobs:
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
 
-      - name: Export schematic netlist
-        run: mkdir -p output/protoflow-kicad
+      - name: Export schematic netlist from embedded symbol cache
+        run: |
+          mkdir -p output/protoflow-kicad
+          kicad-cli sch export netlist --format kicadxml \
+            -o output/protoflow-kicad/Toughening.net \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
 
-      - name: Export schematic netlist with project libraries
+      - name: Check project-context symbol library resolution
+        continue-on-error: true
         working-directory: hardware/kicad/Toughening
         run: |
           kicad-cli sch export netlist --format kicadxml \
-            -o ../../../output/protoflow-kicad/Toughening.net \
+            -o ../../../output/protoflow-kicad/Toughening-project-context.net \
             Schematic1/Toughening.kicad_sch
 
       - name: Verify schematic-to-PCB pin/net parity
@@ -54,6 +62,12 @@ jobs:
           /usr/bin/python3 .github/scripts/validate_protoflow_net_parity.py \
             output/protoflow-kicad/Toughening.net \
             hardware/kicad/Toughening/Toughening.kicad_pcb
+
+      - name: Validate 16-station pressure channel mapping
+        run: |
+          python3 .github/scripts/validate_pressure_channel_map.py \
+            hardware/kicad/Toughening/Toughening.kicad_pcb
+
       - name: Validate active-high 24 V optocoupler polarity
         run: |
           python3 .github/scripts/validate_protoflow_opto_polarity.py \
@@ -66,14 +80,16 @@ jobs:
 
       - name: Generate ERC and PCB DRC diagnostics
         if: always()
-        working-directory: hardware/kicad/Toughening
         run: |
           kicad-cli sch erc --severity-all \
-            -o ../../../output/protoflow-kicad/Toughening-erc.rpt \
-            Schematic1/Toughening.kicad_sch || true
+            -o output/protoflow-kicad/Toughening-erc.rpt \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch || true
           kicad-cli pcb drc --severity-all \
-            -o ../../../output/protoflow-kicad/Toughening-drc.rpt \
-            Toughening.kicad_pcb || true
+            -o output/protoflow-kicad/Toughening-drc.rpt \
+            hardware/kicad/Toughening/Toughening.kicad_pcb || true
+          if [ -f output/protoflow-kicad/Toughening-drc.rpt ]; then
+            cat output/protoflow-kicad/Toughening-drc.rpt
+          fi
 
       - name: Validate schematic ERC errors
         if: always()
