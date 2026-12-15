@@ -69,6 +69,8 @@ def main() -> int:
     require_name(("U4", "4"), "GPIO27")
     require_name(("R50", "1"), "GPIO27")
     require_name(("R50", "2"), "3V3")
+    require_name(("R53", "1"), "3V3")
+    require_name(("R53", "2"), "GPIO36")
     if component_values.get("R52") != "1.5kΩ":
         errors.append(f"R52: expected 1.5kΩ, got {component_values.get('R52')!r}")
 
@@ -108,8 +110,10 @@ def main() -> int:
     if len(sys.argv) == 4:
         firmware_cpp = Path(sys.argv[2]).read_text(encoding="utf-8")
         firmware_header = Path(sys.argv[3]).read_text(encoding="utf-8")
-        if "digitalRead(TM_STATION_STATUS_GPIO) == HIGH" not in firmware_cpp:
-            errors.append("firmware must treat GPIO27 HIGH as an active station input")
+        if "digitalRead(TM_STATION_STATUS_GPIO) == LOW" not in firmware_cpp:
+            errors.append("firmware must treat GPIO27 LOW as an active station input")
+        if "GPIO27 LOW" not in firmware_header or "inactive reads HIGH" not in firmware_header:
+            errors.append("firmware header must document the active-low PC817 status output")
         if "TM_MUX_OPTO_INVERTED = true" not in firmware_header:
             errors.append("firmware must retain active-low GPIO drive for MUX address optos")
 
