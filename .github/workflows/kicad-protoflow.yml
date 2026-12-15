@@ -54,7 +54,7 @@ jobs:
           /usr/bin/python3 .github/scripts/validate_protoflow_net_parity.py \
             output/protoflow-kicad/Toughening.net \
             hardware/kicad/Toughening/Toughening.kicad_pcb
-      - name: Validate 24 V field inputs and active-low station-status polarity
+      - name: Validate active-high 24 V optocoupler polarity
         run: |
           python3 .github/scripts/validate_protoflow_opto_polarity.py \
             output/protoflow-kicad/Toughening.net \
