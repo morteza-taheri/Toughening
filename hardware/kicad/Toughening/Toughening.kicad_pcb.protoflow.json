@@ -1,0 +1,410 @@
+{
+  "kicadProjectRules": "beb5442b0d43afcdcd74a5401162ce8f2be27b99",
+  "schemaVersion": 1,
+  "setupState": {
+    "layerPreset": "twoLayer",
+    "layers": [
+      {
+        "name": "F.Cu",
+        "visible": true,
+        "routingEnabled": true
+      },
+      {
+        "name": "B.Cu",
+        "visible": true,
+        "routingEnabled": true
+      },
+      {
+        "name": "B.Adhes",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Adhes",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Paste",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Paste",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.SilkS",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.SilkS",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Mask",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Mask",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "Dwgs.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Cmts.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Eco1.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Eco2.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Edge.Cuts",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Margin",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.CrtYd",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.CrtYd",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Fab",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Fab",
+        "visible": true,
+        "routingEnabled": false
+      }
+    ],
+    "traceWidthPresets": [
+      {
+        "label": "0.20 mm",
+        "widthMm": 0.2
+      },
+      {
+        "label": "1.00 mm",
+        "widthMm": 1.0007599999999999
+      },
+      {
+        "label": "0.50 mm",
+        "widthMm": 0.5
+      },
+      {
+        "label": "0.64 mm",
+        "widthMm": 0.637
+      },
+      {
+        "label": "0.80 mm",
+        "widthMm": 0.8
+      }
+    ],
+    "viaPresets": [
+      {
+        "label": "0.61 / 0.30",
+        "diameterMm": 0.61000132,
+        "drillMm": 0.30499812
+      },
+      {
+        "label": "0.90 / 0.50",
+        "diameterMm": 0.9,
+        "drillMm": 0.5
+      }
+    ],
+    "activeLayerName": "F.Cu",
+    "activeTraceWidthMm": 1.0007599999999999,
+    "activeViaPreset": {
+      "label": "0.61 / 0.30",
+      "diameterMm": 0.61000132,
+      "drillMm": 0.30499812
+    },
+    "defaultTextFontFace": "KiCad Font",
+    "snapToGrid": true,
+    "showGrid": true,
+    "gridSizeMm": 0.25,
+    "clearanceMm": 0.39999919999999994,
+    "boardEdgeClearanceMm": 0.39999919999999994
+  },
+  "stackup": {
+    "boardThicknessMm": 1.580032,
+    "layers": [
+      {
+        "name": "F.Cu",
+        "type": "copper",
+        "thicknessMm": 0.035027,
+        "role": "signal",
+        "routingEnabled": true,
+        "copperWeightOz": 1.0007599999999999
+      },
+      {
+        "name": "dielectric 1",
+        "type": "core",
+        "thicknessMm": 1.510005,
+        "role": "mechanical",
+        "routingEnabled": false,
+        "epsilonR": 4.5,
+        "material": "FR4"
+      },
+      {
+        "name": "B.Cu",
+        "type": "copper",
+        "thicknessMm": 0.035001,
+        "role": "signal",
+        "routingEnabled": true,
+        "copperWeightOz": 1.0000342857142854
+      }
+    ]
+  },
+  "boardConstraints": {
+    "minTraceWidthMm": 0.5003799999999999,
+    "minClearanceMm": 0.39999919999999994,
+    "minViaDiameterMm": 0.49999899999999997,
+    "minViaDrillMm": 0.29999939999999997,
+    "minAnnularMm": 0.1,
+    "minHoleMm": 0.3,
+    "holeToHoleMm": 0.25,
+    "holeClearanceMm": 0.25,
+    "routingGroups": [],
+    "differentialPairs": []
+  },
+  "netClasses": [
+    {
+      "name": "Default",
+      "description": "Imported from Altium PcbDoc",
+      "clearanceMm": 0.39999919999999994,
+      "traceWidthMm": 1.0007599999999999,
+      "viaDiameterMm": 0.61000132,
+      "viaDrillMm": 0.30499812,
+      "netNames": [
+        "GND",
+        "$1N14",
+        "+24",
+        "$1N11",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "+5V",
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "A00",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M29",
+        "M30",
+        "M31",
+        "M32",
+        "A01",
+        "DIN1",
+        "DIN2",
+        "DIN3",
+        "DIN4",
+        "DIN5",
+        "DIN6",
+        "DIN7",
+        "DIN8",
+        "DIN9",
+        "DIN10",
+        "DIN11",
+        "DIN12",
+        "DIN13",
+        "DIN14",
+        "DIN15",
+        "DIN16",
+        "DO_COM",
+        "3V3",
+        "GPIO16",
+        "GPIO17",
+        "GPIO18",
+        "GPIO19",
+        "SDA",
+        "SCL",
+        "D23",
+        "GPIO36",
+        "GPIO34",
+        "GPIO35",
+        "GPIO32",
+        "GPIO33",
+        "GPIO25",
+        "GPIO26",
+        "GPIO14",
+        "GPIO13",
+        "$1N917",
+        "$1N916",
+        "$1N915",
+        "$1N914",
+        "IN1",
+        "$1N913",
+        "$1N902",
+        "$1N1559",
+        "IN2",
+        "$1N954",
+        "IN3",
+        "$1N960",
+        "IN5",
+        "$1N967",
+        "IN4",
+        "$1N966",
+        "IN6",
+        "$1N968",
+        "IN8",
+        "$1N985",
+        "IN7",
+        "$1N984",
+        "IN9",
+        "$1N988",
+        "IN11",
+        "$1N986",
+        "IN10",
+        "$1N987",
+        "IN13",
+        "$1N1022",
+        "IN12",
+        "$1N1020",
+        "IN14",
+        "$1N1024",
+        "IN16",
+        "$1N1021",
+        "IN15",
+        "$1N1023",
+        "$1N1561",
+        "$1N1563",
+        "$1N1565",
+        "$1N1567",
+        "$1N1569",
+        "$1N1571",
+        "$1N1573",
+        "$1N1575",
+        "$1N1577",
+        "$1N1579",
+        "$1N1581",
+        "$1N1583",
+        "$1N1585",
+        "$1N1587",
+        "$1N1589",
+        "AI1",
+        "AI2",
+        "AI3",
+        "AI4",
+        "AI5",
+        "AI6",
+        "AI7",
+        "AI8",
+        "AI9",
+        "AI10",
+        "AI11",
+        "AI12",
+        "AI13",
+        "AI14",
+        "AI15",
+        "AI16",
+        "AI17",
+        "AI18",
+        "AI19",
+        "AI20",
+        "AI21",
+        "AI22",
+        "AI23",
+        "AI24",
+        "AI25",
+        "AI26",
+        "AI27",
+        "AI28",
+        "AI29",
+        "AI30",
+        "AI31",
+        "AI32",
+        "$1N1069",
+        "GND13",
+        "NET3",
+        "NET2",
+        "NET1",
+        "GND12",
+        "GND1",
+        "$1N1107",
+        "$1N1185",
+        "$1N1229",
+        "$1N1233",
+        "$1N1237",
+        "$1N1594",
+        "$1N1595",
+        "$1N1596",
+        "$1N1536",
+        "5V",
+        "$1N1546",
+        "$1N1555",
+        "$1N1420",
+        "$1N1419",
+        "$1N1418",
+        "$1N1540",
+        "$1N1541",
+        "$1N1542",
+        "$1N1549",
+        "$1N1550",
+        "$1N1551",
+        "$1N1543",
+        "$1N1552",
+        "$1N1558",
+        "$1N1556",
+        "$1N1557",
+        "$1N1533"
+      ]
+    }
+  ],
+  "pageSetup": {
+    "paperSize": "Infinite",
+    "paperPortrait": false
+  }
+}

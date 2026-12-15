@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Toughening\Schematic1\Toughening.schdoc
+UniqueId=7B7BCFA4-4F57-4FD8-8A6E-72785B49F131
+
+[Document2]
+DocumentPath=Toughening\Toughening.pcbdoc
+UniqueId=2BB3D771-4DFF-41DB-92B2-57B0E9BD548B

@@ -78,3 +78,13 @@ pc/.pytest_cache/
 
 # Local build artifacts (do not commit)
 Toughening.zip
+
+# EDA tool caches (generated, do not commit)
+hardware/kicad/**/.fasteda/
+hardware/kicad/**/.protoflow/previews/
+hardware/kicad/**/.protoflow/datasheets/
+hardware/kicad/**/.protoflow/studio-context/
+hardware/kicad/**/.protoflow/parts/*.3dshapes/
+hardware/kicad/.protoflow-conversions.json
+hardware/kicad/**/.protoflow-conversions.json
+hardware/kicad/**/*-altium.kicad_*

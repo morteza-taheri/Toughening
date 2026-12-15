@@ -1,0 +1,1683 @@
+{
+ "fingerprint": "bc265af06b1b5d23",
+ "nets": {
+  "n:+24": {
+   "name": "+24",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:GND": {
+   "name": "GND",
+   "kind": "ground",
+   "basis": "structural"
+  },
+  "p:F3.1": {
+   "name": "N_0B10482A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:F2.1": {
+   "name": "N_DEA493B4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M16": {
+   "name": "M16",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M15": {
+   "name": "M15",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M14": {
+   "name": "M14",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M13": {
+   "name": "M13",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M12": {
+   "name": "M12",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M11": {
+   "name": "M11",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M10": {
+   "name": "M10",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M9": {
+   "name": "M9",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M8": {
+   "name": "M8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M7": {
+   "name": "M7",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M6": {
+   "name": "M6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M5": {
+   "name": "M5",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M4": {
+   "name": "M4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M3": {
+   "name": "M3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M2": {
+   "name": "M2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M1": {
+   "name": "M1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:+5V": {
+   "name": "+5V",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:S0": {
+   "name": "S0",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:S1": {
+   "name": "S1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:S2": {
+   "name": "S2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:S3": {
+   "name": "S3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:A00": {
+   "name": "A00",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M32": {
+   "name": "M32",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M31": {
+   "name": "M31",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M30": {
+   "name": "M30",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M29": {
+   "name": "M29",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M28": {
+   "name": "M28",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M27": {
+   "name": "M27",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M26": {
+   "name": "M26",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M25": {
+   "name": "M25",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M24": {
+   "name": "M24",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M23": {
+   "name": "M23",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M22": {
+   "name": "M22",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M21": {
+   "name": "M21",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M20": {
+   "name": "M20",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M19": {
+   "name": "M19",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M18": {
+   "name": "M18",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:M17": {
+   "name": "M17",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:A01": {
+   "name": "A01",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN16": {
+   "name": "DIN16",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN15": {
+   "name": "DIN15",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN14": {
+   "name": "DIN14",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN13": {
+   "name": "DIN13",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN12": {
+   "name": "DIN12",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN11": {
+   "name": "DIN11",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN10": {
+   "name": "DIN10",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN9": {
+   "name": "DIN9",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN8": {
+   "name": "DIN8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN7": {
+   "name": "DIN7",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN6": {
+   "name": "DIN6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN5": {
+   "name": "DIN5",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN4": {
+   "name": "DIN4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN3": {
+   "name": "DIN3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN2": {
+   "name": "DIN2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DIN1": {
+   "name": "DIN1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:DO_COM": {
+   "name": "DO_COM",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:3V3": {
+   "name": "3V3",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "p:1.D15": {
+   "name": "N_DD323850",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.D2": {
+   "name": "N_221D538C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.D4": {
+   "name": "N_201D5066",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO16": {
+   "name": "GPIO16",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO17": {
+   "name": "GPIO17",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.D5": {
+   "name": "N_211D51F9",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO18": {
+   "name": "GPIO18",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO19": {
+   "name": "GPIO19",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:SDA": {
+   "name": "SDA",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "p:1.RX0": {
+   "name": "N_FB7DF204",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.TX0": {
+   "name": "N_9DD7CD3E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:SCL": {
+   "name": "SCL",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "n:D23": {
+   "name": "D23",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:N_D1224C5F": {
+   "name": "N_D1224C5F",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:GPIO13": {
+   "name": "GPIO13",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.D12": {
+   "name": "N_E4324355",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO14": {
+   "name": "GPIO14",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO25": {
+   "name": "GPIO25",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "n:GPIO26": {
+   "name": "GPIO26",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO33": {
+   "name": "GPIO33",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO32": {
+   "name": "GPIO32",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO35": {
+   "name": "GPIO35",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO34": {
+   "name": "GPIO34",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.VN": {
+   "name": "N_F5F181AA",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GPIO36": {
+   "name": "GPIO36",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:1.EN": {
+   "name": "N_B8207E45",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI1": {
+   "name": "AI1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI2": {
+   "name": "AI2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI3": {
+   "name": "AI3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI4": {
+   "name": "AI4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI5": {
+   "name": "AI5",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI6": {
+   "name": "AI6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI7": {
+   "name": "AI7",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI8": {
+   "name": "AI8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI9": {
+   "name": "AI9",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI10": {
+   "name": "AI10",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI11": {
+   "name": "AI11",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI12": {
+   "name": "AI12",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI13": {
+   "name": "AI13",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI14": {
+   "name": "AI14",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI15": {
+   "name": "AI15",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI16": {
+   "name": "AI16",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI17": {
+   "name": "AI17",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI18": {
+   "name": "AI18",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI19": {
+   "name": "AI19",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI20": {
+   "name": "AI20",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI21": {
+   "name": "AI21",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI22": {
+   "name": "AI22",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI23": {
+   "name": "AI23",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI24": {
+   "name": "AI24",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI25": {
+   "name": "AI25",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI26": {
+   "name": "AI26",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI27": {
+   "name": "AI27",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI28": {
+   "name": "AI28",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI29": {
+   "name": "AI29",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI30": {
+   "name": "AI30",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI31": {
+   "name": "AI31",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:AI32": {
+   "name": "AI32",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O20.1": {
+   "name": "N_A095A036",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O21.1": {
+   "name": "N_896FB612",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O22.1": {
+   "name": "N_047CD5CE",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O23.1": {
+   "name": "N_0177DCE2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:F1.1": {
+   "name": "N_BFFDC11C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN1": {
+   "name": "IN1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR1.1": {
+   "name": "N_16DFD4D8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR1.2": {
+   "name": "N_82CE79DE",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN2": {
+   "name": "IN2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR2.1": {
+   "name": "N_935C362E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR2.2": {
+   "name": "N_BA8106B0",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN3": {
+   "name": "IN3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR3.1": {
+   "name": "N_5F66C8D4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR3.2": {
+   "name": "N_C5F9063E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN4": {
+   "name": "IN4",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR4.1": {
+   "name": "N_320E8346",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN5": {
+   "name": "IN5",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR5.1": {
+   "name": "N_4F733310",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN6": {
+   "name": "IN6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR6.1": {
+   "name": "N_A6EB58E6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR4.2": {
+   "name": "N_18EF3E24",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR5.2": {
+   "name": "N_7000708E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR6.2": {
+   "name": "N_B92BC2E0",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN7": {
+   "name": "IN7",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR7.1": {
+   "name": "N_0D23CA64",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN8": {
+   "name": "IN8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR8.1": {
+   "name": "N_D133965E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN9": {
+   "name": "IN9",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR9.1": {
+   "name": "N_9F39F288",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN10": {
+   "name": "IN10",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR10.1": {
+   "name": "N_A891624A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN11": {
+   "name": "IN11",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR11.1": {
+   "name": "N_84A98072",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR7.2": {
+   "name": "N_5DAD988E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR8.2": {
+   "name": "N_1F60257C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR9.2": {
+   "name": "N_BC2E7B6E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR10.2": {
+   "name": "N_5055978E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR11.2": {
+   "name": "N_29AF5876",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN12": {
+   "name": "IN12",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR12.1": {
+   "name": "N_971EB1F6",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN13": {
+   "name": "IN13",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR13.1": {
+   "name": "N_9E535206",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN14": {
+   "name": "IN14",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR14.1": {
+   "name": "N_9188070A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN15": {
+   "name": "IN15",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR15.1": {
+   "name": "N_5D7797F2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:IN16": {
+   "name": "IN16",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR16.1": {
+   "name": "N_ABFD70BE",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR12.2": {
+   "name": "N_48763B5A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR13.2": {
+   "name": "N_CBC564EA",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR14.2": {
+   "name": "N_45A326EE",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR15.2": {
+   "name": "N_07FBD736",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR16.2": {
+   "name": "N_ACAFA562",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:MT2.2": {
+   "name": "N_63AC9A77",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:MT1.2": {
+   "name": "N_C972601B",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GND12": {
+   "name": "GND12",
+   "kind": "ground",
+   "basis": "heuristic"
+  },
+  "n:GND1": {
+   "name": "GND1",
+   "kind": "ground",
+   "basis": "heuristic"
+  },
+  "p:U4.1": {
+   "name": "N_8771BC06",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:LR17.2": {
+   "name": "N_31EAE4BF",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR17.1": {
+   "name": "N_92C06B9B",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR18.2": {
+   "name": "N_B615187B",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR18.1": {
+   "name": "N_5C374557",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR19.2": {
+   "name": "N_7AEFF273",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DR19.1": {
+   "name": "N_ED7A51EF",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:NET1": {
+   "name": "NET1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:NET2": {
+   "name": "NET2",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:NET3": {
+   "name": "NET3",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_1.1": {
+   "name": "N_18D95D1C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:5V": {
+   "name": "5V",
+   "kind": "power_rail",
+   "basis": "heuristic"
+  },
+  "p:DFB1.2": {
+   "name": "N_FB5BBFDE",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_1.3": {
+   "name": "N_3140F790",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_1.2": {
+   "name": "N_A15C748C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GND13": {
+   "name": "GND13",
+   "kind": "ground",
+   "basis": "heuristic"
+  },
+  "p:O24.1": {
+   "name": "N_9CF6E99E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR20.1": {
+   "name": "N_6493FD29",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_2.1": {
+   "name": "N_E7B78F6A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DFB2.2": {
+   "name": "N_2EAE25A0",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_2.3": {
+   "name": "N_B15F7A82",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_2.2": {
+   "name": "N_017BB80E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O25.1": {
+   "name": "N_B125F402",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR21.1": {
+   "name": "N_55132071",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_3.1": {
+   "name": "N_6A2880A8",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DFB3.2": {
+   "name": "N_FD74D19E",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_3.3": {
+   "name": "N_9DCB6DBC",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:DO_3.2": {
+   "name": "N_FB741D8C",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:O26.1": {
+   "name": "N_30D20046",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR22.1": {
+   "name": "N_C89D71C1",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR20.2": {
+   "name": "N_F1AB771D",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR21.2": {
+   "name": "N_69E15D36",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "p:LR22.2": {
+   "name": "N_97ACAC67",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  }
+ },
+ "parts": {
+  "D1": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D2": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D3": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D4": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D5": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D6": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D7": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D8": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "R5": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R6": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R7": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R8": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R9": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R10": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R11": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R12": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "D9": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D10": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D11": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D12": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D13": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D14": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D15": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D16": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "R13": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R14": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R15": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R16": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R17": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R18": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R19": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R20": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "D17": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D18": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D19": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D20": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D21": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D22": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D23": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D24": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "R21": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R22": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R23": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R24": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R25": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R26": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R27": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R28": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "D25": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D26": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D27": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D28": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D29": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D30": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D31": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "D32": {
+   "numbers": {
+    "Voltage rating stress": "5/30 V"
+   }
+  },
+  "R29": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R30": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R31": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R32": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R33": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R34": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R35": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R36": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R1": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "R2": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "R3": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "R4": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "DR1": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "PDR1": {
+   "roles": [
+    "pull_down(S0)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "PDR2": {
+   "roles": [
+    "pull_down(S1)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "PDR3": {
+   "roles": [
+    "pull_down(S2)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "PDR4": {
+   "roles": [
+    "pull_down(S3)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR2": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR3": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR4": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR5": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR6": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR7": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR8": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR9": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR10": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR11": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR12": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR13": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR14": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR15": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR16": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "D33": {
+   "numbers": {
+    "Voltage rating stress": "3.3/30 V"
+   }
+  },
+  "D34": {
+   "numbers": {
+    "Voltage rating stress": "3.3/30 V"
+   }
+  },
+  "R74": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R46": {
+   "numbers": {
+    "R": "1000 Ω",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "R49": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "R50": {
+   "roles": [
+    "pull_up(GPIO25)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C",
+    "Voltage rating stress": "3.3/200 V"
+   }
+  },
+  "R52": {
+   "roles": [
+    "pull_down(DO_COM)"
+   ],
+   "numbers": {
+    "R": "10 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR17": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR18": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "DR19": {
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C"
+   }
+  },
+  "C1": {
+   "roles": [
+    "bulk(3V3)"
+   ],
+   "numbers": {
+    "C": "470 µF",
+    "Voltage rating stress": "3.3/10 V"
+   }
+  },
+  "C2": {
+   "roles": [
+    "bulk(+5V)"
+   ],
+   "numbers": {
+    "C": "470 µF",
+    "Voltage rating stress": "5/10 V"
+   }
+  },
+  "D35": {
+   "numbers": {
+    "Voltage rating stress": "3.3/30 V"
+   }
+  },
+  "DR20": {
+   "roles": [
+    "pull_up(GPIO25)"
+   ],
+   "numbers": {
+    "R": "4.7 kΩ",
+    "Operating temperature range (Max) stress": "50~/155 °C",
+    "Voltage rating stress": "3.3/200 V"
+   }
+  },
+  "DFB1": {
+   "numbers": {
+    "Operating temperature range (Max) stress": "50~/150 °C"
+   }
+  },
+  "R43": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "DFB2": {
+   "numbers": {
+    "Operating temperature range (Max) stress": "50~/150 °C"
+   }
+  },
+  "R37": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  },
+  "DFB3": {
+   "numbers": {
+    "Operating temperature range (Max) stress": "50~/150 °C"
+   }
+  },
+  "R38": {
+   "numbers": {
+    "R": "330 Ω"
+   }
+  }
+ }
+}
