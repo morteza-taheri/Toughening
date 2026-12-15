@@ -42,20 +42,34 @@ jobs:
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
 
-      - name: Export schematic netlist from embedded symbol cache
-        run: |
-          mkdir -p output/protoflow-kicad
-          kicad-cli sch export netlist --format kicadxml \
-            -o output/protoflow-kicad/Toughening.net \
-            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
-
-      - name: Check project-context symbol library resolution
+      - name: Export schematic netlist with project libraries
         continue-on-error: true
         working-directory: hardware/kicad/Toughening
         run: |
+          mkdir -p ../../../output/protoflow-kicad
           kicad-cli sch export netlist --format kicadxml \
-            -o ../../../output/protoflow-kicad/Toughening-project-context.net \
+            -o ../../../output/protoflow-kicad/Toughening-project.net \
             Schematic1/Toughening.kicad_sch
+
+      - name: Fallback schematic netlist export without project context
+        if: always()
+        continue-on-error: true
+        run: |
+          kicad-cli sch export netlist --format kicadxml \
+            -o output/protoflow-kicad/Toughening-fallback.net \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
+
+      - name: Select available schematic netlist
+        if: always()
+        run: |
+          if [ -s output/protoflow-kicad/Toughening-project.net ]; then
+            cp output/protoflow-kicad/Toughening-project.net output/protoflow-kicad/Toughening.net
+          elif [ -s output/protoflow-kicad/Toughening-fallback.net ]; then
+            cp output/protoflow-kicad/Toughening-fallback.net output/protoflow-kicad/Toughening.net
+          else
+            echo "No KiCad netlist could be exported from the schematic."
+            exit 1
+          fi
 
       - name: Verify schematic-to-PCB pin/net parity
         run: |
@@ -81,9 +95,10 @@ jobs:
       - name: Generate ERC and PCB DRC diagnostics
         if: always()
         run: |
-          kicad-cli sch erc --severity-all \
-            -o output/protoflow-kicad/Toughening-erc.rpt \
-            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch || true
+          mkdir -p output/protoflow-kicad
+          (cd hardware/kicad/Toughening && kicad-cli sch erc --severity-all \
+            -o ../../../output/protoflow-kicad/Toughening-erc.rpt \
+            Schematic1/Toughening.kicad_sch) || true
           kicad-cli pcb drc --severity-all \
             -o output/protoflow-kicad/Toughening-drc.rpt \
             hardware/kicad/Toughening/Toughening.kicad_pcb || true
