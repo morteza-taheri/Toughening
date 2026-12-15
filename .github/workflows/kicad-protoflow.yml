@@ -1,0 +1,65 @@
+name: ProtoFlow KiCad electrical validation
+
+on:
+  push:
+    branches:
+      - fix/kicad-electrical-review
+    paths:
+      - "hardware/kicad/Toughening/**"
+      - ".github/scripts/validate_protoflow_net_parity.py"
+      - ".github/workflows/kicad-protoflow.yml"
+  pull_request:
+    paths:
+      - "hardware/kicad/Toughening/**"
+      - ".github/scripts/validate_protoflow_net_parity.py"
+      - ".github/workflows/kicad-protoflow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install KiCad CLI and Python PCB API
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
+          kicad-cli version
+          /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
+
+      - name: Export schematic netlist
+        run: |
+          mkdir -p output/protoflow-kicad
+          kicad-cli sch export netlist --format kicadxml \
+            -o output/protoflow-kicad/Toughening.net \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
+
+      - name: Verify schematic-to-PCB pin/net parity
+        run: |
+          /usr/bin/python3 .github/scripts/validate_protoflow_net_parity.py \
+            output/protoflow-kicad/Toughening.net \
+            hardware/kicad/Toughening/Toughening.kicad_pcb
+
+      - name: Generate ERC and PCB DRC diagnostics
+        if: always()
+        run: |
+          kicad-cli sch erc --severity-all \
+            -o output/protoflow-kicad/Toughening-erc.rpt \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch || true
+          kicad-cli pcb drc --severity-all \
+            -o output/protoflow-kicad/Toughening-drc.rpt \
+            hardware/kicad/Toughening/Toughening.kicad_pcb || true
+
+      - name: Upload KiCad diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protoflow-kicad-diagnostics
+          path: output/protoflow-kicad/
+          if-no-files-found: warn
+          retention-days: 14
