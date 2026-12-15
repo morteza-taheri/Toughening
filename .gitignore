@@ -88,3 +88,4 @@ hardware/kicad/**/.protoflow/parts/*.3dshapes/
 hardware/kicad/.protoflow-conversions.json
 hardware/kicad/**/.protoflow-conversions.json
 hardware/kicad/**/*-altium.kicad_*
+hardware/kicad/.protoflow/
