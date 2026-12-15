@@ -1,4 +1,4 @@
-(kicad_sch (version 20240702) (generator "protoflow_schematic_v2")
+(kicad_sch (version 20240702) (generator "eeschema")
   (uuid "1b2cd75d-d449-5096-b5b7-a7be867062b1")
   (paper "User" 420.624 297.434)
   (title_block
