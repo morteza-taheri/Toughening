@@ -44,33 +44,31 @@ TI CD74HC4067 Rev. D specifies HC VIH(min)=3.15 V at VCC=4.5 V and VIL(max)=1.35
 ## 3. Analog pressure path
 
 - Measure each sensor's actual output at 0, 0.7, 1, 2, 3 and 4 bar (or equivalent calibrated voltage points).
-- Measure both 12 kΩ / 10 kΩ divider ratios using actual resistor values and the actual MUX module.
-- Include MUX on-resistance: TI CD74HC4067 reference is 70 Ω typical / 200 Ω maximum at VCC=4.5 V over −40 to +85 °C. Verify actual module Ron and sensor output impedance; do not treat the nominal 0.4545 ratio as exact.
+- Measure the complete transfer from each pressure connector to GPIO34/GPIO35, including the 1 kΩ per-channel series resistor, MUX RON, fixed 12 kΩ / 10 kΩ divider and ADC input.
+- Include the 1 kΩ per-channel series resistor and MUX on-resistance: TI CD74HC4067 reference is 70 Ω typical / 200 Ω maximum at VCC=4.5 V over −40 to +85 °C. With R46/R74=12 kΩ and R47/R75=10 kΩ, nominal effective ratio is 10k/(12k+1k+70Ω+10k)=0.43346 (inverse gain 2.307). Verify actual module RON and sensor output impedance.
 - Confirm no sensor output, startup transient, open-circuit or short-circuit condition exceeds the MUX or ESP32 ADC safe range.
 - Record GPIO34/35 ADC counts vs measured voltage at multiple points; characterize nonlinearity, attenuation, noise and Wi-Fi activity.
 - Test all 32 channels, channel-to-channel variation, settling after MUX address changes, and crosstalk from adjacent channels.
-- Verify firmware scaling only after the measured hardware transfer is approved. The legacy 5.0/3.3 reconstruction factor is not compatible with the candidate 0.4545 divider without a coordinated firmware calibration update.
+- Verify firmware scaling only after the measured hardware transfer is approved. Firmware now uses nominal gain 2.307 for the fixed divider plus 1 kΩ channel resistor and typical MUX RON; calibrate each ADC path on the assembled board.
 
-## 3.1 ESP32 ADC range and accuracy — reference calculations (classic ESP32 only)
+## 3.1 ESP32 ADC range and accuracy — current ProtoFlow front-end (classic ESP32 only)
 
-The current firmware uses GPIO34/GPIO35 with 12-bit resolution and `ADC_11db`. This is consistent with ADC1 pins on the classic ESP32 DevKit V1 assumption, but the exact module/SoC marking must be checked before applying these figures.
+The current pressure path includes a 1 kΩ series resistor per channel, the selected MUX switch, a 12 kΩ upper divider resistor and a 10 kΩ lower resistor. Using 70 Ω typical MUX RON, the nominal effective ratio is 0.43346 and the nominal inverse gain is 2.307.
 
-For the proposed 12.0 kΩ / 10.0 kΩ divider (ideal ratio = 0.454545; inverse gain = 2.2):
-
-| Sensor output | ADC pin voltage (ideal) |
+| Sensor output | ADC pin voltage (nominal) |
 |---:|---:|
-| 0.50 V | 0.227 V |
-| 0.70 V | 0.318 V |
-| 2.00 V | 0.909 V |
-| 4.50 V | 2.045 V |
-| 5.00 V | 2.273 V |
-| 5.25 V | 2.386 V |
+| 0.50 V | 0.217 V |
+| 0.70 V | 0.304 V |
+| 1.20 V | 0.520 V |
+| 2.50 V | 1.084 V |
+| 4.50 V | 1.951 V |
+| 5.25 V high-side/fault case | 2.276 V |
 
-Espressif's classic ESP32 documentation gives an approximate most-accurate range of 150–2450 mV for the highest attenuation setting (legacy 11 dB / current naming depends on framework version). The table above places the nominal sensor range and the 5.25 V high-side case inside that approximate range. The 5.25 V case has only about 64 mV nominal headroom to 2.45 V; resistor tolerance, rail/sensor maximum and the actual board's attenuation transfer must be included before declaring margin.
+With 1% divider and channel resistors and the TI CD74HC4067 RON reference range of 0…200 Ω, the calculated 5.25 V high-side case is below approximately 2.31 V. This leaves provisional margin to the approximate 2.45 V upper boundary often cited for classic ESP32 ADC at the highest attenuation, but does not include transients, clamp leakage, unknown sensor output impedance or clone-MUX variation.
 
-Espressif's ESP32 datasheet reports a calibrated ADC1 total-error range of up to ±60 mV for attenuation setting 3 over 150–2450 mV. Referred through an ideal 2.2 gain, this is up to ±132 mV at the sensor side. With the sensor's nominal 1.0 V/bar sensitivity (0.5–4.5 V for 0–4 bar), that corresponds to approximately ±0.132 bar. Therefore the generic datasheet/calibrated ADC figure alone does **not** guarantee the requested 0.1 bar resolution/accuracy target. Treat 0.1 bar as a display resolution requirement, not proven measurement accuracy. Board-specific multi-point calibration and a complete error budget are mandatory.
+Espressif's classic ESP32 datasheet reports calibrated ADC1 total error up to approximately ±60 mV over the specified calibrated range. Referred through the nominal 2.307 gain, this is about ±138 mV at the sensor side, or approximately ±0.138 bar for a nominal 1 V/bar sensor. Therefore the generic datasheet figure alone does **not** guarantee ±0.1 bar measurement accuracy. Treat 0.1 bar as display resolution only until board-specific multi-point calibration and a complete error budget prove accuracy.
 
-The ESP32 reference voltage varies between chips; use the framework's calibrated millivolt API only as a starting point, and verify it against a traceable DMM/precision source on the actual DevKit. Do not infer ADC accuracy from 12-bit code width. The nominal ideal code step is not the same as effective accuracy.
+Firmware now reconstructs the sensor-side voltage using a nominal gain of 2.307. This value is derived from 12 kΩ + 1 kΩ channel resistor + 70 Ω typical MUX RON + 10 kΩ; it is a starting value, not a universal exact ratio. Calibrate upper and lower paths independently on the assembled board using a traceable voltage source and retain measured gain/offset.
 
 ### ADC acquisition and settling test
 
