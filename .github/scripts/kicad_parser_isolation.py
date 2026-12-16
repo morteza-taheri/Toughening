@@ -68,7 +68,10 @@ for index, symbol in enumerate(lib_children, 1):
     lib_accumulated.append(symbol)
     lib = "(lib_symbols\n" + "\n".join(lib_accumulated) + "\n)"
     if not run_test(f"library_symbol_{index}_{tag(symbol)}", header + [lib, tail, embedded]):
-        print("FIRST FAILING LIBRARY SYMBOL")
+        symbol_name = symbol.split('"', 2)[1] if '"' in symbol else tag(symbol)
+        print(f"FIRST FAILING LIBRARY SYMBOL: {symbol_name}")
+        isolated_lib = "(lib_symbols\\n" + symbol + "\\n)"
+        run_test(f"isolated_symbol_{index}", header + [isolated_lib, tail, embedded])
         break
 else:
     print("\nAll custom library symbols accepted.")
