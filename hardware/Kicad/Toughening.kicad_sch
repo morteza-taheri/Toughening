@@ -43,7 +43,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -354,7 +354,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -665,7 +665,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -976,7 +976,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1287,7 +1287,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1598,7 +1598,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1909,7 +1909,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2220,7 +2220,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2531,7 +2531,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2842,7 +2842,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3153,7 +3153,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3464,7 +3464,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3775,7 +3775,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4086,7 +4086,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4397,7 +4397,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4708,7 +4708,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5019,7 +5019,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5330,7 +5330,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5641,7 +5641,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5952,7 +5952,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6263,7 +6263,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6574,7 +6574,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6885,7 +6885,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7196,7 +7196,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7507,7 +7507,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7818,7 +7818,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8129,7 +8129,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8440,7 +8440,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8751,7 +8751,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9062,7 +9062,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9373,7 +9373,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9684,7 +9684,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9995,7 +9995,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10306,7 +10306,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10617,7 +10617,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10950,7 +10950,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -11283,7 +11283,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -11616,7 +11616,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -11949,7 +11949,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -12282,7 +12282,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -12615,7 +12615,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -12948,7 +12948,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -13281,7 +13281,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -13614,7 +13614,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -13947,7 +13947,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14280,7 +14280,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14613,7 +14613,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14946,7 +14946,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15279,7 +15279,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15612,7 +15612,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -15945,7 +15945,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16278,7 +16278,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16611,7 +16611,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -16944,7 +16944,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17277,7 +17277,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17610,7 +17610,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -17943,7 +17943,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -18276,7 +18276,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -18609,7 +18609,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -18942,7 +18942,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -19275,7 +19275,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -19608,7 +19608,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -19941,7 +19941,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -20274,7 +20274,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -20607,7 +20607,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -20940,7 +20940,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -21273,7 +21273,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RES-ADJ-TH_3296W-1-203"
+			(property "Footprint" "Altium:RES-ADJ-TH_3296W-1-203"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -21730,7 +21730,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RES-ADJ-TH_3296W-1-203"
+			(property "Footprint" "Altium:RES-ADJ-TH_3296W-1-203"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -22187,7 +22187,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CAP-TH_BD8.0-P3.50-D1.0-FD"
+			(property "Footprint" "Altium:CAP-TH_BD8.0-P3.50-D1.0-FD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -22525,7 +22525,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CAP-TH_BD8.0-P3.50-D1.0-FD"
+			(property "Footprint" "Altium:CAP-TH_BD8.0-P3.50-D1.0-FD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -22863,7 +22863,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -23231,7 +23231,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -23599,7 +23599,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -23967,7 +23967,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -24335,7 +24335,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -24703,7 +24703,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -25071,7 +25071,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -25439,7 +25439,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -25807,7 +25807,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -26175,7 +26175,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -26543,7 +26543,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -26911,7 +26911,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -27279,7 +27279,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -27647,7 +27647,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -28015,7 +28015,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -28383,7 +28383,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -28751,7 +28751,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -29119,7 +29119,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -29487,7 +29487,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -29855,7 +29855,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -30223,7 +30223,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -30591,7 +30591,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -30959,7 +30959,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -31327,7 +31327,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -31695,7 +31695,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -32063,7 +32063,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -32432,7 +32432,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -32801,7 +32801,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -33169,7 +33169,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -33537,7 +33537,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -33905,7 +33905,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -34273,7 +34273,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -34641,7 +34641,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -35009,7 +35009,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -35377,7 +35377,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -35745,7 +35745,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CD74HC4067"
+			(property "Footprint" "Altium:CD74HC4067"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -36342,7 +36342,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CD74HC4067"
+			(property "Footprint" "Altium:CD74HC4067"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -36939,7 +36939,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CD74HC4067"
+			(property "Footprint" "Altium:CD74HC4067"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -37536,7 +37536,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LM2596 DC-DC MODULE"
+			(property "Footprint" "Altium:LM2596 DC-DC MODULE"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -37782,7 +37782,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LM2596 DC-DC MODULE"
+			(property "Footprint" "Altium:LM2596 DC-DC MODULE"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -38028,7 +38028,7 @@
 					)
 				)
 			)
-			(property "Footprint" "ESP32-DEVKIT-V1-30PIN_DZ"
+			(property "Footprint" "Altium:ESP32-DEVKIT-V1-30PIN_DZ"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -41467,7 +41467,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -41778,7 +41778,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -42089,7 +42089,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -42400,7 +42400,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -42711,7 +42711,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -43022,7 +43022,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -43333,7 +43333,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -43644,7 +43644,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -43955,7 +43955,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -44266,7 +44266,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -44577,7 +44577,7 @@
 					)
 				)
 			)
-			(property "Footprint" "R1206"
+			(property "Footprint" "Altium:R1206"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -44889,7 +44889,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+			(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -45282,7 +45282,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+			(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -45675,7 +45675,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+			(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -46067,7 +46067,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN-TH_P3.50_KF350-3.5-2P"
+			(property "Footprint" "Altium:CONN-TH_P3.50_KF350-3.5-2P"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -46483,7 +46483,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN-TH_P3.50_KF350-3.5-2P"
+			(property "Footprint" "Altium:CONN-TH_P3.50_KF350-3.5-2P"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -46899,7 +46899,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+			(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -47355,7 +47355,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+			(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -47811,7 +47811,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+			(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -48266,7 +48266,7 @@
 					)
 				)
 			)
-			(property "Footprint" "MF-563"
+			(property "Footprint" "Altium:MF-563"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -48514,7 +48514,7 @@
 					)
 				)
 			)
-			(property "Footprint" "MF-563"
+			(property "Footprint" "Altium:MF-563"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -48762,7 +48762,7 @@
 					)
 				)
 			)
-			(property "Footprint" "MF-563"
+			(property "Footprint" "Altium:MF-563"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -49011,7 +49011,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -49447,7 +49447,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -49883,7 +49883,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -50319,7 +50319,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -50755,7 +50755,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -51191,7 +51191,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -51627,7 +51627,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -52063,7 +52063,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -52499,7 +52499,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -52935,7 +52935,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53371,7 +53371,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53807,7 +53807,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -54243,7 +54243,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -54679,7 +54679,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -55115,7 +55115,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -55551,7 +55551,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -55987,7 +55987,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -56423,7 +56423,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -56859,7 +56859,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57295,7 +57295,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57731,7 +57731,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -58167,7 +58167,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -58603,7 +58603,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -59039,7 +59039,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -59475,7 +59475,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -59911,7 +59911,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -60347,7 +60347,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+			(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -60783,7 +60783,7 @@
 					)
 				)
 			)
-			(property "Footprint" "HDR-TH_4P-P2.54-V-M"
+			(property "Footprint" "Altium:HDR-TH_4P-P2.54-V-M"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -61246,7 +61246,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -61766,7 +61766,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -62286,7 +62286,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -62806,7 +62806,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -63326,7 +63326,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -63846,7 +63846,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64366,7 +64366,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64886,7 +64886,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -65406,7 +65406,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -65926,7 +65926,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -66446,7 +66446,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -66966,7 +66966,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -67486,7 +67486,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -68006,7 +68006,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -68526,7 +68526,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -69046,7 +69046,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -69566,7 +69566,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -70086,7 +70086,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -70606,7 +70606,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+			(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -71126,7 +71126,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ45-TH_R-RJ45R08P-C000"
+			(property "Footprint" "Altium:RJ45-TH_R-RJ45R08P-C000"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -71628,7 +71628,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RJ45-TH_R-RJ45R08P-C000"
+			(property "Footprint" "Altium:RJ45-TH_R-RJ45R08P-C000"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -72129,7 +72129,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -72623,7 +72623,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -73117,7 +73117,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+			(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -73611,7 +73611,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+			(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -73935,7 +73935,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+			(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -74259,7 +74259,7 @@
 					)
 				)
 			)
-			(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+			(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -74584,7 +74584,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -75058,7 +75058,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -75532,7 +75532,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -76006,7 +76006,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -76480,7 +76480,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -76954,7 +76954,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -77428,7 +77428,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -77902,7 +77902,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -78376,7 +78376,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -78850,7 +78850,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -79324,7 +79324,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -79798,7 +79798,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -80272,7 +80272,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -80746,7 +80746,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -81220,7 +81220,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -81694,7 +81694,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -82168,7 +82168,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -82642,7 +82642,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -83116,7 +83116,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -83590,7 +83590,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -84064,7 +84064,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -84538,7 +84538,7 @@
 					)
 				)
 			)
-			(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+			(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -95130,7 +95130,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 190.5 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -95413,7 +95413,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 477.52 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -95831,7 +95831,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 288.29 0)
 			(hide yes)
 			(show_name no)
@@ -96083,7 +96083,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 336.55 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -96384,7 +96384,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 168.91 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -96707,7 +96707,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 236.22 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -97008,7 +97008,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 223.52 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -97290,7 +97290,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 124.46 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -97573,7 +97573,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+		(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 			(at 218.948 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -97986,7 +97986,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MF-563"
+		(property "Footprint" "Altium:MF-563"
 			(at 102.87 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -98166,7 +98166,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 91.44 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -98448,7 +98448,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 163.83 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -98771,7 +98771,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 270.51 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -99073,7 +99073,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 102.616 0)
 			(hide yes)
 			(show_name no)
@@ -99451,7 +99451,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 178.054 0)
 			(hide yes)
 			(show_name no)
@@ -99774,7 +99774,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LM2596 DC-DC MODULE"
+		(property "Footprint" "Altium:LM2596 DC-DC MODULE"
 			(at 125.73 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -99961,7 +99961,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 246.126 0)
 			(hide yes)
 			(show_name no)
@@ -100214,7 +100214,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -100631,7 +100631,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 91.44 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -100913,7 +100913,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 206.248 0)
 			(hide yes)
 			(show_name no)
@@ -101237,7 +101237,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -101653,7 +101653,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MF-563"
+		(property "Footprint" "Altium:MF-563"
 			(at 128.27 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -101834,7 +101834,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+		(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 			(at 173.482 304.546 0)
 			(hide yes)
 			(show_name no)
@@ -102101,7 +102101,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 187.96 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -102353,7 +102353,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 262.636 0)
 			(hide yes)
 			(show_name no)
@@ -102676,7 +102676,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 303.53 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -102977,7 +102977,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 203.2 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -103300,7 +103300,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 273.05 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -103624,7 +103624,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 125.73 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -104002,7 +104002,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 157.48 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -104284,7 +104284,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 157.48 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -104567,7 +104567,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+		(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 			(at 173.482 327.406 0)
 			(hide yes)
 			(show_name no)
@@ -104981,7 +104981,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 237.49 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -105282,7 +105282,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 204.47 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -105583,7 +105583,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 170.18 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -105884,7 +105884,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CD74HC4067"
+		(property "Footprint" "Altium:CD74HC4067"
 			(at 320.04 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -106130,7 +106130,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 278.13 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -106454,7 +106454,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 195.072 304.038 0)
 			(hide yes)
 			(show_name no)
@@ -106707,7 +106707,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 229.362 0)
 			(hide yes)
 			(show_name no)
@@ -107086,7 +107086,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CONN-TH_3P-P3.50_KF350-3.5-3P"
+		(property "Footprint" "Altium:CONN-TH_3P-P3.50_KF350-3.5-3P"
 			(at 128.524 325.882 0)
 			(hide yes)
 			(show_name no)
@@ -107500,7 +107500,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "ESP32-DEVKIT-V1-30PIN_DZ"
+		(property "Footprint" "Altium:ESP32-DEVKIT-V1-30PIN_DZ"
 			(at 92.71 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -107764,7 +107764,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 147.066 320.294 0)
 			(hide yes)
 			(show_name no)
@@ -108065,7 +108065,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 240.03 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -108367,7 +108367,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -108785,7 +108785,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 201.168 0)
 			(hide yes)
 			(show_name no)
@@ -109163,7 +109163,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 204.47 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -109487,7 +109487,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ45-TH_R-RJ45R08P-C000"
+		(property "Footprint" "Altium:RJ45-TH_R-RJ45R08P-C000"
 			(at 480.06 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -109770,7 +109770,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 175.26 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -110052,7 +110052,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 289.56 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -110335,7 +110335,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 88.392 0)
 			(hide yes)
 			(show_name no)
@@ -110714,7 +110714,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 477.52 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -111132,7 +111132,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ45-TH_R-RJ45R08P-C000"
+		(property "Footprint" "Altium:RJ45-TH_R-RJ45R08P-C000"
 			(at 480.06 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -111415,7 +111415,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 274.32 0)
 			(hide yes)
 			(show_name no)
@@ -111667,7 +111667,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 303.53 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -111968,7 +111968,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 163.83 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -112292,7 +112292,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 159.004 0)
 			(hide yes)
 			(show_name no)
@@ -112670,7 +112670,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 107.696 0)
 			(hide yes)
 			(show_name no)
@@ -112993,7 +112993,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 322.58 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -113275,7 +113275,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 234.442 0)
 			(hide yes)
 			(show_name no)
@@ -113599,7 +113599,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 187.198 0)
 			(hide yes)
 			(show_name no)
@@ -113977,7 +113977,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 303.53 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -114278,7 +114278,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+		(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 			(at 218.694 290.068 0)
 			(hide yes)
 			(show_name no)
@@ -114580,7 +114580,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -114958,7 +114958,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 240.03 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -115260,7 +115260,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -115677,7 +115677,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 240.03 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -115978,7 +115978,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 322.58 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -116261,7 +116261,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CONN-TH_P3.50_KF350-3.5-2P"
+		(property "Footprint" "Altium:CONN-TH_P3.50_KF350-3.5-2P"
 			(at 472.44 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -116651,7 +116651,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 261.62 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -116904,7 +116904,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -117322,7 +117322,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 243.586 0)
 			(hide yes)
 			(show_name no)
@@ -117700,7 +117700,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 226.314 286.258 0)
 			(hide yes)
 			(show_name no)
@@ -118001,7 +118001,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 93.472 0)
 			(hide yes)
 			(show_name no)
@@ -118325,7 +118325,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 175.514 0)
 			(hide yes)
 			(show_name no)
@@ -118578,7 +118578,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 172.974 0)
 			(hide yes)
 			(show_name no)
@@ -118956,7 +118956,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 91.44 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -119238,7 +119238,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 273.05 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -119562,7 +119562,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 256.54 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -119814,7 +119814,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 190.5 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -120096,7 +120096,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CD74HC4067"
+		(property "Footprint" "Altium:CD74HC4067"
 			(at 321.31 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -120343,7 +120343,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 216.154 286.258 0)
 			(hide yes)
 			(show_name no)
@@ -120722,7 +120722,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -121139,7 +121139,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RES-ADJ-TH_3296W-1-203"
+		(property "Footprint" "Altium:RES-ADJ-TH_3296W-1-203"
 			(at 205.74 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -121432,7 +121432,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CD74HC4067"
+		(property "Footprint" "Altium:CD74HC4067"
 			(at 320.04 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -121678,7 +121678,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 240.03 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -121980,7 +121980,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 149.606 303.784 0)
 			(hide yes)
 			(show_name no)
@@ -122232,7 +122232,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.658 121.666 0)
 			(hide yes)
 			(show_name no)
@@ -122555,7 +122555,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 105.41 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -122856,7 +122856,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 197.612 287.274 0)
 			(hide yes)
 			(show_name no)
@@ -123180,7 +123180,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 90.932 0)
 			(hide yes)
 			(show_name no)
@@ -123432,7 +123432,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 289.56 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -123714,7 +123714,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 171.45 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -124015,7 +124015,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 137.16 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -124316,7 +124316,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 270.51 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -124617,7 +124617,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 204.47 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -124941,7 +124941,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -125358,7 +125358,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -125681,7 +125681,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 248.666 0)
 			(hide yes)
 			(show_name no)
@@ -126004,7 +126004,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 171.45 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -126306,7 +126306,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -126723,7 +126723,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 256.54 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -127006,7 +127006,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -127424,7 +127424,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 476.25 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -127842,7 +127842,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 119.126 0)
 			(hide yes)
 			(show_name no)
@@ -128094,7 +128094,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 204.47 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -128396,7 +128396,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -128814,7 +128814,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -129192,7 +129192,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 322.58 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -129473,7 +129473,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MF-563"
+		(property "Footprint" "Altium:MF-563"
 			(at 129.54 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -129653,7 +129653,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -129954,7 +129954,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 192.278 0)
 			(hide yes)
 			(show_name no)
@@ -130278,7 +130278,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 104.648 302.26 0)
 			(hide yes)
 			(show_name no)
@@ -130530,7 +130530,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 138.43 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -130832,7 +130832,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 170.688 286.004 0)
 			(hide yes)
 			(show_name no)
@@ -131210,7 +131210,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 135.89 284.48 0)
 			(hide yes)
 			(show_name no)
@@ -131511,7 +131511,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 91.44 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -131793,7 +131793,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 192.532 320.548 0)
 			(hide yes)
 			(show_name no)
@@ -132095,7 +132095,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "HDR-TH_4P-P2.54-V-M"
+		(property "Footprint" "Altium:HDR-TH_4P-P2.54-V-M"
 			(at 134.62 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -132501,7 +132501,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RES-ADJ-TH_3296W-1-203"
+		(property "Footprint" "Altium:RES-ADJ-TH_3296W-1-203"
 			(at 205.74 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -132794,7 +132794,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+		(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 			(at 128.27 288.29 0)
 			(hide yes)
 			(show_name no)
@@ -133096,7 +133096,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 260.096 0)
 			(hide yes)
 			(show_name no)
@@ -133349,7 +133349,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -133727,7 +133727,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 278.13 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -134029,7 +134029,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 204.47 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -134407,7 +134407,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 223.52 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -134689,7 +134689,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 104.14 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -134991,7 +134991,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -135409,7 +135409,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -135826,7 +135826,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 105.41 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -136128,7 +136128,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 217.932 0)
 			(hide yes)
 			(show_name no)
@@ -136380,7 +136380,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 273.05 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -136704,7 +136704,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 105.156 0)
 			(hide yes)
 			(show_name no)
@@ -136957,7 +136957,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -137209,7 +137209,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -137532,7 +137532,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 270.51 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -137833,7 +137833,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 157.48 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -138116,7 +138116,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 161.544 0)
 			(hide yes)
 			(show_name no)
@@ -138369,7 +138369,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -138786,7 +138786,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 190.5 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -139069,7 +139069,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+		(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 			(at 218.948 304.8 0)
 			(hide yes)
 			(show_name no)
@@ -139335,7 +139335,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 107.188 285.496 0)
 			(hide yes)
 			(show_name no)
@@ -139658,7 +139658,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 195.58 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -139959,7 +139959,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 			(at 202.692 292.354 0)
 			(hide yes)
 			(show_name no)
@@ -140307,7 +140307,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMA_L4.4-W2.8-LS5.4-RD"
+		(property "Footprint" "Altium:SMA_L4.4-W2.8-LS5.4-RD"
 			(at 173.228 289.814 0)
 			(hide yes)
 			(show_name no)
@@ -140609,7 +140609,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 386.08 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -141026,7 +141026,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAP-TH_BD8.0-P3.50-D1.0-FD"
+		(property "Footprint" "Altium:CAP-TH_BD8.0-P3.50-D1.0-FD"
 			(at 140.97 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -141306,7 +141306,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 187.96 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -141558,7 +141558,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 203.2 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -141859,7 +141859,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 204.47 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -142160,7 +142160,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 273.05 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -142483,7 +142483,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 124.46 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -142765,7 +142765,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 241.3 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -143089,7 +143089,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.658 116.586 0)
 			(hide yes)
 			(show_name no)
@@ -143467,7 +143467,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 237.49 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -143768,7 +143768,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 138.43 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -144070,7 +144070,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 215.392 0)
 			(hide yes)
 			(show_name no)
@@ -144449,7 +144449,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 256.54 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -144702,7 +144702,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 257.556 0)
 			(hide yes)
 			(show_name no)
@@ -145080,7 +145080,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 336.55 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -145382,7 +145382,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -145800,7 +145800,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 231.902 0)
 			(hide yes)
 			(show_name no)
@@ -146052,7 +146052,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 180.848 286.004 0)
 			(hide yes)
 			(show_name no)
@@ -146353,7 +146353,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 124.46 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -146635,7 +146635,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 			(at 112.268 290.576 0)
 			(hide yes)
 			(show_name no)
@@ -146983,7 +146983,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -147306,7 +147306,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 190.5 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -147588,7 +147588,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 124.46 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -147871,7 +147871,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 256.54 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -148123,7 +148123,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 157.48 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -148405,7 +148405,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 256.54 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -148687,7 +148687,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 138.43 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -148988,7 +148988,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 171.45 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -149289,7 +149289,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 289.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -149571,7 +149571,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 322.58 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -149853,7 +149853,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 194.31 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -150154,7 +150154,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 220.472 0)
 			(hide yes)
 			(show_name no)
@@ -150477,7 +150477,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
 			(at 157.226 292.1 0)
 			(hide yes)
 			(show_name no)
@@ -150826,7 +150826,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+		(property "Footprint" "Altium:RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
 			(at 128.524 303.022 0)
 			(hide yes)
 			(show_name no)
@@ -151092,7 +151092,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LM2596 DC-DC MODULE"
+		(property "Footprint" "Altium:LM2596 DC-DC MODULE"
 			(at 125.73 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -151278,7 +151278,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CONN-TH_P3.50_KF350-3.5-2P"
+		(property "Footprint" "Altium:CONN-TH_P3.50_KF350-3.5-2P"
 			(at 88.9 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -151668,7 +151668,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RJ11-TH_616-PCB-4P4C-90"
+		(property "Footprint" "Altium:RJ11-TH_616-PCB-4P4C-90"
 			(at 353.06 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -152085,7 +152085,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 256.54 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -152367,7 +152367,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 167.64 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -152649,7 +152649,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 256.54 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -152931,7 +152931,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 102.108 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -153232,7 +153232,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 223.52 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -153514,7 +153514,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 164.084 0)
 			(hide yes)
 			(show_name no)
@@ -153837,7 +153837,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 152.146 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -154160,7 +154160,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 303.53 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -154462,7 +154462,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.15 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -154840,7 +154840,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAP-TH_BD8.0-P3.50-D1.0-FD"
+		(property "Footprint" "Altium:CAP-TH_BD8.0-P3.50-D1.0-FD"
 			(at 140.97 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -155120,7 +155120,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 176.53 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -155402,7 +155402,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 163.83 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -155725,7 +155725,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 105.41 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -156026,7 +156026,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 336.55 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -156328,7 +156328,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -156581,7 +156581,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 204.47 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -156960,7 +156960,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 203.708 0)
 			(hide yes)
 			(show_name no)
@@ -157213,7 +157213,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 189.738 0)
 			(hide yes)
 			(show_name no)
@@ -157466,7 +157466,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 186.69 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -157718,7 +157718,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 289.56 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -158001,7 +158001,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 203.2 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -158379,7 +158379,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+		(property "Footprint" "Altium:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
 			(at 223.52 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -158661,7 +158661,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 336.55 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -158963,7 +158963,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 256.54 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -159215,7 +159215,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 237.49 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -159516,7 +159516,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.15 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -159840,7 +159840,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LED-TH_BD3.8-P2.54-RD"
+		(property "Footprint" "Altium:LED-TH_BD3.8-P2.54-RD"
 			(at 438.404 285.75 0)
 			(hide yes)
 			(show_name no)
@@ -160219,7 +160219,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+		(property "Footprint" "Altium:SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
 			(at 421.64 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -160471,7 +160471,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "R1206"
+		(property "Footprint" "Altium:R1206"
 			(at 438.404 290.83 0)
 			(hide yes)
 			(show_name no)
