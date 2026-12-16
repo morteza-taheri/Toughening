@@ -37,9 +37,9 @@ static const uint8_t TM_DS18B20_DATA_GPIO = 25;
 static const uint8_t TM_DS18B20_UPPER_ROM[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 static const uint8_t TM_DS18B20_LOWER_ROM[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 
-// User-defined front-end range: 0..5 V at MUX output maps nominally to
-// 0..3.3 V at ESP32 ADC. Calibration is performed in reconstructed volts.
-static const float TM_ADC_FULL_SCALE_VOLTS = 3.3f;
+// Pressure reconstruction is implemented in pressure_conversion.h. The fixed
+// front-end includes 1 kΩ per channel, typical 70 Ω MUX RON, and a 12 kΩ /
+// 10 kΩ common-output divider. Nominal gain is 2.307; calibrate each ADC path.
 static const float TM_MUX_FULL_SCALE_VOLTS = 5.0f;
 static const uint16_t TM_ADC_SAMPLES = 4;
 static const uint16_t TM_MUX_SETTLE_US = 500;
