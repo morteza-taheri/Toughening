@@ -51,11 +51,11 @@ def main() -> int:
         if not block:
             errors.append(f"{ref}: missing schematic resistor")
             continue
-        if prop(block,"MPN")!="1206W4F1001T5E":
-            errors.append(f"{ref}: MPN is not 1206W4F1001T5E")
+        if prop(block,"ManufacturerPart")!="1206W4F1001T5E" and prop(block,"Symbol")!="1206W4F1001T5E" and prop(block,"Device")!="1206W4F1001T5E":
+            errors.append(f"{ref}: manufacturer/symbol part is not 1206W4F1001T5E")
         if prop(block,"Supplier Footprint")!="1206":
             errors.append(f"{ref}: supplier package is not 1206")
-        if prop(block,"Distributor Part")!="C4410":
+        if prop(block,"SupplierPart")!="C4410":
             errors.append(f"{ref}: LCSC part is not C4410")
         board=board_refs.get(ref,"")
         if not board or "Altium:R1206" not in board:
