@@ -19,6 +19,7 @@ The user authorized corrections but explicitly deferred regulator selection. No 
 - D1…D32 provide BAT54S rail clamps on all 32 MUX input nets; D33/D34 clamp the two ADC nodes to 3V3 and D35 clamps the GPIO25 OneWire node. Their pin-to-rail topology has been checked against the BAT54S datasheet.
 - The BAT54S clamp family uses the intended series-clamp orientation: pin 1 to GND, pin 3 to the protected signal, pin 2 to +5V. Verify the actual procured manufacturer/marking and module implementation.
 - The adjustable ADC trimmers MT1/MT2 were removed. Fixed values are R46/R74 = 12 kΩ and R47/R75 = 10 kΩ; A00/A01 connect directly to the divider upper resistors.
+- Corrected a critical BOM metadata mismatch: R46/R74 now specify UNI-ROYAL 1206W4F1202T5E (LCSC C17912, 12 kΩ), and R47/R75 specify UNI-ROYAL 1206W4F1002T5E (LCSC C17902, 10 kΩ). The prior metadata pointed to 1 kΩ and 4.02 kΩ parts respectively despite the schematic value labels. The CI resistor contract now checks these exact MPNs and LCSC identifiers separately from the 32 channel-series 1 kΩ resistors.
 - Firmware reconstruction now uses nominal gain 2.307, accounting for the 1 kΩ per-channel series resistor and 70 Ω typical CD74HC4067 RON. A pure conversion unit test has been added.
 
 ## Pressure path calculation

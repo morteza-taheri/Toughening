@@ -45,32 +45,43 @@ def main() -> int:
         match=re.search(r'\(fp_text reference "([^"]+)"',block)
         if match: board_refs[match.group(1)]=block
     errors=[]
-    old_1k_refs=[f"R{i}" for i in range(5,37)]+["R46","R74"]
+    old_1k_refs=[f"R{i}" for i in range(5,37)]
     for ref in old_1k_refs:
         block=refs.get(ref,"")
         if not block:
             errors.append(f"{ref}: missing schematic resistor")
             continue
-        if "1206W4F1001T5E" not in block:
+        if prop(block,"MPN")!="1206W4F1001T5E":
             errors.append(f"{ref}: MPN is not 1206W4F1001T5E")
         if prop(block,"Supplier Footprint")!="1206":
             errors.append(f"{ref}: supplier package is not 1206")
-        if prop(block,"Distributor Part")!="C4410" and prop(block,"SupplierPart")!="C4410":
+        if prop(block,"Distributor Part")!="C4410":
             errors.append(f"{ref}: LCSC part is not C4410")
         board=board_refs.get(ref,"")
         if not board or "Altium:R1206" not in board:
             errors.append(f"{ref}: PCB footprint is not Altium:R1206")
-    for ref in ("R47","R75"):
+
+    divider_parts = {
+        "R46": ("12kΩ", "1206W4F1202T5E", "C17912"),
+        "R74": ("12kΩ", "1206W4F1202T5E", "C17912"),
+        "R47": ("10kΩ", "1206W4F1002T5E", "C17902"),
+        "R75": ("10kΩ", "1206W4F1002T5E", "C17902"),
+    }
+    for ref, (value, mpn, lcsc) in divider_parts.items():
         block=refs.get(ref,"")
         if not block:
             errors.append(f"{ref}: missing ADC divider resistor")
             continue
-        if "CRCW12064K02FKEAC" not in block:
-            errors.append(f"{ref}: MPN is not CRCW12064K02FKEAC")
+        if prop(block,"Value")!=value:
+            errors.append(f"{ref}: schematic value is not {value}")
+        if prop(block,"MPN")!=mpn:
+            errors.append(f"{ref}: MPN is not {mpn}")
+        if prop(block,"Distributor Part")!=lcsc:
+            errors.append(f"{ref}: LCSC part is not {lcsc}")
+        if prop(block,"Manufacturer")!="UNI-ROYAL(厚声)":
+            errors.append(f"{ref}: manufacturer is not UNI-ROYAL")
         if prop(block,"Supplier Footprint")!="1206":
             errors.append(f"{ref}: supplier package is not 1206")
-        if prop(block,"Distributor Part")!="C1511870" and prop(block,"SupplierPart")!="C1511870":
-            errors.append(f"{ref}: LCSC part is not C1511870")
         board=board_refs.get(ref,"")
         if not board or "Altium:R1206" not in board:
             errors.append(f"{ref}: PCB footprint is not Altium:R1206")
@@ -78,7 +89,7 @@ def main() -> int:
         print("Resistor BOM/footprint contract: FAIL")
         for error in errors: print(" - "+error)
         return 1
-    print("Resistor BOM/footprint contract: PASS (34 × 1 kΩ + 2 × 4.02 kΩ, all 1206)")
+    print("Resistor BOM/footprint contract: PASS (32 × 1 kΩ channel resistors; 2 × 12 kΩ and 2 × 10 kΩ ADC divider resistors; all 1206)")
     return 0
 
 if __name__=="__main__":
