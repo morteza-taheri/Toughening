@@ -66,6 +66,12 @@ jobs:
       - name: Verify PCB-to-firmware station map and LED pin contract
         run: python3 hardware/scripts/validate_station_channel_map.py
 
+      - name: Load project-local libraries for headless KiCad
+        run: |
+          mkdir -p "$HOME/.config/kicad/10.0"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$HOME/.config/kicad/10.0/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$HOME/.config/kicad/10.0/sym-lib-table"
+
       - name: Export hierarchical schematic netlist and PDF
         run: |
           kicad-cli sch export netlist --format kicadxml \
