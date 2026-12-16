@@ -79,7 +79,10 @@ def main() -> int:
             errors.append(f"{resistor_ref}: expected 1 kΩ channel series resistor")
         if pad_net(resistor_fp, "1") != mux_net or pad_net(resistor_fp, "2") != f"AI{ai}":
             errors.append(f"{resistor_ref}: incorrect AI{ai} to {mux_net} series path")
-        diode_ref = f"D{mux_channel}"
+        # Schematic reference designators interleave upper/lower by station,
+        # while MUX nets are grouped by bank: D1,D3,...D31 map to M1..M16;
+        # D2,D4,...D32 map to M17..M32.
+        diode_ref = f"D{2 * station - 1}" if ai % 2 else f"D{2 * station}"
         diode_fp = footprints.get(diode_ref, "")
         if f'(fp_text value "BAT54S"' not in diode_fp:
             errors.append(f"{diode_ref}: expected BAT54S input clamp")
