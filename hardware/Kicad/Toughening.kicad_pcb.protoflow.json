@@ -139,7 +139,7 @@
         "drillMm": 0.5
       }
     ],
-    "activeLayerName": "F.Cu",
+    "activeLayerName": "B.Cu",
     "activeTraceWidthMm": 1.0007599999999999,
     "activeViaPreset": {
       "label": "0.61 / 0.30",
@@ -194,6 +194,22 @@
     "holeClearanceMm": 0.25,
     "routingGroups": [],
     "differentialPairs": []
+  },
+  "autorouteSettings": {
+    "preset": "balancedTwoLayer",
+    "allowedLayers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "planeNetNames": [],
+    "routeUnroutedOnly": false,
+    "preserveManualCopper": true,
+    "allowVias": true,
+    "aggressiveRipup": false,
+    "stitchGroundReturns": true,
+    "repairPlanes": true,
+    "gridStepMm": 0.5,
+    "maxPasses": 3
   },
   "netClasses": [
     {

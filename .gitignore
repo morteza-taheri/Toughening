@@ -89,3 +89,6 @@ hardware/kicad/.protoflow-conversions.json
 hardware/kicad/**/.protoflow-conversions.json
 hardware/kicad/**/*-altium.kicad_*
 hardware/kicad/.protoflow/
+
+# KiCad local history snapshots (nested git repo, auto-generated)
+hardware/**/.history/
