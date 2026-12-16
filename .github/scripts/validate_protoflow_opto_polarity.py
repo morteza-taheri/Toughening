@@ -84,8 +84,10 @@ def main() -> int:
     # channel and nominal 70 Ω CD74HC4067 on-resistance.
     same_net(("R47", "1"), ("R46", "1"), "upper ADC divider node")
     require_name(("R47", "2"), "GND")
+    require_name(("R46", "2"), "A00")
     same_net(("R75", "1"), ("R74", "1"), "lower ADC divider node")
     require_name(("R75", "2"), "GND")
+    require_name(("R74", "2"), "A01")
     for ref in ("R46", "R74"):
         if component_values.get(ref) != "12kΩ":
             errors.append(f"{ref}: expected 12kΩ divider upper resistor, got {component_values.get(ref)!r}")
