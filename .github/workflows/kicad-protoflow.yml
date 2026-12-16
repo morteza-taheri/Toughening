@@ -10,6 +10,7 @@ on:
       - ".github/scripts/validate_protoflow_opto_polarity.py"
       - ".github/scripts/validate_protoflow_erc.py"
       - ".github/scripts/validate_pressure_channel_map.py"
+      - ".github/scripts/kicad_parser_isolation.py"
       - "firmware/src/sensor_acquisition.cpp"
       - "firmware/src/sensor_acquisition.h"
       - ".github/workflows/kicad-protoflow.yml"
@@ -41,6 +42,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
+
+      - name: Diagnose KiCad schematic parser rejection
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/kicad_parser_isolation.py \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
 
       - name: Export schematic netlist with project libraries
         continue-on-error: true
