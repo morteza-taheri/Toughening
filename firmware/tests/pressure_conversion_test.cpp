@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <initializer_list>
 
 static bool near(float a, float b, float tolerance = 0.01f) {
     return std::fabs(a - b) <= tolerance;
