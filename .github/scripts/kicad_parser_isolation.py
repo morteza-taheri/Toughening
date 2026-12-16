@@ -63,29 +63,48 @@ def run_test(name, forms):
     print((result.stdout + result.stderr).strip() or "(no diagnostic text)")
     return result.returncode == 0
 
-lib_accumulated = []
-for index, symbol in enumerate(lib_children, 1):
-    lib_accumulated.append(symbol)
-    lib = "(lib_symbols\n" + "\n".join(lib_accumulated) + "\n)"
-    if not run_test(f"library_symbol_{index}_{tag(symbol)}", header + [lib, tail, embedded]):
-        symbol_name = symbol.split('"', 2)[1] if '"' in symbol else tag(symbol)
-        print(f"FIRST FAILING LIBRARY SYMBOL: {symbol_name}")
-        isolated_lib = "(lib_symbols\\n" + symbol + "\\n)"
-        run_test(f"isolated_symbol_{index}", header + [isolated_lib, tail, embedded])
-        break
+def first_failing_prefix(forms, make_candidate, name_prefix):
+    # Parse the complete section first. If it fails, binary-search the shortest
+    # prefix that reproduces the failure instead of launching one KiCad process
+    # for every symbol/form (the previous O(N) subprocess loop was very slow).
+    if run_test(f"{name_prefix}_all", make_candidate(forms)):
+        return None
+    low, high = 1, len(forms)
+    while low < high:
+        middle = (low + high) // 2
+        if run_test(f"{name_prefix}_prefix_{middle}", make_candidate(forms[:middle])):
+            low = middle + 1
+        else:
+            high = middle
+    return low
+
+def make_library_candidate(symbols):
+    lib = "(lib_symbols\\n" + "\\n".join(symbols) + "\\n)"
+    return header + [lib, tail, embedded]
+
+failed_index = first_failing_prefix(
+    lib_children, make_library_candidate, "library_symbols"
+)
+if failed_index is not None:
+    symbol = lib_children[failed_index - 1]
+    symbol_name = symbol.split('"', 2)[1] if '"' in symbol else tag(symbol)
+    print(f"FIRST FAILING LIBRARY SYMBOL (prefix {failed_index}): {symbol_name}")
+    isolated_lib = "(lib_symbols\\n" + symbol + "\\n)"
+    run_test("isolated_failing_symbol", header + [isolated_lib, tail, embedded])
 else:
-    print("\nAll custom library symbols accepted.")
+    print("\\nAll custom library symbols accepted.")
     excluded = set(required + ["lib_symbols", "sheet_instances", "embedded_fonts"])
-    root_accumulated = []
-    for index, form in enumerate(top, 1):
-        form_tag = tag(form)
-        if form_tag in excluded:
-            continue
-        root_accumulated.append(form)
-        lib = "(lib_symbols\n" + "\n".join(lib_children) + "\n)"
-        if not run_test(f"root_form_{index}_{form_tag}", header + [lib] + root_accumulated + [tail, embedded]):
-            print("FIRST FAILING ROOT SCHEMATIC FORM")
-            print(form[:1500])
-            break
+    root_forms = [form for form in top if tag(form) not in excluded]
+    lib = "(lib_symbols\\n" + "\\n".join(lib_children) + "\\n)"
+
+    def make_root_candidate(forms):
+        return header + [lib] + forms + [tail, embedded]
+
+    failed_root = first_failing_prefix(
+        root_forms, make_root_candidate, "root_forms"
+    )
+    if failed_root is not None:
+        print("FIRST FAILING ROOT SCHEMATIC FORM")
+        print(root_forms[failed_root - 1][:1500])
     else:
-        print("\nAll root schematic forms accepted by KiCad parser/ERC.")
+        print("\\nAll root schematic forms accepted by KiCad parser/ERC.")
