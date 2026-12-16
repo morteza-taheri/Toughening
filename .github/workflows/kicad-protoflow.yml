@@ -96,6 +96,12 @@ jobs:
           python3 .github/scripts/validate_pressure_channel_map.py \
             hardware/kicad/Toughening/Toughening.kicad_pcb
 
+      - name: Validate fixed pressure ADC front-end
+        run: |
+          python3 .github/scripts/validate_pressure_frontend.py \
+            hardware/kicad/Toughening/Toughening.kicad_pcb \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
+
       - name: Validate active-high 24 V optocoupler polarity
         run: |
           python3 .github/scripts/validate_protoflow_opto_polarity.py \
