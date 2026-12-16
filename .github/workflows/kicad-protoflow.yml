@@ -46,34 +46,42 @@ jobs:
         continue-on-error: true
         working-directory: hardware/kicad/Toughening
         run: |
-          mkdir -p ../../../output/protoflow-kicad
+          set -euxo pipefail
+          OUTPUT_DIR="$GITHUB_WORKSPACE/output/protoflow-kicad"
+          mkdir -p "$OUTPUT_DIR"
           kicad-cli sch export netlist --format kicadxml \
-            -o ../../../output/protoflow-kicad/Toughening-project.net \
+            -o "$OUTPUT_DIR/Toughening-project.net" \
             Schematic1/Toughening.kicad_sch
+          test -s "$OUTPUT_DIR/Toughening-project.net"
 
       - name: Fallback schematic netlist export without project file
         if: always()
         continue-on-error: true
         working-directory: hardware/kicad/Toughening
         run: |
+          set -euxo pipefail
+          OUTPUT_DIR="$GITHUB_WORKSPACE/output/protoflow-kicad"
+          mkdir -p "$OUTPUT_DIR"
           mv Toughening.kicad_pro /tmp/Toughening.kicad_pro
-          set +e
+          trap 'mv /tmp/Toughening.kicad_pro Toughening.kicad_pro' EXIT
           kicad-cli sch export netlist --format kicadxml \
-            -o ../../../output/protoflow-kicad/Toughening-fallback.net \
+            -o "$OUTPUT_DIR/Toughening-fallback.net" \
             Schematic1/Toughening.kicad_sch
-          status=$?
-          mv /tmp/Toughening.kicad_pro Toughening.kicad_pro
-          exit $status
+          test -s "$OUTPUT_DIR/Toughening-fallback.net"
 
       - name: Select available schematic netlist
         if: always()
         run: |
-          if [ -s output/protoflow-kicad/Toughening-project.net ]; then
-            cp output/protoflow-kicad/Toughening-project.net output/protoflow-kicad/Toughening.net
-          elif [ -s output/protoflow-kicad/Toughening-fallback.net ]; then
-            cp output/protoflow-kicad/Toughening-fallback.net output/protoflow-kicad/Toughening.net
+          set -euxo pipefail
+          OUTPUT_DIR="$GITHUB_WORKSPACE/output/protoflow-kicad"
+          find "$GITHUB_WORKSPACE" -maxdepth 5 -type f \( -name 'Toughening*.net' -o -name 'Toughening-erc.rpt' \) -print
+          if [ -s "$OUTPUT_DIR/Toughening-project.net" ]; then
+            cp "$OUTPUT_DIR/Toughening-project.net" "$OUTPUT_DIR/Toughening.net"
+          elif [ -s "$OUTPUT_DIR/Toughening-fallback.net" ]; then
+            cp "$OUTPUT_DIR/Toughening-fallback.net" "$OUTPUT_DIR/Toughening.net"
           else
             echo "No KiCad netlist could be exported from the schematic."
+            ls -la "$OUTPUT_DIR" || true
             exit 1
           fi
 
@@ -103,10 +111,10 @@ jobs:
         run: |
           mkdir -p output/protoflow-kicad
           (cd hardware/kicad/Toughening && kicad-cli sch erc --severity-all \
-            -o ../../../output/protoflow-kicad/Toughening-erc.rpt \
+            -o "$GITHUB_WORKSPACE/output/protoflow-kicad/Toughening-erc.rpt" \
             Schematic1/Toughening.kicad_sch) || true
           (cd hardware/kicad/Toughening && kicad-cli pcb drc --severity-all \
-            -o ../../../output/protoflow-kicad/Toughening-drc.rpt \
+            -o "$GITHUB_WORKSPACE/output/protoflow-kicad/Toughening-drc.rpt" \
             Toughening.kicad_pcb) || true
           if [ -f output/protoflow-kicad/Toughening-drc.rpt ]; then
             cat output/protoflow-kicad/Toughening-drc.rpt
