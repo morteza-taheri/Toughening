@@ -148,11 +148,10 @@ static const uint32_t PC_HANDSHAKE_WINDOW_MS = 6000UL;
 static const uint32_t AP_CHECK_MS = 5000UL;
 static const size_t MAX_PC_MESSAGE = 8192;
 
-// LED GPIO allow-list excludes all pins assigned to the pressure MUX,
-// ADC/status paths and the proposed DS18B20 OneWire bus in this revision.
-static const int ALLOWED_LED_PINS[] = {
-    2, 4, 13, 14, 23, 26, 32, 33
-};
+// The hardware design reserves the onboard status LED exclusively for GPIO2.
+// Do not expose alternate GPIOs: several are assigned to sensors, MUX control,
+// serial service or other board functions.
+static const int ALLOWED_LED_PINS[] = {2};
 
 using CalibrationPoint = tm_calibration::Point;
 using CalibrationChannel = tm_calibration::Channel;
