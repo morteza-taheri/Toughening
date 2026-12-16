@@ -148,7 +148,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Structure:1x2P Pitch:3.5mm Color:Green Mounting Style:Straight Current Rating (Max):10A Voltage Rating (Max):300V Number of Pins:2P Number of Rows:1 Wire Gauge - AWG:18~24 Wire Gauge - AWG:18~24 Wire Gauge - mm2:0.75 Wire Gauge - mm2:0.75 Number of PINs P"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -425,7 +425,7 @@
 			(drill 0.999998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N14")
+			(net "Net-(F2-Pad1)")
 			(uuid "ecfb24a2-6e4e-4918-bbc0-d198c6971820")
 		)
 		(embedded_fonts no)
@@ -500,7 +500,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -630,7 +630,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1595")
+			(net "Net-(LR18-A)")
 			(uuid "ebf394c5-a9b9-4669-b339-2e41757f5b60")
 		)
 		(embedded_fonts no)
@@ -704,7 +704,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -834,7 +834,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1579")
+			(net "Net-(LR11-A)")
 			(uuid "ea4f47b1-1846-40ca-9b68-afa80c2a5998")
 		)
 		(embedded_fonts no)
@@ -908,7 +908,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1612,7 +1612,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2316,7 +2316,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2437,7 +2437,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1649")
+			(net "Net-(DFB3-A)")
 			(uuid "a4072cc7-a6cb-46c8-9fa9-a137bf5954dd")
 		)
 		(pad "2" thru_hole circle
@@ -2446,7 +2446,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1662")
+			(net "Net-(LR22-A)")
 			(uuid "b1a1c9cb-3660-4423-bc8f-5d92b7e778f7")
 		)
 		(embedded_fonts no)
@@ -2520,7 +2520,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2650,7 +2650,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1561")
+			(net "Net-(LR2-A)")
 			(uuid "a3486167-3ef4-4b7d-910f-8d02b3a0e47a")
 		)
 		(embedded_fonts no)
@@ -2724,7 +2724,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2854,7 +2854,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1565")
+			(net "Net-(LR4-A)")
 			(uuid "2a8f7efb-cc7a-46eb-9a3a-6eb0f3cc48d5")
 		)
 		(embedded_fonts no)
@@ -2928,7 +2928,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3632,7 +3632,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3753,7 +3753,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1669")
+			(net "Net-(DFB1-A)")
 			(uuid "8fe4e898-a938-49e5-96db-f40342ca2a27")
 		)
 		(pad "2" thru_hole circle
@@ -3762,7 +3762,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1666")
+			(net "Net-(LR20-A)")
 			(uuid "75a276ee-b7a5-45de-a9f6-ebc5cb6f5c2e")
 		)
 		(embedded_fonts no)
@@ -3836,7 +3836,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ESP32-DEVKITV1_ESP32DEVKITV1_"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4720,7 +4720,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -4850,7 +4850,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1571")
+			(net "Net-(LR7-A)")
 			(uuid "91826be6-bd7a-4ae0-b35e-5d92c1cd9764")
 		)
 		(embedded_fonts no)
@@ -4924,7 +4924,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5045,7 +5045,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1682")
+			(net "Net-(DFB2-A)")
 			(uuid "caa1c357-e146-4413-8668-d8f55945da58")
 		)
 		(pad "2" thru_hole circle
@@ -5054,7 +5054,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1679")
+			(net "Net-(LR21-A)")
 			(uuid "c60045d3-fdaf-42c2-a937-543bd3d825ae")
 		)
 		(embedded_fonts no)
@@ -5128,7 +5128,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Structure:1x2P Pitch:3.5mm Color:Green Mounting Style:Straight Current Rating (Max):10A Voltage Rating (Max):300V Number of Pins:2P Number of Rows:1 Wire Gauge - AWG:18~24 Wire Gauge - AWG:18~24 Wire Gauge - mm2:0.75 Wire Gauge - mm2:0.75 Number of PINs P"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5480,7 +5480,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Number of Positions or Pins:1x3P Pitch:3.5mm Color:Green Mounting Type:Through Hole Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Screw Specification:M2 Current Rating:10A Voltage Rating (Max):300V Wire Gauge - AWG:18~24 Wire Gauge - mm2:0.7"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5658,7 +5658,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1672")
+			(net "Net-(DO_1-Pad1)")
 			(uuid "18250c2a-d5a6-471a-b562-e451d9c990b9")
 		)
 		(pad "2" thru_hole circle
@@ -5667,7 +5667,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1673")
+			(net "Net-(DO_1-Pad2)")
 			(uuid "3100d795-7564-4022-80e3-5d36a6e9a6d4")
 		)
 		(pad "3" thru_hole circle
@@ -5676,7 +5676,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1674")
+			(net "Net-(DO_1-Pad3)")
 			(uuid "6183970d-8359-4d79-bf0d-5bad408fbd7d")
 		)
 		(embedded_fonts no)
@@ -5753,7 +5753,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "JQC-3FB-S/005-1Z11"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5873,7 +5873,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1686")
+			(net "Net-(DO_2-Pad2)")
 			(uuid "21396943-ca57-4ed5-aa44-7e246622a3d9")
 		)
 		(pad "12" thru_hole circle
@@ -5882,7 +5882,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1685")
+			(net "Net-(DO_2-Pad1)")
 			(uuid "e2c8c3e7-5e77-40cc-b8e8-e3870092d5f3")
 		)
 		(pad "14" thru_hole circle
@@ -5891,7 +5891,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1687")
+			(net "Net-(DO_2-Pad3)")
 			(uuid "7c652b22-a9fa-42ca-9d11-2891194929f2")
 		)
 		(pad "A1" thru_hole circle
@@ -5900,7 +5900,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1682")
+			(net "Net-(DFB2-A)")
 			(uuid "e461cb46-2e9c-4c27-8b72-092453caa743")
 		)
 		(pad "A2" thru_hole circle
@@ -5972,7 +5972,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "JQC-3FB-S/005-1Z11"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6092,7 +6092,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1673")
+			(net "Net-(DO_1-Pad2)")
 			(uuid "004c8abe-3507-4199-9cfe-b8fa048d2348")
 		)
 		(pad "12" thru_hole circle
@@ -6101,7 +6101,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1672")
+			(net "Net-(DO_1-Pad1)")
 			(uuid "b2e9cf8c-2b08-43fa-9d03-9a13b6e066fb")
 		)
 		(pad "14" thru_hole circle
@@ -6110,7 +6110,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1674")
+			(net "Net-(DO_1-Pad3)")
 			(uuid "19df6c46-fa03-4be8-b1cd-9ea976d466b0")
 		)
 		(pad "A1" thru_hole circle
@@ -6119,7 +6119,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1669")
+			(net "Net-(DFB1-A)")
 			(uuid "3a719b23-0d49-4a51-8068-26a396ac0348")
 		)
 		(pad "A2" thru_hole circle
@@ -6191,7 +6191,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6895,7 +6895,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7599,7 +7599,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8303,7 +8303,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "LM2596"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8633,7 +8633,7 @@
 			(drill 1.27)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N11")
+			(net "Net-(LDO_5V-Out_+)")
 			(uuid "58ebd70b-0200-42d0-8adf-2b63b10c298b")
 		)
 		(pad "4" thru_hole rect
@@ -8673,7 +8673,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "MF-563"
+		(property "Value" ""
 			(at 0 2 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -8697,7 +8697,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fuse holder"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8797,7 +8797,7 @@
 			(drill oval 0.700001 1.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N11")
+			(net "Net-(LDO_5V-Out_+)")
 			(uuid "14e64228-5906-422b-9645-a66b835f1e5d")
 		)
 		(pad "2" thru_hole oval
@@ -8862,7 +8862,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9566,7 +9566,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9696,7 +9696,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1559")
+			(net "Net-(LR1-A)")
 			(uuid "e03ebf7a-aab0-4537-b8f9-809c55ab3e8f")
 		)
 		(embedded_fonts no)
@@ -9770,7 +9770,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10474,7 +10474,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11178,7 +11178,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Capacitance: Tolerance:±20% Tolerance:±20% Rated Voltage:10V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11323,7 +11323,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11453,7 +11453,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1581")
+			(net "Net-(LR12-A)")
 			(uuid "89b88a6b-c027-49f0-8718-5566e9c0d637")
 		)
 		(embedded_fonts no)
@@ -11527,7 +11527,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Capacitance: Tolerance:±20% Tolerance:±20% Rated Voltage:10V"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11672,7 +11672,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11802,7 +11802,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1573")
+			(net "Net-(LR8-A)")
 			(uuid "9d217e5a-0f60-4403-90d6-2862b27c71b7")
 		)
 		(embedded_fonts no)
@@ -11876,7 +11876,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12006,7 +12006,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1567")
+			(net "Net-(LR5-A)")
 			(uuid "fa206716-825e-4a60-9fea-1d52ff8ac75b")
 		)
 		(embedded_fonts no)
@@ -12080,7 +12080,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12784,7 +12784,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12914,7 +12914,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1563")
+			(net "Net-(LR3-A)")
 			(uuid "35811a77-1eef-4482-8ef8-3e862b14e9f9")
 		)
 		(embedded_fonts no)
@@ -12988,7 +12988,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Pin Structure:1x4P Pitch:2.54mm Circluar Pins/Square Pins:Square pin Mounting Type:Through Hole Number of Rows:1 Number of Pins:4P Current Rating:2.5A Length of Mating Pin:5.7mm Insulation Height:2.54mm Length of End Connection Pin:3mm Contact Material:Br"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13169,7 +13169,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "JQC-3FB-S/005-1Z11"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13289,7 +13289,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1550")
+			(net "Net-(DO_3-Pad2)")
 			(uuid "c50f1de4-9966-4920-aec1-0c0893b977d9")
 		)
 		(pad "12" thru_hole circle
@@ -13298,7 +13298,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1549")
+			(net "Net-(DO_3-Pad1)")
 			(uuid "9aac4ec6-0487-4fd2-b1d6-42acf12836df")
 		)
 		(pad "14" thru_hole circle
@@ -13307,7 +13307,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1551")
+			(net "Net-(DO_3-Pad3)")
 			(uuid "2dae7965-b465-488a-aff2-d5641bd7d0f2")
 		)
 		(pad "A1" thru_hole circle
@@ -13316,7 +13316,7 @@
 			(drill 1.300023)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1649")
+			(net "Net-(DFB3-A)")
 			(uuid "0305f7d2-95da-4859-b5e6-15dd6595699e")
 		)
 		(pad "A2" thru_hole circle
@@ -13388,7 +13388,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14092,7 +14092,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "LM2596"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14422,7 +14422,7 @@
 			(drill 1.27)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N902")
+			(net "Net-(LDO_3V3-Out_+)")
 			(uuid "ca4be715-716b-4100-b068-06ac142f380d")
 		)
 		(pad "4" thru_hole rect
@@ -14487,7 +14487,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15191,7 +15191,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15321,7 +15321,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1594")
+			(net "Net-(LR17-A)")
 			(uuid "bcc57d4b-678b-465a-94f3-7b46565c0595")
 		)
 		(embedded_fonts no)
@@ -15395,7 +15395,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15525,7 +15525,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1577")
+			(net "Net-(LR10-A)")
 			(uuid "d8f04a7c-819b-4f5f-bddc-6e2d7132114c")
 		)
 		(embedded_fonts no)
@@ -15599,7 +15599,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistance:10kΩ Tolerance:±10% Tolerance:±10% Voltage Rating:220V Power(Watts):250mW Number of Turns:"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15858,7 +15858,7 @@
 			(drill 0.799998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1107")
+			(net "Net-(MT1-Pad2)")
 			(uuid "3a5f516d-aa73-4a22-8d7e-61ea2ad0dfbf")
 		)
 		(pad "3" thru_hole oval
@@ -15933,7 +15933,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16637,7 +16637,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Number of Positions or Pins:1x3P Pitch:3.5mm Color:Green Mounting Type:Through Hole Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Screw Specification:M2 Current Rating:10A Voltage Rating (Max):300V Wire Gauge - AWG:18~24 Wire Gauge - mm2:0.7"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16815,7 +16815,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1685")
+			(net "Net-(DO_2-Pad1)")
 			(uuid "82b3fa0c-1c48-4ecf-8526-4f326db3df51")
 		)
 		(pad "2" thru_hole circle
@@ -16824,7 +16824,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1686")
+			(net "Net-(DO_2-Pad2)")
 			(uuid "744fb1ff-8df4-49bf-811c-86567b40a8a3")
 		)
 		(pad "3" thru_hole circle
@@ -16833,7 +16833,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1687")
+			(net "Net-(DO_2-Pad3)")
 			(uuid "30b2098d-b6a7-42e7-8572-5729f166ae65")
 		)
 		(embedded_fonts no)
@@ -16910,7 +16910,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17040,7 +17040,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1585")
+			(net "Net-(LR14-A)")
 			(uuid "cc7aecf6-301e-4a73-a5d3-2c2564187269")
 		)
 		(embedded_fonts no)
@@ -17114,7 +17114,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17818,7 +17818,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18522,7 +18522,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CD74HC4067"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19165,7 +19165,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19295,7 +19295,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1575")
+			(net "Net-(LR9-A)")
 			(uuid "6842d653-0afd-46b7-9f51-9e0650c8dfdf")
 		)
 		(embedded_fonts no)
@@ -19344,7 +19344,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "MF-563"
+		(property "Value" ""
 			(at 0 2 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -19368,7 +19368,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fuse holder"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19468,7 +19468,7 @@
 			(drill oval 0.700001 1.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N14")
+			(net "Net-(F2-Pad1)")
 			(uuid "ea84153f-3f80-4c20-9566-f1622ac45c8f")
 		)
 		(pad "2" thru_hole oval
@@ -19533,7 +19533,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20237,7 +20237,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20941,7 +20941,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Number of Positions or Pins:1x3P Pitch:3.5mm Color:Green Mounting Type:Through Hole Number of Pins:3P Number of Rows:1 Number of PINs Per Row:3 Screw Specification:M2 Current Rating:10A Voltage Rating (Max):300V Wire Gauge - AWG:18~24 Wire Gauge - mm2:0.7"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21119,7 +21119,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1549")
+			(net "Net-(DO_3-Pad1)")
 			(uuid "9b1d3fbf-d075-4ae3-bde6-873be6aeec9f")
 		)
 		(pad "2" thru_hole circle
@@ -21128,7 +21128,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1550")
+			(net "Net-(DO_3-Pad2)")
 			(uuid "71598274-9995-4ed7-b087-fac2cd68b7ff")
 		)
 		(pad "3" thru_hole circle
@@ -21137,7 +21137,7 @@
 			(drill 1.199998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1551")
+			(net "Net-(DO_3-Pad3)")
 			(uuid "8158492e-4ebd-4dce-a216-e21694863b02")
 		)
 		(embedded_fonts no)
@@ -21214,7 +21214,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21344,7 +21344,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1587")
+			(net "Net-(LR15-A)")
 			(uuid "ae76694a-f680-4920-b126-381faddb8fd4")
 		)
 		(embedded_fonts no)
@@ -21418,7 +21418,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21548,7 +21548,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1569")
+			(net "Net-(LR6-A)")
 			(uuid "acd2a648-b773-4777-90e2-ecd0f155d05b")
 		)
 		(embedded_fonts no)
@@ -21622,7 +21622,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -22428,7 +22428,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RJ45插座/AF56A1X1PLED"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -23087,7 +23087,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -23217,7 +23217,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1589")
+			(net "Net-(LR16-A)")
 			(uuid "bbe4b7fc-2647-4e84-a0cb-0966965bcf9e")
 		)
 		(embedded_fonts no)
@@ -23291,7 +23291,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Connector Type:RJ11 Jack Mounting Type:Right Angle Number of Ports:1 LED:Non-LED Shielding:Unshielded Ratings:- PoE:Non-PoE Supplementary Features:Harpoon Contact (Plastic) Contact Material:Phosphor Bronze Contact Plating:Gold Operating Temperature:0℃~+70"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -23970,7 +23970,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "MF-563"
+		(property "Value" ""
 			(at 0 2 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -23994,7 +23994,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Fuse holder"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24094,7 +24094,7 @@
 			(drill oval 0.700001 1.5)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N902")
+			(net "Net-(LDO_3V3-Out_+)")
 			(uuid "8c59abf9-d356-40e8-8a11-9fb65924a37b")
 		)
 		(pad "2" thru_hole oval
@@ -24159,7 +24159,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24289,7 +24289,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1596")
+			(net "Net-(LR19-A)")
 			(uuid "6e2b9e85-7f83-48f5-ae73-6a294fe7f7b5")
 		)
 		(embedded_fonts no)
@@ -24363,7 +24363,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CD74HC4067"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -25006,7 +25006,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Lamp Holder Type:5mm圆形灯头 Emitted Color:Red Power Dissipation:80mW Forward Current:20mA Dominant Wavelength:- Dominant Wavelength:- Peak Wavelength:625nm Lens Color:红色透镜 Color Temperature:- Color Temperature:- Viewing Angle:50° Mounting Sytle:- Operating T"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25136,7 +25136,7 @@
 			(drill 0.900024)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1583")
+			(net "Net-(LR13-A)")
 			(uuid "bcea4525-1f3f-406a-8f2b-6009d45eef17")
 		)
 		(embedded_fonts no)
@@ -25210,7 +25210,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RJ45插座/AF56A1X1PLED"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25869,7 +25869,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistance:10kΩ Tolerance:±10% Tolerance:±10% Voltage Rating:220V Power(Watts):250mW Number of Turns:"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26128,7 +26128,7 @@
 			(drill 0.799998)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/$1N1069")
+			(net "Net-(MT2-Pad2)")
 			(uuid "e91d925f-a985-42a5-90cf-12853a0600a2")
 		)
 		(pad "3" thru_hole oval
@@ -26203,7 +26203,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CD74HC4067"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -26846,7 +26846,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode Configuration:Independent Type Forward Voltage (Vf@If):1.65V@1A Reverse Voltage (Vr): Rectified Current: Reverse Leakage Current:5uA@1kV Reverse Recovery Time (trr): Operating Temperature:-55℃~+150℃@(Tj) Operating Temperature:-55℃~+150℃@(Tj)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26980,7 +26980,7 @@
 			(at 2.5654 0 180)
 			(size 2.046376 1.620012)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1669")
+			(net "Net-(DFB1-A)")
 			(uuid "2c4e2c27-9909-45c9-b9c4-a71a16e354ca")
 		)
 		(embedded_fonts no)
@@ -27027,7 +27027,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27201,7 +27201,7 @@
 			(at 1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N916")
+			(net "Net-(O21-AN)")
 			(uuid "5f6b1f01-2f68-4082-8d1d-f2b3c42cb247")
 		)
 		(embedded_fonts no)
@@ -27248,7 +27248,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27445,7 +27445,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -27668,7 +27668,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27889,7 +27889,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28055,14 +28055,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1022")
+			(net "Net-(O13-AN)")
 			(uuid "2cf04f0d-24a5-429c-9327-8e0c2bf423f6")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1583")
+			(net "Net-(LR13-A)")
 			(uuid "01378033-4e2d-4fd5-aa9c-6ec3eb168657")
 		)
 		(pad "3" smd rect
@@ -28123,7 +28123,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28292,7 +28292,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N988")
+			(net "Net-(O9-AN)")
 			(uuid "6f3e0448-355e-4b93-a6a8-688502c7c662")
 		)
 		(pad "2" smd rect
@@ -28346,7 +28346,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28515,7 +28515,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N967")
+			(net "Net-(O5-AN)")
 			(uuid "923148dc-485c-4c04-9737-3bb1518acac9")
 		)
 		(pad "2" smd rect
@@ -28569,7 +28569,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28766,7 +28766,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -28940,7 +28940,7 @@
 			(at -1.478788 0 270)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1552")
+			(net "Net-(O26-AN)")
 			(uuid "33b783cf-83d7-472c-9b6f-afe718c1ea19")
 		)
 		(embedded_fonts no)
@@ -28987,7 +28987,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29156,7 +29156,7 @@
 			(at 1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1233")
+			(net "Net-(O18-CAT)")
 			(uuid "0a7cedd7-b502-4e63-afa6-f49999a236f8")
 		)
 		(pad "2" smd rect
@@ -29210,7 +29210,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29431,7 +29431,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -29597,14 +29597,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N913")
+			(net "Net-(O1-AN)")
 			(uuid "51261fc6-3c97-41b3-838b-8c69e915cbf1")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1559")
+			(net "Net-(LR1-A)")
 			(uuid "1d60796f-be8a-4267-8b28-e189b955bf22")
 		)
 		(pad "3" smd rect
@@ -29665,7 +29665,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29862,7 +29862,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -30085,7 +30085,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -30306,7 +30306,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -30527,7 +30527,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -30696,7 +30696,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N966")
+			(net "Net-(O4-AN)")
 			(uuid "1945424c-0ba8-4e9b-a4d0-bd7f578ad825")
 		)
 		(pad "2" smd rect
@@ -30750,7 +30750,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -30947,7 +30947,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31116,7 +31116,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N968")
+			(net "Net-(O6-AN)")
 			(uuid "ee2f5ed6-fa38-47e1-bf7c-01629095a5f1")
 		)
 		(pad "2" smd rect
@@ -31170,7 +31170,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -31367,7 +31367,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -31564,7 +31564,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:1 N-channel Drain to Source Voltage:20V Current - Continuous Drain(Id): RDS(on):55mΩ@2.5V,4A Gate Threshold Voltage (Vgs(th)@Id):1V Gate Charge(Qg):7.7nC@4.5V Input Capacitance(Ciss@Vds):574pF@10V Reverse Transfer Capacitance (Crss@Vds):60pF@10V Oper"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31706,7 +31706,7 @@
 			(at 0.999998 -0.94996)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1683")
+			(net "Net-(O25-EM)")
 			(uuid "f7d9dc9b-1c03-45b4-afdc-0333be5f1c11")
 		)
 		(pad "2" smd rect
@@ -31720,7 +31720,7 @@
 			(at -0.999998 0)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1682")
+			(net "Net-(DFB2-A)")
 			(uuid "72af0719-f022-4c98-b78e-553917c20614")
 		)
 		(embedded_fonts no)
@@ -31767,7 +31767,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -31990,7 +31990,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32187,7 +32187,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32384,7 +32384,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -32581,7 +32581,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32747,14 +32747,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N988")
+			(net "Net-(O9-AN)")
 			(uuid "2de07183-bd40-4d26-95d5-4a61dfef3dc3")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1575")
+			(net "Net-(LR9-A)")
 			(uuid "06f5ebf3-2290-4da6-a5a8-5c31428263d0")
 		)
 		(pad "3" smd rect
@@ -32815,7 +32815,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32984,7 +32984,7 @@
 			(at -1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N913")
+			(net "Net-(O1-AN)")
 			(uuid "0d5f2e38-aa49-4f84-b401-98b964f3ed53")
 		)
 		(pad "2" smd rect
@@ -33038,7 +33038,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -33259,7 +33259,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33428,7 +33428,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1023")
+			(net "Net-(O15-AN)")
 			(uuid "90a067a0-c597-4d8c-a9ca-a97920ab1dfe")
 		)
 		(pad "2" smd rect
@@ -33482,7 +33482,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -33679,7 +33679,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33845,14 +33845,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1024")
+			(net "Net-(O14-AN)")
 			(uuid "0cade9fc-67c2-41f5-9e85-87c521505dea")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1585")
+			(net "Net-(LR14-A)")
 			(uuid "7d7c5fcf-f646-4ef0-b47c-f25ea08c9aeb")
 		)
 		(pad "3" smd rect
@@ -33913,7 +33913,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -34110,7 +34110,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34276,14 +34276,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N985")
+			(net "Net-(O8-AN)")
 			(uuid "0db17f48-9397-4d47-8750-915f2943e503")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1573")
+			(net "Net-(LR8-A)")
 			(uuid "da37730b-9651-43c8-a510-7da7e9a603cf")
 		)
 		(pad "3" smd rect
@@ -34344,7 +34344,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34510,14 +34510,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N968")
+			(net "Net-(O6-AN)")
 			(uuid "fbde2771-29bc-4d89-b8ac-58476f0fce41")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1569")
+			(net "Net-(LR6-A)")
 			(uuid "f1284ed0-4b5b-4a31-a099-dd7221470cd8")
 		)
 		(pad "3" smd rect
@@ -34578,7 +34578,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -34775,7 +34775,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -34951,7 +34951,7 @@
 			(at -1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1683")
+			(net "Net-(O25-EM)")
 			(uuid "ab5fb69b-af7e-4857-be01-a956a170ea63")
 		)
 		(embedded_fonts no)
@@ -34998,7 +34998,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:1 N-channel Drain to Source Voltage:20V Current - Continuous Drain(Id): RDS(on):55mΩ@2.5V,4A Gate Threshold Voltage (Vgs(th)@Id):1V Gate Charge(Qg):7.7nC@4.5V Input Capacitance(Ciss@Vds):574pF@10V Reverse Transfer Capacitance (Crss@Vds):60pF@10V Oper"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35140,7 +35140,7 @@
 			(at 0.999998 -0.94996)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1650")
+			(net "Net-(O26-EM)")
 			(uuid "cc71ead4-a735-483e-829b-0165a539cb32")
 		)
 		(pad "2" smd rect
@@ -35154,7 +35154,7 @@
 			(at -0.999998 0)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1649")
+			(net "Net-(DFB3-A)")
 			(uuid "07f021bf-63b4-4f11-90b9-67fc4a8ca509")
 		)
 		(embedded_fonts no)
@@ -35201,7 +35201,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -35422,7 +35422,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -35619,7 +35619,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35793,7 +35793,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1662")
+			(net "Net-(LR22-A)")
 			(uuid "83ee449a-fd98-4946-b112-5473a3977e3f")
 		)
 		(embedded_fonts no)
@@ -35840,7 +35840,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36009,7 +36009,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N987")
+			(net "Net-(O10-AN)")
 			(uuid "2eedae14-e61e-4b61-8d70-b534c7127940")
 		)
 		(pad "2" smd rect
@@ -36063,7 +36063,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36284,7 +36284,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36481,7 +36481,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -36678,7 +36678,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -36844,14 +36844,14 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1596")
+			(net "Net-(LR19-A)")
 			(uuid "0cfdd099-f2e5-4dee-a699-e7f1d524d02c")
 		)
 		(pad "2" smd rect
 			(at 4.649978 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1237")
+			(net "Net-(O19-CAT)")
 			(uuid "c90b09a5-e593-4e53-8a85-6d46ea759fc3")
 		)
 		(pad "3" smd rect
@@ -36912,7 +36912,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -37133,7 +37133,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -37299,7 +37299,7 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1688")
+			(net "Net-(O25-AN)")
 			(uuid "e3743c97-5766-48bb-86b1-7f8767fd03da")
 		)
 		(pad "2" smd rect
@@ -37313,7 +37313,7 @@
 			(at -4.649953 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1683")
+			(net "Net-(O25-EM)")
 			(uuid "dc6f41c2-fd69-42f5-951a-c971d55961fd")
 		)
 		(pad "4" smd rect
@@ -37367,7 +37367,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -37588,7 +37588,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -37809,7 +37809,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38030,7 +38030,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38199,7 +38199,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N986")
+			(net "Net-(O11-AN)")
 			(uuid "6c679056-1f49-4ecd-92df-2609de55ddcc")
 		)
 		(pad "2" smd rect
@@ -38253,7 +38253,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38474,7 +38474,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -38671,7 +38671,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -38868,7 +38868,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -39065,7 +39065,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:1 N-channel Drain to Source Voltage:20V Current - Continuous Drain(Id): RDS(on):55mΩ@2.5V,4A Gate Threshold Voltage (Vgs(th)@Id):1V Gate Charge(Qg):7.7nC@4.5V Input Capacitance(Ciss@Vds):574pF@10V Reverse Transfer Capacitance (Crss@Vds):60pF@10V Oper"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39207,7 +39207,7 @@
 			(at 0.999998 -0.94996)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1670")
+			(net "Net-(O24-EM)")
 			(uuid "1d312815-a260-4f08-9ff9-dd7aae9563aa")
 		)
 		(pad "2" smd rect
@@ -39221,7 +39221,7 @@
 			(at -0.999998 0)
 			(size 1.25001 0.699999)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1669")
+			(net "Net-(DFB1-A)")
 			(uuid "61b47909-3640-45e4-b853-5f29887c8fe5")
 		)
 		(embedded_fonts no)
@@ -39268,7 +39268,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -39465,7 +39465,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -39631,14 +39631,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N966")
+			(net "Net-(O4-AN)")
 			(uuid "b795c7d5-9d62-4dbd-8d7e-1ace0a210166")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1565")
+			(net "Net-(LR4-A)")
 			(uuid "0ff0ea4b-f0db-483e-b668-c8328827e032")
 		)
 		(pad "3" smd rect
@@ -39699,7 +39699,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -39865,14 +39865,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1023")
+			(net "Net-(O15-AN)")
 			(uuid "649f7c6c-186b-4a35-bca0-e4371a48654d")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1587")
+			(net "Net-(LR15-A)")
 			(uuid "f13755f9-ec7b-4bf7-bcfd-e758a2e4c6d1")
 		)
 		(pad "3" smd rect
@@ -39933,7 +39933,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40130,7 +40130,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40296,14 +40296,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N984")
+			(net "Net-(O7-AN)")
 			(uuid "0f7c805e-931a-462e-9e9b-fd8c8a199efe")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1571")
+			(net "Net-(LR7-A)")
 			(uuid "8424808b-62fb-469e-b56d-9e94b1559fe2")
 		)
 		(pad "3" smd rect
@@ -40364,7 +40364,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -40540,7 +40540,7 @@
 			(at -1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1670")
+			(net "Net-(O24-EM)")
 			(uuid "05e0232f-7795-4a1f-abfa-d713e8081cdc")
 		)
 		(embedded_fonts no)
@@ -40587,7 +40587,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -40761,7 +40761,7 @@
 			(at -1.478788 0 270)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1675")
+			(net "Net-(O24-AN)")
 			(uuid "d1ea451d-f3c2-49cf-babc-484704120cc1")
 		)
 		(embedded_fonts no)
@@ -40808,7 +40808,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40977,7 +40977,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1021")
+			(net "Net-(O16-AN)")
 			(uuid "5f67f9ce-a0b4-4627-b3aa-dc3da3690e7e")
 		)
 		(pad "2" smd rect
@@ -41031,7 +41031,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -41205,7 +41205,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1666")
+			(net "Net-(LR20-A)")
 			(uuid "161c6b1f-09d6-4c0b-a256-7f1c17f77da3")
 		)
 		(embedded_fonts no)
@@ -41252,7 +41252,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -41475,7 +41475,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -41698,7 +41698,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41871,7 +41871,7 @@
 			(at -4.649978 -1.27 270)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N915")
+			(net "Net-(O22-CAT)")
 			(uuid "2db2c36c-b767-4655-806d-c69aa1ffa22c")
 		)
 		(pad "3" smd rect
@@ -41932,7 +41932,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -42101,7 +42101,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1020")
+			(net "Net-(O12-AN)")
 			(uuid "f1876e9d-c201-42e8-9e08-822a70ce89c1")
 		)
 		(pad "2" smd rect
@@ -42155,7 +42155,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -42376,7 +42376,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -42573,7 +42573,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -42770,7 +42770,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -42991,7 +42991,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43188,7 +43188,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43409,7 +43409,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43575,7 +43575,7 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1552")
+			(net "Net-(O26-AN)")
 			(uuid "e1f05b60-2a73-4e4f-a7c8-218bb2fa7eed")
 		)
 		(pad "2" smd rect
@@ -43589,7 +43589,7 @@
 			(at -4.649953 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1650")
+			(net "Net-(O26-EM)")
 			(uuid "b9df499f-a33b-4a38-ab2e-2629059e97ec")
 		)
 		(pad "4" smd rect
@@ -43643,7 +43643,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -43840,7 +43840,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -44037,7 +44037,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -44258,7 +44258,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -44427,7 +44427,7 @@
 			(at 1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1229")
+			(net "Net-(O17-CAT)")
 			(uuid "fbad7923-b030-4b9a-981b-79175a529b49")
 		)
 		(pad "2" smd rect
@@ -44481,7 +44481,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -44650,7 +44650,7 @@
 			(at 1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1237")
+			(net "Net-(O19-CAT)")
 			(uuid "06e3cf8e-5126-419d-a435-cada6aaf5fbb")
 		)
 		(pad "2" smd rect
@@ -44704,7 +44704,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode Configuration:Independent Type Forward Voltage (Vf@If):1.65V@1A Reverse Voltage (Vr): Rectified Current: Reverse Leakage Current:5uA@1kV Reverse Recovery Time (trr): Operating Temperature:-55℃~+150℃@(Tj) Operating Temperature:-55℃~+150℃@(Tj)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44838,7 +44838,7 @@
 			(at 2.5654 0 180)
 			(size 2.046376 1.620012)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1682")
+			(net "Net-(DFB2-A)")
 			(uuid "1c137759-0d9c-455c-9a82-47604a9cc816")
 		)
 		(embedded_fonts no)
@@ -44885,7 +44885,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45108,7 +45108,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45274,14 +45274,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1021")
+			(net "Net-(O16-AN)")
 			(uuid "8084fe0e-5f5b-4c50-95ec-3af5a3c7ee2c")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1589")
+			(net "Net-(LR16-A)")
 			(uuid "6c3b9cdf-538f-4fe2-9e12-fd56b2d84a7c")
 		)
 		(pad "3" smd rect
@@ -45342,7 +45342,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -45539,7 +45539,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -45760,7 +45760,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45926,14 +45926,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N986")
+			(net "Net-(O11-AN)")
 			(uuid "8c6abb69-3e77-4a0c-ba2a-88dea3f18bc4")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1579")
+			(net "Net-(LR11-A)")
 			(uuid "89edfba5-86d4-4463-9df7-afde7e29161a")
 		)
 		(pad "3" smd rect
@@ -45994,7 +45994,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46163,7 +46163,7 @@
 			(at -1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N954")
+			(net "Net-(O2-AN)")
 			(uuid "d5c2140d-32e0-4eb3-9693-696f02dc2525")
 		)
 		(pad "2" smd rect
@@ -46217,7 +46217,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -46383,14 +46383,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N960")
+			(net "Net-(O3-AN)")
 			(uuid "36d6df30-43e5-41d2-a4fa-f1297dea7d48")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1563")
+			(net "Net-(LR3-A)")
 			(uuid "2a09e0d6-d545-4e8d-a565-93a0753545d8")
 		)
 		(pad "3" smd rect
@@ -46451,7 +46451,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -46620,7 +46620,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1022")
+			(net "Net-(O13-AN)")
 			(uuid "c6a340c6-13f3-40dc-bdda-9cda9489aa20")
 		)
 		(pad "2" smd rect
@@ -46674,7 +46674,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46840,7 +46840,7 @@
 			(at -4.649978 1.27 270)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N914")
+			(net "Net-(O23-AN)")
 			(uuid "8da99ccf-5100-40fd-9652-743e65cec454")
 		)
 		(pad "2" smd rect
@@ -46908,7 +46908,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -47082,7 +47082,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1679")
+			(net "Net-(LR21-A)")
 			(uuid "052d1582-97da-4114-a197-d8136f057118")
 		)
 		(embedded_fonts no)
@@ -47129,7 +47129,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -47295,14 +47295,14 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1594")
+			(net "Net-(LR17-A)")
 			(uuid "77505cd8-6101-4a87-b371-1557baeddff0")
 		)
 		(pad "2" smd rect
 			(at 4.649978 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1229")
+			(net "Net-(O17-CAT)")
 			(uuid "38455c0f-ae66-4ee0-80a2-09290cca5ca0")
 		)
 		(pad "3" smd rect
@@ -47363,7 +47363,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -47529,14 +47529,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N967")
+			(net "Net-(O5-AN)")
 			(uuid "f1a9f4e3-eb57-4d8e-b86e-13541ca3f902")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1567")
+			(net "Net-(LR5-A)")
 			(uuid "9c5a1486-b3cb-45e6-a392-b0555f644ce6")
 		)
 		(pad "3" smd rect
@@ -47597,7 +47597,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -47771,7 +47771,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1069")
+			(net "Net-(MT2-Pad2)")
 			(uuid "8a88853b-3817-4f66-9622-223c9d863542")
 		)
 		(embedded_fonts no)
@@ -47818,7 +47818,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48039,7 +48039,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -48205,7 +48205,7 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1185")
+			(net "Net-(U4-AN)")
 			(uuid "0d086af5-cac8-4f3e-adf7-2ff198398133")
 		)
 		(pad "2" smd rect
@@ -48273,7 +48273,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -48470,7 +48470,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -48691,7 +48691,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -48912,7 +48912,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -49133,7 +49133,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49330,7 +49330,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode Configuration:Independent Type Forward Voltage (Vf@If):1.65V@1A Reverse Voltage (Vr): Rectified Current: Reverse Leakage Current:5uA@1kV Reverse Recovery Time (trr): Operating Temperature:-55℃~+150℃@(Tj) Operating Temperature:-55℃~+150℃@(Tj)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -49464,7 +49464,7 @@
 			(at 2.5654 0 180)
 			(size 2.046376 1.620012)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1649")
+			(net "Net-(DFB3-A)")
 			(uuid "4ee5c66f-e5ce-462d-b5c8-b42e787185c4")
 		)
 		(embedded_fonts no)
@@ -49511,7 +49511,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -49677,14 +49677,14 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1595")
+			(net "Net-(LR18-A)")
 			(uuid "df76bf2d-7e88-40e0-a4fd-e74d3a050793")
 		)
 		(pad "2" smd rect
 			(at 4.649978 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1233")
+			(net "Net-(O18-CAT)")
 			(uuid "bf42fa18-8f30-4e79-aeae-0f9a48aaeabd")
 		)
 		(pad "3" smd rect
@@ -49745,7 +49745,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -49966,7 +49966,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -50187,7 +50187,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50353,7 +50353,7 @@
 			(at -4.649978 1.27 270)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N917")
+			(net "Net-(O20-AN)")
 			(uuid "4e59b6da-93b1-4d32-b914-f6ab876bbe64")
 		)
 		(pad "2" smd rect
@@ -50421,7 +50421,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -50644,7 +50644,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50818,7 +50818,7 @@
 			(at 1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N917")
+			(net "Net-(O20-AN)")
 			(uuid "7b1cdc4a-4218-40a6-aac4-2d69a3e7f1bf")
 		)
 		(embedded_fonts no)
@@ -50865,7 +50865,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -51088,7 +51088,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -51254,14 +51254,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N987")
+			(net "Net-(O10-AN)")
 			(uuid "14b915a0-44bc-41e5-a808-9403df5d5670")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1577")
+			(net "Net-(LR10-A)")
 			(uuid "5ed9fbbf-ccbd-4df0-bded-32a2575f5cd5")
 		)
 		(pad "3" smd rect
@@ -51322,7 +51322,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -51543,7 +51543,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -51740,7 +51740,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -51914,7 +51914,7 @@
 			(at -1.478788 0 270)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1688")
+			(net "Net-(O25-AN)")
 			(uuid "bce601cf-761a-4bb4-bd40-7182f9d3e9fc")
 		)
 		(embedded_fonts no)
@@ -51961,7 +51961,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -52182,7 +52182,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -52356,7 +52356,7 @@
 			(at 1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N915")
+			(net "Net-(O22-CAT)")
 			(uuid "a40160e3-bd2a-4ecb-81c2-3044b808bacf")
 		)
 		(embedded_fonts no)
@@ -52403,7 +52403,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -52569,14 +52569,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N954")
+			(net "Net-(O2-AN)")
 			(uuid "e1b1fbc1-2981-432f-b2e7-5c36ee8eeb66")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1561")
+			(net "Net-(LR2-A)")
 			(uuid "5698a26a-7d3c-4dca-b13c-f286099f127a")
 		)
 		(pad "3" smd rect
@@ -52637,7 +52637,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -52858,7 +52858,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -53024,7 +53024,7 @@
 			(at 4.649978 -1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1675")
+			(net "Net-(O24-AN)")
 			(uuid "5aeeeaab-90bd-4d53-9313-e8662d2e0214")
 		)
 		(pad "2" smd rect
@@ -53038,7 +53038,7 @@
 			(at -4.649953 1.27 180)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1670")
+			(net "Net-(O24-EM)")
 			(uuid "f8988e9b-4b8f-48e8-923e-c0aec82847ee")
 		)
 		(pad "4" smd rect
@@ -53092,7 +53092,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -53313,7 +53313,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -53534,7 +53534,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -53710,7 +53710,7 @@
 			(at -1.478788 0 90)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1650")
+			(net "Net-(O26-EM)")
 			(uuid "a61b97d7-a115-4310-b4ac-05cc0b894ef7")
 		)
 		(embedded_fonts no)
@@ -53757,7 +53757,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -53978,7 +53978,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54144,14 +54144,14 @@
 			(at -4.649978 1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1020")
+			(net "Net-(O12-AN)")
 			(uuid "c4623d26-5af5-4c10-ba1c-932d07b00103")
 		)
 		(pad "2" smd rect
 			(at -4.649978 -1.27 90)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N1581")
+			(net "Net-(LR12-A)")
 			(uuid "f2afc234-cccd-48c4-9ea3-33de72f5eb77")
 		)
 		(pad "3" smd rect
@@ -54212,7 +54212,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -54433,7 +54433,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -54630,7 +54630,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54804,7 +54804,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1185")
+			(net "Net-(U4-AN)")
 			(uuid "b0eedf27-44e0-4b6c-bf62-59a2bfc23278")
 		)
 		(embedded_fonts no)
@@ -54851,7 +54851,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55020,7 +55020,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N984")
+			(net "Net-(O7-AN)")
 			(uuid "c66d3361-cc92-4687-aada-487425d35453")
 		)
 		(pad "2" smd rect
@@ -55074,7 +55074,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55243,7 +55243,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1024")
+			(net "Net-(O14-AN)")
 			(uuid "f6be628c-897f-4968-b8af-59a585d6ca72")
 		)
 		(pad "2" smd rect
@@ -55297,7 +55297,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -55518,7 +55518,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55741,7 +55741,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "PC817X2NIP0F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55907,7 +55907,7 @@
 			(at -4.649978 1.27 270)
 			(size 1.499997 1.999996)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/$1N916")
+			(net "Net-(O21-AN)")
 			(uuid "894a34cd-7b1d-4971-9f65-8e07c3e1b7cb")
 		)
 		(pad "2" smd rect
@@ -55975,7 +55975,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:10kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -56198,7 +56198,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:330Ω Tolerance:±5% Tolerance:±5% Power(Watts):500mW Temperature Coefficient:±200ppm/℃ Temperature Coefficient:±200ppm/℃"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -56372,7 +56372,7 @@
 			(at 1.478788 0)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N914")
+			(net "Net-(O23-AN)")
 			(uuid "35aa5d7d-4584-4243-857e-8d30dc7f6d2d")
 		)
 		(embedded_fonts no)
@@ -56419,7 +56419,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -56616,7 +56616,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -56813,7 +56813,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -57034,7 +57034,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -57231,7 +57231,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistors Resistance:1kΩ Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -57405,7 +57405,7 @@
 			(at 1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N1107")
+			(net "Net-(MT1-Pad2)")
 			(uuid "b8449c6a-e53d-4a80-b204-4ca9df9bf400")
 		)
 		(embedded_fonts no)
@@ -57452,7 +57452,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -57621,7 +57621,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N985")
+			(net "Net-(O8-AN)")
 			(uuid "ef322469-d1a9-49e6-a801-ee5da8e46b62")
 		)
 		(pad "2" smd rect
@@ -57675,7 +57675,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -57872,7 +57872,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Forward Voltage (Vf@If):600mV@100mA Reverse Voltage (Vr):30V Average Rectified Current (Io):200mA"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -58069,7 +58069,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Type:Thick Film Resistor Resistance:4.7kΩ Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -58238,7 +58238,7 @@
 			(at -1.478788 0 180)
 			(size 1.207516 1.701013)
 			(layers "B.Cu" "B.Mask")
-			(net "/$1N960")
+			(net "Net-(O3-AN)")
 			(uuid "c02b4d8e-9fa8-4072-899d-5a6c595108b6")
 		)
 		(pad "2" smd rect
@@ -58406,7 +58406,7 @@
 		(end 214.399542 157.760686)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "471d49c0-8ae0-490f-9b4c-86928bec37de")
 	)
 	(segment
@@ -58414,7 +58414,7 @@
 		(end 215.807459 156.352767)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "70328c53-6ce3-4f91-9fe0-4a4fae1a80b7")
 	)
 	(via
@@ -58432,7 +58432,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "139cbfaf-899a-4d92-9336-8cdaa355fd04")
 	)
 	(via
@@ -58450,7 +58450,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "ca241169-c513-4ca4-abe3-bb15e746ba03")
 	)
 	(segment
@@ -58458,7 +58458,7 @@
 		(end 214.399542 159.783283)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "168e196e-7200-4126-a279-acb6aa30b263")
 	)
 	(segment
@@ -58466,7 +58466,7 @@
 		(end 223.367752 160.004771)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "9110a91f-d4b1-4d57-9b07-9addcc3edc95")
 	)
 	(segment
@@ -58474,7 +58474,7 @@
 		(end 223.367752 156.352767)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "be9a26a1-b74e-4d49-958e-23e7502dffc5")
 	)
 	(segment
@@ -58482,7 +58482,7 @@
 		(end 213.941834 160.240991)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1020")
+		(net "Net-(O12-AN)")
 		(uuid "cf351f76-832e-4478-b6c4-81c56bc1bef1")
 	)
 	(segment
@@ -58490,7 +58490,7 @@
 		(end 218.836656 185.949027)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1021")
+		(net "Net-(O16-AN)")
 		(uuid "65669b40-f888-4cac-b47a-5c3f321fa0a6")
 	)
 	(segment
@@ -58498,7 +58498,7 @@
 		(end 221.351251 188.46362)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1021")
+		(net "Net-(O16-AN)")
 		(uuid "791654b2-6cfe-40e5-9f80-38225b6c3a4a")
 	)
 	(segment
@@ -58506,7 +58506,7 @@
 		(end 213.941834 165.577008)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "e9887110-41d8-45c7-900d-504788a71926")
 	)
 	(via
@@ -58524,7 +58524,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "18f5efd4-08c0-4c26-be83-f74457c21b2b")
 	)
 	(via
@@ -58542,7 +58542,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "306b7cee-340c-4fa8-b636-4740468b6da5")
 	)
 	(segment
@@ -58550,7 +58550,7 @@
 		(end 221.660366 165.577008)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "0442a83e-2324-4dac-8c5b-aaba7c280921")
 	)
 	(segment
@@ -58558,7 +58558,7 @@
 		(end 213.941834 165.577008)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "138ab35e-b712-40d7-85de-37aa057f89f2")
 	)
 	(segment
@@ -58566,7 +58566,7 @@
 		(end 221.660366 168.32274)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1022")
+		(net "Net-(O13-AN)")
 		(uuid "c78bbe01-7043-4187-849a-8856ad55cb25")
 	)
 	(segment
@@ -58574,7 +58574,7 @@
 		(end 217.400545 183.357978)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "13d89835-35ed-4fda-97d3-4ecdc3cb6cc5")
 	)
 	(segment
@@ -58582,7 +58582,7 @@
 		(end 213.941834 179.522081)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "524677f5-5b13-4a7b-94b6-14dac651a0c3")
 	)
 	(segment
@@ -58590,7 +58590,7 @@
 		(end 219.846303 183.357978)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "5f8d1383-e2f6-4271-bfc6-0b238efac276")
 	)
 	(segment
@@ -58598,7 +58598,7 @@
 		(end 217.135369 183.092805)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "88b3d110-e46a-4bc4-9867-d997f02b6c94")
 	)
 	(segment
@@ -58606,7 +58606,7 @@
 		(end 214.19939 179.522081)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "89594d8e-5547-4e78-b344-98fa7ee063f2")
 	)
 	(segment
@@ -58614,7 +58614,7 @@
 		(end 217.135369 182.458059)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1023")
+		(net "Net-(O15-AN)")
 		(uuid "c6aab77e-a171-4de8-a13c-ab14b9829867")
 	)
 	(segment
@@ -58622,7 +58622,7 @@
 		(end 213.941834 173.094882)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1024")
+		(net "Net-(O14-AN)")
 		(uuid "6d5bbc59-f70a-4c3f-bf1e-c1de4dfcb43f")
 	)
 	(segment
@@ -58630,7 +58630,7 @@
 		(end 219.843509 173.734706)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1024")
+		(net "Net-(O14-AN)")
 		(uuid "84ff2bbf-4015-4249-b4f8-f25f38501ea3")
 	)
 	(segment
@@ -58638,7 +58638,7 @@
 		(end 214.581658 173.734706)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1024")
+		(net "Net-(O14-AN)")
 		(uuid "e5b2db0e-f56b-44bb-9cb4-685a09b5217f")
 	)
 	(segment
@@ -58646,7 +58646,7 @@
 		(end 121.534839 119.019944)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1069")
+		(net "Net-(MT2-Pad2)")
 		(uuid "4759f214-fd14-425f-9141-c51ed4185402")
 	)
 	(segment
@@ -58654,7 +58654,7 @@
 		(end 118.840412 116.325517)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1069")
+		(net "Net-(MT2-Pad2)")
 		(uuid "7a4d22a8-52e0-4c13-8d77-c988a5835d50")
 	)
 	(segment
@@ -58662,7 +58662,7 @@
 		(end 115.01061 116.325517)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1069")
+		(net "Net-(MT2-Pad2)")
 		(uuid "971cd659-dc33-4b77-9296-128c3d232abe")
 	)
 	(segment
@@ -58670,7 +58670,7 @@
 		(end 92.451912 127.137001)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N11")
+		(net "Net-(LDO_5V-Out_+)")
 		(uuid "6c111757-e221-4953-a78e-ed4f3c48633c")
 	)
 	(segment
@@ -58678,7 +58678,7 @@
 		(end 92.451912 122.426835)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N11")
+		(net "Net-(LDO_5V-Out_+)")
 		(uuid "89a1e2d6-3a20-434a-b143-b7e679c80a06")
 	)
 	(segment
@@ -58686,7 +58686,7 @@
 		(end 125.297584 133.216476)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "3a321e4b-29eb-438f-8cef-3f10810f3eab")
 	)
 	(segment
@@ -58694,7 +58694,7 @@
 		(end 125.544219 113.885346)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "442bce32-233a-4444-a040-e1a92d323fe9")
 	)
 	(segment
@@ -58702,7 +58702,7 @@
 		(end 125.544219 120.387728)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "627c6fbc-913c-44d8-b665-0a36f0e17b73")
 	)
 	(segment
@@ -58710,7 +58710,7 @@
 		(end 124.352453 133.216476)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "a2ad1453-dcaa-4867-adcc-daf7d47e8dd4")
 	)
 	(segment
@@ -58718,7 +58718,7 @@
 		(end 120.615105 125.31684)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "f1e0d9a4-106c-4fef-9a58-9a5cbb30aff3")
 	)
 	(segment
@@ -58726,7 +58726,7 @@
 		(end 120.615105 129.479128)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1107")
+		(net "Net-(MT1-Pad2)")
 		(uuid "f96b4595-c6b5-4d6b-a249-c2443dd06283")
 	)
 	(segment
@@ -58734,7 +58734,7 @@
 		(end 126.559708 147.481078)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1185")
+		(net "Net-(U4-AN)")
 		(uuid "10705f48-5b3a-4cf3-b969-0a6516d9feb2")
 	)
 	(segment
@@ -58742,7 +58742,7 @@
 		(end 125.297584 136.772466)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1185")
+		(net "Net-(U4-AN)")
 		(uuid "cfd88540-56f0-4df7-a334-897a8f3e9574")
 	)
 	(segment
@@ -58750,7 +58750,7 @@
 		(end 126.559708 138.034589)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1185")
+		(net "Net-(U4-AN)")
 		(uuid "d762f7f2-a435-456d-b652-4d28f048b344")
 	)
 	(segment
@@ -58758,7 +58758,7 @@
 		(end 115.211778 95.408162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1229")
+		(net "Net-(O17-CAT)")
 		(uuid "689e6760-5407-4a94-9302-44343149bb5c")
 	)
 	(segment
@@ -58766,7 +58766,7 @@
 		(end 115.211778 93.779011)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1229")
+		(net "Net-(O17-CAT)")
 		(uuid "8e494359-2faa-47c3-a4a4-d95622416a6c")
 	)
 	(segment
@@ -58774,7 +58774,7 @@
 		(end 122.638972 92.895602)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1233")
+		(net "Net-(O18-CAT)")
 		(uuid "64a66f0e-bd9e-48c8-b602-e2b7e5e5ad1b")
 	)
 	(segment
@@ -58782,7 +58782,7 @@
 		(end 120.866311 91.122941)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1233")
+		(net "Net-(O18-CAT)")
 		(uuid "946f5c9a-a2b3-4ae8-b69a-ee30445ea789")
 	)
 	(segment
@@ -58790,7 +58790,7 @@
 		(end 130.065914 95.408162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1237")
+		(net "Net-(O19-CAT)")
 		(uuid "b7de0059-11ab-4af0-87ca-b7e2cc41080a")
 	)
 	(segment
@@ -58798,7 +58798,7 @@
 		(end 130.065914 92.011938)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1237")
+		(net "Net-(O19-CAT)")
 		(uuid "fb3bfb9d-9a60-4dfa-be36-cebac0ed302c")
 	)
 	(segment
@@ -58806,7 +58806,7 @@
 		(end 55.148296 114.646328)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N14")
+		(net "Net-(F2-Pad1)")
 		(uuid "a94da4a4-dc18-41ae-99a1-82a2835573f4")
 	)
 	(segment
@@ -58814,7 +58814,7 @@
 		(end 66.289978 103.504646)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N14")
+		(net "Net-(F2-Pad1)")
 		(uuid "bc5e8385-6bd4-4e46-ac39-ff164d5d0ebb")
 	)
 	(segment
@@ -58822,7 +58822,7 @@
 		(end 62.316159 203.71298)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1549")
+		(net "Net-(DO_3-Pad1)")
 		(uuid "0afe46f9-14cf-4161-a8c3-02b62b62150e")
 	)
 	(segment
@@ -58830,7 +58830,7 @@
 		(end 60.387796 201.784617)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1549")
+		(net "Net-(DO_3-Pad1)")
 		(uuid "505cd683-ca1c-4621-a72b-ea041f465784")
 	)
 	(segment
@@ -58838,7 +58838,7 @@
 		(end 66.387768 187.584528)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1550")
+		(net "Net-(DO_3-Pad2)")
 		(uuid "6a0b0602-666a-4b19-a801-04aaf0a70e85")
 	)
 	(segment
@@ -58846,7 +58846,7 @@
 		(end 63.565328 190.406969)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1550")
+		(net "Net-(DO_3-Pad2)")
 		(uuid "7b9df3bc-3a16-4347-a889-f4848601964a")
 	)
 	(segment
@@ -58854,7 +58854,7 @@
 		(end 63.565328 216.817569)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1550")
+		(net "Net-(DO_3-Pad2)")
 		(uuid "fb3815e1-687c-4c6d-be73-31e6f8cd13ad")
 	)
 	(segment
@@ -58862,7 +58862,7 @@
 		(end 71.728865 202.44349)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1551")
+		(net "Net-(DO_3-Pad3)")
 		(uuid "65a32569-47ab-4f37-afb2-797e0349915d")
 	)
 	(segment
@@ -58870,7 +58870,7 @@
 		(end 72.387741 201.784617)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1551")
+		(net "Net-(DO_3-Pad3)")
 		(uuid "935392e9-61f3-4af7-b445-9b60e1539658")
 	)
 	(segment
@@ -58878,7 +58878,7 @@
 		(end 71.728865 216.655771)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1551")
+		(net "Net-(DO_3-Pad3)")
 		(uuid "9c3b258b-44cb-486e-aed1-c89cd32aea14")
 	)
 	(segment
@@ -58886,7 +58886,7 @@
 		(end 111.60143 158.721566)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "462f0213-ec06-4de3-8e95-83d30927aaa9")
 	)
 	(segment
@@ -58894,7 +58894,7 @@
 		(end 59.337508 87.32006)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "773466ea-0dd2-4c25-8081-57ae84e2ee07")
 	)
 	(segment
@@ -58902,7 +58902,7 @@
 		(end 63.057582 83.599986)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "7ec38a26-6f92-423c-8f69-2bbb6c6fc1d4")
 	)
 	(segment
@@ -58910,7 +58910,7 @@
 		(end 74.278766 83.599986)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "7ec3be5d-8e49-4272-8b90-849c5c1a2235")
 	)
 	(segment
@@ -58918,7 +58918,7 @@
 		(end 59.337508 89.682001)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "b32e0b31-7a98-4c19-8bd1-9b21cce69995")
 	)
 	(segment
@@ -58926,7 +58926,7 @@
 		(end 68.507647 134.049339)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "d0a32234-f9d2-4eac-977e-fc244349d524")
 	)
 	(segment
@@ -58934,7 +58934,7 @@
 		(end 68.507647 98.85214)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "f67ec27d-27ba-4ec3-8e88-eb1b3292f866")
 	)
 	(segment
@@ -58942,7 +58942,7 @@
 		(end 78.194166 79.684587)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "fecf9ae0-3c76-4294-b5b1-9b65d0d0cad5")
 	)
 	(segment
@@ -58950,7 +58950,7 @@
 		(end 93.179874 158.721566)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1552")
+		(net "Net-(O26-AN)")
 		(uuid "ffb3bad2-99cb-497b-a6e5-56a9d04c8ae1")
 	)
 	(segment
@@ -58958,7 +58958,7 @@
 		(end 214.534162 92.676146)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1559")
+		(net "Net-(LR1-A)")
 		(uuid "8db92644-e73c-4246-8429-1402a5f4787a")
 	)
 	(segment
@@ -58966,7 +58966,7 @@
 		(end 213.941834 92.08382)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1559")
+		(net "Net-(LR1-A)")
 		(uuid "b61a4ebe-d79d-49a2-b8b5-49822085e93a")
 	)
 	(segment
@@ -58974,7 +58974,7 @@
 		(end 213.941834 98.510764)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1561")
+		(net "Net-(LR2-A)")
 		(uuid "0c5e5625-64fb-47f8-8456-026115eee0ad")
 	)
 	(segment
@@ -58982,7 +58982,7 @@
 		(end 214.407416 98.976346)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1561")
+		(net "Net-(LR2-A)")
 		(uuid "fc79a145-15c7-469d-81ad-0bed617f07d2")
 	)
 	(segment
@@ -58990,7 +58990,7 @@
 		(end 215.296668 105.276293)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1563")
+		(net "Net-(LR3-A)")
 		(uuid "e6ad568d-3b1c-4a7d-97bc-e8bd6bd6563c")
 	)
 	(via
@@ -59008,7 +59008,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1563")
+		(net "Net-(LR3-A)")
 		(uuid "aa14dded-5be8-4d45-8783-1263159dbff8")
 	)
 	(segment
@@ -59016,7 +59016,7 @@
 		(end 214.280416 105.276293)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1563")
+		(net "Net-(LR3-A)")
 		(uuid "1d5ea752-c252-450c-b961-7b08760e5397")
 	)
 	(segment
@@ -59024,7 +59024,7 @@
 		(end 215.296668 105.276293)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1563")
+		(net "Net-(LR3-A)")
 		(uuid "f60f1c4f-ee50-4028-9293-ba0390ff7a75")
 	)
 	(segment
@@ -59032,7 +59032,7 @@
 		(end 215.386076 111.576237)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1565")
+		(net "Net-(LR4-A)")
 		(uuid "4fd904d3-4182-4613-a4ca-3eb6b73cdaf9")
 	)
 	(via
@@ -59050,7 +59050,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1565")
+		(net "Net-(LR4-A)")
 		(uuid "119e2132-2d73-48dc-bbcc-1f26b6a68e52")
 	)
 	(segment
@@ -59058,7 +59058,7 @@
 		(end 214.153162 111.576237)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1565")
+		(net "Net-(LR4-A)")
 		(uuid "879f38e0-b701-41b3-9756-8c18cbab69b8")
 	)
 	(segment
@@ -59066,7 +59066,7 @@
 		(end 215.386076 111.576237)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1565")
+		(net "Net-(LR4-A)")
 		(uuid "a27fecf2-85af-4f23-a4b0-075b824c6754")
 	)
 	(segment
@@ -59074,7 +59074,7 @@
 		(end 225.700988 119.049661)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "5cec443e-295e-4aaa-9bc4-b0f4e1881e15")
 	)
 	(segment
@@ -59082,7 +59082,7 @@
 		(end 219.510772 119.049661)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "60176bbe-dea9-4f82-b40d-5443d919f2d3")
 	)
 	(segment
@@ -59090,7 +59090,7 @@
 		(end 215.464816 117.565034)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "72962efc-4169-4488-87d3-c2b6113db470")
 	)
 	(segment
@@ -59098,7 +59098,7 @@
 		(end 218.026144 117.565034)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "912b3c27-3216-4939-a0e7-1cb5b327a718")
 	)
 	(via
@@ -59116,7 +59116,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "0162d549-41b9-4574-91b3-e0952c5160a5")
 	)
 	(segment
@@ -59124,7 +59124,7 @@
 		(end 215.237994 117.791856)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "29ecfede-97d6-4c80-bd85-21fc1972b4f7")
 	)
 	(segment
@@ -59132,7 +59132,7 @@
 		(end 215.464816 117.565034)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1567")
+		(net "Net-(LR5-A)")
 		(uuid "d85c5df2-a2bb-4963-a3f7-4402b5450fa1")
 	)
 	(segment
@@ -59140,7 +59140,7 @@
 		(end 226.874465 124.176385)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1569")
+		(net "Net-(LR6-A)")
 		(uuid "0f41eec5-5434-4aed-857e-c883ff2f51c6")
 	)
 	(segment
@@ -59148,7 +59148,7 @@
 		(end 226.305762 123.607679)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1569")
+		(net "Net-(LR6-A)")
 		(uuid "43d619e1-bdf8-4620-b2c9-44af17a5474b")
 	)
 	(via
@@ -59166,7 +59166,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1569")
+		(net "Net-(LR6-A)")
 		(uuid "b21fff63-e141-4bcf-bec4-2a2ff1b2eab1")
 	)
 	(segment
@@ -59174,7 +59174,7 @@
 		(end 215.788663 123.607679)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1569")
+		(net "Net-(LR6-A)")
 		(uuid "29c60905-cf86-4acc-952d-8248d84ea120")
 	)
 	(segment
@@ -59182,7 +59182,7 @@
 		(end 215.177542 124.218803)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1569")
+		(net "Net-(LR6-A)")
 		(uuid "eacaf025-1ae0-4754-8999-7527b9439f64")
 	)
 	(segment
@@ -59190,7 +59190,7 @@
 		(end 226.251406 131.099391)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1571")
+		(net "Net-(LR7-A)")
 		(uuid "630925eb-ef70-497a-be64-2db02b8a706e")
 	)
 	(segment
@@ -59198,7 +59198,7 @@
 		(end 215.266188 131.099391)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1571")
+		(net "Net-(LR7-A)")
 		(uuid "8c3899ec-eb01-430f-a025-06981b7ea1f8")
 	)
 	(via
@@ -59216,7 +59216,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1571")
+		(net "Net-(LR7-A)")
 		(uuid "6114a6a8-3a4e-4eec-9dce-983ee934fcc6")
 	)
 	(segment
@@ -59224,7 +59224,7 @@
 		(end 214.395478 131.099391)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1571")
+		(net "Net-(LR7-A)")
 		(uuid "4dc194a1-a7bd-4ba8-a8f3-147f8fdff0ff")
 	)
 	(segment
@@ -59232,7 +59232,7 @@
 		(end 213.941834 130.645747)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1571")
+		(net "Net-(LR7-A)")
 		(uuid "8f1f4ebf-6ca0-4faa-a565-0b6600b3eb3c")
 	)
 	(segment
@@ -59240,7 +59240,7 @@
 		(end 225.391364 138.259379)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1573")
+		(net "Net-(LR8-A)")
 		(uuid "26903371-f7bd-4cc5-a837-a97d84c2e192")
 	)
 	(segment
@@ -59248,7 +59248,7 @@
 		(end 215.128266 138.259379)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1573")
+		(net "Net-(LR8-A)")
 		(uuid "2f0b20a4-54b7-44a8-a7b2-94bdf62a2f32")
 	)
 	(segment
@@ -59256,7 +59256,7 @@
 		(end 226.874465 136.776276)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1573")
+		(net "Net-(LR8-A)")
 		(uuid "75d30f10-f63e-4703-96d7-318334a7b30c")
 	)
 	(segment
@@ -59264,7 +59264,7 @@
 		(end 215.463292 143.076223)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1575")
+		(net "Net-(LR9-A)")
 		(uuid "c1b11b94-7c1e-4f6d-b254-e6455cee2f09")
 	)
 	(via
@@ -59282,7 +59282,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1575")
+		(net "Net-(LR9-A)")
 		(uuid "9a143f83-bd28-46bf-bfaa-2256abae946f")
 	)
 	(segment
@@ -59290,7 +59290,7 @@
 		(end 214.365506 143.076223)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1575")
+		(net "Net-(LR9-A)")
 		(uuid "2a1c9f03-ae6f-4bf9-95cb-f85e799c158d")
 	)
 	(segment
@@ -59298,7 +59298,7 @@
 		(end 215.463292 143.076223)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1575")
+		(net "Net-(LR9-A)")
 		(uuid "43ad3238-003d-42e7-8d80-ec9b07f10e40")
 	)
 	(segment
@@ -59306,7 +59306,7 @@
 		(end 215.259076 149.376167)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1577")
+		(net "Net-(LR10-A)")
 		(uuid "9242357b-7aae-49c7-804e-8bd35ffa8fed")
 	)
 	(via
@@ -59324,7 +59324,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1577")
+		(net "Net-(LR10-A)")
 		(uuid "4a825d80-1be5-4d5d-8a72-7047bf243f44")
 	)
 	(segment
@@ -59332,7 +59332,7 @@
 		(end 215.259076 149.376167)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1577")
+		(net "Net-(LR10-A)")
 		(uuid "967d63cf-45a7-4815-b9b6-da547bbe34ae")
 	)
 	(segment
@@ -59340,7 +59340,7 @@
 		(end 214.492506 149.376167)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1577")
+		(net "Net-(LR10-A)")
 		(uuid "b3aad3c4-01a5-413e-85a2-61d1e8c32aa7")
 	)
 	(segment
@@ -59348,7 +59348,7 @@
 		(end 222.826478 151.62838)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "60e8e868-2c4c-42f7-b116-382102065d20")
 	)
 	(segment
@@ -59356,7 +59356,7 @@
 		(end 212.287792 151.62838)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "917563bc-7f8f-4a97-9c4f-6b684b0db7d2")
 	)
 	(via
@@ -59374,7 +59374,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "94f44888-b565-49fc-a941-51e833bd67d8")
 	)
 	(segment
@@ -59382,7 +59382,7 @@
 		(end 213.803658 156.354037)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "0ac4432d-c6e4-4304-b32c-3600a4938864")
 	)
 	(segment
@@ -59390,7 +59390,7 @@
 		(end 212.287792 154.83817)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "22047de3-38ce-44d1-86dc-db7bf134963b")
 	)
 	(segment
@@ -59398,7 +59398,7 @@
 		(end 212.287792 151.62838)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1579")
+		(net "Net-(LR11-A)")
 		(uuid "aaac465d-9bd0-4b66-b814-b9248907a53b")
 	)
 	(segment
@@ -59406,7 +59406,7 @@
 		(end 215.802633 161.976314)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1581")
+		(net "Net-(LR12-A)")
 		(uuid "a7f581f5-dbbf-41e6-8b40-81d0c535375b")
 	)
 	(segment
@@ -59414,7 +59414,7 @@
 		(end 213.941834 163.837113)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1581")
+		(net "Net-(LR12-A)")
 		(uuid "ebade6d6-39c8-42a3-9820-a3e1bd2c40f3")
 	)
 	(via
@@ -59432,7 +59432,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1581")
+		(net "Net-(LR12-A)")
 		(uuid "8eaf4a0e-6726-47b0-b0e9-bb44cba908e9")
 	)
 	(segment
@@ -59440,7 +59440,7 @@
 		(end 213.941834 163.837113)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1581")
+		(net "Net-(LR12-A)")
 		(uuid "24e86976-6a56-4dd8-8907-dc26d29c9e61")
 	)
 	(segment
@@ -59448,7 +59448,7 @@
 		(end 213.941834 170.265076)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1583")
+		(net "Net-(LR13-A)")
 		(uuid "3d2cff6b-5dd5-4702-b9ad-695cc782aa17")
 	)
 	(segment
@@ -59456,7 +59456,7 @@
 		(end 215.930649 168.276261)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1583")
+		(net "Net-(LR13-A)")
 		(uuid "f40c980a-1d2b-41c8-95e6-884600b609db")
 	)
 	(via
@@ -59474,7 +59474,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1583")
+		(net "Net-(LR13-A)")
 		(uuid "2b05bed4-c851-4626-a7ac-e1dc88412c28")
 	)
 	(segment
@@ -59482,7 +59482,7 @@
 		(end 213.941834 170.265076)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1583")
+		(net "Net-(LR13-A)")
 		(uuid "3f6f37bb-d80b-4566-9308-1d099db9d9e2")
 	)
 	(segment
@@ -59490,7 +59490,7 @@
 		(end 226.874465 174.576205)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1585")
+		(net "Net-(LR14-A)")
 		(uuid "82f20e51-f151-4895-ab8a-8df248d12724")
 	)
 	(segment
@@ -59498,7 +59498,7 @@
 		(end 226.369008 175.081665)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1585")
+		(net "Net-(LR14-A)")
 		(uuid "f1f2bf0a-b9f3-4901-b0d7-11ce63b4536a")
 	)
 	(via
@@ -59516,7 +59516,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1585")
+		(net "Net-(LR14-A)")
 		(uuid "81865595-e964-4e19-a79e-a6542706c97e")
 	)
 	(segment
@@ -59524,7 +59524,7 @@
 		(end 214.494792 175.081919)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1585")
+		(net "Net-(LR14-A)")
 		(uuid "50b190c8-cad1-4f6a-b1f3-106eb782c6ae")
 	)
 	(segment
@@ -59532,7 +59532,7 @@
 		(end 215.918457 175.081919)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1585")
+		(net "Net-(LR14-A)")
 		(uuid "df9d2519-6fa7-43c6-a13c-686f0834fd18")
 	)
 	(segment
@@ -59540,7 +59540,7 @@
 		(end 216.369053 184.489292)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1587")
+		(net "Net-(LR15-A)")
 		(uuid "0021fe3f-b66a-43fc-b177-49768767e703")
 	)
 	(segment
@@ -59548,7 +59548,7 @@
 		(end 223.261326 184.489292)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1587")
+		(net "Net-(LR15-A)")
 		(uuid "236dc70c-dd35-4c9b-84d3-7132858acb9d")
 	)
 	(segment
@@ -59556,7 +59556,7 @@
 		(end 213.941834 182.062075)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1587")
+		(net "Net-(LR15-A)")
 		(uuid "d84d4a93-8487-4180-b634-185c54196663")
 	)
 	(segment
@@ -59564,7 +59564,7 @@
 		(end 213.941834 190.305625)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1589")
+		(net "Net-(LR16-A)")
 		(uuid "13558e63-6f71-4f25-86d0-ef938db03d6f")
 	)
 	(segment
@@ -59572,7 +59572,7 @@
 		(end 223.745193 190.305625)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1589")
+		(net "Net-(LR16-A)")
 		(uuid "b697af16-e483-4bae-b72e-c400d25ce4c9")
 	)
 	(via
@@ -59590,7 +59590,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1589")
+		(net "Net-(LR16-A)")
 		(uuid "58a13524-fc4a-40ae-818c-0b729982c2e7")
 	)
 	(segment
@@ -59598,7 +59598,7 @@
 		(end 213.941834 190.305625)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1589")
+		(net "Net-(LR16-A)")
 		(uuid "6ded55a4-43fb-4396-9d25-1b753d202dcc")
 	)
 	(segment
@@ -59606,7 +59606,7 @@
 		(end 109.432277 82.933493)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "0f543954-2f5d-424e-8896-dc63f2097de9")
 	)
 	(segment
@@ -59614,7 +59614,7 @@
 		(end 109.432277 76.50299)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "f1f433fa-29ef-4325-8ec7-0932417024c0")
 	)
 	(via
@@ -59632,7 +59632,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "44d70dd2-efae-419d-a329-2bf467ad599b")
 	)
 	(segment
@@ -59640,7 +59640,7 @@
 		(end 112.671783 95.408162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "2baa4b81-6265-42ad-8d73-9d35c532bde9")
 	)
 	(segment
@@ -59648,7 +59648,7 @@
 		(end 109.807433 83.308648)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "baf0f733-cd55-427e-969d-0af5741e5223")
 	)
 	(segment
@@ -59656,7 +59656,7 @@
 		(end 109.807433 92.543812)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1594")
+		(net "Net-(LR17-A)")
 		(uuid "e4410cca-4519-4ca8-a4a3-8a44748ef814")
 	)
 	(segment
@@ -59664,7 +59664,7 @@
 		(end 120.098979 95.408162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "1a57c4f6-fcca-4b0e-8535-aa991b1063b3")
 	)
 	(segment
@@ -59672,7 +59672,7 @@
 		(end 122.373036 71.562195)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "2ea145b5-67de-418d-b49f-c6db0a34ef82")
 	)
 	(segment
@@ -59680,7 +59680,7 @@
 		(end 121.990258 89.423683)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "7498e685-48bb-4e46-ac17-0868363c9ed6")
 	)
 	(segment
@@ -59688,7 +59688,7 @@
 		(end 120.178989 89.423683)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "b12e4a66-c265-49d3-8a76-50c8a349f103")
 	)
 	(segment
@@ -59696,7 +59696,7 @@
 		(end 119.361366 94.670548)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "b9af0f33-019c-44e3-9b10-081533e1a10b")
 	)
 	(segment
@@ -59704,7 +59704,7 @@
 		(end 119.361366 90.241309)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "caaffed4-e35e-4ba3-ab4d-1b4ae2a37ca3")
 	)
 	(segment
@@ -59712,7 +59712,7 @@
 		(end 122.373036 89.040908)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1595")
+		(net "Net-(LR18-A)")
 		(uuid "d76cb5e0-b638-411e-ac0a-9f0547e04437")
 	)
 	(segment
@@ -59720,7 +59720,7 @@
 		(end 127.525921 95.408162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1596")
+		(net "Net-(LR19-A)")
 		(uuid "803d88a4-a29c-422c-84ae-09ec8b912a27")
 	)
 	(segment
@@ -59728,7 +59728,7 @@
 		(end 127.525921 74.409527)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1596")
+		(net "Net-(LR19-A)")
 		(uuid "bd8423e7-4f39-4ebe-9214-d225c3d83c92")
 	)
 	(segment
@@ -59736,7 +59736,7 @@
 		(end 62.019995 181.770483)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "0825fec7-c5f7-4db8-a73b-ca7d204de795")
 	)
 	(segment
@@ -59744,7 +59744,7 @@
 		(end 65.054271 193.116128)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "26c022cd-1ce5-480c-903f-f9a2b600b92c")
 	)
 	(segment
@@ -59752,7 +59752,7 @@
 		(end 62.019995 181.770483)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "3ed5a35b-41ff-49f5-b030-d3866584a407")
 	)
 	(segment
@@ -59760,7 +59760,7 @@
 		(end 102.169927 172.840374)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "565ce8af-0a52-4dbc-bc11-f1daaf7a3b19")
 	)
 	(segment
@@ -59768,7 +59768,7 @@
 		(end 63.919401 193.116128)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "5804ef4d-9d46-4d4a-821b-e8c914d78f43")
 	)
 	(segment
@@ -59776,7 +59776,7 @@
 		(end 65.054271 193.116128)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "5f5353f7-3548-4aab-bb2e-6464adf92dfa")
 	)
 	(segment
@@ -59784,7 +59784,7 @@
 		(end 65.054271 211.448529)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "65dc3c4b-62db-48f8-9cbd-0a4c889c0507")
 	)
 	(segment
@@ -59792,7 +59792,7 @@
 		(end 60.387796 183.402682)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "6fb84a29-18f9-4da2-bde7-1785f93cfda3")
 	)
 	(segment
@@ -59800,7 +59800,7 @@
 		(end 71.854849 171.935629)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "b678a732-e3dc-479f-ac47-27613b53b520")
 	)
 	(segment
@@ -59808,7 +59808,7 @@
 		(end 101.265181 171.935629)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1649")
+		(net "Net-(DFB3-A)")
 		(uuid "f6feec06-113b-47aa-a15d-c7839fcdc83f")
 	)
 	(segment
@@ -59816,7 +59816,7 @@
 		(end 110.016475 171.890417)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1650")
+		(net "Net-(O26-EM)")
 		(uuid "5560e1cc-c549-4c78-89fd-7dc800501a4a")
 	)
 	(segment
@@ -59824,7 +59824,7 @@
 		(end 110.618198 171.840379)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1650")
+		(net "Net-(O26-EM)")
 		(uuid "5d8dd77a-3f99-4fb1-82a5-5a1709b590fd")
 	)
 	(segment
@@ -59832,7 +59832,7 @@
 		(end 114.80487 167.653707)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1650")
+		(net "Net-(O26-EM)")
 		(uuid "6ef95087-3982-4e66-94e3-8179aed21b4f")
 	)
 	(segment
@@ -59840,7 +59840,7 @@
 		(end 114.80487 167.358051)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1650")
+		(net "Net-(O26-EM)")
 		(uuid "b46caf33-bd6c-4eb5-aada-e2b86e32591c")
 	)
 	(segment
@@ -59848,7 +59848,7 @@
 		(end 110.066513 171.840379)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1650")
+		(net "Net-(O26-EM)")
 		(uuid "eb6097e8-710e-4b0e-93a1-860afbb1521c")
 	)
 	(segment
@@ -59856,7 +59856,7 @@
 		(end 70.43347 211.448529)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1662")
+		(net "Net-(LR22-A)")
 		(uuid "fe87db78-2b20-4aea-9a0d-1380b5172c7e")
 	)
 	(segment
@@ -59864,7 +59864,7 @@
 		(end 98.582185 211.448529)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1666")
+		(net "Net-(LR20-A)")
 		(uuid "25453e8b-d8d0-4bad-bed5-ba55ff3b2b7d")
 	)
 	(segment
@@ -59872,7 +59872,7 @@
 		(end 95.376461 189.584519)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "088b5394-3f8a-4530-8c7e-a47313175ae6")
 	)
 	(segment
@@ -59880,7 +59880,7 @@
 		(end 124.252377 172.840374)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "115c91bb-a0c8-4aad-95a5-6ef4ed09d04d")
 	)
 	(segment
@@ -59888,7 +59888,7 @@
 		(end 93.144314 191.816666)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "1e519571-51f1-4933-8777-873f780e33c3")
 	)
 	(segment
@@ -59896,7 +59896,7 @@
 		(end 124.252377 173.819796)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "3036259d-8651-4e7d-b620-954a0bbc1f65")
 	)
 	(segment
@@ -59904,7 +59904,7 @@
 		(end 93.144314 208.550651)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "328c9be0-8aff-461e-a899-7d60bba9cb94")
 	)
 	(segment
@@ -59912,7 +59912,7 @@
 		(end 83.888323 184.989164)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "33586331-8394-4aba-9658-ea65dd7dfc21")
 	)
 	(segment
@@ -59920,7 +59920,7 @@
 		(end 96.042192 211.448529)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "56ab4660-649d-450d-b013-a10eda594b1d")
 	)
 	(segment
@@ -59928,7 +59928,7 @@
 		(end 94.568487 189.584519)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "58ca8ef9-95df-46d7-8c94-7d9c9696881a")
 	)
 	(segment
@@ -59936,7 +59936,7 @@
 		(end 99.595388 185.365589)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "613332c1-d47a-43cc-9b19-e271c86e0151")
 	)
 	(segment
@@ -59944,7 +59944,7 @@
 		(end 89.973131 184.989164)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "a727365b-aa51-438d-9210-708cc22b6d96")
 	)
 	(segment
@@ -59952,7 +59952,7 @@
 		(end 112.706581 185.365589)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1669")
+		(net "Net-(DFB1-A)")
 		(uuid "c5422562-f9b1-4c91-aeee-1a6c7f41b581")
 	)
 	(segment
@@ -59960,7 +59960,7 @@
 		(end 127.506871 171.890417)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1670")
+		(net "Net-(O24-EM)")
 		(uuid "0e74a681-b729-4791-8657-3b0a159e091b")
 	)
 	(segment
@@ -59968,7 +59968,7 @@
 		(end 130.805051 167.358051)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1670")
+		(net "Net-(O24-EM)")
 		(uuid "159451cc-4e89-4b42-be71-7404e5e60edc")
 	)
 	(segment
@@ -59976,7 +59976,7 @@
 		(end 130.012574 171.432709)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1670")
+		(net "Net-(O24-EM)")
 		(uuid "43c8291b-c520-4063-b155-9470a16d0b5f")
 	)
 	(segment
@@ -59984,7 +59984,7 @@
 		(end 130.012574 168.150531)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1670")
+		(net "Net-(O24-EM)")
 		(uuid "6042efda-5551-4dd6-9d04-b218438b69dc")
 	)
 	(segment
@@ -59992,7 +59992,7 @@
 		(end 127.964577 171.432709)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1670")
+		(net "Net-(O24-EM)")
 		(uuid "edf6ebff-4b38-42bc-8503-dae2aff08613")
 	)
 	(segment
@@ -60000,7 +60000,7 @@
 		(end 95.376461 201.784617)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1672")
+		(net "Net-(DO_1-Pad1)")
 		(uuid "1dfffd89-c743-4a44-8886-56d80b64f894")
 	)
 	(segment
@@ -60008,7 +60008,7 @@
 		(end 92.79608 204.364995)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1672")
+		(net "Net-(DO_1-Pad1)")
 		(uuid "3a85d765-c0ce-4259-b8f6-250ad5785efd")
 	)
 	(segment
@@ -60016,7 +60016,7 @@
 		(end 103.187956 212.611085)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1673")
+		(net "Net-(DO_1-Pad2)")
 		(uuid "6262aee7-0f1e-4ee0-8c83-373e282a9a95")
 	)
 	(segment
@@ -60024,7 +60024,7 @@
 		(end 96.73053 219.068512)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1673")
+		(net "Net-(DO_1-Pad2)")
 		(uuid "a36765df-0405-444c-9d4c-d7df45e50fe7")
 	)
 	(segment
@@ -60032,7 +60032,7 @@
 		(end 103.187956 189.396051)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1673")
+		(net "Net-(DO_1-Pad2)")
 		(uuid "e9d53457-0b42-438d-8e49-545a7e850269")
 	)
 	(segment
@@ -60040,7 +60040,7 @@
 		(end 101.376433 187.584528)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1673")
+		(net "Net-(DO_1-Pad2)")
 		(uuid "f896fa4b-4140-4d01-8c3c-b08a88f1364e")
 	)
 	(segment
@@ -60048,7 +60048,7 @@
 		(end 107.376406 211.488153)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1674")
+		(net "Net-(DO_1-Pad3)")
 		(uuid "6014cd62-1239-4ce3-abd4-5e4091ce4174")
 	)
 	(segment
@@ -60056,7 +60056,7 @@
 		(end 107.376406 201.784617)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1674")
+		(net "Net-(DO_1-Pad3)")
 		(uuid "d4484b9f-0612-479e-9234-86440d43824f")
 	)
 	(segment
@@ -60064,7 +60064,7 @@
 		(end 52.149072 91.111003)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "189416db-e8c5-4d45-b504-c49026bdec5e")
 	)
 	(segment
@@ -60072,7 +60072,7 @@
 		(end 52.149072 120.851278)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "24d18b69-ed3c-4c6f-9ecf-c899fcae56a6")
 	)
 	(segment
@@ -60080,7 +60080,7 @@
 		(end 92.328214 161.030421)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "2c6e1acc-b87e-4cee-b7bb-a196c7b64e61")
 	)
 	(segment
@@ -60088,7 +60088,7 @@
 		(end 64.083485 79.176589)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "4c8ad246-2c22-4816-858b-d624447ab027")
 	)
 	(segment
@@ -60096,7 +60096,7 @@
 		(end 65.535601 79.176589)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "d4879aff-635f-4894-98bf-4f27b60492f2")
 	)
 	(segment
@@ -60104,7 +60104,7 @@
 		(end 125.292758 161.030421)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1675")
+		(net "Net-(O24-AN)")
 		(uuid "f6485be9-1071-4f5f-9fb1-7424c6b17bdb")
 	)
 	(segment
@@ -60112,7 +60112,7 @@
 		(end 83.342225 211.448529)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1679")
+		(net "Net-(LR21-A)")
 		(uuid "a73de9ad-c6d7-465c-ad5a-c69795ee1039")
 	)
 	(segment
@@ -60120,7 +60120,7 @@
 		(end 80.80223 192.50475)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "0a6d0e19-ab8e-4709-a190-26de12798424")
 	)
 	(segment
@@ -60128,7 +60128,7 @@
 		(end 107.984988 173.104534)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "2d2b5a87-ced5-4f78-8988-eb138e0e9090")
 	)
 	(segment
@@ -60136,7 +60136,7 @@
 		(end 77.882 189.584519)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "55236462-9595-42a7-95a8-edc2d34e52fb")
 	)
 	(segment
@@ -60144,7 +60144,7 @@
 		(end 99.319039 181.770483)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "666bffdc-4fae-4484-ba97-c10d97b5afaa")
 	)
 	(segment
@@ -60152,7 +60152,7 @@
 		(end 112.384004 172.811164)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "6684cdd5-ee9b-426b-9128-719c551952f4")
 	)
 	(segment
@@ -60160,7 +60160,7 @@
 		(end 77.882 181.606399)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "957f87ec-6383-4efe-a90f-145dec5812f3")
 	)
 	(segment
@@ -60168,7 +60168,7 @@
 		(end 112.090634 173.104534)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "b0d46212-1b51-4f8a-8cc7-90d0b83ff7ea")
 	)
 	(segment
@@ -60176,7 +60176,7 @@
 		(end 77.882 189.584519)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "dfa46f14-e430-485f-8182-b4f84c0fb83a")
 	)
 	(segment
@@ -60184,7 +60184,7 @@
 		(end 79.290681 180.197721)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "e912fc65-b777-4ac6-8470-81c65e1c9b28")
 	)
 	(segment
@@ -60192,7 +60192,7 @@
 		(end 97.746273 180.197721)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1682")
+		(net "Net-(DFB2-A)")
 		(uuid "fe643577-92e9-4edd-b0f3-51e419784262")
 	)
 	(segment
@@ -60200,7 +60200,7 @@
 		(end 119.21049 172.348376)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1683")
+		(net "Net-(O25-EM)")
 		(uuid "0edc2c43-151b-41db-b9ca-a1bf9a2b6736")
 	)
 	(segment
@@ -60208,7 +60208,7 @@
 		(end 122.805088 167.358051)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1683")
+		(net "Net-(O25-EM)")
 		(uuid "677b5eda-0e3c-4918-931a-233b81569e60")
 	)
 	(segment
@@ -60216,7 +60216,7 @@
 		(end 122.805088 168.753778)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1683")
+		(net "Net-(O25-EM)")
 		(uuid "903e80cd-87af-4f07-8b6a-56e88b7ccf6d")
 	)
 	(segment
@@ -60224,7 +60224,7 @@
 		(end 118.723318 171.861207)
 		(width 0.629409)
 		(layer "B.Cu")
-		(net "/$1N1683")
+		(net "Net-(O25-EM)")
 		(uuid "ca97489a-6e63-4cfc-ba67-9fb92bb040a0")
 	)
 	(segment
@@ -60232,7 +60232,7 @@
 		(end 77.882 201.784617)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1685")
+		(net "Net-(DO_2-Pad1)")
 		(uuid "9c111cc1-0b94-4452-8a21-60289c3e374c")
 	)
 	(segment
@@ -60240,7 +60240,7 @@
 		(end 77.55612 202.110499)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1685")
+		(net "Net-(DO_2-Pad1)")
 		(uuid "e4c13b26-e310-4029-8511-27c3346da12d")
 	)
 	(segment
@@ -60248,7 +60248,7 @@
 		(end 84.758778 210.612618)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "31b67660-fdf0-421b-9c15-03a327d79e91")
 	)
 	(segment
@@ -60256,7 +60256,7 @@
 		(end 83.444333 209.853668)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "408ef894-5922-436b-8fd8-b04a706ac625")
 	)
 	(segment
@@ -60264,7 +60264,7 @@
 		(end 83.999829 209.853668)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "60463231-b5ae-460c-abfa-d0a1180838ca")
 	)
 	(segment
@@ -60272,7 +60272,7 @@
 		(end 84.758778 215.365961)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "bf695ee6-23ab-44c7-9b76-a6a642b6ac3f")
 	)
 	(via
@@ -60290,7 +60290,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "b0b2931b-f626-4171-96ae-d2489621c6e0")
 	)
 	(segment
@@ -60298,7 +60298,7 @@
 		(end 83.444333 188.02217)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "32da505b-643e-4719-9f7b-bbbcd5354433")
 	)
 	(segment
@@ -60306,7 +60306,7 @@
 		(end 83.881973 187.584528)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1686")
+		(net "Net-(DO_2-Pad2)")
 		(uuid "b6581d44-c340-4dfb-8731-8b117747d497")
 	)
 	(segment
@@ -60314,7 +60314,7 @@
 		(end 87.476827 204.189738)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1687")
+		(net "Net-(DO_2-Pad3)")
 		(uuid "0f8f1b01-ed58-483f-ab96-530b9065cc4f")
 	)
 	(segment
@@ -60322,7 +60322,7 @@
 		(end 89.881945 201.784617)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1687")
+		(net "Net-(DO_2-Pad3)")
 		(uuid "c12e1859-6149-4de3-889a-02cb6225f8bc")
 	)
 	(segment
@@ -60330,7 +60330,7 @@
 		(end 87.476827 216.147773)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1687")
+		(net "Net-(DO_2-Pad3)")
 		(uuid "ec80d0e4-b6df-403f-b15a-81bd361d67e2")
 	)
 	(segment
@@ -60338,7 +60338,7 @@
 		(end 63.929815 81.052374)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "05050132-7252-47a5-bd67-a26bec37faa8")
 	)
 	(segment
@@ -60346,7 +60346,7 @@
 		(end 120.265095 158.05812)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "4990c51a-8c0f-4ad2-ac2d-ae34766cdb9a")
 	)
 	(segment
@@ -60354,7 +60354,7 @@
 		(end 53.337027 91.645162)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "541049f5-e3b5-4633-b84d-62cf416cd8d4")
 	)
 	(segment
@@ -60362,7 +60362,7 @@
 		(end 53.337027 120.476628)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "5c0d1d8a-4572-4956-ad9b-0c7a4ba6cfce")
 	)
 	(segment
@@ -60370,7 +60370,7 @@
 		(end 92.780332 159.919935)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "a1cbe448-0dd3-479c-b541-c94b0e1707d7")
 	)
 	(segment
@@ -60378,7 +60378,7 @@
 		(end 70.183026 81.052374)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "a9768e82-53b3-44c2-ae4d-70fa5af02610")
 	)
 	(segment
@@ -60386,7 +60386,7 @@
 		(end 118.40328 159.919935)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N1688")
+		(net "Net-(O25-AN)")
 		(uuid "ea9e1150-580e-4f04-bf2d-902c88b60119")
 	)
 	(segment
@@ -60394,7 +60394,7 @@
 		(end 79.624943 141.233966)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N902")
+		(net "Net-(LDO_3V3-Out_+)")
 		(uuid "c59aa897-797a-4f64-93e1-3bffd9186c96")
 	)
 	(segment
@@ -60402,7 +60402,7 @@
 		(end 79.624943 122.426835)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N902")
+		(net "Net-(LDO_3V3-Out_+)")
 		(uuid "eec39faf-779f-47b7-8c36-4d739dfd2719")
 	)
 	(segment
@@ -60410,7 +60410,7 @@
 		(end 218.393682 89.304814)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N913")
+		(net "Net-(O1-AN)")
 		(uuid "40297f85-8cd1-4f91-b870-d896615c2e65")
 	)
 	(segment
@@ -60418,7 +60418,7 @@
 		(end 218.154668 89.543825)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N913")
+		(net "Net-(O1-AN)")
 		(uuid "cdbb4e36-3078-4afe-ad17-c52559296dea")
 	)
 	(segment
@@ -60426,7 +60426,7 @@
 		(end 137.745837 150.643116)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N914")
+		(net "Net-(O23-AN)")
 		(uuid "a1d713d2-0125-419d-9156-3e6127c551aa")
 	)
 	(segment
@@ -60434,7 +60434,7 @@
 		(end 140.285832 153.183111)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N914")
+		(net "Net-(O23-AN)")
 		(uuid "b3d9dbc1-d0ac-49ee-87cb-786a3a5006b3")
 	)
 	(segment
@@ -60442,7 +60442,7 @@
 		(end 137.862169 143.216177)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N915")
+		(net "Net-(O22-CAT)")
 		(uuid "b3e9d3d8-a2fa-425f-a894-f000a1dd0033")
 	)
 	(segment
@@ -60450,7 +60450,7 @@
 		(end 137.745837 143.332506)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N915")
+		(net "Net-(O22-CAT)")
 		(uuid "eb7301d0-25ae-4f2d-83ed-358d6b51b09a")
 	)
 	(segment
@@ -60458,7 +60458,7 @@
 		(end 142.316049 138.328973)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N916")
+		(net "Net-(O21-AN)")
 		(uuid "70ca964f-cd34-498d-9916-9e20fc39b217")
 	)
 	(segment
@@ -60466,7 +60466,7 @@
 		(end 140.052914 138.328973)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N916")
+		(net "Net-(O21-AN)")
 		(uuid "b72ddbfa-ea7c-4afa-bd31-c86ac3b59674")
 	)
 	(segment
@@ -60474,7 +60474,7 @@
 		(end 139.936582 130.902033)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N917")
+		(net "Net-(O20-AN)")
 		(uuid "2144e396-1577-4d0c-8443-c16d0d9ab041")
 	)
 	(segment
@@ -60482,7 +60482,7 @@
 		(end 137.745837 128.711288)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N917")
+		(net "Net-(O20-AN)")
 		(uuid "877a1095-ec6e-4590-91e1-45a9c5b79003")
 	)
 	(segment
@@ -60490,7 +60490,7 @@
 		(end 213.997206 95.9154)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N954")
+		(net "Net-(O2-AN)")
 		(uuid "17ab43ac-5fb5-4e31-9bfa-f4b677db52d6")
 	)
 	(segment
@@ -60498,7 +60498,7 @@
 		(end 213.941834 95.970772)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N954")
+		(net "Net-(O2-AN)")
 		(uuid "cfb6ee7c-db73-4d38-8f59-1e70d4e46486")
 	)
 	(segment
@@ -60506,7 +60506,7 @@
 		(end 221.351251 102.525986)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N960")
+		(net "Net-(O3-AN)")
 		(uuid "b7a7dbbb-0709-4d87-bc4b-ae31280042bd")
 	)
 	(segment
@@ -60514,7 +60514,7 @@
 		(end 214.650238 102.397716)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N960")
+		(net "Net-(O3-AN)")
 		(uuid "cca7addc-1a04-4ad0-a036-c8d704fe9418")
 	)
 	(segment
@@ -60522,7 +60522,7 @@
 		(end 219.846303 104.030934)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N960")
+		(net "Net-(O3-AN)")
 		(uuid "e51655d2-455e-4f77-bfb9-85b354f8ea56")
 	)
 	(segment
@@ -60530,7 +60530,7 @@
 		(end 216.283455 104.030934)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N960")
+		(net "Net-(O3-AN)")
 		(uuid "f196b9a1-5724-4015-b58e-407795563933")
 	)
 	(segment
@@ -60538,7 +60538,7 @@
 		(end 221.351251 109.136575)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N966")
+		(net "Net-(O4-AN)")
 		(uuid "1c440e5b-047d-4788-808a-5a625a9368ec")
 	)
 	(segment
@@ -60546,7 +60546,7 @@
 		(end 216.306315 110.64152)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N966")
+		(net "Net-(O4-AN)")
 		(uuid "4862fbb6-bf5a-42a9-895d-41f070b4cfef")
 	)
 	(segment
@@ -60554,7 +60554,7 @@
 		(end 214.489712 108.824917)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N966")
+		(net "Net-(O4-AN)")
 		(uuid "834d5979-3776-4c04-a408-813ab4ddcad9")
 	)
 	(segment
@@ -60562,7 +60562,7 @@
 		(end 219.846303 110.64152)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N966")
+		(net "Net-(O4-AN)")
 		(uuid "9cd6fbbc-c82f-493d-8cc5-4f601114aa17")
 	)
 	(segment
@@ -60570,7 +60570,7 @@
 		(end 218.400286 116.179469)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "16e0033a-9061-4622-869d-db2b10e19d87")
 	)
 	(segment
@@ -60578,7 +60578,7 @@
 		(end 215.435352 116.179469)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "1fb9bab7-9408-4c92-9554-24942413d3a0")
 	)
 	(via
@@ -60596,7 +60596,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "e08c9127-973d-429c-83ad-ac2361ed8019")
 	)
 	(via
@@ -60614,7 +60614,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "f39177d9-1267-4567-a5c0-fb71a24e9767")
 	)
 	(segment
@@ -60622,7 +60622,7 @@
 		(end 215.435352 116.179469)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "2cd0285f-6973-4b0c-8f34-3d733d4af425")
 	)
 	(segment
@@ -60630,7 +60630,7 @@
 		(end 220.162279 117.941462)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "7022e620-3dbf-4d2f-8afb-98e907f05db4")
 	)
 	(segment
@@ -60638,7 +60638,7 @@
 		(end 214.86944 116.179469)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "71c4b7f1-befb-4833-b5b2-daa41a1db308")
 	)
 	(segment
@@ -60646,7 +60646,7 @@
 		(end 221.351251 116.752491)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N967")
+		(net "Net-(O5-AN)")
 		(uuid "ea287efe-c0f5-48e9-9987-e892f23583a7")
 	)
 	(segment
@@ -60654,7 +60654,7 @@
 		(end 216.670295 118.950347)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "cbc79565-27a3-4b15-874a-0ae0d906cb31")
 	)
 	(segment
@@ -60662,7 +60662,7 @@
 		(end 218.200642 120.480692)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "e0dc034a-cb74-4496-9129-fb4bf838aa0b")
 	)
 	(via
@@ -60680,7 +60680,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "0e9b6a0d-b4f6-4458-8a85-9e3279af7c65")
 	)
 	(via
@@ -60698,7 +60698,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "64388ddf-e722-40c6-9768-038770f0ec3c")
 	)
 	(segment
@@ -60706,7 +60706,7 @@
 		(end 216.670295 118.950347)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "197f4ae3-cffb-461a-b95e-c0fe1fd573e4")
 	)
 	(segment
@@ -60714,7 +60714,7 @@
 		(end 221.351251 122.357747)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "1ee73524-bf5a-4b96-ac79-f816bbfbabdc")
 	)
 	(segment
@@ -60722,7 +60722,7 @@
 		(end 221.803368 121.90563)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N968")
+		(net "Net-(O6-AN)")
 		(uuid "b32fd7da-48e8-4f91-b7f1-cbb187d65436")
 	)
 	(segment
@@ -60730,7 +60730,7 @@
 		(end 221.351251 127.764633)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "1411929a-dcc5-4ac0-8a0a-bb5afe5484a1")
 	)
 	(segment
@@ -60738,7 +60738,7 @@
 		(end 216.449317 127.764633)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "e67109d9-3a08-4481-9ea5-5e1bf0e462d6")
 	)
 	(via
@@ -60756,7 +60756,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "56d3c230-3edf-49d2-84c2-73de5872c795")
 	)
 	(via
@@ -60774,7 +60774,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "90f21be5-f4e0-42b8-9a3c-d5a773069174")
 	)
 	(segment
@@ -60782,7 +60782,7 @@
 		(end 214.954784 127.092805)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "09a3e639-9e04-44d2-a000-d831b2465061")
 	)
 	(segment
@@ -60790,7 +60790,7 @@
 		(end 221.351251 127.764633)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "6ffd1b4a-494f-4dee-81dd-ced85894adfb")
 	)
 	(segment
@@ -60798,7 +60798,7 @@
 		(end 215.777487 127.092805)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N984")
+		(net "Net-(O7-AN)")
 		(uuid "fe764ff8-d24d-47d3-90a8-b1d47b53f053")
 	)
 	(segment
@@ -60806,7 +60806,7 @@
 		(end 221.351251 135.578922)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N985")
+		(net "Net-(O8-AN)")
 		(uuid "3b5609c9-0f61-4c04-878a-ebf36fcbb725")
 	)
 	(segment
@@ -60814,7 +60814,7 @@
 		(end 216.699505 137.08387)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N985")
+		(net "Net-(O8-AN)")
 		(uuid "533b25aa-083b-4998-aa76-074de4144409")
 	)
 	(segment
@@ -60822,7 +60822,7 @@
 		(end 214.14859 134.532953)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N985")
+		(net "Net-(O8-AN)")
 		(uuid "9e2681ef-7e82-41c4-bc19-f29f894894f4")
 	)
 	(segment
@@ -60830,7 +60830,7 @@
 		(end 219.846303 137.08387)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N985")
+		(net "Net-(O8-AN)")
 		(uuid "e760538b-a7db-45cf-8c0f-8b61c45b113f")
 	)
 	(segment
@@ -60838,7 +60838,7 @@
 		(end 221.413989 152.754105)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "0ab3c742-7914-4e33-9649-872b24925622")
 	)
 	(segment
@@ -60846,7 +60846,7 @@
 		(end 213.941834 152.754105)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "5092c3fa-4aa1-4ef1-9165-e0572c88bd89")
 	)
 	(segment
@@ -60854,7 +60854,7 @@
 		(end 223.789135 157.490938)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "5fa345a6-4738-48cf-9560-619aaa143ff8")
 	)
 	(segment
@@ -60862,7 +60862,7 @@
 		(end 224.58593 155.92605)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "91148356-4101-4d5d-afed-ba927564fa26")
 	)
 	(segment
@@ -60870,7 +60870,7 @@
 		(end 224.58593 156.694143)
 		(width 1.000249)
 		(layer "F.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "a9fef67b-e2d4-4893-ba39-87cd45a19846")
 	)
 	(via
@@ -60888,7 +60888,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "53e0fac8-53a5-46bc-9f59-dd2ce99b956e")
 	)
 	(via
@@ -60906,7 +60906,7 @@
 			(back no)
 		)
 		(filling no)
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "caeaa38c-2f9d-46c4-abb9-dfa37259104d")
 	)
 	(segment
@@ -60914,7 +60914,7 @@
 		(end 213.941834 152.754105)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "3b375ec0-4896-47bf-b420-061c94e183d1")
 	)
 	(segment
@@ -60922,7 +60922,7 @@
 		(end 221.351251 157.490938)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N986")
+		(net "Net-(O11-AN)")
 		(uuid "78a69de1-a7fe-477f-aee9-6bd2c66f682c")
 	)
 	(segment
@@ -60930,7 +60930,7 @@
 		(end 213.941834 147.386844)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "664be764-4cce-4920-b66e-8a4b96752a8c")
 	)
 	(segment
@@ -60938,7 +60938,7 @@
 		(end 222.611594 140.919768)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "70270ec3-d6dd-42a2-8be5-2f78b2f1c1e4")
 	)
 	(segment
@@ -60946,7 +60946,7 @@
 		(end 212.287284 139.908088)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "77b38213-93cf-4b20-b8b8-87074e8ab5fc")
 	)
 	(segment
@@ -60954,7 +60954,7 @@
 		(end 221.126715 139.434886)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "88dcd1b7-4553-4d13-9360-dbe6cbaeb73f")
 	)
 	(segment
@@ -60962,7 +60962,7 @@
 		(end 212.287284 145.732293)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "8cc20436-af13-4624-8e64-ee47dbcb2bd0")
 	)
 	(segment
@@ -60970,7 +60970,7 @@
 		(end 212.760483 139.434886)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "d5530534-7b47-4858-a3de-aeeddd76030c")
 	)
 	(segment
@@ -60978,7 +60978,7 @@
 		(end 222.611594 147.539752)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N987")
+		(net "Net-(O10-AN)")
 		(uuid "fe39388c-f9f1-4572-9ba9-2105c41cc531")
 	)
 	(segment
@@ -60986,7 +60986,7 @@
 		(end 214.214884 140.68685)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N988")
+		(net "Net-(O9-AN)")
 		(uuid "6829d9d5-7ab9-4e69-9c0f-a86588f1e5cb")
 	)
 	(segment
@@ -60994,7 +60994,7 @@
 		(end 213.941834 140.9599)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N988")
+		(net "Net-(O9-AN)")
 		(uuid "c7f87dff-2034-4ddc-8594-37457ed83959")
 	)
 	(segment
@@ -61002,7 +61002,7 @@
 		(end 219.848589 140.68685)
 		(width 1.000249)
 		(layer "B.Cu")
-		(net "/$1N988")
+		(net "Net-(O9-AN)")
 		(uuid "de33b72c-dc3e-40b5-8e75-6cc3e6ab2f22")
 	)
 	(segment
