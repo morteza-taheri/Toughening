@@ -1,55 +1,100 @@
 #!/usr/bin/env python3
-"""Check the pressure ADC divider candidate and the four-wire RJ11 contract.
-
-This is a documentation/math guard, not electrical certification or a substitute
-for measured ADC, MUX, sensor and clamp behavior.
-"""
+"""Validate actual ProtoFlow pressure divider values, pad nets and transfer math."""
+from __future__ import annotations
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "hardware/design/PRESSURE_INPUTS_SHEET_SPEC.md"
 CONNECTORS = ROOT / "hardware/design/CONNECTORS_SHEET_SPEC.md"
-BOM = ROOT / "hardware/bom/BOM.md"
+DEFAULT_BOARD = ROOT / "hardware/kicad/Toughening/Toughening.kicad_pcb"
+DEFAULT_SCHEMATIC = ROOT / "hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch"
 
-r_top = 12_000.0
-r_bottom = 10_000.0
-tolerance = 0.01
-sensor_nominal_max = 4.5
-mux_fault_case = 5.25
+R_TOP, R_BOTTOM, R_CHANNEL = 12_000.0, 10_000.0, 1_000.0
+MUX_RON_TYP, MUX_RON_MAX, TOL = 70.0, 200.0, 0.01
 
-ratio = r_bottom / (r_top + r_bottom)
-ratio_min = (r_bottom * (1 - tolerance)) / (
-    r_top * (1 + tolerance) + r_bottom * (1 - tolerance)
-)
-ratio_max = (r_bottom * (1 + tolerance)) / (
-    r_top * (1 - tolerance) + r_bottom * (1 + tolerance)
-)
-adc_nominal_max = sensor_nominal_max * ratio
-adc_worst_case_max = mux_fault_case * ratio_max
-r_th = (r_top * r_bottom) / (r_top + r_bottom)
+def footprint_chunks(text: str) -> dict[str, str]:
+    refs = list(re.finditer(r'\(fp_text reference "([^"]+)"', text))
+    result = {}
+    for i, m in enumerate(refs):
+        start = text.rfind("(footprint", 0, m.start())
+        end = text.find("(footprint", m.end())
+        result[m.group(1)] = text[start:end if end >= 0 else len(text)]
+    return result
 
-assert abs(ratio - 0.4545454545) < 1e-9
-assert 2.04 < adc_nominal_max < 2.05
-assert 2.40 < adc_worst_case_max < 2.42
-assert 5_400 < r_th < 5_500
-assert adc_worst_case_max < 2.5, "candidate no longer meets its provisional 2.5 V design target"
+def pad_net(chunk: str, number: str) -> str | None:
+    m = re.search(r'\(pad "' + re.escape(number) + r'"[\s\S]*?\(net \d+ "([^"]+)"\)', chunk)
+    return m.group(1) if m else None
 
-spec = SPEC.read_text(encoding="utf-8")
-connectors = CONNECTORS.read_text(encoding="utf-8")
-bom = BOM.read_text(encoding="utf-8")
+def symbol_chunks(text: str) -> dict[str, str]:
+    refs = list(re.finditer(r'\(property "Reference" "([^"]+)"', text))
+    result = {}
+    for m in refs:
+        start = text.rfind("(symbol ", 0, m.start())
+        end = text.find("\n  (symbol ", m.end())
+        if end < 0:
+            end = text.find("\n  (sheet ", m.end())
+        result[m.group(1)] = text[start:end if end >= 0 else len(text)]
+    return result
 
-for token in ("12.0 kΩ", "10.0 kΩ", "0.4545", "5.25 V", "2.386 V", "PLC signals are not part of this RJ11 interface"):
-    assert token in spec, f"pressure spec missing {token}"
-for token in ("Four electrical contacts are used:", "PRESSURE_UPPER_STxx", "PRESSURE_LOWER_STxx", "+5V_SYS", "GND_SENSOR"):
-    assert token in connectors, f"connector contract missing {token}"
-assert "PLC_RETURN_0V" not in spec.split("## Station pressure connector interface", 1)[1].split("## ADC and MUX interface", 1)[0] or "not part of this RJ11 interface" in spec
-assert "12.0 kΩ SMD resistor, 1%" in bom
-assert "10.0 kΩ SMD resistor, 1%" in bom
+def main() -> int:
+    board = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BOARD
+    schematic = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_SCHEMATIC
+    if not board.is_file() or not schematic.is_file():
+        raise SystemExit("Current KiCad PCB and schematic are required.")
+    pcb_text = board.read_text(encoding="utf-8")
+    sch_text = schematic.read_text(encoding="utf-8")
+    footprints, symbols = footprint_chunks(pcb_text), symbol_chunks(sch_text)
+    expected = {
+        "R46": ("12kΩ", "A00", "GPIO34"), "R47": ("10kΩ", "GND", "GPIO34"),
+        "R74": ("12kΩ", "A01", "GPIO35"), "R75": ("10kΩ", "GND", "GPIO35"),
+    }
+    errors = []
+    for ref, (value, pad2, pad1) in expected.items():
+        fp, sym = footprints.get(ref, ""), symbols.get(ref, "")
+        if not fp or f'(fp_text value "{value}"' not in fp:
+            errors.append(f"{ref}: PCB footprint/value must be {value}")
+        if pad_net(fp, "1") != pad1 or pad_net(fp, "2") != pad2:
+            errors.append(f"{ref}: expected PCB pad1={pad1}, pad2={pad2}; got {pad_net(fp,'1')}, {pad_net(fp,'2')}")
+        if not sym or f'(property "Value" "{value}"' not in sym:
+            errors.append(f"{ref}: schematic value must be {value}")
+    for ref in ("MT1", "MT2"):
+        if ref in footprints or ref in symbols:
+            errors.append(f"{ref}: obsolete adjustable trimmer remains")
+    if pad_net(footprints.get("MUT1", ""), "24") != "A00":
+        errors.append("MUT1.24 must connect to A00")
+    if pad_net(footprints.get("MUT2", ""), "24") != "A01":
+        errors.append("MUT2.24 must connect to A01")
 
-print("Pressure front-end candidate math OK (not a hardware approval).")
-print(f"Nominal divider ratio: {ratio:.6f}")
-print(f"1% resistor ratio range: {ratio_min:.6f} .. {ratio_max:.6f}")
-print(f"4.5 V nominal sensor output -> {adc_nominal_max:.3f} V ADC")
-print(f"5.25 V high-side case, worst resistor tolerance -> {adc_worst_case_max:.3f} V ADC")
-print(f"Divider Thevenin resistance: {r_th:.0f} ohm")
-print("RJ11 pressure connector remains four-conductor sensor-only; PLC is separate.")
+    ratio = R_BOTTOM / (R_BOTTOM + R_TOP + R_CHANNEL + MUX_RON_TYP)
+    gain = 1.0 / ratio
+    ratio_min = (R_BOTTOM * (1-TOL)) / (R_BOTTOM*(1-TOL)+R_TOP*(1+TOL)+R_CHANNEL*(1+TOL)+MUX_RON_MAX)
+    ratio_max = (R_BOTTOM * (1+TOL)) / (R_BOTTOM*(1+TOL)+R_TOP*(1-TOL)+R_CHANNEL*(1-TOL))
+    fault_adc_max = 5.25 * ratio_max
+    if abs(ratio - 0.4334638) > 1e-6 or abs(gain - 2.307) > 1e-6:
+        errors.append("divider math no longer matches the documented nominal gain")
+    if fault_adc_max >= 2.45:
+        errors.append(f"5.25 V high-side case reaches {fault_adc_max:.3f} V; exceeds provisional 2.45 V target")
+
+    spec = SPEC.read_text(encoding="utf-8")
+    connectors = CONNECTORS.read_text(encoding="utf-8")
+    for token in ("12.0 kΩ", "10.0 kΩ", "0.43346", "2.307", "1 kΩ per-channel series resistor"):
+        if token not in spec:
+            errors.append(f"pressure spec missing {token}")
+    for token in ("Four electrical contacts are used:", "PRESSURE_UPPER_STxx", "PRESSURE_LOWER_STxx", "+5V_SYS", "GND_SENSOR"):
+        if token not in connectors:
+            errors.append(f"connector contract missing {token}")
+
+    if errors:
+        print("Pressure front-end validation: FAIL")
+        for item in errors: print(" - " + item)
+        return 1
+    print("Pressure front-end validation: PASS (structural/math only)")
+    print(f"Nominal effective ratio={ratio:.6f}, reconstruction gain={gain:.3f}")
+    print(f"5.25 V fault case worst-tolerance ADC={fault_adc_max:.3f} V; ratio envelope={ratio_min:.6f}..{ratio_max:.6f}")
+    print("Bench validation and per-board ADC calibration remain mandatory.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
