@@ -2120,11 +2120,31 @@ static void applyLedPin() {
     digitalWrite(activeLedGpio, LOW);
 }
 
+// Establish safe electrical defaults for the selected auxiliary I/O before
+// starting Wi-Fi or any application task. DI1/DI2 are open-collector opto
+// outputs and use ESP32 pull-ups; DI3 has the external R53 pull-up because
+// GPIO36 has no internal pull-up/down. Relay outputs are active HIGH, so force
+// them LOW before enabling the output drivers.
+static void initializeAuxiliaryIo() {
+    pinMode(TM_DIGITAL_INPUT_GPIO[0], INPUT_PULLUP);
+    pinMode(TM_DIGITAL_INPUT_GPIO[1], INPUT_PULLUP);
+    pinMode(TM_DIGITAL_INPUT_GPIO[2], INPUT);
+
+    for (uint8_t index = 0; index < 3; ++index) {
+        const uint8_t pin = TM_DIGITAL_OUTPUT_GPIO[index];
+        digitalWrite(pin, LOW);
+        pinMode(pin, OUTPUT);
+        digitalWrite(pin, LOW);
+    }
+}
+
 // Initialize serial output, NVS, AP, SPIFFS, HTTP, WebSockets, LED, and WDT.
 void setup() {
     Serial.begin(115200);
     delay(200);
     stateMutex = xSemaphoreCreateRecursiveMutex();
+    initializeAuxiliaryIo();
+    logInfo("io", "DI inputs configured; relay outputs forced OFF");
     logInfo("boot", String("TOUGHENING MACHINE firmware ") + FIRMWARE_VERSION
                     + " (" + BUILD_DATE + ")");
 #if TM_DEV_SHOW_PASSWORD
