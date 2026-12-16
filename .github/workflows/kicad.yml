@@ -68,9 +68,10 @@ jobs:
 
       - name: Load project-local libraries for headless KiCad
         run: |
-          mkdir -p "$HOME/.config/kicad/10.0"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$HOME/.config/kicad/10.0/fp-lib-table"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$HOME/.config/kicad/10.0/sym-lib-table"
+          echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
+          mkdir -p "$GITHUB_WORKSPACE/.kicad-config/10.0"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$GITHUB_WORKSPACE/.kicad-config/10.0/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$GITHUB_WORKSPACE/.kicad-config/10.0/sym-lib-table"
 
       - name: Export hierarchical schematic netlist and PDF
         run: |
