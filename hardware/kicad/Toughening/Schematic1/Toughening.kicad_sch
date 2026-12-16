@@ -7240,7 +7240,7 @@
     (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "" (id 3) (at 0 0 0)
     (effects (font (size 1.27 1.27)) hide))
-  (symbol "R_0_1"
+  (symbol "1206W4F1001T5E_34_1_1"
     (rectangle (start -2.54 -1.016) (end 2.54 1.016)
       (stroke (width 0.254) (type default))
       (fill (type none)))
