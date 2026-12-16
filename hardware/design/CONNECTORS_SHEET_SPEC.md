@@ -1,3 +1,5 @@
+> **ProtoFlow review notice (2026-12-16):** This specification describes the earlier hierarchical connector design and is not proof of the current ProtoFlow PCB footprint. The current ProtoFlow board uses 4P4C footprints for ST1…ST16 and the two DS18B20 ports, while the user-selected station interface is 6P4C. That mismatch is a fabrication blocker; use `hardware/design/PROTOFLOW_ELECTRICAL_REVIEW_2026-12-16.md` as the current review record. Do not release the current 4P4C footprint as a 6P4C-compatible design.
+
 # CONNECTORS Sheet Capture Specification
 
 Status: **four logical connector child pages are captured and included in the root netlist; exact manufacturer drawings, physical contact numbering, footprints, orientation and field validation remain open**.
