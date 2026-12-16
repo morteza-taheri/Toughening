@@ -38,6 +38,8 @@ jobs:
   validate:
     name: Native schematic ERC and PCB DRC
     runs-on: ubuntu-24.04
+    env:
+      KICAD_CONFIG_HOME: ${{ github.workspace }}/.kicad-config
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -69,9 +71,9 @@ jobs:
       - name: Load project-local libraries for headless KiCad
         run: |
           echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
-          mkdir -p "$GITHUB_WORKSPACE/.kicad-config/10.0"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$GITHUB_WORKSPACE/.kicad-config/10.0/fp-lib-table"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$GITHUB_WORKSPACE/.kicad-config/10.0/sym-lib-table"
+          mkdir -p "$KICAD_CONFIG_HOME/10.0"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$KICAD_CONFIG_HOME/10.0/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$KICAD_CONFIG_HOME/10.0/sym-lib-table"
 
       - name: Export hierarchical schematic netlist and PDF
         run: |
