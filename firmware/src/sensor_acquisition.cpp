@@ -159,8 +159,8 @@ void sensorAcquisitionBegin() {
     pinMode(TM_STATION_STATUS_GPIO, INPUT);
 
     analogReadResolution(12);
-    analogSetPinAttenuation(TM_PRESSURE_UPPER_ADC_GPIO, ADC_11db);
-    analogSetPinAttenuation(TM_PRESSURE_LOWER_ADC_GPIO, ADC_11db);
+    analogSetPinAttenuation(TM_PRESSURE_MUX1_ADC_GPIO, ADC_11db);
+    analogSetPinAttenuation(TM_PRESSURE_MUX2_ADC_GPIO, ADC_11db);
 
     g_temperatures.begin();
     g_temperatures.setWaitForConversion(false);
@@ -180,13 +180,24 @@ void sensorAcquisitionScanStep() {
     serviceTemperatureConversion();
 
     const uint8_t station = g_nextStation;
-    setMuxAddress(station);
-    delayMicroseconds(TM_MUX_SETTLE_US);
+    const uint8_t pressureAdc = tmPressureAdcGpioForStation(station);
+    const uint8_t upperChannel = tmPressureMuxChannelForStation(station, 0U);
+    const uint8_t lowerChannel = tmPressureMuxChannelForStation(station, 1U);
 
-    const uint16_t upperMilliVolts =
-        readAdcMilliVoltsAveraged(TM_PRESSURE_UPPER_ADC_GPIO);
-    const uint16_t lowerMilliVolts =
-        readAdcMilliVoltsAveraged(TM_PRESSURE_LOWER_ADC_GPIO);
+    // Select and read the upper sensor from the station's pressure MUX bank.
+    setMuxAddress(upperChannel);
+    delayMicroseconds(TM_MUX_SETTLE_US);
+    const uint16_t upperMilliVolts = readAdcMilliVoltsAveraged(pressureAdc);
+
+    // The same MUX bank stores lower pressure in the following channel.
+    setMuxAddress(lowerChannel);
+    delayMicroseconds(TM_MUX_SETTLE_US);
+    const uint16_t lowerMilliVolts = readAdcMilliVoltsAveraged(pressureAdc);
+
+    // The third MUX is indexed directly by station number, not by pressure
+    // channel number. Active PLC input is LOW through the status optocoupler.
+    setMuxAddress(tmStationStatusMuxChannel(station));
+    delayMicroseconds(TM_MUX_SETTLE_US);
     const bool active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
 
     const float upperVoltage = reconstructMuxVoltage(upperMilliVolts);
