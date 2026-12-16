@@ -1,0 +1,63 @@
+# ProtoFlow KiCad Electrical Review — 2026-12-16
+
+Branch: `fix/kicad-electrical-review`  
+Scope: current ProtoFlow project under `hardware/kicad/Toughening`.
+
+## User constraint
+
+The user authorized corrections but explicitly deferred regulator selection. No regulator selection, converter model, converter footprint, 24 V input topology or regulator-related schematic/PCB net was changed in this review. The existing MP1584EN input-voltage concern remains open and must not be interpreted as approved.
+
+## Verified and corrected
+
+- GPIO25 is dedicated to the shared DS18B20 OneWire bus.
+- GPIO27 is a separate station-status input; the former GPIO25/GPIO27 short is corrected.
+- The relay-coil supply is unified on `+5V`; there is no separate unpowered `5V` rail.
+- GPIO36 has an external 10 kΩ pull-up to 3V3.
+- Three relay outputs use IRLML6344 low-side drivers, 10 kΩ gate pull-downs and US1M coil flyback diodes.
+- Relay contact terminals map NC / COM / NO to each three-position output connector.
+- The 16 station pressure connectors map upper/lower analog channels to the matching two MUX banks.
+- The BAT54S clamp family uses the intended series-clamp orientation: pin 1 to GND, pin 3 to the protected signal, pin 2 to +5V. Verify the actual procured manufacturer/marking and module implementation.
+- The adjustable ADC trimmers MT1/MT2 were removed. Fixed values are R46/R74 = 12 kΩ and R47/R75 = 10 kΩ; A00/A01 connect directly to the divider upper resistors.
+- Firmware reconstruction now uses nominal gain 2.307, accounting for the 1 kΩ per-channel series resistor and 70 Ω typical CD74HC4067 RON. A pure conversion unit test has been added.
+
+## Pressure path calculation
+
+Nominal effective transfer:
+
+`V_ADC / V_SENSOR = 10k / (10k + 12k + 1k + 70Ω) = 0.43346`
+
+Nominal inverse gain: 2.307.
+
+- 4.5 V sensor output → approximately 1.951 V ADC.
+- 5.25 V high-side/fault case → approximately 2.276 V nominal.
+- With 1% resistor tolerances and MUX RON between 0 and 200 Ω, the calculated high-side case remains below approximately 2.31 V.
+
+This is arithmetic based on assumed component values, not a hardware measurement. Exact MUX marking, sensor output impedance, clamp leakage, ADC transfer and transient behavior remain to be verified. Calibrate GPIO34 and GPIO35 independently on the assembled board.
+
+## Remaining electrical holds
+
+### PLC input resistor thermal margin
+
+DR1…DR20 are 4.7 kΩ 1206 parts corresponding to the 250 mW UNI-ROYAL 1206W4F4701T5E family. Using the documented 30 V case, 2.6 V combined LED drop and −5% resistor tolerance gives approximately 6.14 mA and 0.168 W per resistor. Sixteen simultaneously active channels would dissipate approximately 2.69 W across the bank. The resistor is below its nominal 250 mW rating at room temperature, but derating, board ambient and aggregate heating have not been qualified. Measure with all inputs active; use a suitably rated package or redesign only after confirming the real operating envelope.
+
+### Station-status output CTR
+
+The current direct U4 PC817 path uses R52 = 1.5 kΩ and R49 = 330 Ω, resulting in approximately 2 mA LED current. This is below the common 5 mA CTR test point used by PC817 datasheets. The GPIO27 pull-up load is small, but guaranteed CTR margin cannot be claimed from the current evidence. Verify the exact optocoupler MPN and worst-case LOW voltage across temperature and all 16 channels. A buffered HCT14/NPN stage is documented as an alternative but has not been added to this board.
+
+### MUX address levels
+
+The PC817 emitter-follower address stages must be measured at the actual CD74HC4067 S0–S3 pins. At 5.25 V supply, TI HC VIH(min) is 3.675 V; with 0.4 V design margin, the target is at least 4.075 V. The former 3.5 V criterion is insufficient at this rail. Verify actual module IC marking, rail maximum and all address patterns.
+
+## PCB and release status
+
+The current PCB contains 208 placed footprints but **zero copper tracks and zero vias**. It remains a placement-only board. Edge.Cuts, full routing, final ERC/DRC, creepage/clearance, connector/mechanical verification, power/thermal qualification and bench acceptance are still required. It is not ready for fabrication.
+
+The KiCad CI netlist-export stage is currently failing before the schematic-to-PCB parity and optocoupler checks run. Firmware compilation passed on the latest branch run; the new pressure-conversion native test will be included in the next run.
+
+## Explicitly unchanged
+
+- Regulator selection and the direct 24 V converter-input stage.
+- Regulator footprints and related BOM choices.
+- Existing 24 V input power path.
+
+These remain deferred until the user completes the regulator review.
