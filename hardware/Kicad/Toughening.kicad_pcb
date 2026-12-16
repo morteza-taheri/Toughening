@@ -8673,7 +8673,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MF-563"
 			(at 0 2 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -19344,7 +19344,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MF-563"
 			(at 0 2 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -23970,7 +23970,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "MF-563"
 			(at 0 2 270)
 			(unlocked yes)
 			(layer "F.SilkS")
