@@ -46,6 +46,11 @@ jobs:
       - name: Install the matching KiCad 10 stable release
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+          # GitHub-hosted runners may contain an expired/blocked Microsoft package
+          # feed; it is unrelated to KiCad and can make apt-get update fail.
+          for source in $(grep -RIl 'packages.microsoft.com' /etc/apt/sources.list.d || true); do
+            sudo mv "$source" "${source}.disabled"
+          done
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends kicad
           kicad-cli version
