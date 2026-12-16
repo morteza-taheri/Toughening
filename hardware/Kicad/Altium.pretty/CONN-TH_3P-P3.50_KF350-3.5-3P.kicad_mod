@@ -1,0 +1,193 @@
+(footprint "CONN-TH_3P-P3.50_KF350-3.5-3P"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "CONN-TH_3P-P3.50_KF350-3.5-3P" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -5.700141 2.599995)
+			(end -5.250104 2.599995)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.700141 3.400019)
+			(end -5.700141 2.599995)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250129 -3.499993)
+			(end 5.249875 -3.499993)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250104 -3.499993)
+			(end -5.250104 3.400019)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250104 -1.505179)
+			(end 5.24985 -1.505179)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250104 1.693342)
+			(end 5.24985 1.693342)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250104 3.400019)
+			(end -5.700141 3.400019)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.250104 3.400019)
+			(end 5.24985 3.400019)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 5.24985 -3.499993)
+			(end 5.24985 3.400019)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 5.299862 -3.499993)
+			(end 5.7499 -3.499993)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 5.7499 -3.499993)
+			(end 5.7499 -2.699969)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 5.7499 -2.699969)
+			(end 5.299862 -2.699969)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.827141 -3.626993)
+			(end 5.8769 -3.626993)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -5.827141 3.527019)
+			(end -5.827141 -3.626993)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 5.8769 -3.626993)
+			(end 5.8769 3.527019)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 5.8769 3.527019)
+			(end -5.827141 3.527019)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(pad "1" thru_hole circle
+			(at -3.50012 0)
+			(size 1.999996 1.999996)
+			(drill 1.199998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole circle
+			(at -0.000127 0)
+			(size 1.999996 1.999996)
+			(drill 1.199998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "3" thru_hole circle
+			(at 3.499866 0)
+			(size 1.999996 1.999996)
+			(drill 1.199998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)
