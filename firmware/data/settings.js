@@ -135,14 +135,12 @@
   }
 
   /* ---------- System ---------- */
-  // Keep this allow-list identical to ALLOWED_LED_PINS in main.cpp.
-  // MUX address pins, pressure/status inputs and the proposed OneWire bus
-  // are deliberately excluded from user-selectable LED outputs.
-  const LED_PINS = [2, 4, 13, 14, 23, 26, 32, 33];
+  // Keep this hardware restriction identical to ALLOWED_LED_PINS in main.cpp.
+  // GPIO2 is the only permitted status LED output on this board revision.
+  const LED_PINS = [2];
   function system(root) {
     const wdt = inp({ class: 'input', value: T.numT(S.wdt_sec), inputmode: 'numeric', maxlength: 3 });
     const gpio = h('select', { class: 'input' }, LED_PINS.map((p) => h('option', { value: String(p), text: 'پایهٔ ' + num(p), selected: p === S.led.gpio })));
-    if (!LED_PINS.includes(S.led.gpio)) gpio.prepend(h('option', { value: String(S.led.gpio), text: 'پایهٔ ' + num(S.led.gpio), selected: true }));
     const per = inp({ class: 'input', value: T.numT(S.led.period_ms), inputmode: 'numeric', maxlength: 4 });
     const isDirty = () => T.parseInt(wdt.value) !== S.wdt_sec || +gpio.value !== S.led.gpio || T.parseInt(per.value) !== S.led.period_ms;
     const bar = saveBar();

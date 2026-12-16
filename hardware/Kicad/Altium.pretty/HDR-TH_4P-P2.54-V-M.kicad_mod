@@ -1,0 +1,102 @@
+(footprint "HDR-TH_4P-P2.54-V-M"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "HDR-TH_4P-P2.54-V-M" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start 5.08 -1.27)
+			(end 5.08 1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.08 -1.27)
+			(end 5.08 -1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 5.08 1.27)
+			(end 2.51648 1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 2.51648 1.27)
+			(end 2.51648 -1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 2.51648 1.27)
+			(end -5.08 1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.08 1.27)
+			(end -5.08 -1.27)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(pad "1" thru_hole rect
+			(at 3.81 0 270)
+			(size 1.699997 1.699997)
+			(drill 1.100023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole circle
+			(at 1.27 0 270)
+			(size 1.699997 1.699997)
+			(drill 1.100023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "3" thru_hole circle
+			(at -1.27 0 270)
+			(size 1.699997 1.699997)
+			(drill 1.100023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "4" thru_hole circle
+			(at -3.81 0 270)
+			(size 1.699997 1.699997)
+			(drill 1.100023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)

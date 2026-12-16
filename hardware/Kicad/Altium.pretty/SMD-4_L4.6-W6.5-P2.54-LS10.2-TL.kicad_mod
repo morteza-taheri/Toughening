@@ -1,0 +1,169 @@
+(footprint "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "SMD-4_L4.6-W6.5-P2.54-LS10.2-TL" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(attr smd)
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start 3.250006 2.300072)
+			(end 3.250006 -2.299945)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.250006 2.300072)
+			(end 0.699948 2.300072)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.250006 -2.299945)
+			(end -3.250032 -2.299945)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.250032 2.300072)
+			(end -0.700049 2.300072)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.250032 -2.299945)
+			(end -3.250032 2.300072)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start -0.701065 2.300986)
+			(mid -0.001003 1.60001)
+			(end 0.699973 2.300072)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start -1.999005 1.600277)
+			(mid -1.996478 0.900288)
+			(end -1.993951 1.600277)
+			(stroke
+				(width 0.700001)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start -4.800041 2.800069)
+			(mid -4.798771 2.400075)
+			(end -4.797501 2.800069)
+			(stroke
+				(width 0.399999)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.250006 2.300072)
+			(end 3.250006 -2.299919)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 3.250006 -2.299919)
+			(end -3.250032 -2.299919)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -3.250032 2.300072)
+			(end 3.250006 2.300072)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -3.250032 -2.299919)
+			(end -3.250032 2.300072)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -5.599913 1.208278)
+			(end -5.400015 1.208278)
+			(stroke
+				(width 0.399999)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(pad "1" smd rect
+			(at -4.649978 1.27 90)
+			(size 1.499997 1.999996)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "2" smd rect
+			(at -4.649978 -1.27 90)
+			(size 1.499997 1.999996)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "3" smd rect
+			(at 4.649953 -1.27 90)
+			(size 1.499997 1.999996)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "4" smd rect
+			(at 4.649953 1.27 90)
+			(size 1.499997 1.999996)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+
+)

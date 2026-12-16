@@ -9,13 +9,21 @@ on:
     paths:
       - 'hardware/Kicad/**'
       - 'hardware/design/**'
+      - 'hardware/scripts/**'
       - 'hardware/bom/**'
+      - 'firmware/src/sensor_acquisition.*'
+      - 'firmware/src/main.cpp'
+      - 'firmware/data/settings.js'
       - '.github/workflows/kicad.yml'
   pull_request:
     paths:
       - 'hardware/Kicad/**'
       - 'hardware/design/**'
+      - 'hardware/scripts/**'
       - 'hardware/bom/**'
+      - 'firmware/src/sensor_acquisition.*'
+      - 'firmware/src/main.cpp'
+      - 'firmware/data/settings.js'
       - '.github/workflows/kicad.yml'
   workflow_dispatch:
 
@@ -38,6 +46,11 @@ jobs:
       - name: Install the matching KiCad 10 stable release
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+          # GitHub-hosted runners may contain an expired/blocked Microsoft package
+          # feed; it is unrelated to KiCad and can make apt-get update fail.
+          for source in $(grep -RIl 'packages.microsoft.com' /etc/apt/sources.list.d || true); do
+            sudo mv "$source" "${source}.disabled"
+          done
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends kicad
           kicad-cli version
@@ -50,6 +63,9 @@ jobs:
           test -s hardware/Kicad/Toughening.kicad_pro
           mkdir -p output/kicad
 
+      - name: Verify PCB-to-firmware station map and LED pin contract
+        run: python3 hardware/scripts/validate_station_channel_map.py
+
       - name: Export hierarchical schematic netlist and PDF
         run: |
           kicad-cli sch export netlist --format kicadxml \
@@ -58,6 +74,24 @@ jobs:
           kicad-cli sch export pdf \
             --output output/kicad/Toughening-schematic.pdf \
             hardware/Kicad/Toughening.kicad_sch
+
+      - name: Verify exported KiCad netlist against station channel map
+        run: python3 hardware/scripts/validate_kicad_netlist.py output/kicad/Toughening.net
+
+      - name: Load project-local libraries for headless KiCad
+        run: |
+          # Force KiCad's first-run configuration initialization before installing
+          # the project-specific global footprint/symbol tables.
+          kicad-cli sch erc --output /tmp/kicad-bootstrap-erc.rpt hardware/Kicad/Toughening.kicad_sch || true
+          mkdir -p "$HOME/.config/kicad/10.0"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$HOME/.config/kicad/10.0/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$HOME/.config/kicad/10.0/sym-lib-table"
+          test -d hardware/Kicad/Altium.pretty
+          test -s hardware/Kicad/Altium.pretty/MF-563.kicad_mod
+          echo "HOME=$HOME"
+          find "$HOME/.config/kicad/10.0" -maxdepth 2 -type f -print
+          echo "Loaded footprint library table:"
+          cat "$HOME/.config/kicad/10.0/fp-lib-table"
 
       - name: Run schematic ERC
         id: erc

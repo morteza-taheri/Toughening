@@ -1,0 +1,265 @@
+(footprint "RES-ADJ-TH_3296W-1-203"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "RES-ADJ-TH_3296W-1-203" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -4.826279 -2.476322)
+			(end 4.826025 -2.476322)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -4.826279 2.526106)
+			(end -4.826279 -2.476322)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.699104 -2.476322)
+			(end -3.682975 -2.476322)
+			(stroke
+				(width 0.151994)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.682975 -2.476322)
+			(end -3.682975 -2.032)
+			(stroke
+				(width 0.151994)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.682975 -2.032)
+			(end -3.682975 -1.905)
+			(stroke
+				(width 0.151994)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.682975 -1.905)
+			(end 3.726993 -1.905)
+			(stroke
+				(width 0.151994)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.55125 1.645463)
+			(end 3.93225 1.645463)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.726993 -1.905)
+			(end 3.726993 -2.476322)
+			(stroke
+				(width 0.151994)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.93225 1.645463)
+			(end 4.31325 1.645463)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 4.31325 1.645463)
+			(end 3.93225 1.645463)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 4.826025 -2.476322)
+			(end 4.826025 2.526106)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 4.826025 2.526106)
+			(end -4.826279 2.526106)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start 4.470729 1.655623)
+			(mid 3.393047 1.650457)
+			(end 4.470729 1.645463)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -4.750638 -0.152248)
+			(end -4.747362 -2.396388)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -4.750638 2.454554)
+			(end -4.750638 -0.152248)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -4.747362 -2.396388)
+			(end -3.749497 -2.398217)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -3.749497 -2.398217)
+			(end -3.749497 -1.962785)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -3.749497 -1.962785)
+			(end 3.757244 -1.962785)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 3.757244 -2.401926)
+			(end 4.748454 -2.401926)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 3.757244 -1.962785)
+			(end 3.757244 -2.401926)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 4.748454 -2.401926)
+			(end 4.748454 2.454554)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 4.748454 2.454554)
+			(end -4.750638 2.454554)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center 3.932326 1.645514)
+			(end 4.2323 1.645514)
+			(stroke
+				(width 0.599999)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(pad "1" thru_hole oval
+			(at -2.500122 -0.000102)
+			(size 1.399997 1.750009)
+			(drill 0.799998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole oval
+			(at -0.000127 -0.000102)
+			(size 1.399997 1.750009)
+			(drill 0.799998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "3" thru_hole oval
+			(at 2.499868 -0.000102)
+			(size 1.399997 1.750009)
+			(drill 0.799998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)

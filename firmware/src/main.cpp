@@ -148,11 +148,10 @@ static const uint32_t PC_HANDSHAKE_WINDOW_MS = 6000UL;
 static const uint32_t AP_CHECK_MS = 5000UL;
 static const size_t MAX_PC_MESSAGE = 8192;
 
-// LED GPIO allow-list excludes all pins assigned to the pressure MUX,
-// ADC/status paths and the proposed DS18B20 OneWire bus in this revision.
-static const int ALLOWED_LED_PINS[] = {
-    2, 4, 13, 14, 23, 26, 32, 33
-};
+// The hardware design reserves the onboard status LED exclusively for GPIO2.
+// Do not expose alternate GPIOs: several are assigned to sensors, MUX control,
+// serial service or other board functions.
+static const int ALLOWED_LED_PINS[] = {2};
 
 using CalibrationPoint = tm_calibration::Point;
 using CalibrationChannel = tm_calibration::Channel;
@@ -1201,8 +1200,13 @@ static void addLiveState(JsonDocument &document) {
         JsonObject output = stations.add<JsonObject>();
         output["station_id"] = station;
         output["name"] = settings.stationNames[stationIndex];
-        output["activation"] = snapshot.stationActive[stationIndex];
-        output["state"] = snapshot.stationActive[stationIndex] ? "active" : "idle";
+        if (snapshot.stationStatusSampled[stationIndex]) {
+            output["activation"] = snapshot.stationActive[stationIndex];
+            output["state"] = snapshot.stationActive[stationIndex] ? "active" : "idle";
+        } else {
+            output["activation"] = nullptr;
+            output["state"] = "fault";
+        }
         output["cycle_number"] = nullptr;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
         for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
@@ -1218,7 +1222,7 @@ static void addLiveState(JsonDocument &document) {
             item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
             if (valid) item["converted_pressure"] = converted;
             else item["converted_pressure"] = nullptr;
-            item["pressure_state"] = state;
+            item["pressure_state"] = sampled ? state : "unconfigured";
         }
     }
 
@@ -1335,7 +1339,7 @@ static void sendPcLiveState() {
             item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
             if (valid) item["converted_pressure"] = converted;
             else item["converted_pressure"] = nullptr;
-            item["channel_state"] = state;
+            item["channel_state"] = sampled ? state : "unconfigured";
             if (strcmp(state, "out_of_range") == 0) ++invalidChannels;
         }
     }

@@ -1,0 +1,153 @@
+(footprint "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "RELAY-TH_BC_JQC-3FB-S-XXX-1Z11" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start 8.500059 -7.650023)
+			(end -10.540949 -7.650023)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -10.540949 -7.650023)
+			(end -10.540949 7.649972)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 8.500059 7.649972)
+			(end 8.500059 -7.650023)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -10.499903 7.649972)
+			(end 8.500059 7.649972)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_circle
+			(center -9.259062 -6.319012)
+			(end -8.758936 -6.319012)
+			(stroke
+				(width 0.999998)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 8.500008 -7.650023)
+			(end 8.500008 7.649972)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -10.499979 -7.650023)
+			(end 8.500008 -7.650023)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 8.500008 7.649972)
+			(end -10.499979 7.649972)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -10.499979 7.649972)
+			(end -10.499979 -7.650023)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -9.259062 -6.319012)
+			(end -8.758936 -6.319012)
+			(stroke
+				(width 0.999998)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(pad "11" thru_hole circle
+			(at 7.100062 0 270)
+			(size 2.999999 2.999999)
+			(drill 1.300023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "12" thru_hole circle
+			(at -7.099935 -6.000013 270)
+			(size 2.999999 2.999999)
+			(drill 1.300023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "14" thru_hole circle
+			(at -7.099935 5.999988 270)
+			(size 2.999999 2.999999)
+			(drill 1.300023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "A1" thru_hole circle
+			(at 5.100066 -6.000013 270)
+			(size 2.999999 2.999999)
+			(drill 1.300023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "A2" thru_hole circle
+			(at 5.100066 5.999988 270)
+			(size 2.999999 2.999999)
+			(drill 1.300023)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)

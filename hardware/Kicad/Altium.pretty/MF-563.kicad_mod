@@ -1,0 +1,106 @@
+(footprint "MF-563"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "MF-563" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -12.099999 4.750001)
+			(end 12.100001 4.750001)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 12.100001 4.750001)
+			(end 12.100001 -4.749998)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 6.731 0)
+			(end 9.231 0)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -6.7945 -0.063243)
+			(end -9.2945 -0.063243)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -12.099999 -4.749998)
+			(end -12.099999 4.750001)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 12.100001 -4.749998)
+			(end -12.099999 -4.749998)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start 6.731 -0.000001)
+			(mid 3.3655 1.905513)
+			(end 0 -0.000001)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start -6.7945 -0.063243)
+			(mid -3.429 -1.968757)
+			(end -0.0635 -0.063243)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(pad "1" thru_hole oval
+			(at 10.900001 0 90)
+			(size 1.699999 2.5)
+			(drill oval 0.700001 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole oval
+			(at -10.900001 0 90)
+			(size 1.699999 2.5)
+			(drill oval 0.700001 1.5)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)

@@ -1,0 +1,111 @@
+(footprint "SMA_L4.4-W2.8-LS5.4-RD"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "SMA_L4.4-W2.8-LS5.4-RD" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(attr smd)
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start 2.701188 1.363675)
+			(end 2.701188 1.013181)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 2.701188 -1.363726)
+			(end 2.701188 -1.013231)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -1.338936 1.363675)
+			(end -1.338936 -1.363726)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -2.701138 1.363675)
+			(end 2.701188 1.363675)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -2.701138 -1.363726)
+			(end 2.701188 -1.363726)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 2.249983 1.375004)
+			(end 2.249983 -1.375004)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 2.249983 -1.375004)
+			(end -2.250008 -1.375004)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -2.250008 1.375004)
+			(end 2.249983 1.375004)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -2.250008 -1.375004)
+			(end -2.250008 1.375004)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(pad "1" smd rect
+			(at -2.5654 0 180)
+			(size 2.046376 1.620012)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "2" smd rect
+			(at 2.5654 0 180)
+			(size 2.046376 1.620012)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+
+)

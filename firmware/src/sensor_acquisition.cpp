@@ -37,14 +37,23 @@ static void logRom(const DeviceAddress address) {
 
 static void setMuxAddress(uint8_t channel) {
     for (uint8_t bit = 0; bit < 4; ++bit) {
-        bool high = (channel & (1U << bit)) != 0;
-        bool gpioLevel = TM_MUX_OPTO_INVERTED ? !high : high;
+        const bool high = (channel & (1U << bit)) != 0U;
+        const uint8_t mask = static_cast<uint8_t>(1U << bit);
+        const bool disabled = (TM_MUX_ADDR_DISABLED_MASK & mask) != 0U;
+        const bool activeHigh = (TM_MUX_ADDR_ACTIVE_HIGH_MASK & mask) != 0U;
+        // Disabled S2 is held LOW to avoid reverse-biasing the reversed O22 LED.
+        const bool gpioLevel = !disabled && activeHigh && high;
         digitalWrite(TM_MUX_ADDR_GPIO[bit], gpioLevel ? HIGH : LOW);
     }
 }
 
 static uint16_t readAdcMilliVoltsAveraged(uint8_t pin) {
     uint32_t total = 0;
+    // Throw away the first conversion after each external MUX address change;
+    // this reduces residual sample/hold charge from the previously selected input.
+    for (uint16_t discard = 0; discard < TM_ADC_DISCARD_SAMPLES; ++discard) {
+        (void)analogReadMilliVolts(pin);
+    }
     for (uint8_t sample = 0; sample < TM_ADC_SAMPLES; ++sample) {
         total += analogReadMilliVolts(pin);
     }
@@ -149,18 +158,23 @@ static void serviceTemperatureConversion() {
 
 void sensorAcquisitionBegin() {
     for (uint8_t bit = 0; bit < 4; ++bit) {
+        // Establish the safe all-zero MUX address before enabling each GPIO.
+        // LOW turns off the three active-HIGH LED inputs and avoids reverse
+        // bias on O22's incorrectly oriented LED.
+        digitalWrite(TM_MUX_ADDR_GPIO[bit], LOW);
         pinMode(TM_MUX_ADDR_GPIO[bit], OUTPUT);
     }
     setMuxAddress(0);
+    Serial.println("[sensors] WARNING: O22/S2 is electrically unavailable; channels requiring S2=1 will be skipped");
 
-    pinMode(TM_PRESSURE_UPPER_ADC_GPIO, INPUT);
-    pinMode(TM_PRESSURE_LOWER_ADC_GPIO, INPUT);
-    // SIG-S has an external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX common output.
+    pinMode(TM_PRESSURE_MUX1_ADC_GPIO, INPUT);
+    pinMode(TM_PRESSURE_MUX2_ADC_GPIO, INPUT);
+    // GPIO27 is the PC817-isolated MUT3 common-output signal; R50 pulls it up to +3V3.
     pinMode(TM_STATION_STATUS_GPIO, INPUT);
 
     analogReadResolution(12);
-    analogSetPinAttenuation(TM_PRESSURE_UPPER_ADC_GPIO, ADC_11db);
-    analogSetPinAttenuation(TM_PRESSURE_LOWER_ADC_GPIO, ADC_11db);
+    analogSetPinAttenuation(TM_PRESSURE_MUX1_ADC_GPIO, ADC_11db);
+    analogSetPinAttenuation(TM_PRESSURE_MUX2_ADC_GPIO, ADC_11db);
 
     g_temperatures.begin();
     g_temperatures.setWaitForConversion(false);
@@ -180,26 +194,51 @@ void sensorAcquisitionScanStep() {
     serviceTemperatureConversion();
 
     const uint8_t station = g_nextStation;
-    setMuxAddress(station);
-    delayMicroseconds(TM_MUX_SETTLE_US);
+    const uint8_t pressureAdc = tmPressureAdcGpioForStation(station);
+    const uint8_t upperChannel = tmPressureMuxChannelForStation(station, 0U);
+    const uint8_t lowerChannel = tmPressureMuxChannelForStation(station, 1U);
 
-    const uint16_t upperMilliVolts =
-        readAdcMilliVoltsAveraged(TM_PRESSURE_UPPER_ADC_GPIO);
-    const uint16_t lowerMilliVolts =
-        readAdcMilliVoltsAveraged(TM_PRESSURE_LOWER_ADC_GPIO);
-    const bool active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
+    const bool pressureReachable =
+        tmMuxAddressChannelReachable(upperChannel)
+        && tmMuxAddressChannelReachable(lowerChannel);
+    float upperVoltage = NAN;
+    float lowerVoltage = NAN;
+    if (pressureReachable) {
+        // Select and read the upper sensor from the station's pressure MUX bank.
+        setMuxAddress(upperChannel);
+        delayMicroseconds(TM_MUX_SETTLE_US);
+        const uint16_t upperMilliVolts = readAdcMilliVoltsAveraged(pressureAdc);
 
-    const float upperVoltage = reconstructMuxVoltage(upperMilliVolts);
-    const float lowerVoltage = reconstructMuxVoltage(lowerMilliVolts);
+        // The same MUX bank stores lower pressure in the following channel.
+        setMuxAddress(lowerChannel);
+        delayMicroseconds(TM_MUX_SETTLE_US);
+        const uint16_t lowerMilliVolts = readAdcMilliVoltsAveraged(pressureAdc);
+        upperVoltage = reconstructMuxVoltage(upperMilliVolts);
+        lowerVoltage = reconstructMuxVoltage(lowerMilliVolts);
+    }
+
+    // MUT3 is indexed by station number. Its address is checked independently
+    // because some status channels remain reachable even when a pressure pair
+    // is blocked by S2.
+    const uint8_t statusChannel = tmStationStatusMuxChannel(station);
+    const bool statusReachable = tmMuxAddressChannelReachable(statusChannel);
+    bool active = false;
+    if (statusReachable) {
+        setMuxAddress(statusChannel);
+        delayMicroseconds(TM_MUX_SETTLE_US);
+        // Active PLC input is LOW through the status optocoupler.
+        active = digitalRead(TM_STATION_STATUS_GPIO) == LOW;
+    }
     const uint32_t sampledAt = millis();
 
     portENTER_CRITICAL(&g_snapshotMux);
     g_snapshot.pressureVoltage[station][0] = upperVoltage;
     g_snapshot.pressureVoltage[station][1] = lowerVoltage;
-    g_snapshot.pressureSampled[station][0] = true;
-    g_snapshot.pressureSampled[station][1] = true;
+    g_snapshot.pressureSampled[station][0] = pressureReachable;
+    g_snapshot.pressureSampled[station][1] = pressureReachable;
     g_snapshot.stationActive[station] = active;
-    g_snapshot.stationSampleMs[station] = sampledAt;
+    g_snapshot.stationStatusSampled[station] = statusReachable;
+    g_snapshot.stationSampleMs[station] = statusReachable ? sampledAt : 0U;
     ++g_snapshot.scanCount;
     portEXIT_CRITICAL(&g_snapshotMux);
 

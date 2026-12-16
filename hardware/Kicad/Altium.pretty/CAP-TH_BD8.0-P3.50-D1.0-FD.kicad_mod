@@ -1,0 +1,77 @@
+(footprint "CAP-TH_BD8.0-P3.50-D1.0-FD"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "CAP-TH_BD8.0-P3.50-D1.0-FD" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start 2.286127 1.778102)
+			(end 1.270127 1.778102)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.778127 2.286102)
+			(end 1.778127 1.270102)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_circle
+			(center 0 0)
+			(end 4.0005 0)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start 3.999992 0)
+			(mid 0 3.999992)
+			(end -3.999992 0)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_arc
+			(start -3.999992 0)
+			(mid 0 -3.999992)
+			(end 3.999992 0)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(pad "1" thru_hole circle
+			(at 1.750111 0.000102 270)
+			(size 1.599997 1.599997)
+			(drill 0.999998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole circle
+			(at -1.749908 0.000102 270)
+			(size 1.599997 1.599997)
+			(drill 0.999998)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)
