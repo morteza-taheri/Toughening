@@ -53,6 +53,12 @@ No changes were made to:
 - RX2/TX2 assignments;
 - O20–O23 polarity or firmware handling.
 
+## Reserved GPIO16–GPIO19 / optocoupler correction
+
+The current netlist still connects ESP32 GPIO16–GPIO19 to the four address optocouplers O20–O23, while the agreed future UART2 assignment uses GPIO16/GPIO17 for RX2/TX2. This is a pin-resource conflict until the user-owned RX2/TX2 and S0–S3 reassignment is completed. This branch intentionally does not change those pins.
+
+The current O20–O23 LED input wiring is also not uniform: O20, O21 and O23 use GPIO-to-anode with cathode at GND, while O22 has its LED pins reversed (GPIO18 through R3 to the cathode, anode to GND). The O22 LED cannot forward-bias in that orientation. The user explicitly reserved O20–O23 polarity and firmware logic for their own correction; no changes were made here. The firmware inversion flag must be rechecked against the final corrected topology before physical MUX testing.
+
 ## Analog scaling: not yet approved
 
 The uploaded schematic uses adjustable MT1/MT2 common-output dividers before the ADCs. The actual trimmer settings and measured transfer ratios are not established by the schematic/netlist. Therefore the existing nominal (5.0/3.3) reconstruction multiplier remains provisional and must not be treated as a verified calibration factor.
