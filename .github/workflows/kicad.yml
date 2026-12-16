@@ -39,7 +39,7 @@ jobs:
     name: Native schematic ERC and PCB DRC
     runs-on: ubuntu-24.04
     env:
-      KICAD_CONFIG_HOME: ${{ github.workspace }}/.kicad-config
+      KICAD_CONFIG_HOME: ${{ github.workspace }}/.kicad-config/10.0
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -82,15 +82,15 @@ jobs:
 
       - name: Load project-local libraries for headless KiCad
         run: |
-          echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
-          mkdir -p "$KICAD_CONFIG_HOME/10.0"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$KICAD_CONFIG_HOME/10.0/fp-lib-table"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$KICAD_CONFIG_HOME/10.0/sym-lib-table"
+          echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config/10.0" >> "$GITHUB_ENV"
+          mkdir -p "$KICAD_CONFIG_HOME"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$KICAD_CONFIG_HOME/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$KICAD_CONFIG_HOME/sym-lib-table"
           test -d hardware/Kicad/Altium.pretty
           test -s hardware/Kicad/Altium.pretty/MF-563.kicad_mod
           mkdir -p "$HOME/.config/kicad/10.0"
-          cp "$KICAD_CONFIG_HOME/10.0/fp-lib-table" "$HOME/.config/kicad/10.0/fp-lib-table"
-          cp "$KICAD_CONFIG_HOME/10.0/sym-lib-table" "$HOME/.config/kicad/10.0/sym-lib-table"
+          cp "$KICAD_CONFIG_HOME/fp-lib-table" "$HOME/.config/kicad/10.0/fp-lib-table"
+          cp "$KICAD_CONFIG_HOME/sym-lib-table" "$HOME/.config/kicad/10.0/sym-lib-table"
           echo "KICAD_CONFIG_HOME=$KICAD_CONFIG_HOME"
           echo "HOME=$HOME"
           find "$KICAD_CONFIG_HOME" "$HOME/.config/kicad/10.0" -maxdepth 3 -type f -print
