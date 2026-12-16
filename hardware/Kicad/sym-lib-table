@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Protoflow") (type "KiCad") (uri "${KIPRJMOD}/Protoflow.kicad_sym") (options "") (descr "Project-local symbol definitions embedded in the uploaded schematic"))
+)
