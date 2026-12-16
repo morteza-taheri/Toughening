@@ -121,3 +121,12 @@ The status output is now captured in `STATUS_OUTPUT.kicad_sch` and included in t
 - TI SN74HCT14D product page and datasheet: https://www.ti.com/product/SN74HCT14D and https://www.ti.com/lit/ds/symlink/sn74hct14.pdf
 - TI CD74HC4067 datasheet: https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf
 - ECA listing, item 2101009006: https://eshop.eca.ir/تراشه-اپتوکوپلر-و-اپتوکانتر/1703-تراشه-اپتوکوپلر-pc817-پکیج-smd.html. The linked PDF filename is `PC817XxNSZ1B_07Oct16_Sp.pdf`, but its match to the sold stock has not been independently verified. See `PC817_SMD_IDENTIFICATION.md`; do not apply Sharp CTR or package specifications until the exact MPN is established.
+
+
+## ProtoFlow board check — 2026-12-16
+
+The current ProtoFlow PCB uses Sharp PC817X2NIP0F on the status channel. This is the Sharp rank-B device: the manufacturer listing specifies a minimum CTR of 130% at IF=5 mA and VCE=5 V. The existing direct topology has R52=1.5 kΩ to +5V, R49=330 Ω in series with U4's LED, and R50=10 kΩ pull-up on GPIO27. It produces about 2.08 mA U4 LED current and requires about 0.33 mA from U4's output transistor. Because 2.08 mA is below the CTR test current, U4's output LOW level still requires a bench check; do not assume generic PC817 CTR curves apply.
+
+The 16 station input optocouplers also use PC817X2NIP0F. At 24 V nominal and Vf≈1.2 V, each 4.7 kΩ input resistor gives about 4.55 mA LED current. The status-MUX 1.5 kΩ pull-up draws about 3.33 mA when a selected optocoupler is on. The rank-B 130% minimum at 5 mA suggests adequate current transfer, but the guaranteed test point is slightly above the nominal 24 V LED current. Validate the selected MUX channel LOW voltage at the minimum actual PLC active voltage and temperature.
+
+O20…O23 address stages are emitter followers with collector at +5V and 10 kΩ pull-downs; R1…R4 are 330 Ω from 3V3. Their expected high level is VCC−VBE, not a logic-level pull-up. Measure S0…S3 at the MUX pins with the real +5V rail; target at least 4.075 V at a 5.25 V rail (VIH(min)+0.4 V margin).
