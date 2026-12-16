@@ -1,0 +1,129 @@
+(footprint "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(attr smd)
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -0.726211 -1.52621)
+			(end -0.726211 -0.494589)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -0.726211 1.52621)
+			(end -0.726211 0.494589)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 0.726211 -1.52621)
+			(end -0.726211 -1.52621)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 0.726211 0.455397)
+			(end 0.726211 -0.455397)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 0.726211 1.52621)
+			(end -0.726211 1.52621)
+			(stroke
+				(width 0.1524)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -0.650011 -1.45001)
+			(end -0.650011 1.45001)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -0.650011 1.45001)
+			(end 0.650011 1.45001)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 0.650011 -1.45001)
+			(end -0.650011 -1.45001)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 0.650011 1.45001)
+			(end 0.650011 -1.45001)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center 1.450086 -0.94996)
+			(end 1.550162 -0.94996)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(pad "1" smd rect
+			(at 0.999998 -0.94996)
+			(size 1.25001 0.699999)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "2" smd rect
+			(at 0.999998 0.94996)
+			(size 1.25001 0.699999)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+(pad "3" smd rect
+			(at -0.999998 0)
+			(size 1.25001 0.699999)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			
+			
+		)
+
+)
