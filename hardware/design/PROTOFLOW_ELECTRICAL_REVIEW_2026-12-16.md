@@ -20,6 +20,7 @@ The user authorized corrections but explicitly deferred regulator selection. No 
 - The BAT54S clamp family uses the intended series-clamp orientation: pin 1 to GND, pin 3 to the protected signal, pin 2 to +5V. Verify the actual procured manufacturer/marking and module implementation.
 - The adjustable ADC trimmers MT1/MT2 were removed. Fixed values are R46/R74 = 12 kΩ and R47/R75 = 10 kΩ; A00/A01 connect directly to the divider upper resistors.
 - Corrected a critical BOM metadata mismatch: R46/R74 now specify UNI-ROYAL 1206W4F1202T5E (LCSC C17912, 12 kΩ), and R47/R75 specify UNI-ROYAL 1206W4F1002T5E (LCSC C17902, 10 kΩ). The prior metadata pointed to 1 kΩ and 4.02 kΩ parts respectively despite the schematic value labels. The CI resistor contract now checks these exact MPNs and LCSC identifiers separately from the 32 channel-series 1 kΩ resistors.
+- Connected R46 pin 2 to schematic net A00 and R74 pin 2 to A01; KiCad ERC no longer reports these two divider pins/labels as dangling. The PCB pressure-clamp diode references were renumbered to match the schematic’s station-interleaved designators (upper D1/D3/…/D31; lower D2/D4/…/D32) without moving footprints or changing copper nets. The CI schematic/PCB net-parity check now passes across all 208 components/footprints and 690 connected pins.
 - Firmware reconstruction now uses nominal gain 2.307, accounting for the 1 kΩ per-channel series resistor and 70 Ω typical CD74HC4067 RON. A pure conversion unit test has been added.
 
 ## Pressure path calculation
@@ -54,6 +55,10 @@ DR1…DR20 are 4.7 kΩ 1206 parts corresponding to the 250 mW UNI-ROYAL 1206W4F4
 
 The current direct U4 PC817 path uses R52 = 1.5 kΩ and R49 = 330 Ω, resulting in approximately 2.08 mA LED current. The exact installed part is Sharp PC817X2NIP0F, rank B, with a datasheet minimum CTR of 130% at IF=5 mA and VCE=5 V. The 16 station optocouplers therefore have substantially more sink capability than a generic PC817 grade: at 24 V input, their LED current is approximately 4.55 mA, while the status-MUX pull-up requires about 3.33 mA. This is plausible but the datasheet minimum is specified at 5 mA, not 4.55 mA, so validate the selected channel LOW voltage under minimum PLC voltage and temperature. U4's 2.08 mA LED current is below the CTR test point; its GPIO27 load is about 0.33 mA with R50=10 kΩ. Verify U4's LOW voltage across temperature and ageing. A buffered HCT14/NPN alternative is documented but has not been added.
 
+### Relay coil and contact budget
+
+The selected BC JQC-3FB-S/005-1Z11 relay is listed as a 5 V coil with 70 Ω resistance and 360 mW nominal coil power. Nominal coil current is approximately 71.4 mA per relay; three energized simultaneously add about 214 mA and 1.08 W to the +5V rail. This load must be included in the deferred 5 V power budget; no regulator choice or power-stage value was changed. The part listing gives 10 A resistive contact ratings at 277 VAC / 28 VDC, but this is a relay-contact rating only—not a board-level output rating. The 3.5 mm output terminal blocks, copper routing (not yet present), clearances, enclosure and actual load type must independently support the intended current. Do not assume the board can switch 10 A until those items are designed and qualified. Source: https://www.lcsc.com/product-detail/C2856215.html.
+
 ### MUX address levels
 
 The PC817 emitter-follower address stages must be measured at the actual CD74HC4067 S0–S3 pins. At 5.25 V supply, TI HC VIH(min) is 3.675 V; with 0.4 V design margin, the target is at least 4.075 V. The former 3.5 V criterion is insufficient at this rail. Verify actual module IC marking, rail maximum and all address patterns.
@@ -62,7 +67,9 @@ The PC817 emitter-follower address stages must be measured at the actual CD74HC4
 
 The current PCB contains 208 placed footprints but **zero copper tracks and zero vias**. It remains a placement-only board. Edge.Cuts, full routing, final ERC/DRC, creepage/clearance, connector/mechanical verification, power/thermal qualification and bench acceptance are still required. It is not ready for fabrication.
 
-The KiCad CI netlist-export stage is currently failing before the schematic-to-PCB parity and optocoupler checks run. Firmware compilation passed on the latest branch run; the new pressure-conversion native test will be included in the next run.
+Latest ProtoFlow KiCad validation run **#89** (run ID 49721666918) now exports the schematic netlist successfully. The schematic-to-PCB pin/net parity gate passes (208 components and 208 footprints; 690 connected schematic pins), the 16-station pressure-channel map passes, the active-high PLC/opto/GPIO27 contract passes, the resistor BOM/footprint contract passes, and the ERC gate passes with only the two explicitly allowlisted intentional dangling labels D23 and GND12. The pressure-front-end gate remains intentionally red because ST1…ST16 and both DS18B20 connector footprints are 4P4C while the selected physical interface is 6P4C; no guessed footprint was substituted.
+
+The same run reports 229 PCB DRC violations and 483 unconnected pads. The board has zero copper tracks and zero vias, so it remains a placement-only prototype and is not fabrication-ready. Firmware production compilation and the pressure-conversion unit test are passing on the latest successful firmware runs; safe startup initialization now configures DI1/DI2 with internal pull-ups, DI3 as input with its external pull-up, and forces all three relay outputs LOW before application tasks start.
 
 ## Explicitly unchanged
 
