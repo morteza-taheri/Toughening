@@ -13,6 +13,8 @@ on:
       - ".github/scripts/kicad_parser_isolation.py"
       - "firmware/src/sensor_acquisition.cpp"
       - "firmware/src/sensor_acquisition.h"
+      - "firmware/src/pressure_conversion.h"
+      - ".github/scripts/validate_resistor_footprint_contract.py"
       - ".github/workflows/kicad-protoflow.yml"
   pull_request:
     paths:
@@ -23,6 +25,8 @@ on:
       - ".github/scripts/validate_protoflow_erc.py"
       - "firmware/src/sensor_acquisition.cpp"
       - "firmware/src/sensor_acquisition.h"
+      - "firmware/src/pressure_conversion.h"
+      - ".github/scripts/validate_resistor_footprint_contract.py"
       - ".github/workflows/kicad-protoflow.yml"
   workflow_dispatch:
 
