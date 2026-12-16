@@ -40923,7 +40923,7 @@
 							)
 						)
 					)
-					(number "D1"
+					(number "TX0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -40959,7 +40959,7 @@
 							)
 						)
 					)
-					(number "D3"
+					(number "RX0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -41373,7 +41373,7 @@
 							)
 						)
 					)
-					(number "GND@1"
+					(number "GND2"
 						(effects
 							(font
 								(size 1.27 1.27)
