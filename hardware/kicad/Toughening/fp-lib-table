@@ -1,3 +1,0 @@
-(fp_lib_table
-  (lib (name "ProtoFlow_Parts")(type "KiCad")(uri "${KIPRJMOD}/ProtoFlow_Parts.pretty")(options "")(descr "Parts imported by ProtoFlow"))
-)
