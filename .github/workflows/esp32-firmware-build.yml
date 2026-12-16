@@ -30,6 +30,12 @@ jobs:
           node --check firmware/data/settings.js
           node --check firmware/data/calibration.js
           node firmware/tests/web_ui_contract.mjs
+      - name: Test pressure voltage reconstruction
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror firmware/tests/pressure_conversion_test.cpp -o /tmp/pressure_conversion_test
+          /tmp/pressure_conversion_test
+          g++ -std=c++17 -Wall -Wextra -Werror firmware/tests/calibration_core_test.cpp -o /tmp/calibration_core_test
+          /tmp/calibration_core_test
       - name: Build production firmware
         working-directory: firmware
         run: pio run -e esp32dev
