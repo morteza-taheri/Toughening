@@ -1,81 +1,50 @@
 #!/usr/bin/env python3
-"""Regression-check known Toughening electrical design calculations.
-
-This script verifies arithmetic only. It deliberately does not select parts or
-turn unmeasured assumptions into electrical approval. Open gates are reported
-explicitly so CI can stay useful while the physical design is measurement-gated.
-"""
+"""Regression-check known Toughening electrical calculations (not certification)."""
 from __future__ import annotations
-
 from math import isclose
 
-# Pressure sensor and candidate divider (documented design inputs).
-r_top = 12_000.0
-r_bottom = 10_000.0
-divider_ratio = r_bottom / (r_top + r_bottom)
-divider_inverse = 1.0 / divider_ratio
-firmware_gain = 5.0 / 3.3
-sensor_max = 4.5
-adc_at_sensor_max = sensor_max * divider_ratio
-firmware_reconstructed = adc_at_sensor_max * firmware_gain
-scale_error_pct = (firmware_reconstructed / sensor_max - 1.0) * 100.0
+r_top, r_bottom, r_channel = 12_000.0, 10_000.0, 1_000.0
+mux_ron_typ, mux_ron_max = 70.0, 200.0
+ratio = r_bottom / (r_bottom + r_top + r_channel + mux_ron_typ)
+gain = 1.0 / ratio
+sensor_max, fault_case = 4.5, 5.25
+adc_sensor_max = sensor_max * ratio
+adc_fault_nominal = fault_case * ratio
+ratio_max = (r_bottom * 1.01) / (r_bottom * 1.01 + r_top * 0.99 + r_channel * 0.99)
+adc_fault_worst = fault_case * ratio_max
 
-# PLC field input: documented 30 V case, 2.6 V combined LED drop, -5% resistor.
-plc_voltage_max = 30.0
-led_drop_min = 2.6
-plc_resistor = 4_700.0
-plc_resistor_tolerance = 0.05
-plc_resistor_min = plc_resistor * (1.0 - plc_resistor_tolerance)
+plc_voltage_max, led_drop_min, plc_resistor = 30.0, 2.6, 4_700.0
+plc_resistor_min = plc_resistor * 0.95
 plc_current_max = (plc_voltage_max - led_drop_min) / plc_resistor_min
 plc_resistor_power_max = plc_current_max**2 * plc_resistor_min
 plc_bank_power_16 = 16 * plc_resistor_power_max
 
-# TI CD74HC4067 HC input threshold, with documented 0.4 V design margin.
 mux_vcc_max = 5.25
 hc_vih_min = 0.7 * mux_vcc_max
 mux_high_acceptance = hc_vih_min + 0.4
-legacy_high_criterion = 3.5
-
-# Sensor-only 5 V rail lower bound.
-sensor_count = 32
-sensor_current_max = 0.015
-sensor_rail_current_minimum = sensor_count * sensor_current_max
+sensor_rail_current_minimum = 32 * 0.015
 
 checks = [
-    (isclose(divider_ratio, 0.45454545454545453, rel_tol=0, abs_tol=1e-12),
-     "12k/10k divider ratio"),
-    (isclose(divider_inverse, 2.2, rel_tol=0, abs_tol=1e-12),
-     "divider inverse gain"),
-    (isclose(firmware_gain, 1.5151515151515151, rel_tol=0, abs_tol=1e-12),
-     "legacy firmware gain"),
-    (isclose(adc_at_sensor_max, 2.0454545454545454, rel_tol=0, abs_tol=1e-9),
-     "ADC voltage at 4.5 V sensor output"),
-    (isclose(firmware_reconstructed, 3.0991735537190084, rel_tol=0, abs_tol=1e-9),
-     "legacy firmware reconstructed voltage"),
-    (isclose(plc_current_max, 0.006136618, rel_tol=0, abs_tol=1e-8),
-     "PLC maximum current calculation"),
-    (isclose(plc_resistor_power_max, 0.168, rel_tol=0, abs_tol=0.002),
-     "PLC resistor maximum dissipation"),
-    (isclose(hc_vih_min, 3.675, rel_tol=0, abs_tol=1e-12),
-     "HC VIH at 5.25 V"),
-    (isclose(mux_high_acceptance, 4.075, rel_tol=0, abs_tol=1e-12),
-     "HC VIH plus 0.4 V margin"),
-    (isclose(sensor_rail_current_minimum, 0.480, rel_tol=0, abs_tol=1e-12),
-     "32-sensor maximum-current lower bound"),
+    (isclose(ratio, 0.4334638, rel_tol=0, abs_tol=1e-6), "effective pressure divider ratio"),
+    (isclose(gain, 2.307, rel_tol=0, abs_tol=1e-9), "pressure reconstruction gain"),
+    (isclose(adc_sensor_max, 1.9506, rel_tol=0, abs_tol=0.002), "ADC voltage at 4.5 V sensor output"),
+    (adc_fault_worst < 2.45, "5.25 V fault case below provisional ADC target"),
+    (isclose(plc_current_max, 0.0061366, rel_tol=0, abs_tol=1e-7), "PLC maximum current"),
+    (isclose(plc_resistor_power_max, 0.168, rel_tol=0, abs_tol=0.002), "PLC resistor dissipation"),
+    (isclose(hc_vih_min, 3.675, rel_tol=0, abs_tol=1e-12), "HC VIH at 5.25 V"),
+    (isclose(mux_high_acceptance, 4.075, rel_tol=0, abs_tol=1e-12), "HC VIH plus margin"),
+    (isclose(sensor_rail_current_minimum, 0.480, rel_tol=0, abs_tol=1e-12), "32-sensor 5 V load lower bound"),
 ]
 failed = [name for ok, name in checks if not ok]
 if failed:
     raise SystemExit("Electrical calculation regression FAILED: " + ", ".join(failed))
 
 print("Electrical calculation regression: PASS (arithmetic only)")
-print(f"Pressure divider: ratio={divider_ratio:.6f}, inverse gain={divider_inverse:.4f}")
-print(f"At {sensor_max:.2f} V sensor output: ADC={adc_at_sensor_max:.3f} V;")
-print(f"legacy firmware reconstructs {firmware_reconstructed:.3f} V ({scale_error_pct:.1f}% error)")
-print(f"PLC input at 30 V: Imax={plc_current_max*1000:.2f} mA,")
-print(f"Rmin={plc_resistor_min:.0f} ohm, Pmax={plc_resistor_power_max:.3f} W each,")
-print(f"16-channel simultaneous resistor dissipation={plc_bank_power_16:.2f} W")
-print(f"CD74HC4067 at 5.25 V: VIHmin={hc_vih_min:.3f} V;")
-print(f"with 0.4 V margin require >= {mux_high_acceptance:.3f} V (3.5 V legacy criterion FAILS)")
+print(f"Pressure path: ratio={ratio:.6f}, inverse gain={gain:.3f}")
+print(f"4.5 V sensor -> {adc_sensor_max:.3f} V ADC; 5.25 V high-side -> {adc_fault_nominal:.3f} V nominal")
+print(f"5.25 V high-side worst resistor tolerance -> {adc_fault_worst:.3f} V ADC")
+print(f"PLC input at 30 V: Imax={plc_current_max*1000:.2f} mA, Pmax={plc_resistor_power_max:.3f} W each")
+print(f"16-channel simultaneous PLC resistor dissipation={plc_bank_power_16:.2f} W")
+print(f"CD74HC4067 at 5.25 V: VIHmin={hc_vih_min:.3f} V; require >= {mux_high_acceptance:.3f} V with 0.4 V margin")
 print(f"32 pressure sensors at 15 mA each: >= {sensor_rail_current_minimum*1000:.0f} mA sensor-only 5 V load")
-print("OPEN RELEASE GATES: firmware/divider gain mismatch; mux address HIGH must be bench-verified;")
-print("PLC resistor exact part/thermal derating; complete 5 V/3.3 V loads; fuse and surge coordination.")
+print("OPEN RELEASE GATES: MUX address HIGH bench margin; PLC resistor thermal derating; converter/power qualification; ADC calibration.")
