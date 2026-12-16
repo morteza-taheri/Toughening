@@ -73,21 +73,28 @@ def main() -> int:
     require_name(("R53", "2"), "GPIO36")
     if component_values.get("R52") != "1.5kΩ":
         errors.append(f"R52: expected 1.5kΩ, got {component_values.get('R52')!r}")
+    if component_values.get("R49") != "330Ω":
+        errors.append(f"R49: expected 330Ω, got {component_values.get('R49')!r}")
+    if component_values.get("R50") != "10kΩ":
+        errors.append(f"R50: expected 10kΩ GPIO27 pull-up, got {component_values.get('R50')!r}")
+    if component_values.get("R53") != "10kΩ":
+        errors.append(f"R53: expected 10kΩ GPIO36 external pull-up, got {component_values.get('R53')!r}")
 
-    # ADC voltage divider: 1 kΩ input + 1 kΩ common series + 4.02 kΩ shunt.
+    # Fixed ADC divider: 12 kΩ upper, 10 kΩ lower, 1 kΩ per selected
+    # channel and nominal 70 Ω CD74HC4067 on-resistance.
     same_net(("R47", "1"), ("R46", "1"), "upper ADC divider node")
     require_name(("R47", "2"), "GND")
     same_net(("R75", "1"), ("R74", "1"), "lower ADC divider node")
     require_name(("R75", "2"), "GND")
     for ref in ("R46", "R74"):
-        if component_values.get(ref) != "1kΩ":
-            errors.append(f"{ref}: expected 1kΩ series resistor, got {component_values.get(ref)!r}")
+        if component_values.get(ref) != "12kΩ":
+            errors.append(f"{ref}: expected 12kΩ divider upper resistor, got {component_values.get(ref)!r}")
     for ref in ("R47", "R75"):
-        if component_values.get(ref) != "4.02kΩ":
-            errors.append(f"{ref}: expected 4.02kΩ ADC shunt, got {component_values.get(ref)!r}")
-    nominal_ratio = 4020.0 / (4020.0 + 1000.0 + 1000.0 + 70.0)
-    if not 0.65 <= nominal_ratio <= 0.67:
-        errors.append(f"ADC divider nominal ratio outside 0.65..0.67: {nominal_ratio:.4f}")
+        if component_values.get(ref) != "10kΩ":
+            errors.append(f"{ref}: expected 10kΩ divider lower resistor, got {component_values.get(ref)!r}")
+    nominal_ratio = 10000.0 / (10000.0 + 12000.0 + 1000.0 + 70.0)
+    if abs(nominal_ratio - 0.43346) > 0.00002:
+        errors.append(f"ADC divider nominal ratio outside 0.43346 target: {nominal_ratio:.5f}")
 
     # Active-low ESP32 drive and emitter-follower MUX address outputs.
     for channel in range(4):
