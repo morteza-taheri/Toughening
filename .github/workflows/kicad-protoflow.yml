@@ -43,6 +43,12 @@ jobs:
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
 
+      - name: Validate fixed pressure ADC front-end
+        run: |
+          python3 .github/scripts/validate_pressure_frontend.py \
+            hardware/kicad/Toughening/Toughening.kicad_pcb \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
+
       - name: Diagnose KiCad schematic parser rejection
         continue-on-error: true
         run: |
@@ -102,12 +108,6 @@ jobs:
         run: |
           python3 .github/scripts/validate_pressure_channel_map.py \
             hardware/kicad/Toughening/Toughening.kicad_pcb
-
-      - name: Validate fixed pressure ADC front-end
-        run: |
-          python3 .github/scripts/validate_pressure_frontend.py \
-            hardware/kicad/Toughening/Toughening.kicad_pcb \
-            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
 
       - name: Validate active-high 24 V optocoupler polarity
         run: |
