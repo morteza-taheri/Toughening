@@ -1,7 +1,10 @@
 from pathlib import Path
 import subprocess
+import sys
 
-source = Path("hardware/kicad/Toughening-Hardware.kicad_sch").read_text()
+source_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("hardware/kicad/Toughening-Hardware.kicad_sch")
+source = source_path.read_text(encoding="utf-8")
+print(f"Isolating KiCad parser input: {source_path}")
 
 def child_forms(text, root_tag):
     marker = "(" + root_tag
