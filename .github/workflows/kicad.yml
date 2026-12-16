@@ -9,13 +9,21 @@ on:
     paths:
       - 'hardware/Kicad/**'
       - 'hardware/design/**'
+      - 'hardware/scripts/**'
       - 'hardware/bom/**'
+      - 'firmware/src/sensor_acquisition.*'
+      - 'firmware/src/main.cpp'
+      - 'firmware/data/settings.js'
       - '.github/workflows/kicad.yml'
   pull_request:
     paths:
       - 'hardware/Kicad/**'
       - 'hardware/design/**'
+      - 'hardware/scripts/**'
       - 'hardware/bom/**'
+      - 'firmware/src/sensor_acquisition.*'
+      - 'firmware/src/main.cpp'
+      - 'firmware/data/settings.js'
       - '.github/workflows/kicad.yml'
   workflow_dispatch:
 
@@ -49,6 +57,9 @@ jobs:
           test -s hardware/Kicad/Toughening.kicad_pcb
           test -s hardware/Kicad/Toughening.kicad_pro
           mkdir -p output/kicad
+
+      - name: Verify PCB-to-firmware station map and LED pin contract
+        run: python3 hardware/scripts/validate_station_channel_map.py
 
       - name: Export hierarchical schematic netlist and PDF
         run: |
