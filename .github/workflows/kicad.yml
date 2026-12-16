@@ -68,13 +68,6 @@ jobs:
       - name: Verify PCB-to-firmware station map and LED pin contract
         run: python3 hardware/scripts/validate_station_channel_map.py
 
-      - name: Load project-local libraries for headless KiCad
-        run: |
-          echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
-          mkdir -p "$KICAD_CONFIG_HOME/10.0"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$KICAD_CONFIG_HOME/10.0/fp-lib-table"
-          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$KICAD_CONFIG_HOME/10.0/sym-lib-table"
-
       - name: Export hierarchical schematic netlist and PDF
         run: |
           kicad-cli sch export netlist --format kicadxml \
@@ -83,6 +76,17 @@ jobs:
           kicad-cli sch export pdf \
             --output output/kicad/Toughening-schematic.pdf \
             hardware/Kicad/Toughening.kicad_sch
+
+      - name: Load project-local libraries for headless KiCad
+        run: |
+          echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
+          mkdir -p "$KICAD_CONFIG_HOME/10.0"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$KICAD_CONFIG_HOME/10.0/fp-lib-table"
+          test -d hardware/Kicad/Altium.pretty
+          test -s hardware/Kicad/Altium.pretty/MF-563.kicad_mod
+          echo "Loaded footprint library table:"
+          cat "$KICAD_CONFIG_HOME/10.0/fp-lib-table"
+          sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$KICAD_CONFIG_HOME/10.0/sym-lib-table"
 
       - name: Run schematic ERC
         id: erc
