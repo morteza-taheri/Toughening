@@ -77,6 +77,9 @@ jobs:
             --output output/kicad/Toughening-schematic.pdf \
             hardware/Kicad/Toughening.kicad_sch
 
+      - name: Verify exported KiCad netlist against station channel map
+        run: python3 hardware/scripts/validate_kicad_netlist.py output/kicad/Toughening.net
+
       - name: Load project-local libraries for headless KiCad
         run: |
           echo "KICAD_CONFIG_HOME=$GITHUB_WORKSPACE/.kicad-config" >> "$GITHUB_ENV"
