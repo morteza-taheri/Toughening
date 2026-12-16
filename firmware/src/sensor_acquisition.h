@@ -33,7 +33,8 @@ static const uint8_t TM_DIGITAL_OUTPUT_GPIO[3] = {13, 14, 26};
 static const uint8_t TM_I2C_SDA_GPIO = 21;
 static const uint8_t TM_I2C_SCL_GPIO = 22;
 // Current direct status path: active PLC pulls MUX COM LOW, turning U4's LED
-// off; U4 releases GPIO27 and R50 pulls it HIGH. Inactive reads LOW.
+// off; U4 releases GPIO27 and R50 pulls it HIGH. GPIO27 HIGH means active station;
+// GPIO27 LOW means inactive.
 
 // DS18B20 ROMs must be filled with the two discovered 8-byte addresses.
 // Zero addresses deliberately remain unconfigured; firmware never assigns
