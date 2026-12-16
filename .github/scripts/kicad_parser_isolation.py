@@ -79,7 +79,7 @@ def first_failing_prefix(forms, make_candidate, name_prefix):
     return low
 
 def make_library_candidate(symbols):
-    lib = "(lib_symbols\\n" + "\\n".join(symbols) + "\\n)"
+    lib = "(lib_symbols\n" + "\n".join(symbols) + "\n)"
     return header + [lib, tail, embedded]
 
 failed_index = first_failing_prefix(
@@ -89,13 +89,13 @@ if failed_index is not None:
     symbol = lib_children[failed_index - 1]
     symbol_name = symbol.split('"', 2)[1] if '"' in symbol else tag(symbol)
     print(f"FIRST FAILING LIBRARY SYMBOL (prefix {failed_index}): {symbol_name}")
-    isolated_lib = "(lib_symbols\\n" + symbol + "\\n)"
+    isolated_lib = "(lib_symbols\n" + symbol + "\n)"
     run_test("isolated_failing_symbol", header + [isolated_lib, tail, embedded])
 else:
-    print("\\nAll custom library symbols accepted.")
+    print("\nAll custom library symbols accepted.")
     excluded = set(required + ["lib_symbols", "sheet_instances", "embedded_fonts"])
     root_forms = [form for form in top if tag(form) not in excluded]
-    lib = "(lib_symbols\\n" + "\\n".join(lib_children) + "\\n)"
+    lib = "(lib_symbols\n" + "\n".join(lib_children) + "\n)"
 
     def make_root_candidate(forms):
         return header + [lib] + forms + [tail, embedded]
@@ -107,4 +107,4 @@ else:
         print("FIRST FAILING ROOT SCHEMATIC FORM")
         print(root_forms[failed_root - 1][:1500])
     else:
-        print("\\nAll root schematic forms accepted by KiCad parser/ERC.")
+        print("\nAll root schematic forms accepted by KiCad parser/ERC.")
