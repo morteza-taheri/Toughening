@@ -1,3 +1,11 @@
+> **Current ProtoFlow implementation addendum — 2026-12-16.** This addendum supersedes older proposed pin/polarity/ADC statements below where they conflict. The current PCB allocation is: GPIO27 station status (HIGH=active), GPIO25 shared DS18B20, GPIO34/35 pressure ADC, GPIO16–19 MUX address, DI1–DI3 GPIO32/33/36, DO1–DO3 GPIO13/14/26, I²C SDA/SCL GPIO21/22. GPIO36 has an external 10 kΩ pull-up. DO1–DO3 are IRLML6344 low-side relay drivers with 10 kΩ gate pull-downs and US1M flyback diodes. The I²C header order is +3V3, GND, SCL, SDA.
+>
+> The current pressure front end uses 12 kΩ / 10 kΩ dividers, 1 kΩ channel series resistance and nominal 70 Ω MUX RON. Firmware nominal reconstruction gain is 2.307. The current status output stage uses U4 and has active-HIGH semantics at GPIO27; the 5 V MUX-side DO_COM net must remain isolated from GPIO27 by the optocoupler transistor stage.
+>
+> Firmware constants now record the selected DI/DO/I²C GPIO assignments, but DI/DO runtime/API support and I²C peripheral integration remain incomplete. The station jack footprint mismatch (4P4C on PCB versus selected 6P4C) is a fabrication hold. The board is unrouted and not ready for fabrication. Regulator selection is intentionally unchanged.
+
+---
+
 # ESP32 Sheet Capture Specification
 
 Status: **logical ESP32 signal block is captured in the hierarchy; physical 30-pin header mapping, board-revision and electrical-interface verification remain open**.

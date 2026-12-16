@@ -1,3 +1,41 @@
+> **Current ProtoFlow implementation baseline — 2026-12-16.** This section supersedes older proposed topologies and pin/polarity statements elsewhere in this document where they conflict. It describes the current KiCad project and firmware pin allocation; it does not constitute bench qualification or fabrication approval.
+
+### Current ESP32 pin map
+
+| Function | GPIO | Current implementation / electrical behavior |
+|---|---:|---|
+| MUX address S0–S3 | 16, 17, 18, 19 | PC817 emitter-follower stages; firmware address polarity inverted |
+| Upper / lower pressure ADC | 34 / 35 | ADC1 inputs; conditioned MUX outputs only |
+| Station status | 27 | U4 PC817 transistor output; HIGH = active station, LOW = inactive |
+| Shared DS18B20 OneWire | 25 | Two probes, fixed ROM identities required |
+| DI1 / DI2 / DI3 | 32 / 33 / 36 | PC817 open-collector outputs; active LOW; GPIO36 has external 10 kΩ pull-up R53 to 3V3 |
+| DO1 / DO2 / DO3 | 13 / 14 / 26 | IRLML6344 low-side relay-coil drivers; 10 kΩ gate pull-downs and US1M flyback diodes |
+| I²C SDA / SCL | 21 / 22 | 3.3 V open-drain interface; header order +3V3, GND, SCL, SDA |
+
+The configurable LED allow-list is restricted to GPIO2, GPIO4 and GPIO23; it must not reclaim any of the pins above. DI/DO runtime and I²C peripheral APIs are not yet implemented merely by defining this pin map.
+
+### Current station-status path and polarity
+
+The current schematic connects the status MUX common net DO_COM to +5V through R52=1.5 kΩ and to U4's PC817 LED through R49=330 Ω. U4's transistor collector drives GPIO27, with R50=10 kΩ pulling that node to +3V3. An active station pulls the selected MUX channel and DO_COM LOW, extinguishing U4's LED and allowing GPIO27 to rise HIGH. An inactive station leaves DO_COM HIGH, illuminates U4's LED and pulls GPIO27 LOW. Firmware's stationActive = digitalRead(GPIO27) == HIGH matches this polarity.
+
+The nominal U4 LED current is approximately 2.1 mA for a 1.2 V LED drop. The exact MUX module marking, switch current/voltage margins, PC817 CTR at this current, and GPIO27 logic margins require bench validation. U4 LED return and transistor emitter share GND in the current board, so this stage is not a certified galvanic-isolation barrier. No +5 V connection is permitted at GPIO27.
+
+### Current pressure ADC transfer
+
+Each pressure MUX path uses a 12 kΩ upper / 10 kΩ lower common-output divider, plus the selected channel's 1 kΩ series resistor and nominal 70 Ω MUX RON. The firmware nominal inverse gain is 2.307 (effective ADC/sensor ratio ≈0.43346), not 5/3.3. At nominal values, 4.5 V maps to approximately 1.951 V at the ADC; 5.25 V maps to approximately 2.276 V. Calibrate GPIO34 and GPIO35 independently. This calculation does not qualify the BAT54S clamp for a 24 V miswire; that remains an explicit unresolved fault case.
+
+### Remaining release holds
+
+- Station jacks ST1…ST16 are still 4P4C footprints while the selected physical part is right-angle 6P4C. Do not fabricate or substitute a guessed footprint; exact jack dimensions, pin mapping and mating orientation must be captured from the actual part.
+- The three pressure MUX modules and the exact IC markings must be confirmed; measure address HIGH levels and analog RON/settling on the actual modules.
+- DI1/DI2 pull-up behavior, DI3 external pull-up, all relay coil currents, MOSFET thermal margin, relay contact rating, connector current rating and flyback behavior need physical tests.
+- The 24 V miswire case on a pressure input is not protected to a qualified level by the current 1 kΩ / BAT54S network. Decide whether this fault is required before redesigning the analog front end.
+- PLC input resistor bank power/temperature and PC817 CTR margins require worst-case bench qualification.
+- The PCB is placement-only: no copper tracks or vias, no complete board outline, no fabrication DRC pass. Do not release it for manufacturing.
+- Regulator selection and all regulator/input-stage choices are intentionally deferred by the user and have not been modified in this review.
+
+---
+
 # ESP32 Hardware Revision — Pressure MUX + PLC Status + Shared DS18B20
 
 **Status:** firmware acquisition compiles in CI; electrical and bench verification remain open.

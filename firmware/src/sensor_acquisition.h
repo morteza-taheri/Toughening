@@ -21,15 +21,19 @@ struct SensorSnapshot {
     uint32_t scanCount;
 };
 
-// Proposed ESP32 DevKit V1 pin map. GPIO25 is reserved here for the shared
-// three-wire OneWire bus; verify this against the final wiring before power-on.
+// Selected ESP32 DevKit V1 signal allocation, matching the current PCB net map.
+// Electrical/physical bench qualification is still required before field wiring.
 static const uint8_t TM_MUX_ADDR_GPIO[4] = {16, 17, 18, 19};
 static const uint8_t TM_PRESSURE_UPPER_ADC_GPIO = 34;
 static const uint8_t TM_PRESSURE_LOWER_ADC_GPIO = 35;
 static const uint8_t TM_STATION_STATUS_GPIO = 27;
-// Current direct status path: an active station pulls MUX COM LOW, turning U4's
-// LED off; U4's transistor releases GPIO27 and R50 pulls it HIGH. Inactive reads LOW.
 static const uint8_t TM_DS18B20_DATA_GPIO = 25;
+static const uint8_t TM_DIGITAL_INPUT_GPIO[3] = {32, 33, 36};
+static const uint8_t TM_DIGITAL_OUTPUT_GPIO[3] = {13, 14, 26};
+static const uint8_t TM_I2C_SDA_GPIO = 21;
+static const uint8_t TM_I2C_SCL_GPIO = 22;
+// Current direct status path: active PLC pulls MUX COM LOW, turning U4's LED
+// off; U4 releases GPIO27 and R50 pulls it HIGH. Inactive reads LOW.
 
 // DS18B20 ROMs must be filled with the two discovered 8-byte addresses.
 // Zero addresses deliberately remain unconfigured; firmware never assigns
