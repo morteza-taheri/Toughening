@@ -1,0 +1,624 @@
+(footprint "RJ11-TH_616-PCB-4P4C-90"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "RJ11-TH_616-PCB-4P4C-90" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -9.569958 5.000092)
+			(end 3.429991 5.000092)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -9.569958 5.000092)
+			(end -9.569958 -4.999888)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -9.55995 3.570097)
+			(end 3.439998 3.570097)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -8.414995 3.570097)
+			(end -8.414995 2.550084)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 2.518207 3.570097)
+			(end 2.518207 -3.569919)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.82524 3.569335)
+			(end -3.82524 -3.570605)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -3.3147 3.569335)
+			(end -3.3147 -3.570605)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -8.414995 3.06009)
+			(end -9.434982 3.06009)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -8.414995 2.550084)
+			(end -5.864987 2.550084)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -7.649997 2.550084)
+			(end -7.649997 -2.549906)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.864987 2.550084)
+			(end -5.864987 -2.549906)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -7.649997 1.020089)
+			(end -9.434982 1.020089)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -7.649997 -1.019886)
+			(end -9.434982 -1.019886)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -8.414995 -2.549906)
+			(end -8.414995 -3.569894)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -5.864987 -2.549906)
+			(end -8.414995 -2.549906)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -8.414995 -3.059887)
+			(end -9.434982 -3.059887)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -9.560001 -3.569919)
+			(end 3.439947 -3.569919)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.429991 -4.999863)
+			(end 3.429991 5.000092)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 3.429991 -4.999863)
+			(end -9.569983 -4.999863)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -9.570009 4.99999)
+			(end -9.570009 -5.000015)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 3.429991 4.99999)
+			(end -9.570009 4.99999)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start -9.570009 -5.000015)
+			(end 3.429991 -5.000015)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_line
+			(start 3.429991 -5.000015)
+			(end 3.429991 4.99999)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -3.56997 5.000117)
+			(end -3.069844 5.000117)
+			(stroke
+				(width 0.999998)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -3.56997 5.000117)
+			(end -2.31996 5.000117)
+			(stroke
+				(width 0.00254)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -3.56997 -4.999863)
+			(end -3.069844 -4.999863)
+			(stroke
+				(width 0.999998)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(fp_circle
+			(center -3.56997 -4.999863)
+			(end -2.31996 -4.999863)
+			(stroke
+				(width 0.00254)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			
+		)
+(pad "1" thru_hole circle
+			(at -1.27 1.529969 90)
+			(size 1.499997 1.499997)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole circle
+			(at 1.27 0.510159 90)
+			(size 1.499997 1.499997)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "3" thru_hole circle
+			(at -1.27 -0.509905 90)
+			(size 1.499997 1.499997)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "4" thru_hole circle
+			(at 1.27 -1.529969 90)
+			(size 1.499997 1.499997)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 130.689788 50.514651) (xy 130.901726 50.990402) (xy 131.289545 51.339596) (xy 131.785866 51.50086)
+					(xy 132.30487 51.446311) (xy 132.756816 51.18538) (xy 133.063559 50.763184) (xy 133.171951 50.253765)
+					(xy 133.171977 50.251814) (xy 133.171254 50.250002) (xy 133.169893 50.248605) (xy 133.1681 50.247834)
+					(xy 133.16615 50.247809) (xy 133.164338 50.248532) (xy 133.16294 50.249893) (xy 133.16217 50.251686)
+					(xy 133.054424 50.759116) (xy 132.750125 51.177948) (xy 132.30178 51.4368) (xy 131.786912 51.490915)
+					(xy 131.294545 51.330936) (xy 130.909816 50.984524) (xy 130.698924 50.510583) (xy 130.697798 50.50899)
+					(xy 130.696148 50.507949) (xy 130.694225 50.507619) (xy 130.692322 50.508049) (xy 130.690729 50.509175)
+					(xy 130.689688 50.510825) (xy 130.689358 50.512748)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 140.689768 50.514651) (xy 140.901706 50.990402) (xy 141.289525 51.339596) (xy 141.785846 51.50086)
+					(xy 142.30485 51.446311) (xy 142.756796 51.18538) (xy 143.063539 50.763184) (xy 143.171931 50.253765)
+					(xy 143.171957 50.251814) (xy 143.171234 50.250002) (xy 143.169873 50.248605) (xy 143.16808 50.247834)
+					(xy 143.16613 50.247809) (xy 143.164318 50.248532) (xy 143.16292 50.249893) (xy 143.16215 50.251686)
+					(xy 143.054404 50.759116) (xy 142.750105 51.177948) (xy 142.30176 51.4368) (xy 141.786892 51.490915)
+					(xy 141.294525 51.330936) (xy 140.909796 50.984524) (xy 140.698904 50.510583) (xy 140.697778 50.50899)
+					(xy 140.696128 50.507949) (xy 140.694205 50.507619) (xy 140.692302 50.508049) (xy 140.690709 50.509175)
+					(xy 140.689668 50.510825) (xy 140.689338 50.512748)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 133.171951 50.251686) (xy 133.063559 49.742267) (xy 132.756816 49.320071) (xy 132.30487 49.05914)
+					(xy 131.785866 49.00459) (xy 131.289545 49.165854) (xy 130.901726 49.515049) (xy 130.689465 49.991794)
+					(xy 130.689356 50.512617) (xy 130.689737 50.51453) (xy 130.690821 50.516152) (xy 130.692443 50.517236)
+					(xy 130.694356 50.517617) (xy 130.696269 50.517236) (xy 130.697892 50.516152) (xy 130.698975 50.51453)
+					(xy 130.699356 50.512617) (xy 130.699247 49.993873) (xy 130.909816 49.520927) (xy 131.294545 49.174515)
+					(xy 131.786912 49.014535) (xy 132.30178 49.06865) (xy 132.750125 49.327502) (xy 133.054424 49.746334)
+					(xy 133.16217 50.253765) (xy 133.16294 50.255557) (xy 133.164338 50.256919) (xy 133.16615 50.257641)
+					(xy 133.1681 50.257616) (xy 133.169893 50.256846) (xy 133.171254 50.255448) (xy 133.171977 50.253636)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 143.171931 50.251686) (xy 143.063539 49.742267) (xy 142.756796 49.320071) (xy 142.30485 49.05914)
+					(xy 141.785846 49.00459) (xy 141.289525 49.165854) (xy 140.901706 49.515049) (xy 140.689445 49.991794)
+					(xy 140.689336 50.512617) (xy 140.689717 50.51453) (xy 140.690801 50.516152) (xy 140.692423 50.517236)
+					(xy 140.694336 50.517617) (xy 140.696249 50.517236) (xy 140.697872 50.516152) (xy 140.698955 50.51453)
+					(xy 140.699336 50.512617) (xy 140.699227 49.993873) (xy 140.909796 49.520927) (xy 141.294525 49.174515)
+					(xy 141.786892 49.014535) (xy 142.30176 49.06865) (xy 142.750105 49.327502) (xy 143.054404 49.746334)
+					(xy 143.16215 50.253765) (xy 143.16292 50.255557) (xy 143.164318 50.256919) (xy 143.16613 50.257641)
+					(xy 143.16808 50.257616) (xy 143.169873 50.256846) (xy 143.171234 50.255448) (xy 143.171957 50.253636)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 133.167061 50.252725) (xy 133.14807 50.469787) (xy 133.091676 50.680254) (xy 132.999591 50.87773)
+					(xy 132.874614 51.056216) (xy 132.720542 51.210289) (xy 132.542056 51.335266) (xy 132.344579 51.427351)
+					(xy 132.134113 51.483745) (xy 131.917051 51.502735) (xy 131.699989 51.483745) (xy 131.489522 51.427351)
+					(xy 131.292045 51.335266) (xy 131.113559 51.210289) (xy 130.959487 51.056216) (xy 130.83451 50.87773)
+					(xy 130.742425 50.680254) (xy 130.686031 50.469787) (xy 130.66704 50.252725) (xy 130.686031 50.035663)
+					(xy 130.742425 49.825197) (xy 130.83451 49.62772) (xy 130.959487 49.449234) (xy 131.113559 49.295162)
+					(xy 131.292045 49.170185) (xy 131.489522 49.0781) (xy 131.699989 49.021705) (xy 131.917051 49.002715)
+					(xy 132.134113 49.021705) (xy 132.344579 49.0781) (xy 132.542056 49.170185) (xy 132.720542 49.295162)
+					(xy 132.874614 49.449234) (xy 132.999591 49.62772) (xy 133.091676 49.825197) (xy 133.14807 50.035663)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 143.167041 50.252725) (xy 143.14805 50.469787) (xy 143.091656 50.680254) (xy 142.999571 50.87773)
+					(xy 142.874594 51.056216) (xy 142.720522 51.210289) (xy 142.542036 51.335266) (xy 142.344559 51.427351)
+					(xy 142.134093 51.483745) (xy 141.917031 51.502735) (xy 141.699969 51.483745) (xy 141.489502 51.427351)
+					(xy 141.292025 51.335266) (xy 141.113539 51.210289) (xy 140.959467 51.056216) (xy 140.83449 50.87773)
+					(xy 140.742405 50.680254) (xy 140.686011 50.469787) (xy 140.66702 50.252725) (xy 140.686011 50.035663)
+					(xy 140.742405 49.825197) (xy 140.83449 49.62772) (xy 140.959467 49.449234) (xy 141.113539 49.295162)
+					(xy 141.292025 49.170185) (xy 141.489502 49.0781) (xy 141.699969 49.021705) (xy 141.917031 49.002715)
+					(xy 142.134093 49.021705) (xy 142.344559 49.0781) (xy 142.542036 49.170185) (xy 142.720522 49.295162)
+					(xy 142.874594 49.449234) (xy 142.999571 49.62772) (xy 143.091656 49.825197) (xy 143.14805 50.035663)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 133.167061 50.252725) (xy 133.157203 50.409392) (xy 133.12779 50.563591) (xy 133.079281 50.712884)
+					(xy 133.012443 50.854921) (xy 132.928331 50.987463) (xy 132.828268 51.108416) (xy 132.713836 51.215875)
+					(xy 132.586838 51.308143) (xy 132.44928 51.383769) (xy 132.303326 51.441554) (xy 132.151279 51.480594)
+					(xy 131.995539 51.500269) (xy 131.838562 51.500269) (xy 131.682822 51.480594) (xy 131.530775 51.441554)
+					(xy 131.384822 51.383769) (xy 131.247263 51.308143) (xy 131.120265 51.215875) (xy 131.005833 51.108416)
+					(xy 130.90577 50.987463) (xy 130.821658 50.854921) (xy 130.75482 50.712884) (xy 130.706311 50.563591)
+					(xy 130.676898 50.409392) (xy 130.66704 50.252725) (xy 130.676898 50.096058) (xy 130.706311 49.94186)
+					(xy 130.75482 49.792566) (xy 130.821658 49.650529) (xy 130.90577 49.517987) (xy 131.005833 49.397035)
+					(xy 131.120265 49.289575) (xy 131.247263 49.197307) (xy 131.384822 49.121681) (xy 131.530775 49.063896)
+					(xy 131.682822 49.024856) (xy 131.838562 49.005181) (xy 131.995539 49.005181) (xy 132.151279 49.024856)
+					(xy 132.303326 49.063896) (xy 132.44928 49.121681) (xy 132.586838 49.197307) (xy 132.713836 49.289575)
+					(xy 132.828268 49.397035) (xy 132.928331 49.517987) (xy 133.012443 49.650529) (xy 133.079281 49.792566)
+					(xy 133.12779 49.94186) (xy 133.157203 50.096058)
+				)
+			)
+		)
+(zone
+			(layers "F.Cu" "F.Cu")
+			
+			(hatch edge 0.508)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks not_allowed)
+				(vias not_allowed)
+				(pads not_allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 143.167041 50.252725) (xy 143.157183 50.409392) (xy 143.12777 50.563591) (xy 143.079261 50.712884)
+					(xy 143.012423 50.854921) (xy 142.928311 50.987463) (xy 142.828248 51.108416) (xy 142.713816 51.215875)
+					(xy 142.586818 51.308143) (xy 142.44926 51.383769) (xy 142.303306 51.441554) (xy 142.151259 51.480594)
+					(xy 141.995519 51.500269) (xy 141.838542 51.500269) (xy 141.682802 51.480594) (xy 141.530755 51.441554)
+					(xy 141.384801 51.383769) (xy 141.247243 51.308143) (xy 141.120245 51.215875) (xy 141.005813 51.108416)
+					(xy 140.90575 50.987463) (xy 140.821638 50.854921) (xy 140.7548 50.712884) (xy 140.706291 50.563591)
+					(xy 140.676878 50.409392) (xy 140.66702 50.252725) (xy 140.676878 50.096058) (xy 140.706291 49.94186)
+					(xy 140.7548 49.792566) (xy 140.821638 49.650529) (xy 140.90575 49.517987) (xy 141.005813 49.397035)
+					(xy 141.120245 49.289575) (xy 141.247243 49.197307) (xy 141.384801 49.121681) (xy 141.530755 49.063896)
+					(xy 141.682802 49.024856) (xy 141.838542 49.005181) (xy 141.995519 49.005181) (xy 142.151259 49.024856)
+					(xy 142.303306 49.063896) (xy 142.44926 49.121681) (xy 142.586818 49.197307) (xy 142.713816 49.289575)
+					(xy 142.828248 49.397035) (xy 142.928311 49.517987) (xy 143.012423 49.650529) (xy 143.079261 49.792566)
+					(xy 143.12777 49.94186) (xy 143.157183 50.096058)
+				)
+			)
+		)
+
+)
