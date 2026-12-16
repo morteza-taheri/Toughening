@@ -80,6 +80,9 @@ jobs:
 
       - name: Load project-local libraries for headless KiCad
         run: |
+          # Force KiCad's first-run configuration initialization before installing
+          # the project-specific global footprint/symbol tables.
+          kicad-cli sch erc --output /tmp/kicad-bootstrap-erc.rpt hardware/Kicad/Toughening.kicad_sch || true
           mkdir -p "$HOME/.config/kicad/10.0"
           sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/fp-lib-table > "$HOME/.config/kicad/10.0/fp-lib-table"
           sed "s|\${KIPRJMOD}|$GITHUB_WORKSPACE/hardware/Kicad|g" hardware/Kicad/sym-lib-table > "$HOME/.config/kicad/10.0/sym-lib-table"
