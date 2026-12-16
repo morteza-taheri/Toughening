@@ -1,0 +1,127 @@
+(footprint "LED-TH_BD3.8-P2.54-RD"
+(property "Reference" "REF**" (at 0 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "LED-TH_BD3.8-P2.54-RD" (at 0 1.27 0) (layer "F.Fab") (effects (font (size 1 1))))
+(duplicate_pad_numbers_are_jumpers no)
+(fp_line
+			(start -0.646024 1.353998)
+			(end -0.646024 0.845998)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.398397 1.299032)
+			(end 1.398397 0.984783)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.504163 1.17762)
+			(end 1.504163 0.965073)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start -0.392024 1.099998)
+			(end -0.900024 1.099998)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.504163 -0.965073)
+			(end 1.504163 -1.096289)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.398397 -0.984783)
+			(end 1.398397 -1.283183)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start 1.737183 0.803401)
+			(mid 0.141941 1.883481)
+			(end -1.570024 0.999997)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_arc
+			(start -1.589456 -0.952602)
+			(mid 0.116254 -1.876833)
+			(end 1.729969 -0.799999)
+			(stroke
+				(width 0.254)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			
+		)
+(fp_line
+			(start 1.727276 0.798855)
+			(end 1.721714 -0.796138)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(fp_arc
+			(start 1.727275 0.798856)
+			(mid -1.900003 0.013998)
+			(end 1.721713 -0.796137)
+			(stroke
+				(width 0.0508)
+				(type solid)
+			)
+			(layer "F.Fab")
+			
+		)
+(pad "1" thru_hole circle
+			(at 1.269975 0 90)
+			(size 1.524 1.524)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+(pad "2" thru_hole circle
+			(at -1.270025 0 90)
+			(size 1.524 1.524)
+			(drill 0.900024)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			
+			
+		)
+
+)
