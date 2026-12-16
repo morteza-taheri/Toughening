@@ -1,6 +1,6 @@
 # PRESSURE_INPUTS Sheet Capture Specification
 
-Status: **32-channel mapping defined; two common-output divider paths selected as the preferred low-component-count implementation candidate; exact protection parts and bench validation remain open**.
+Status: **32-channel mapping captured; the ProtoFlow schematic/PCB now use two fixed common-output dividers (12 kΩ / 10 kΩ) and no adjustable trimmers. The complete transfer includes the 1 kΩ per-channel series resistor and MUX on-resistance. Bench calibration and protection validation remain open.**
 
 ## Channel organization
 
@@ -47,23 +47,27 @@ Reasons:
 
 The mux output and ADC network must still be checked for source impedance, switch on-resistance, charge injection, ADC sample-and-hold settling, clamp leakage and channel-to-channel memory. If bench measurements show inadequate settling or crosstalk, add a suitable buffer or revisit per-channel conditioning; do not silently duplicate dividers.
 
-## Preliminary divider calculation — candidate, not fabrication release
+## Implemented fixed divider calculation — not fabrication release
 
-Candidate for each pressure MUX common output:
-- Upper resistor: 12.0 kΩ, 1%, from MUX common output to divider node.
-- Lower resistor: 10.0 kΩ, 1%, from divider node to GND_SENSOR/ADC reference (confirm the exact grounding point in the POWER sheet).
-- Nominal divider ratio: 10 / (12 + 10) = **0.4545**.
-- Nominal sensor full-scale 4.5 V maps to approximately **2.045 V** at the divider node.
-- At the expected 0.7–2.0 bar operating range, the nominal sensor output is approximately 1.2–2.5 V, mapping to about **0.545–1.136 V** at the ADC node.
-- A 0.1 bar pressure change corresponds to approximately 0.1 V at the sensor output and **45.5 mV** at the ADC node, before ADC calibration/nonlinearity.
-- At zero pressure, the nominal 0.5 V sensor offset maps to approximately **0.227 V**; this is above the approximate 150 mV lower measurable point reported for classic ESP32 ADC at 11 dB, but must be characterized on the actual board.
-- A conservative 5.25 V MUX-output case maps to approximately **2.386 V nominal** before clamp/series effects.
-- With independent 1% resistor tolerances, the divider ratio ranges approximately 0.4496–0.4595; the 5.25 V high-side case therefore reaches approximately **2.412 V worst case** before clamp/series effects.
-- Divider Thevenin resistance is approximately 5.45 kΩ nominal before any added series resistor.
+The current ProtoFlow schematic and PCB use one fixed divider on each MUX common output:
+- R46 / R74: 12.0 kΩ, 1%, from MUX common output to ADC node.
+- R47 / R75: 10.0 kΩ, 1%, from ADC node to GND.
+- Each selected pressure channel includes a **1 kΩ per-channel series resistor** (R5…R36) before the MUX input.
+- Include the CD74HC4067 switch resistance in the total path: TI Rev. D gives 70 Ω typical and up to 200 Ω over the stated −40…+85 °C range at VCC = 4.5 V. The exact module IC and its actual RON must be confirmed.
 
-This ratio gives more ADC headroom than the old assumed 5.0/3.3 (0.66) reconstruction. The old 5.0/3.3 multiplier is **not compatible** with this candidate and must not be retained if this divider is adopted. The final firmware conversion must use the measured ratio, calibrated ADC transfer function and sensor calibration data.
+Nominal effective transfer ratio:
+- (10k / (12k + 1k + 70Ω + 10k) = 0.43346).
+- Nominal inverse reconstruction gain: **2.307**.
+- 4.5 V sensor output maps to approximately **1.951 V** at the ESP32 ADC.
+- The expected 1.2–2.5 V sensor range (about 0.7–2.0 bar for the nominal 0.5–4.5 V / 0–4 bar sensor) maps to approximately 0.520–1.084 V.
+- A 0.1 bar step corresponds to about **43.3 mV** at the ADC node before ADC calibration and sensor error.
+- A 5.25 V high-side/fault case maps to approximately **2.276 V nominal**.
+- With 1% resistor tolerances and MUX RON between 0 and 200 Ω, the calculated ratio envelope is approximately 0.426–0.440; the 5.25 V case therefore remains below approximately **2.31 V**. This calculation excludes additional sensor-output impedance, clamp leakage, transient overshoot and module-to-module variation.
+- The nominal divider Thevenin resistance at the ADC node is approximately 5.67 kΩ; a 10 nF capacitor would therefore have a first-order time constant near 56.7 µs.
 
-The candidate resistor values are not yet frozen for fabrication. Confirm maximum +5V_SYS, pressure sensor maximum/fault output, resistor tolerance/tempco, exact mux limits, ADC accuracy range, protection leakage and required pressure accuracy. If the pressure sensor's actual output can exceed the assumed 5.25 V case, recalculate.
+The two 10 kΩ adjustable trimmers MT1/MT2 have been removed from the schematic and PCB. They are not part of the production signal path. The fixed 12 kΩ / 10 kΩ divider and the per-channel 1 kΩ resistor are now represented consistently in the board and firmware. Firmware uses the nominal 2.307 reconstruction gain; final per-board calibration remains mandatory.
+
+This fixed ratio keeps the 5.25 V high-side case below the approximate 2.45 V upper boundary often quoted for the classic ESP32 ADC at its highest attenuation, but that is not a safety certification. Confirm the exact ESP32 SoC, attenuation range, ADC transfer, rail tolerance and transient envelope. The 0.1 bar figure is a display-resolution target, not guaranteed measurement accuracy.
 
 ## Protection and filtering
 
