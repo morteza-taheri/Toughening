@@ -43,12 +43,6 @@ jobs:
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew:", pcbnew.GetBuildVersion())'
 
-      - name: Validate fixed pressure ADC front-end
-        run: |
-          python3 .github/scripts/validate_pressure_frontend.py \
-            hardware/kicad/Toughening/Toughening.kicad_pcb \
-            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
-
       - name: Diagnose KiCad schematic parser rejection
         continue-on-error: true
         run: |
@@ -137,6 +131,13 @@ jobs:
         if: always()
         run: |
           python3 .github/scripts/validate_protoflow_erc.py output/protoflow-kicad/Toughening-erc.rpt
+
+      - name: Validate fixed pressure ADC front-end
+        if: always()
+        run: |
+          python3 .github/scripts/validate_pressure_frontend.py \
+            hardware/kicad/Toughening/Toughening.kicad_pcb \
+            hardware/kicad/Toughening/Schematic1/Toughening.kicad_sch
 
       - name: Upload KiCad diagnostics
         if: always()
