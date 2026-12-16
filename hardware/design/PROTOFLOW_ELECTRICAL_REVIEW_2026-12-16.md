@@ -15,7 +15,7 @@ The user authorized corrections but explicitly deferred regulator selection. No 
 - GPIO36 has an external 10 kΩ pull-up to 3V3.
 - Three relay outputs use IRLML6344 low-side drivers, 10 kΩ gate pull-downs and US1M coil flyback diodes.
 - Relay contact terminals map NC / COM / NO to each three-position output connector.
-- The 16 station pressure connectors map upper/lower analog channels to the matching two MUX banks.
+- The 16 station pressure connectors map upper/lower analog channels to the matching two MUX banks. The 16 station jacks and both DS18B20 jacks currently use 4P4C footprints, although the selected interface is 6P4C; this is a fabrication blocker.
 - D1…D32 provide BAT54S rail clamps on all 32 MUX input nets; D33/D34 clamp the two ADC nodes to 3V3 and D35 clamps the GPIO25 OneWire node. Their pin-to-rail topology has been checked against the BAT54S datasheet.
 - The BAT54S clamp family uses the intended series-clamp orientation: pin 1 to GND, pin 3 to the protected signal, pin 2 to +5V. Verify the actual procured manufacturer/marking and module implementation.
 - The adjustable ADC trimmers MT1/MT2 were removed. Fixed values are R46/R74 = 12 kΩ and R47/R75 = 10 kΩ; A00/A01 connect directly to the divider upper resistors.
@@ -51,7 +51,7 @@ DR1…DR20 are 4.7 kΩ 1206 parts corresponding to the 250 mW UNI-ROYAL 1206W4F4
 
 ### Station-status output CTR
 
-The current direct U4 PC817 path uses R52 = 1.5 kΩ and R49 = 330 Ω, resulting in approximately 2 mA LED current. This is below the common 5 mA CTR test point used by PC817 datasheets. The GPIO27 pull-up load is small, but guaranteed CTR margin cannot be claimed from the current evidence. Verify the exact optocoupler MPN and worst-case LOW voltage across temperature and all 16 channels. A buffered HCT14/NPN stage is documented as an alternative but has not been added to this board.
+The current direct U4 PC817 path uses R52 = 1.5 kΩ and R49 = 330 Ω, resulting in approximately 2.08 mA LED current. The exact installed part is Sharp PC817X2NIP0F, rank B, with a datasheet minimum CTR of 130% at IF=5 mA and VCE=5 V. The 16 station optocouplers therefore have substantially more sink capability than a generic PC817 grade: at 24 V input, their LED current is approximately 4.55 mA, while the status-MUX pull-up requires about 3.33 mA. This is plausible but the datasheet minimum is specified at 5 mA, not 4.55 mA, so validate the selected channel LOW voltage under minimum PLC voltage and temperature. U4's 2.08 mA LED current is below the CTR test point; its GPIO27 load is about 0.33 mA with R50=10 kΩ. Verify U4's LOW voltage across temperature and ageing. A buffered HCT14/NPN alternative is documented but has not been added.
 
 ### MUX address levels
 
