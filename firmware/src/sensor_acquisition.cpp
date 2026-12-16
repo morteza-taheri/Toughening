@@ -153,9 +153,9 @@ void sensorAcquisitionBegin() {
     }
     setMuxAddress(0);
 
-    pinMode(TM_PRESSURE_UPPER_ADC_GPIO, INPUT);
-    pinMode(TM_PRESSURE_LOWER_ADC_GPIO, INPUT);
-    // SIG-S has an external 4.7 kΩ pull-up to +3V3_LOGIC at the MUX common output.
+    pinMode(TM_PRESSURE_MUX1_ADC_GPIO, INPUT);
+    pinMode(TM_PRESSURE_MUX2_ADC_GPIO, INPUT);
+    // GPIO27 is the PC817-isolated MUT3 common-output signal; R50 pulls it up to +3V3.
     pinMode(TM_STATION_STATUS_GPIO, INPUT);
 
     analogReadResolution(12);
