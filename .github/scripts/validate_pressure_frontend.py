@@ -94,8 +94,8 @@ def main() -> int:
 
     # The selected physical station jack is 6P4C. The current board still
     # carries a 4P4C footprint, which cannot mate with the selected 6P4C plug.
-    for station in range(1, 17):
-        ref = f"ST{station}"
+    connector_refs = [f"ST{station}" for station in range(1, 17)] + ["DS18B20_1", "DS18B20_02"]
+    for ref in connector_refs:
         fp = footprints.get(ref, "")
         if "4P4C" in fp or "4P4C" in fp.upper():
             errors.append(f"{ref}: board footprint is 4P4C; selected interface is 6P4C; exact 6P4C footprint is still required")
