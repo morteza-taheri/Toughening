@@ -16550,6 +16550,10 @@
 (label "GND" (at 129.54 96.774 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f47a0000-0000-4000-8000-000000000021"))
 (label "GPIO35" (at 107.95 115.824 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f75a0000-0000-4000-8000-000000000020"))
 (label "GND" (at 128.27 115.824 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f75a0000-0000-4000-8000-000000000021"))
+  (wire (pts (xy 124.46 106.934) (xy 129.54 106.934)) (stroke (width 0.1524) (type solid)) (uuid "a46b0000-0000-4000-8000-000000000001"))
+  (wire (pts (xy 129.54 106.934) (xy 129.54 101.854)) (stroke (width 0.1524) (type solid)) (uuid "a46b0000-0000-4000-8000-000000000002"))
+  (wire (pts (xy 123.19 125.984) (xy 129.54 125.984)) (stroke (width 0.1524) (type solid)) (uuid "a74b0000-0000-4000-8000-000000000001"))
+  (wire (pts (xy 129.54 125.984) (xy 129.54 120.904)) (stroke (width 0.1524) (type solid)) (uuid "a74b0000-0000-4000-8000-000000000002"))
 (sheet_instances
     (path "/" (page "1"))
   )
