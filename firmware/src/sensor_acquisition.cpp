@@ -1,4 +1,5 @@
 #include "sensor_acquisition.h"
+#include "pressure_conversion.h"
 
 #include <DallasTemperature.h>
 #include <OneWire.h>
@@ -52,12 +53,7 @@ static uint16_t readAdcMilliVoltsAveraged(uint8_t pin) {
 }
 
 static float reconstructMuxVoltage(uint16_t adcMilliVolts) {
-    const float adcVolts = static_cast<float>(adcMilliVolts) / 1000.0f;
-    float sensorVolts = adcVolts
-        * (TM_MUX_FULL_SCALE_VOLTS / TM_ADC_FULL_SCALE_VOLTS);
-    if (sensorVolts < 0.0f) sensorVolts = 0.0f;
-    if (sensorVolts > TM_MUX_FULL_SCALE_VOLTS) sensorVolts = TM_MUX_FULL_SCALE_VOLTS;
-    return sensorVolts;
+    return tm_pressure::reconstructSensorVoltage(adcMilliVolts);
 }
 
 static void discoverAndConfigureTemperatureSensors() {
