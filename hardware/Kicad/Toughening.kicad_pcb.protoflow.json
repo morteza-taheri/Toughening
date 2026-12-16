@@ -1,5 +1,5 @@
 {
-  "kicadProjectRules": "beb5442b0d43afcdcd74a5401162ce8f2be27b99",
+  "kicadProjectRules": "3e56b92e6da2e75e7db9eaf06d7b9a86117a381a",
   "schemaVersion": 1,
   "setupState": {
     "layerPreset": "twoLayer",
@@ -139,7 +139,7 @@
         "drillMm": 0.5
       }
     ],
-    "activeLayerName": "B.Cu",
+    "activeLayerName": "F.Cu",
     "activeTraceWidthMm": 1.0007599999999999,
     "activeViaPreset": {
       "label": "0.61 / 0.30",
@@ -150,8 +150,8 @@
     "snapToGrid": true,
     "showGrid": true,
     "gridSizeMm": 0.25,
-    "clearanceMm": 0.39999919999999994,
-    "boardEdgeClearanceMm": 0.39999919999999994
+    "clearanceMm": 0.10199878,
+    "boardEdgeClearanceMm": 0.10199878
   },
   "stackup": {
     "boardThicknessMm": 1.580032,
@@ -185,7 +185,7 @@
   },
   "boardConstraints": {
     "minTraceWidthMm": 0.5003799999999999,
-    "minClearanceMm": 0.39999919999999994,
+    "minClearanceMm": 0.10199878,
     "minViaDiameterMm": 0.49999899999999997,
     "minViaDrillMm": 0.29999939999999997,
     "minAnnularMm": 0.1,
@@ -195,27 +195,11 @@
     "routingGroups": [],
     "differentialPairs": []
   },
-  "autorouteSettings": {
-    "preset": "balancedTwoLayer",
-    "allowedLayers": [
-      "F.Cu",
-      "B.Cu"
-    ],
-    "planeNetNames": [],
-    "routeUnroutedOnly": false,
-    "preserveManualCopper": true,
-    "allowVias": true,
-    "aggressiveRipup": false,
-    "stitchGroundReturns": true,
-    "repairPlanes": true,
-    "gridStepMm": 0.5,
-    "maxPasses": 3
-  },
   "netClasses": [
     {
       "name": "Default",
       "description": "Imported from Altium PcbDoc",
-      "clearanceMm": 0.39999919999999994,
+      "clearanceMm": 0.10199878,
       "traceWidthMm": 1.0007599999999999,
       "viaDiameterMm": 0.61000132,
       "viaDrillMm": 0.30499812,
