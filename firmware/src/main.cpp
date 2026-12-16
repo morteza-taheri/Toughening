@@ -1200,8 +1200,13 @@ static void addLiveState(JsonDocument &document) {
         JsonObject output = stations.add<JsonObject>();
         output["station_id"] = station;
         output["name"] = settings.stationNames[stationIndex];
-        output["activation"] = snapshot.stationActive[stationIndex];
-        output["state"] = snapshot.stationActive[stationIndex] ? "active" : "idle";
+        if (snapshot.stationStatusSampled[stationIndex]) {
+            output["activation"] = snapshot.stationActive[stationIndex];
+            output["state"] = snapshot.stationActive[stationIndex] ? "active" : "idle";
+        } else {
+            output["activation"] = nullptr;
+            output["state"] = "fault";
+        }
         output["cycle_number"] = nullptr;
         JsonArray nozzles = output["nozzles"].to<JsonArray>();
         for (uint8_t nozzle = 1; nozzle <= NOZZLES_PER_STATION; ++nozzle) {
@@ -1217,7 +1222,7 @@ static void addLiveState(JsonDocument &document) {
             item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
             if (valid) item["converted_pressure"] = converted;
             else item["converted_pressure"] = nullptr;
-            item["pressure_state"] = state;
+            item["pressure_state"] = sampled ? state : "unconfigured";
         }
     }
 
@@ -1334,7 +1339,7 @@ static void sendPcLiveState() {
             item["raw_pressure_voltage"] = sampled ? rawVoltage : 0.0f;
             if (valid) item["converted_pressure"] = converted;
             else item["converted_pressure"] = nullptr;
-            item["channel_state"] = state;
+            item["channel_state"] = sampled ? state : "unconfigured";
             if (strcmp(state, "out_of_range") == 0) ++invalidChannels;
         }
     }

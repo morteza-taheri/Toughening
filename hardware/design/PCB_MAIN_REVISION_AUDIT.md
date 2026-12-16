@@ -43,21 +43,23 @@ The canonical CSV `STATION_CHANNEL_MAP.csv` has been updated to encode this exac
 
 ## Firmware changes in this branch
 
-- Acquisition now selects the upper channel, reads the correct pressure-bank ADC, selects the immediately following lower channel and reads the same ADC.
-- It then selects the station-indexed channel on MUT3 and samples GPIO27.
+- Acquisition selects the upper and lower pressure channels from the correct pressure-bank ADC and samples MUT3 independently by station index.
 - Compile-time assertions cover ST1, ST2, ST9 and ST16 edge cases.
-- The status LED is now restricted to GPIO2 in both firmware validation and the web settings UI. Legacy NVS values that name a different pin are normalized to the GPIO2 default by the existing settings validation path; API attempts to select another pin are rejected.
+- The status LED is restricted to GPIO2 in firmware and web settings.
+- The imported PCB's O20/O21/O23 LED inputs are GPIO-to-anode and therefore active-HIGH. O22 is reversed and cannot conduct. Firmware now drives S0/S1/S3 active-HIGH, holds S2 low, and refuses to publish pressure readings for channels requiring S2=1. It marks status unavailable where the MUT3 station channel requires S2=1. This is a safety accommodation only; O22 still requires a physical schematic/PCB correction.
+- Pressure channels blocked by S2 are ST3, ST4, ST7, ST8, ST11, ST12, ST15 and ST16. Status channels blocked by S2 are ST5–ST8 and ST13–ST16.
+- The first ADC conversion after each MUX address change is discarded before averaging to reduce residual sample/hold charge.
 
 No changes were made to:
 - LM2596 module model/footprint selection or regulator topology;
 - RX2/TX2 assignments;
-- O20–O23 polarity or firmware handling.
+- the physical O20–O23 wiring or polarity.
 
 ## Reserved GPIO16–GPIO19 / optocoupler correction
 
 The current netlist still connects ESP32 GPIO16–GPIO19 to the four address optocouplers O20–O23, while the agreed future UART2 assignment uses GPIO16/GPIO17 for RX2/TX2. This is a pin-resource conflict until the user-owned RX2/TX2 and S0–S3 reassignment is completed. This branch intentionally does not change those pins.
 
-The current O20–O23 LED input wiring is also not uniform: O20, O21 and O23 use GPIO-to-anode with cathode at GND, while O22 has its LED pins reversed (GPIO18 through R3 to the cathode, anode to GND). The O22 LED cannot forward-bias in that orientation. The user explicitly reserved O20–O23 polarity and firmware logic for their own correction; no changes were made here. The firmware inversion flag must be rechecked against the final corrected topology before physical MUX testing.
+The current O20–O23 LED input wiring is also not uniform: O20, O21 and O23 use GPIO-to-anode with cathode at GND, while O22 has its LED pins reversed (GPIO18 through R3 to the cathode, anode to GND). The O22 LED cannot forward-bias in that orientation. The physical O20–O23 wiring remains unchanged. Firmware has been adapted to the imported schematic's present polarity: S0/S1/S3 are driven active-HIGH, while S2 is held LOW because O22 cannot conduct. Channels requiring S2=1 are deliberately treated as unavailable rather than returning readings from the wrong MUX input. After the physical O22 correction, restore S2 control and rerun the address/settling tests before enabling all 16 channels.
 
 ## Analog scaling: not yet approved
 

@@ -55,6 +55,18 @@ source = SOURCE.read_text(encoding="utf-8")
 main = MAIN.read_text(encoding="utf-8")
 ui = UI.read_text(encoding="utf-8")
 
+require("TM_MUX_ADDR_GPIO[4] = {16, 17, 18, 19}" in header,
+        "firmware address GPIOs must match PCB S0–S3 wiring")
+require("TM_MUX_ADDR_ACTIVE_HIGH_MASK = 0x0BU" in header and
+        "TM_MUX_ADDR_DISABLED_MASK = 0x04U" in header,
+        "firmware must reflect active-HIGH S0/S1/S3 and unavailable S2/O22")
+require("tmMuxAddressChannelReachable" in header and
+        "if (pressureReachable)" in source and
+        "stationStatusSampled" in source,
+        "firmware must not publish readings from channels blocked by the O22/S2 fault")
+require("TM_ADC_DISCARD_SAMPLES = 1U" in header and
+        "(void)analogReadMilliVolts(pin)" in source,
+        "ADC acquisition must discard the first conversion after MUX switching")
 require("tmPressureMuxChannelForStation" in header and
         "((station % 8U) * 2U)" in header,
         "firmware pressure channel helper does not implement alternating upper/lower channels")
@@ -65,7 +77,7 @@ require("tmStationStatusMuxChannel" in header and
         "return station;" in header,
         "firmware status MUX channel must equal the station index")
 require("readAdcMilliVoltsAveraged(pressureAdc)" in source and
-        "setMuxAddress(tmStationStatusMuxChannel(station))" in source,
+        "setMuxAddress(statusChannel)" in source,
         "acquisition must read both pressure channels from the selected bank and status from MUT3")
 require(re.search(r"ALLOWED_LED_PINS\[\]\s*=\s*\{\s*2\s*\}", main) is not None,
         "firmware must allow only GPIO2 for the status LED")

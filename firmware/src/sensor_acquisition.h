@@ -11,6 +11,7 @@ struct SensorSnapshot {
     float pressureVoltage[TM_SENSOR_STATIONS][TM_SENSOR_NOZZLES];
     bool pressureSampled[TM_SENSOR_STATIONS][TM_SENSOR_NOZZLES];
     bool stationActive[TM_SENSOR_STATIONS];
+    bool stationStatusSampled[TM_SENSOR_STATIONS];
     uint32_t stationSampleMs[TM_SENSOR_STATIONS];
 
     float temperatureC[TM_SHARED_TEMPERATURES];
@@ -46,11 +47,17 @@ static const uint16_t TM_MUX_SETTLE_US = 500;
 static const uint32_t TM_DS18B20_CONVERSION_MS = 750;
 static const uint32_t TM_DS18B20_STALE_MS = 3000;
 
-// PC817 address stages use the documented emitter-follower topology:
-// GPIO LOW lights the optocoupler LED and raises the MUX address input HIGH;
-// GPIO HIGH turns it off and the 10 kOhm pull-down holds the input LOW.
-// Therefore the firmware output level is inverted relative to the MUX bit.
-static const bool TM_MUX_OPTO_INVERTED = true;
+// Current imported PCB polarity audit: O20/O21/O23 are GPIO-to-anode,
+// cathode-to-GND, so those three address stages are active-HIGH. O22's LED
+// is reversed (anode at GND, cathode driven through R3 by GPIO18) and cannot
+// conduct. Keep S2 low; channels whose address requires S2=1 are not sampled.
+// This is a firmware safety accommodation, not a hardware repair.
+static const uint8_t TM_MUX_ADDR_ACTIVE_HIGH_MASK = 0x0BU; // S0, S1, S3
+static const uint8_t TM_MUX_ADDR_DISABLED_MASK = 0x04U;    // S2 / O22
+static const uint16_t TM_ADC_DISCARD_SAMPLES = 1U;
+static constexpr bool tmMuxAddressChannelReachable(uint8_t channel) {
+    return (channel & TM_MUX_ADDR_DISABLED_MASK) == 0U;
+}
 
 // The current PCB routes the two pressure banks as alternating upper/lower inputs:
 // MUT1 M1..M16 = ST1..ST8 (upper, lower per station);
@@ -79,6 +86,12 @@ static_assert(tmPressureMuxBankForStation(8) == 1U, "ST9 must use MUT2");
 static_assert(tmPressureMuxChannelForStation(8, 0) == 0U, "ST9 upper must use MUT2 CH0");
 static_assert(tmPressureMuxChannelForStation(15, 1) == 15U, "ST16 lower must use MUT2 CH15");
 static_assert(tmStationStatusMuxChannel(15) == 15U, "ST16 status must use MUT3 CH15");
+static_assert(tmMuxAddressChannelReachable(0U), "MUX channel 0 must remain reachable");
+static_assert(tmMuxAddressChannelReachable(3U), "MUX channel 3 must remain reachable");
+static_assert(tmMuxAddressChannelReachable(8U), "MUX channel 8 must remain reachable");
+static_assert(!tmMuxAddressChannelReachable(4U), "O22 fault must block address bit S2");
+static_assert(!tmMuxAddressChannelReachable(12U), "MUX channel 12 requires the blocked S2 bit");
+static_assert(!tmMuxAddressChannelReachable(15U), "MUX channel 15 requires the blocked S2 bit");
 
 void sensorAcquisitionBegin();
 void sensorAcquisitionScanStep();
